@@ -174,9 +174,12 @@
         builder.CloseElement();
     };
 
+    private static readonly System.Text.RegularExpressions.Regex UnsafeIdChars =
+        new("[^A-Za-z0-9_-]", System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
     /// <summary>The id of the panel of the sidebar with this storage id: what <see cref="KlyDashboardSidebarToggle"/> points its <c>popovertarget</c> at.</summary>
     internal static string PanelId(string storageId) =>
-        "kly-sidebar-" + System.Text.RegularExpressions.Regex.Replace(storageId.Trim(), "[^A-Za-z0-9_-]", "-");
+        "kly-sidebar-" + UnsafeIdChars.Replace(storageId.Trim(), "-");
 
     // The panel element carries the dialog semantics while the off-canvas panel is open (set by js/layout.js): an aside may not be a dialog, so it is not the aside.
     private RenderFragment Panel =>

@@ -14,8 +14,11 @@ namespace Klyroo.UI;
 /// text, background and border tokens. Render <see cref="KlyThemeStyle"/> in <c>&lt;head&gt;</c> to deliver the result.
 /// The options become read-only once the first component or <see cref="KlyThemeStyle"/> uses them.
 /// </remarks>
-public sealed class KlyColorOptions
+public sealed partial class KlyColorOptions
 {
+    [GeneratedRegex("^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant)]
+    private static partial Regex NameRegex();
+
     private static readonly string[] SemanticNames = ["primary", "secondary", "success", "info", "warning", "error", "neutral"];
 
     private readonly Dictionary<string, KlyPalette> _roles = SemanticNames.ToDictionary(n => n, _ => KlyPalette.Klyroo, StringComparer.Ordinal);
@@ -78,7 +81,7 @@ public sealed class KlyColorOptions
     public void Add(string name, KlyPalette palette)
     {
         ArgumentNullException.ThrowIfNull(palette);
-        if (!Regex.IsMatch(name ?? "", "^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant))
+        if (!NameRegex().IsMatch(name ?? ""))
         {
             throw new ArgumentException($"Color name '{name}' must be lower case letters, digits and dashes, starting with a letter.", nameof(name));
         }

@@ -15,11 +15,13 @@ namespace Klyroo.UI;
 /// </remarks>
 public sealed partial class KlyPalette
 {
-    /// <summary>The shade numbers of a palette, lightest first.</summary>
-    public static IReadOnlyList<int> ShadeNumbers { get; } = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+    private static readonly int[] ShadeValues = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
-    // Not a static field: the generated partial declares static palettes whose initializers run Create, in an unspecified order.
-    private const string NamePattern = "^[a-z][a-z0-9-]*$";
+    /// <summary>The shade numbers of a palette, lightest first.</summary>
+    public static IReadOnlyList<int> ShadeNumbers => ShadeValues;
+
+    [GeneratedRegex("^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant)]
+    private static partial Regex NameRegex();
 
     private readonly string[] _shades;
 
@@ -49,7 +51,7 @@ public sealed partial class KlyPalette
     {
         get
         {
-            var index = ShadeNumbers.ToList().IndexOf(shade);
+            var index = Array.IndexOf(ShadeValues, shade);
             if (index < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(shade), shade, "A shade is 50, 100, 200, 300, 400, 500, 600, 700, 800, 900 or 950.");
@@ -90,7 +92,7 @@ public sealed partial class KlyPalette
     private static KlyPalette Create(string name, string[] shades)
     {
         ArgumentNullException.ThrowIfNull(name);
-        if (!Regex.IsMatch(name, NamePattern, RegexOptions.CultureInvariant))
+        if (!NameRegex().IsMatch(name))
         {
             throw new ArgumentException($"Palette name '{name}' must be lower case letters, digits and dashes, starting with a letter.", nameof(name));
         }

@@ -8,8 +8,11 @@ namespace Klyroo.UI.Theming;
 /// The color tokens (<c>--klyroo-*</c>, light and dark) of a <see cref="KlyColorOptions"/>: the hand-tuned defaults of
 /// <c>klyroo.base.css</c>, with every configured palette turned into tokens that keep the contrast rules of the library.
 /// </summary>
-internal sealed class KlyThemeTokens
+internal sealed partial class KlyThemeTokens
 {
+    [GeneratedRegex(@"(?:^|:)bg-\(--kly-color\)/(?<alpha>\d+)$", RegexOptions.CultureInvariant)]
+    private static partial Regex TintAlphaRegex();
+
     private const string White = "#ffffff";
     private const double TextRatio = 4.5;
     private const double IndicatorRatio = 3.0;
@@ -56,7 +59,7 @@ internal sealed class KlyThemeTokens
     private static double HighestTintAlpha() =>
         new KlyrooOptions().AllThemes
             .SelectMany(t => t.AllClassTokens())
-            .Select(token => Regex.Match(token, @"(?:^|:)bg-\(--kly-color\)/(?<alpha>\d+)$"))
+            .Select(token => TintAlphaRegex().Match(token))
             .Where(m => m.Success && int.Parse(m.Groups["alpha"].Value, CultureInfo.InvariantCulture) <= 50)
             .Select(m => int.Parse(m.Groups["alpha"].Value, CultureInfo.InvariantCulture) / 100.0)
             .DefaultIfEmpty(0.10)
