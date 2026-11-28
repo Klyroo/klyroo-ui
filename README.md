@@ -52,7 +52,7 @@ that the [API reference](https://github.com/klyroo/klyroo-ui/blob/main/docs/api-
 | [`Klyroo.UI.Images`](https://www.nuget.org/packages/Klyroo.UI.Images) | Image providers for `KlyImage`: Cloudinary, imgix, ImageKit, Cloudflare Images, Netlify, Vercel, Bunny and URL templates. |
 | [`Klyroo.UI.Images.Local`](https://www.nuget.org/packages/Klyroo.UI.Images.Local) | An ASP.NET Core endpoint that resizes and converts images with libvips, and the provider that uses it. |
 
-The other three packages have the same version as `Klyroo.UI` and build on it. `Klyroo.UI.Server` depends on exactly that version.
+The other three packages have the same version as `Klyroo.UI` and build on it. `Klyroo.UI.Server` depends on exactly that version. The repository also contains `Klyroo.UI.Blazor` (a meta-package bringing in `Klyroo.UI`) and [`Klyroo.UI.Maui`](src/Klyroo.UI.Maui/README.md) (native .NET MAUI controls with no WebView, built from source).
 
 ## Prerequisites
 
@@ -206,6 +206,7 @@ Klyroo is a family of independent .NET libraries that compose. Each one has its 
 | [Klyroo.Display](https://github.com/klyroo/klyroo-display) | Code highlighting, secret and file list components, media player controls and file preview |
 | [Klyroo.Spreadsheet](https://github.com/klyroo/klyroo-spreadsheet) | Import wizard for CSV, TSV and pasted data, with column and value mapping |
 | [Klyroo.Agent](https://github.com/klyroo/klyroo-agent) | Bridge that lets AI agents read and act on Klyroo forms, dashboards and imports |
+| [Klyroo.Hotkey](https://github.com/klyroo/klyroo-hotkey) | Server-side .NET client for Hotkey cloud browsers, human handoffs and signed webhooks |
 | [Klyroo.Stack](https://github.com/klyroo/klyroo-stack) | Meta-package, MCP documentation server and `dotnet new` templates |
 
 ## Contributing
