@@ -91,11 +91,13 @@ public class ConcurrencyTests(EndpointFixture fixture) : IClassFixture<EndpointF
     [Fact]
     public async Task A_client_that_disconnects_cancels_work_nobody_else_waits_for()
     {
-        var seen = new TaskCompletionSource<bool>();
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var seen = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var (app, client) = await fixture.StartAsync(o =>
         {
             o.OnProcess = (_, token) =>
             {
+                entered.TrySetResult();
                 var canceled = token.WaitHandle.WaitOne(TimeSpan.FromSeconds(5));
                 seen.TrySetResult(canceled);
             };
@@ -104,7 +106,7 @@ public class ConcurrencyTests(EndpointFixture fixture) : IClassFixture<EndpointF
         using var source = new CancellationTokenSource();
 
         var call = client.GetAsync($"{Url}/img/photo.png&w=256&f=webp", source.Token);
-        await Task.Delay(200);
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
         source.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => call);
 
@@ -114,17 +116,23 @@ public class ConcurrencyTests(EndpointFixture fixture) : IClassFixture<EndpointF
     [Fact]
     public async Task One_client_leaving_does_not_cancel_work_another_still_waits_for()
     {
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var canceled = false;
         var (app, client) = await fixture.StartAsync(o =>
         {
-            o.OnProcess = (_, token) => { Thread.Sleep(400); canceled = token.IsCancellationRequested; };
+            o.OnProcess = (_, token) =>
+            {
+                entered.TrySetResult();
+                Thread.Sleep(400);
+                canceled = token.IsCancellationRequested;
+            };
         });
         await using var _ = app;
         using var source = new CancellationTokenSource();
 
         var leaving = client.GetAsync($"{Url}/img/photo.png&w=256&f=webp", source.Token);
         var staying = client.GetAsync($"{Url}/img/photo.png&w=256&f=webp");
-        await Task.Delay(150);
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
         source.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => leaving);
 
