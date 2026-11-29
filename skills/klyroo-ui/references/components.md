@@ -3,7 +3,7 @@
 <!-- Generated from the Klyroo.UI docs bundle by build/Klyroo.Stack.DocsBundle. Do not edit: run
      dotnet run --project build/Klyroo.Stack.DocsBundle -- --skill-reference  to refresh it. -->
 
-158 components of Klyroo.UI 0.1.0-preview.1, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
+158 components of Klyroo.UI 0.1.0-preview.2, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
 
 ## Elements
 
