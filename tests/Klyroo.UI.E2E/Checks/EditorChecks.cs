@@ -57,9 +57,11 @@ internal static class EditorChecks
     /// <summary>Creates a document from the button of the sidebar and waits for the editor.</summary>
     public static async Task NewDocument(IPage page)
     {
+        var previousUrl = page.Url;
+        await page.EvaluateAsync("() => { const e = document.querySelector('kly-editor'); if (e) e.dataset.e2ePrev = '1'; }");
         await page.GetByTestId("new-document").ClickAsync();
-        await WaitForDocumentUrl(page);
-        await WaitEditor(page);
+        await page.WaitForFunctionAsync("(prev) => location.href !== prev && /\\/d\\/[0-9a-f]{32}$/.test(new URL(location.href).pathname)", previousUrl, new() { Timeout = 15_000 });
+        await page.WaitForFunctionAsync("() => { const e = document.querySelector('kly-editor'); return !!e && !e.dataset.e2ePrev && e.hasAttribute('data-ready') && !!e.querySelector('.ProseMirror'); }", null, new() { Timeout = 30_000 });
     }
 
     /// <summary>The home page names what to do, and the list has nothing in it.</summary>
