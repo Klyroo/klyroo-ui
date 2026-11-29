@@ -26,7 +26,16 @@ public interface IToastService
 internal sealed class ToastService(IJSRuntime js) : IToastService
 {
     // Primitive arguments only: they serialize without reflection, so trimming cannot break them.
-    public ValueTask Add(KlyToast toast) =>
-        js.InvokeVoidAsync("Klyroo.toast", toast.Title, toast.Description, toast.Color.Value,
-            toast.Duration is { } duration ? (int)duration.TotalMilliseconds : null);
+    public async ValueTask Add(KlyToast toast)
+    {
+        try
+        {
+            await js.InvokeVoidAsync("Klyroo.toast", toast.Title, toast.Description, toast.Color.Value,
+                toast.Duration is { } duration ? (int)duration.TotalMilliseconds : null);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            // Prerendering, a disconnected circuit, or a strict CSP without the script: ignore cleanly.
+        }
+    }
 }

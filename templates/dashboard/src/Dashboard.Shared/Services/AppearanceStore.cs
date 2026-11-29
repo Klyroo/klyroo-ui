@@ -35,29 +35,54 @@ public sealed class CookieAppearanceStore(IJSRuntime js, NavigationManager navig
 
     public async ValueTask<(string? Primary, string? Neutral)> LoadAsync()
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", "./_content/Dashboard.Shared/host.js");
-        return (await module.InvokeAsync<string?>("getCookie", AppearanceCookies.Name(AppearanceCookies.PrimaryKey, PathBase)),
-            await module.InvokeAsync<string?>("getCookie", AppearanceCookies.Name(AppearanceCookies.NeutralKey, PathBase)));
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", "./_content/Dashboard.Shared/host.js");
+            return (await module.InvokeAsync<string?>("getCookie", AppearanceCookies.Name(AppearanceCookies.PrimaryKey, PathBase)),
+                await module.InvokeAsync<string?>("getCookie", AppearanceCookies.Name(AppearanceCookies.NeutralKey, PathBase)));
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            return (null, null);
+        }
     }
 
     public async ValueTask SaveAsync(string primary, string neutral)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", "./_content/Dashboard.Shared/host.js");
-        var path = PathBase.Length == 0 ? "/" : PathBase;
-        await module.InvokeVoidAsync("setCookie", AppearanceCookies.Name(AppearanceCookies.PrimaryKey, PathBase), primary, path);
-        await module.InvokeVoidAsync("setCookie", AppearanceCookies.Name(AppearanceCookies.NeutralKey, PathBase), neutral, path);
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", "./_content/Dashboard.Shared/host.js");
+            var path = PathBase.Length == 0 ? "/" : PathBase;
+            await module.InvokeVoidAsync("setCookie", AppearanceCookies.Name(AppearanceCookies.PrimaryKey, PathBase), primary, path);
+            await module.InvokeVoidAsync("setCookie", AppearanceCookies.Name(AppearanceCookies.NeutralKey, PathBase), neutral, path);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 }
 
 /// <summary>The MAUI app: there is no request to read a cookie from, so the web view keeps the choice in its local storage.</summary>
 public sealed class LocalStorageAppearanceStore(IJSRuntime js) : IAppearanceStore
 {
-    public async ValueTask<(string? Primary, string? Neutral)> LoadAsync() =>
-        (await js.InvokeAsync<string?>("localStorage.getItem", AppearanceCookies.PrimaryKey), await js.InvokeAsync<string?>("localStorage.getItem", AppearanceCookies.NeutralKey));
+    public async ValueTask<(string? Primary, string? Neutral)> LoadAsync()
+    {
+        try
+        {
+            return (await js.InvokeAsync<string?>("localStorage.getItem", AppearanceCookies.PrimaryKey),
+                await js.InvokeAsync<string?>("localStorage.getItem", AppearanceCookies.NeutralKey));
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            return (null, null);
+        }
+    }
 
     public async ValueTask SaveAsync(string primary, string neutral)
     {
-        await js.InvokeVoidAsync("localStorage.setItem", AppearanceCookies.PrimaryKey, primary);
-        await js.InvokeVoidAsync("localStorage.setItem", AppearanceCookies.NeutralKey, neutral);
+        try
+        {
+            await js.InvokeVoidAsync("localStorage.setItem", AppearanceCookies.PrimaryKey, primary);
+            await js.InvokeVoidAsync("localStorage.setItem", AppearanceCookies.NeutralKey, neutral);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 }

@@ -21,11 +21,28 @@ public sealed class CallerCircuitHandler(IHttpContextAccessor accessor, CallerKe
 }
 
 /// <summary>The Server render mode has no endpoint to put the policy on: the circuit asks the same policy about the signed-in user.</summary>
-public sealed class PolicyAuthorizer(AuthenticationStateProvider state, IAuthorizationService authorization, AssistantOptions options) : IAssistantAuthorizer
+public sealed class PolicyAuthorizer : IAssistantAuthorizer, IDisposable
 {
+    private readonly AuthenticationStateProvider _state;
+    private readonly IAuthorizationService _authorization;
+    private readonly AssistantOptions _options;
+    private Task<AuthenticationState>? _latestState;
+
+    public PolicyAuthorizer(AuthenticationStateProvider state, IAuthorizationService authorization, AssistantOptions options)
+    {
+        _state = state;
+        _authorization = authorization;
+        _options = options;
+        _state.AuthenticationStateChanged += OnAuthenticationStateChanged;
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task) => _latestState = task;
+
     public async Task<bool> IsAllowedAsync()
     {
-        var user = (await state.GetAuthenticationStateAsync()).User;
-        return (await authorization.AuthorizeAsync(user, options.AuthorizationPolicy!)).Succeeded;
+        var user = (await (_latestState ?? _state.GetAuthenticationStateAsync())).User;
+        return (await _authorization.AuthorizeAsync(user, _options.AuthorizationPolicy!)).Succeeded;
     }
+
+    public void Dispose() => _state.AuthenticationStateChanged -= OnAuthenticationStateChanged;
 }

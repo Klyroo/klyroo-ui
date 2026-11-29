@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Description>Razor components for Blazor web apps and .NET MAUI Blazor Hybrid apps.</Description>
     <PackageTags>klyroo;blazor;razor;maui;blazor-hybrid</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>

@@ -146,7 +146,7 @@ public class ConcurrencyTests(EndpointFixture fixture) : IClassFixture<EndpointF
 
         // No size and a blur: the heaviest request the endpoint accepts.
         var heavy = client.GetAsync($"{Url}/img/{name}&f=png&blur=20", source.Token);
-        await Task.Delay(700);
+        await Task.Delay(150);
         source.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => heavy);
         var started = DateTime.UtcNow;

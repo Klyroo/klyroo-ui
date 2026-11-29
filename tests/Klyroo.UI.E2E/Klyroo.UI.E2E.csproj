@@ -6,7 +6,7 @@
     build/verify-templates.mjs, which points them at a published copy of a template instead of the build output (KLYROO_TEMPLATE_PUBLISHED).
   -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>

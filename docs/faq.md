@@ -181,7 +181,7 @@ standalone CLI that the build downloads. Node is only needed to work on the libr
 **Can I use my own Tailwind setup?** Yes. Import `obj/klyroo/klyroo.theme.css` after `@import "tailwindcss"` and load only
 your compiled stylesheet.
 
-**Which .NET version does it need?** Every package targets `net10.0`.
+**Which .NET version does it need?** Every package targets `net11.0`.
 
 **Do I need a package per component?** No. `Klyroo.UI` holds every component. The other packages add image providers, an
 image endpoint and server cookie access.

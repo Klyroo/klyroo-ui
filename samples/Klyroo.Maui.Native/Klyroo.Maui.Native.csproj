@@ -2,7 +2,7 @@
 
   <!--
     A native .NET MAUI app (no WebView, no Blazor) built with Klyroo.UI.Maui. Android only: the other platforms need their own Platforms folder.
-    dotnet build -t:Run -f net10.0-android   (an emulator or a device must be running)
+    dotnet build -t:Run -f net11.0-android   (an emulator or a device must be running)
   -->
   <PropertyGroup>
     <TargetFramework>$(KlyrooSampleTfm)-android</TargetFramework>

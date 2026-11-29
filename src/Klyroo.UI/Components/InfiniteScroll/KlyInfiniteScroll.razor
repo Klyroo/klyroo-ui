@@ -128,7 +128,6 @@
         // The browser asks again when its view of the state is older than ours (a slow round trip): one load at a time.
         if (_busy || Loading || !HasMore) return;
         _busy = true;
-        StateHasChanged();
         try
         {
             await OnLoadMore.InvokeAsync();

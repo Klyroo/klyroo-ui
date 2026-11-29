@@ -2,7 +2,7 @@
 
   <!-- VersionPrefix and VersionSuffix live in build/Version.props, imported by Directory.Build.props. -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>Klyroo.UI</RootNamespace>
     <PackageId>Klyroo.UI</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -13,6 +13,9 @@
     <!-- BL0007: Color and Size have a getter that falls back to KlyrooOptions.Defaults, which an auto property cannot do. -->
     <NoWarn>$(NoWarn);BL0007</NoWarn>
     <IsAotCompatible>true</IsAotCompatible>
+    <!-- .NET 11 StaticWebAssets generates build/ and buildTransitive/$(PackageId).targets; we ship custom ones that import build/Microsoft.AspNetCore.StaticWebAssets.targets. -->
+    <StaticWebAssetsDisableProjectBuildPropsFileGeneration>true</StaticWebAssetsDisableProjectBuildPropsFileGeneration>
+    <StaticWebAssetsDisableProjectBuildTransitivePropsFileGeneration>true</StaticWebAssetsDisableProjectBuildTransitivePropsFileGeneration>
   </PropertyGroup>
 
   <!-- Package metadata. -->

@@ -151,4 +151,4 @@ the setting you intend to use and test it.
 
 `Klyroo.UI` declares `SupportedPlatform` `browser`: it targets code that runs in a browser or in a web view. The
 stylesheets and the JavaScript are static web assets, so any host that serves static web assets can serve them.
-The target framework of every package is `net10.0`.
+The target framework of every package is `net11.0`.

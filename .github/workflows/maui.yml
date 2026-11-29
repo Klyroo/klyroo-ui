@@ -73,7 +73,7 @@ jobs:
           path: klyroo-table
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -81,13 +81,13 @@ jobs:
       - name: Install the MAUI Android workload
         run: dotnet workload install maui-android
       - name: Build for the plain framework (the target the tests run on)
-        run: dotnet build -f net10.0 -c Release --nologo
+        run: dotnet build -f net11.0 -c Release --nologo
       - name: Install the Android SDK packages the build needs
-        run: dotnet build -f net10.0-android -t:InstallAndroidDependencies "-p:AndroidSdkDirectory=$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True --nologo
+        run: dotnet build -f net11.0-android -t:InstallAndroidDependencies "-p:AndroidSdkDirectory=$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True --nologo
       - name: Build for Android
-        run: dotnet build -f net10.0-android -c Release --nologo
+        run: dotnet build -f net11.0-android -c Release --nologo
       - name: Build the Android sample
-        run: dotnet build ../../samples/Klyroo.Maui.Native -f net10.0-android -c Release --nologo
+        run: dotnet build ../../samples/Klyroo.Maui.Native -f net11.0-android -c Release --nologo
       - name: Test
         run: dotnet run --project ../../tests/Klyroo.UI.Maui.Tests -c Release
 
@@ -143,13 +143,13 @@ jobs:
           path: klyroo-table
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
       - name: Install the MAUI workloads required by multi-target restore
         run: dotnet workload install maui-android maui-ios maui-maccatalyst
       - name: Pack and consume the iOS NuGet package
-        run: bash ../../build/verify-maui-package.sh net10.0-ios
+        run: bash ../../build/verify-maui-package.sh net11.0-ios
       - name: Build for Mac Catalyst
-        run: dotnet build -f net10.0-maccatalyst -c Release --nologo
+        run: dotnet build -f net11.0-maccatalyst -c Release --nologo
 
   windows:
     runs-on: windows-latest
@@ -203,9 +203,9 @@ jobs:
           path: klyroo-table
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
       - name: Install the MAUI Windows workload
         run: dotnet workload install maui-windows
       - name: Pack and consume the Windows NuGet package
         shell: bash
-        run: bash ../../build/verify-maui-package.sh net10.0-windows10.0.19041.0
+        run: bash ../../build/verify-maui-package.sh net11.0-windows10.0.19041.0

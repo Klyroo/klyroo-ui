@@ -9,8 +9,8 @@
     <PackageVersion Include="Klyroo.Table" Version="0.1.0-alpha" />
     <!-- Klyroo.UI.Server too: same version as Klyroo.UI, only the web host references it. -->
     <PackageVersion Include="Klyroo.UI.Server" Version="0.1.0-alpha" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
   </ItemGroup>
 </Project>

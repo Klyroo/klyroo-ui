@@ -25,9 +25,17 @@ public sealed class LocalStorageDocumentStore(IJSRuntime js, NavigationManager n
 
     public async Task<StoredIndex> LoadIndexAsync()
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        // A JSON text read by hand: no reflection over a type, so it survives trimming.
-        var json = await module.InvokeAsync<string>("loadIndex", Prefix, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes, DocumentLimits.MaxDocumentsRead);
+        string json;
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            // A JSON text read by hand: no reflection over a type, so it survives trimming.
+            json = await module.InvokeAsync<string>("loadIndex", Prefix, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes, DocumentLimits.MaxDocumentsRead);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            return new StoredIndex([], 0);
+        }
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var entries = root.GetProperty("entries").EnumerateArray()
@@ -51,28 +59,51 @@ public sealed class LocalStorageDocumentStore(IJSRuntime js, NavigationManager n
 
     public async Task<string?> LoadAsync(string id)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        return await module.InvokeAsync<string?>("loadDocument", Prefix, id, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes);
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            return await module.InvokeAsync<string?>("loadDocument", Prefix, id, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     public async Task<IReadOnlyList<string>> SearchAsync(string query)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        var json = await module.InvokeAsync<string>("searchDocuments", Prefix, query, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxDocumentsRead);
+        string json;
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            json = await module.InvokeAsync<string>("searchDocuments", Prefix, query, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxDocumentsRead);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            return [];
+        }
         using var document = JsonDocument.Parse(json);
         return [.. document.RootElement.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.String).Select(e => e.GetString()!)];
     }
 
     public async Task SaveAsync(string id, string json)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        await module.InvokeVoidAsync("store", $"{Prefix}:d:{id}", json);
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            await module.InvokeVoidAsync("store", $"{Prefix}:d:{id}", json);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 
     public async Task DeleteAsync(string id)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        await module.InvokeVoidAsync("remove", $"{Prefix}:d:{id}");
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            await module.InvokeVoidAsync("remove", $"{Prefix}:d:{id}");
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 
     public async Task<IAsyncDisposable?> WatchAsync(Func<Task> onChanged)

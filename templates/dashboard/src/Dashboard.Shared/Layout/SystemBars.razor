@@ -11,9 +11,13 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Dashboard.Shared/host.js");
-        _self = DotNetObjectReference.Create(this);
-        _watch = await _module.InvokeAsync<IJSObjectReference>("watchDark", _self);
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Dashboard.Shared/host.js");
+            _self = DotNetObjectReference.Create(this);
+            _watch = await _module.InvokeAsync<IJSObjectReference>("watchDark", _self);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 
     [JSInvokable]

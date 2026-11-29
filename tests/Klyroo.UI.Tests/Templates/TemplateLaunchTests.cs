@@ -54,9 +54,9 @@ public class TemplateLaunchTests
     [Fact]
     public void A_development_demo_runs_the_build_output_from_the_project_folder_in_Development()
     {
-        var command = TemplateLaunch.Build(TemplateRunMode.Development, "Starter.Web", "/repo/templates/starter/src/Starter.Web/bin/Debug/net10.0", "/repo/templates/starter/src/Starter.Web", 5000, "/sub/templates/starter/demo", [], NoWatchdog);
+        var command = TemplateLaunch.Build(TemplateRunMode.Development, "Starter.Web", "/repo/templates/starter/src/Starter.Web/bin/Debug/net11.0", "/repo/templates/starter/src/Starter.Web", 5000, "/sub/templates/starter/demo", [], NoWatchdog);
 
-        Assert.Equal(Path.Combine("/repo/templates/starter/src/Starter.Web/bin/Debug/net10.0", "Starter.Web.dll"), command.Arguments[0]);
+        Assert.Equal(Path.Combine("/repo/templates/starter/src/Starter.Web/bin/Debug/net11.0", "Starter.Web.dll"), command.Arguments[0]);
         Assert.Equal("/repo/templates/starter/src/Starter.Web", command.WorkingDirectory);
         Assert.Equal("Development", command.Environment["ASPNETCORE_ENVIRONMENT"]);
         Assert.Contains("--PathBase=/sub/templates/starter/demo", command.Arguments);

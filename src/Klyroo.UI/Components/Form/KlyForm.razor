@@ -77,10 +77,9 @@
             return;
         }
         _submitting = true;
-        StateHasChanged();
         try
         {
-            if (!Validate || context.Validate())
+            if (!Validate || await context.ValidateAsync())
             {
                 await OnValidSubmit.InvokeAsync(context);
             }
@@ -92,7 +91,6 @@
         finally
         {
             _submitting = false;
-            StateHasChanged();
         }
     }
 }

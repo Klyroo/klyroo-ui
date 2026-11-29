@@ -69,9 +69,7 @@ jobs:
           path: klyroo-table
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: |
-            10.0.x
-            11.0.x
+          dotnet-version: 11.0.x
       - name: Restore
         run: dotnet restore Klyroo.UI.slnx
       - name: Build
@@ -167,12 +165,10 @@ jobs:
           path: klyroo-table
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: |
-            10.0.x
-            11.0.x
+          dotnet-version: 11.0.x
       - name: Build the browser tests and the nine templates
         run: dotnet build tests/Klyroo.UI.E2E -c Release --nologo
       - name: Install the browser Playwright drives
-        run: pwsh tests/Klyroo.UI.E2E/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+        run: pwsh tests/Klyroo.UI.E2E/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
       - name: Run the browser tests
         run: dotnet test --project tests/Klyroo.UI.E2E -c Release --no-build --nologo

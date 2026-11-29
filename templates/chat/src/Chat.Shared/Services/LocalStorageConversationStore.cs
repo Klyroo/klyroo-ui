@@ -19,9 +19,17 @@ public sealed class LocalStorageConversationStore(IJSRuntime js, NavigationManag
 
     public async Task<StoredData> LoadAsync()
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        // One call, and a JSON text read by hand: no reflection over a type, so it survives trimming.
-        var json = await module.InvokeAsync<string>("loadAll", Prefix);
+        string json;
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            // One call, and a JSON text read by hand: no reflection over a type, so it survives trimming.
+            json = await module.InvokeAsync<string>("loadAll", Prefix);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            return new StoredData([], null, 0);
+        }
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var conversations = root.GetProperty("conversations").EnumerateArray()
@@ -34,19 +42,31 @@ public sealed class LocalStorageConversationStore(IJSRuntime js, NavigationManag
 
     public async Task SaveAsync(string id, string json)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        await module.InvokeVoidAsync("store", $"{Prefix}:c:{id}", json);
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            await module.InvokeVoidAsync("store", $"{Prefix}:c:{id}", json);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 
     public async Task DeleteAsync(string id)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        await module.InvokeVoidAsync("remove", $"{Prefix}:c:{id}");
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            await module.InvokeVoidAsync("remove", $"{Prefix}:c:{id}");
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 
     public async Task SaveModelAsync(string model)
     {
-        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-        await module.InvokeVoidAsync("store", $"{Prefix}:model", model);
+        try
+        {
+            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+            await module.InvokeVoidAsync("store", $"{Prefix}:model", model);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
     }
 }

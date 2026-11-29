@@ -49,11 +49,7 @@ if (builder.Configuration["PathBase"] is { Length: > 0 } pathBase)
     app.UseRouting();
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseWebAssemblyDebugging();
-}
-else
+if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/error", createScopeForErrors: true);
 }
