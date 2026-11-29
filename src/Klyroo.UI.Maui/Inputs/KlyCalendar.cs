@@ -118,7 +118,7 @@ public class KlyCalendar : VerticalStackLayout, IInputsFieldTarget
     {
         KlyCalendarMode.Multiple => Values ?? [],
         KlyCalendarMode.Range => Range is { } range ? new[] { range.Start, range.End }.OfType<DateOnly>() : [],
-        _ => Value is { } value ? [value] : [],
+        _ => Value is { } value ? (DateOnly[])[value] : [],
     };
 
     /// <summary>A date chosen in the grid: sets the value of the mode.</summary>
@@ -128,7 +128,7 @@ public class KlyCalendar : VerticalStackLayout, IInputsFieldTarget
         {
             case KlyCalendarMode.Multiple:
                 var current = Values ?? [];
-                Values = [.. (current.Contains(date) ? current.Where(d => d != date) : [.. current, date]).Order()];
+                Values = (DateOnly[])[.. (current.Contains(date) ? current.Where(d => d != date) : (DateOnly[])[.. current, date]).Order()];
                 break;
             case KlyCalendarMode.Range:
                 // The first date starts a range, the second ends it (the earlier of the two first), the third starts another.

@@ -82,7 +82,7 @@ public class KlyContentSearchButton : Grid
     internal HorizontalStackLayout KeyCaps => _keys;
 
     /// <summary>The key caps shown: the given keys, or the modifier of the platform and K.</summary>
-    internal IReadOnlyList<string> KeyTexts => Keys ?? [ModifierKey(), "K"];
+    internal IReadOnlyList<string> KeyTexts => Keys ?? (string[])[ModifierKey(), "K"];
 
     internal static string ModifierKey()
     {

@@ -97,12 +97,12 @@ public class KlyListbox : Border, IInputsFieldTarget
         IReadOnlyList<object> next;
         if (Multiple)
         {
-            next = IsSelected(option) ? [.. current.Where(v => !option.HasValue(v))] : [.. current, option.Value!];
+            next = IsSelected(option) ? (object[])[.. current.Where(v => !option.HasValue(v))] : (object[])[.. current, option.Value!];
         }
         else
         {
             if (IsSelected(option) && current.Count == 1) return;
-            next = [option.Value!];
+            next = (object[])[option.Value!];
         }
         Value = next;
     }

@@ -27,7 +27,7 @@ public sealed record EditorToolbarItem
     public static EditorToolbarItem Heading(int level) => new(EditorAction.Heading) { Level = level };
 
     /// <summary>Formatting buttons and lists, grouped: what a fixed toolbar shows by default.</summary>
-    public static IReadOnlyList<EditorToolbarItem> Defaults { get; } =
+    public static IReadOnlyList<EditorToolbarItem> Defaults { get; } = (EditorToolbarItem[])
     [
         new(EditorAction.Bold), new(EditorAction.Italic), new(EditorAction.Strike), new(EditorAction.Code),
         Separator,
@@ -41,7 +41,7 @@ public sealed record EditorToolbarItem
     ];
 
     /// <summary>Inline formatting: what a bubble toolbar shows by default.</summary>
-    public static IReadOnlyList<EditorToolbarItem> BubbleDefaults { get; } =
+    public static IReadOnlyList<EditorToolbarItem> BubbleDefaults { get; } = (EditorToolbarItem[])
     [
         new(EditorAction.Bold), new(EditorAction.Italic), new(EditorAction.Strike), new(EditorAction.Code), new(EditorAction.Link),
     ];

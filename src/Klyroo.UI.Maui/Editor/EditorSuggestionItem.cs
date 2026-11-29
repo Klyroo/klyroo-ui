@@ -31,7 +31,7 @@ public sealed record EditorSuggestionItem
     /// Text, headings, lists, quote, code block and divider, in English: what the slash menu offers by default. The keywords are
     /// markup shorthands (h1, ul, hr). Pass your own list to <see cref="KlyEditorSuggestionMenu.Items"/> to translate it.
     /// </summary>
-    public static IReadOnlyList<EditorSuggestionItem> Defaults { get; } =
+    public static IReadOnlyList<EditorSuggestionItem> Defaults { get; } = (EditorSuggestionItem[])
     [
         new(EditorAction.Paragraph, "Text") { Description = "Plain paragraph", Keywords = "paragraph p" },
         new(EditorAction.Heading, "Heading 1") { Level = 1, Description = "Big section heading", Keywords = "h1 title" },

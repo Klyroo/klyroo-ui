@@ -64,7 +64,7 @@ public class KlyForm : VerticalStackLayout
     public View? Content { get => (View?)GetValue(ContentProperty); set => SetValue(ContentProperty, value); }
 
     /// <summary>Every validation message, the ones of the fields first.</summary>
-    public IReadOnlyList<string> Messages => [.. _messages.Values.SelectMany(m => m), .. _modelMessages];
+    public IReadOnlyList<string> Messages => (string[])[.. _messages.Values.SelectMany(m => m), .. _modelMessages];
 
     internal Border Summary => _summary;
 

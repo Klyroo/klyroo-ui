@@ -84,8 +84,8 @@ public class KlyToggleGroup : StackLayout, IInputsFieldTarget
     private void Press(KlyToggleItem item)
     {
         var current = Value ?? [];
-        if (Multiple) Value = IsPressed(item) ? [.. current.Where(v => v != item.Value)] : [.. current, item.Value];
-        else Value = IsPressed(item) ? [] : [item.Value];
+        if (Multiple) Value = IsPressed(item) ? (string[])[.. current.Where(v => v != item.Value)] : (string[])[.. current, item.Value];
+        else Value = IsPressed(item) ? [] : (string[])[item.Value];
     }
 
     private void ShowValue(IReadOnlyList<string>? old, IReadOnlyList<string>? value)

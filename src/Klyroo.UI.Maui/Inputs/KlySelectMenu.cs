@@ -128,10 +128,10 @@ public class KlySelectMenu : VerticalStackLayout, IInputsFieldTarget
         var current = Value ?? [];
         if (Multiple)
         {
-            Value = IsSelected(option) ? [.. current.Where(v => !option.HasValue(v))] : [.. current, option.Value!];
+            Value = IsSelected(option) ? (object[])[.. current.Where(v => !option.HasValue(v))] : (object[])[.. current, option.Value!];
             return;
         }
-        if (!(IsSelected(option) && current.Count == 1)) Value = [option.Value!];
+        if (!(IsSelected(option) && current.Count == 1)) Value = (object[])[option.Value!];
         IsOpen = false;
     }
 

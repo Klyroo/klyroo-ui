@@ -95,7 +95,7 @@ public class KlyRangeSlider : ThemedGraphicsView, IInputsFieldTarget
         var high = High;
         if (thumb == 0) low = Math.Min(value, high);
         else high = Math.Max(value, low);
-        if (low != Low || high != High || Value is null) Value = [low, high];
+        if (low != Low || high != High || Value is null) Value = (double[])[low, high];
     }
 
     internal static double ThumbSize(KlySize size) => size switch

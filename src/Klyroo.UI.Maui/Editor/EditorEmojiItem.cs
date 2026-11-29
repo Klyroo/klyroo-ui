@@ -22,7 +22,7 @@ public sealed record EditorEmojiItem
     public string? Keywords { get; init; }
 
     /// <summary>A few common emoji: what the emoji menu offers by default.</summary>
-    public static IReadOnlyList<EditorEmojiItem> Defaults { get; } =
+    public static IReadOnlyList<EditorEmojiItem> Defaults { get; } = (EditorEmojiItem[])
     [
         new("😀", "grinning") { Keywords = "smile happy" }, new("😄", "smile") { Keywords = "happy joy" }, new("😂", "joy") { Keywords = "laugh lol" },
         new("🙂", "slight_smile"), new("😉", "wink"), new("😍", "heart_eyes") { Keywords = "love" }, new("🤔", "thinking") { Keywords = "hmm" },

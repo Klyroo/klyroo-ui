@@ -169,7 +169,7 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
     {
         if (multiple) return await FilePicker.Default.PickMultipleAsync(options);
         var file = await FilePicker.Default.PickAsync(options);
-        return file is null ? null : [file];
+        return file is null ? null : (FileResult[])[file];
     }
 
     private static long SizeOf(FileResult file)
@@ -207,7 +207,7 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
         if (!old.SequenceEqual(files)) FilesChanged?.Invoke(this, new KlyInputChangedEventArgs<IReadOnlyList<FileResult>>(old, files));
     }
 
-    private void Remove(FileResult file) => SetFiles([.. _files.Where(f => !ReferenceEquals(f, file))], null);
+    private void Remove(FileResult file) => SetFiles((FileResult[])[.. _files.Where(f => !ReferenceEquals(f, file))], null);
 
     private async void OnDropZoneTapped()
     {

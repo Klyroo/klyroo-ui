@@ -57,7 +57,7 @@ public class KlyInputTags : KlyFieldBase
     {
         var text = _entry.Text;
         _entry.Text = string.Empty;
-        Add([text]);
+        Add((string?[])[text]);
     }
 
     /// <inheritdoc />
@@ -101,7 +101,7 @@ public class KlyInputTags : KlyFieldBase
 
     private void Remove(string tag)
     {
-        Value = [.. (Value ?? []).Where(t => t != tag)];
+        Value = (string[])[.. (Value ?? []).Where(t => t != tag)];
         _entry.Focus();
     }
 

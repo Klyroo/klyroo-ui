@@ -133,7 +133,7 @@ public class KlyMeter : KlyBlockBase
             }
             return arcs;
         }
-        return Percent > 0 ? [new DisplayRingArc(Percent, 0, KlyTheme.Resolve(Tone).Fill, RoundCap: true)] : [];
+        return Percent > 0 ? (DisplayRingArc[])[new DisplayRingArc(Percent, 0, KlyTheme.Resolve(Tone).Fill, RoundCap: true)] : [];
     }
 
     private void Rebuild()

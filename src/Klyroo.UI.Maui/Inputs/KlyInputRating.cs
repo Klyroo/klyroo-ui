@@ -61,7 +61,7 @@ public class KlyInputRating : Border, IInputsFieldTarget
     /// <summary>What a screen reader says for the rating, such as its label, before the value.</summary>
     public string? AccessibleName { get => (string?)GetValue(AccessibleNameProperty); set => SetValue(AccessibleNameProperty, value); }
 
-    internal IReadOnlyList<InputsStar> Stars => [.. _stars.Children.OfType<InputsStar>()];
+    internal IReadOnlyList<InputsStar> Stars => (InputsStar[])[.. _stars.Children.OfType<InputsStar>()];
 
     internal static double DimensionOf(KlySize size) => size switch
     {

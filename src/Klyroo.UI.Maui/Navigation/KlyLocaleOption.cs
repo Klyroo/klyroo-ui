@@ -14,7 +14,7 @@ public sealed record KlyLocaleOption(string Code, string Name)
     /// The locales of Klyroo.UI: English, French, German, Spanish, Italian, Portuguese, Brazilian Portuguese, Dutch, Japanese, Simplified Chinese, Arabic and Russian.
     /// It is the default of <see cref="KlyLocaleSelect.Locales"/>.
     /// </summary>
-    public static IReadOnlyList<KlyLocaleOption> All => _all ??=
+    public static IReadOnlyList<KlyLocaleOption> All => _all ??= (KlyLocaleOption[])
     [
         new("en", "English"),
         new("fr", "Français"),
