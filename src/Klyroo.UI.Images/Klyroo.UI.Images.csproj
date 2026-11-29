@@ -2,7 +2,7 @@
 
   <!-- Same version as the library: build/Version.props. URL builders only, no runtime dependency besides Klyroo.UI. -->
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <RootNamespace>Klyroo.UI.Images</RootNamespace>
     <PackageId>Klyroo.UI.Images</PackageId>
     <Description>Image providers for Klyroo.UI's KlyImage: Cloudinary, imgix, ImageKit, Cloudflare Images, Netlify Image CDN, Vercel, Bunny Optimizer and URL templates.</Description>

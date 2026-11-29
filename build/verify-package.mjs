@@ -79,7 +79,7 @@ try {
   // 2. .nupkg contents.
   const nupkg = readZip(join(feed, nupkgName));
   const names = [...nupkg.keys()];
-  for (const n of ["lib/net10.0/Klyroo.UI.dll", "lib/net10.0/Klyroo.UI.xml", "staticwebassets/klyroo.css", "staticwebassets/klyroo.preflight.css",
+  for (const n of ["lib/net10.0/Klyroo.UI.dll", "lib/net10.0/Klyroo.UI.xml", "lib/net11.0/Klyroo.UI.dll", "lib/net11.0/Klyroo.UI.xml", "staticwebassets/klyroo.css", "staticwebassets/klyroo.preflight.css",
     "staticwebassets/klyroo-editor.js", "staticwebassets/klyroo.theme.css",
     "buildTransitive/Klyroo.UI.targets", "build/Klyroo.UI.targets", "README.md",
     "buildTransitive/Klyroo.UI.Tasks.targets", "buildTransitive/Klyroo.UI.Fonts.targets", "buildTransitive/Klyroo.UI.Icons.targets", "buildTransitive/Klyroo.UI.Tailwind.targets", "buildTransitive/tasks/Klyroo.UI.Build.Tasks.dll",
@@ -108,6 +108,7 @@ try {
   // 3. .snupkg contents.
   const snupkg = readZip(join(feed, snupkgName));
   check(snupkg.has("lib/net10.0/Klyroo.UI.pdb"), "snupkg contains lib/net10.0/Klyroo.UI.pdb");
+  check(snupkg.has("lib/net11.0/Klyroo.UI.pdb"), "snupkg contains lib/net11.0/Klyroo.UI.pdb");
   check([...snupkg.keys()].every((n) => !n.endsWith(".dll")), "snupkg contains no dll");
 
   // 3b. The sister packages: same version, readme, icon, documentation, and the dependencies they promise.
@@ -118,7 +119,7 @@ try {
     if (!check(existsSync(join(feed, file)), `${id}: .nupkg has the version of Klyroo.UI (${version})`)) continue;
     check(existsSync(join(feed, `${id}.${version}.snupkg`)), `${id}: .snupkg produced`);
     const pkg = readZip(join(feed, file));
-    for (const n of [`lib/net10.0/${id}.dll`, `lib/net10.0/${id}.xml`, "README.md", "icon.png", `${id}.nuspec`]) check(pkg.has(n), `${id}: nupkg contains ${n}`);
+    for (const n of [`lib/net10.0/${id}.dll`, `lib/net10.0/${id}.xml`, `lib/net11.0/${id}.dll`, `lib/net11.0/${id}.xml`, "README.md", "icon.png", `${id}.nuspec`]) check(pkg.has(n), `${id}: nupkg contains ${n}`);
     check([...pkg.keys()].every((n) => !n.endsWith(".pdb")), `${id}: no .pdb in the .nupkg`);
     const spec = pkg.has(`${id}.nuspec`) ? pkg.get(`${id}.nuspec`)() .toString("utf8") : "";
     check(/<license type="expression">MIT<\/license>/.test(spec), `${id}: license expression is MIT`);

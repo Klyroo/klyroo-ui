@@ -2,8 +2,8 @@
 
   <!-- Same version as the library: build/Version.props. -->
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Features>$(Features);runtime-async=on</Features>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Features Condition="'$(TargetFramework)' == 'net11.0'">$(Features);runtime-async=on</Features>
     <RootNamespace>Klyroo.UI.Images.Local</RootNamespace>
     <PackageId>Klyroo.UI.Images.Local</PackageId>
     <Description>An ASP.NET Core image optimization endpoint for Klyroo.UI (resize and convert with libvips through NetVips), with the "local" provider for KlyImage.</Description>

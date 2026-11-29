@@ -2,8 +2,8 @@
 
   <!-- Server-side request access for Klyroo.UI (cookies of a static render or a prerender). Same version as the library: build/Version.props. -->
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Features>$(Features);runtime-async=on</Features>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Features Condition="'$(TargetFramework)' == 'net11.0'">$(Features);runtime-async=on</Features>
     <RootNamespace>Klyroo.UI.Server</RootNamespace>
     <PackageId>Klyroo.UI.Server</PackageId>
     <Description>Server-side request access for Klyroo.UI: lets components read cookies (the time zone of a data list) in static server rendering and prerendering. ASP.NET Core only.</Description>

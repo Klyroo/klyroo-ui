@@ -79,7 +79,12 @@
         _submitting = true;
         try
         {
-            if (!Validate || await context.ValidateAsync())
+#if NET11_0_OR_GREATER
+            var valid = !Validate || await context.ValidateAsync();
+#else
+            var valid = !Validate || context.Validate();
+#endif
+            if (valid)
             {
                 await OnValidSubmit.InvokeAsync(context);
             }
