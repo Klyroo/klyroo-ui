@@ -30,6 +30,7 @@ export class KlyInfiniteScrollElement extends HTMLElement {
   #fired = false;
   #restoreFocus = false;
   #before = null;
+  #beforeScroll = null;
   #settling = false;
   #stalled = false;
   #warned = '';
@@ -80,11 +81,19 @@ export class KlyInfiniteScrollElement extends HTMLElement {
     if (this.#settling) return;
     this.#settling = true;
     const before = this.#before;
+    const beforeScroll = this.#beforeScroll;
     this.#before = null;
+    this.#beforeScroll = null;
     // After the frame: the render that ends the load has put its items in the document and laid them out.
     requestAnimationFrame(() => {
       this.#settling = false;
       if (!this.isConnected) return;
+      const scroller = this.#scroller;
+      if (beforeScroll && scroller && scroller.hasAttribute('data-virtualized') && scroller.scrollHeight > beforeScroll.height && scroller.scrollTop > beforeScroll.top + 4) {
+        // Blazor 11's <Virtualize> end-convergence can pull scrollTop to the new bottom when rows append;
+        // keep the user anchored where the load started so the sentinel does not chain-load every remaining page.
+        scroller.scrollTop = Math.min(beforeScroll.top, Math.max(0, scroller.scrollHeight - scroller.clientHeight - 4));
+      }
       if (before !== null && this.#measure() === before) {
         this.#stalled = true;
         return;
@@ -97,6 +106,17 @@ export class KlyInfiniteScrollElement extends HTMLElement {
   #fire() {
     this.#fired = true;
     this.#stalled = false;
+    const scroller = this.#scroller;
+    if (scroller && scroller.hasAttribute('data-virtualized')) {
+      const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+      if (scroller.scrollTop > 0 && scroller.scrollTop >= maxTop - 2) {
+        // Step 2px off the exact bottom pixel so Blazor 11's <Virtualize> does not lock into end-convergence while loading.
+        scroller.scrollTop = Math.max(0, maxTop - 2);
+      }
+      this.#beforeScroll = { top: scroller.scrollTop, height: scroller.scrollHeight };
+    } else {
+      this.#beforeScroll = null;
+    }
     this.#before = this.#measure();
     this.#reporter.report('kly-change', { value: 'more' });
   }
@@ -175,10 +195,14 @@ export class KlyInfiniteScrollElement extends HTMLElement {
     this.#watching = sentinel;
     this.#key = key;
     this.#scroller = root;
+    if (root?.hasAttribute('data-virtualized')) {
+      root.addEventListener('scroll', this.#onVirtualScroll, { passive: true });
+    }
     observer.observe(sentinel);
   }
 
   #stop() {
+    this.#scroller?.removeEventListener('scroll', this.#onVirtualScroll);
     this.#observer?.disconnect();
     this.#observer = null;
     this.#watching = null;
@@ -186,6 +210,18 @@ export class KlyInfiniteScrollElement extends HTMLElement {
     this.#key = '';
     this.#visible = false;
   }
+
+  // Blazor 11 <Virtualize> enters end-convergence (S.bottom) when scrollTop reaches the exact bottom pixel,
+  // which re-scrolls to the bottom as each infinite page appends and can stall scrolling back up.
+  // Keeping a 2px margin while more pages remain prevents end-convergence while keeping the sentinel in view.
+  #onVirtualScroll = () => {
+    const scroller = this.#scroller;
+    if (!scroller || !this.hasAttribute('data-has-more')) return;
+    const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    if (maxTop > 4 && scroller.scrollTop >= maxTop - 1) {
+      scroller.scrollTop = maxTop - 2;
+    }
+  };
 
   /** Observes the sentinel again: the observer then reports where it is now, even when nothing changed. */
   #look() {
