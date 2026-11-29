@@ -250,6 +250,7 @@
             return;
         }
         await ReloadAsync();
+        StateHasChanged();
     });
 
     // Takes the text from the storage again, dropping what is on the screen.

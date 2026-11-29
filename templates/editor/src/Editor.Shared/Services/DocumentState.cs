@@ -244,22 +244,29 @@ public sealed class DocumentState(IDocumentStore store) : IAsyncDisposable
     /// </summary>
     public Task<OpenResult> OpenAsync(Document document)
     {
-        if (document.BodyLoaded)
+        TaskCompletionSource? gate = null;
+        Task<OpenResult> reading;
+        lock (_opening)
         {
-            return Task.FromResult(OpenResult.Opened);
+            if (document.BodyLoaded)
+            {
+                return Task.FromResult(OpenResult.Opened);
+            }
+            if (!_opening.TryGetValue(document.Id, out reading!))
+            {
+                gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                reading = ReadBodyAsync(document, gate.Task);
+                _opening[document.Id] = reading;
+            }
         }
-        if (!_opening.TryGetValue(document.Id, out var reading))
-        {
-            reading = ReadBodyAsync(document);
-            _opening[document.Id] = reading;
-        }
+        gate?.SetResult();
         return reading;
     }
 
-    private async Task<OpenResult> ReadBodyAsync(Document document)
+    private async Task<OpenResult> ReadBodyAsync(Document document, Task ready)
     {
-        // The caller registers this read after it starts: it must not finish (and unregister) before that.
-        await Task.Yield();
+        // Wait until OpenAsync has registered this read in _opening before running or removing it.
+        await ready;
         try
         {
             string? json;
@@ -290,7 +297,10 @@ public sealed class DocumentState(IDocumentStore store) : IAsyncDisposable
         }
         finally
         {
-            _opening.Remove(document.Id);
+            lock (_opening)
+            {
+                _opening.Remove(document.Id);
+            }
         }
     }
 
