@@ -2,7 +2,7 @@
 
 An @ menu that inserts a mention from a list of items.
 
-[Run the examples](https://klyroo.xyz/components/editor-mention-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/editor-mention-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An @ menu that inserts a mention from a list of items.
 
 The mention is a span with data-type, data-id and data-label in the HTML.
 
-```razor
+```razor demo="EditorMentionMenuExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Mentions" Help="Type @@ then a name. The mention is stored with its id.">
         <KlyEditor @bind-Value="_html" Placeholder="Mention a teammate with @@" data-testid="editor-mention">

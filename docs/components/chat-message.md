@@ -2,7 +2,7 @@
 
 One message of a conversation, with an avatar, a surface, a header, attachments and actions. It renders the markup or text you give it: markdown is the app's job (render it with Markdig and pass the HTML as content).
 
-[Run the examples](https://klyroo.xyz/components/chat-message) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-message) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ One message of a conversation, with an avatar, a surface, a header, attachments 
 
 A user message sits on the right with a soft surface, the others on the left with none. A message that is still arriving is marked busy, so it is announced once it is complete.
 
-```razor
+```razor demo="ChatMessageExample"
 @* Rendering markdown is up to the app: render the text with Markdig (Markdown.ToHtml) and give the result as ChildContent
    with a MarkupString. Here the content is plain markup. *@
 <div class="flex w-full max-w-xl flex-col gap-4" data-testid="chat-message-example">
@@ -33,7 +33,7 @@ A user message sits on the right with a soft surface, the others on the left wit
 
 Header and Files above the text, Actions below it.
 
-```razor
+```razor demo="ChatMessageActionsExample"
 @* Actions sit under the message, Files above it. Copying needs interactivity, so the buttons wait for it. *@
 <div class="flex w-full max-w-xl flex-col gap-4" data-testid="chat-message-actions-example">
     <KlyChatMessage Role="ChatRole.User" Text="Can you summarize these?">

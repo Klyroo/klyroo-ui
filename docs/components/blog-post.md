@@ -2,7 +2,7 @@
 
 A post card with a cover image, a culture formatted date, a badge and authors. The title is the only link and covers the card.
 
-[Run the examples](https://klyroo.xyz/components/blog-post) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/blog-post) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A post card with a cover image, a culture formatted date, a badge and authors. T
 
 Without Href the card has no link, so its content can hold links of its own.
 
-```razor
+```razor demo="BlogPostExample"
 <div class="flex w-full flex-col gap-6">
     <KlyBlogPost Title="Introducing the marketing components" Description="Pricing, changelog and blog components that read well on every screen."
                 Date="@(new DateTimeOffset(2026, 11, 18, 0, 0, 0, TimeSpan.Zero))" Badge="Release" Orientation="KlyOrientation.Horizontal"

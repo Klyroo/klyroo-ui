@@ -2,7 +2,7 @@
 
 An img with the width, height, srcset, sizes and loading a provider fills in.
 
-[Run the examples](https://klyroo.xyz/components/image) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/image) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An img with the width, height, srcset, sizes and loading a provider fills in.
 
 Served by the local optimizer (Klyroo.UI.Images.Local): open the network tab to see the resized WebP files.
 
-```razor
+```razor demo="ImageExample"
 <div class="flex flex-wrap items-start gap-6">
     @* 320 by 180 pixels, converted to WebP: the srcset holds the 1x and 2x candidates the local optimizer produced. *@
     <figure class="flex flex-col gap-2">
@@ -35,7 +35,7 @@ Served by the local optimizer (Klyroo.UI.Images.Local): open the network tab to 
 
 Sizes take space-separated responsive entries: an unprefixed entry is the default, and each breakpoint applies from its width upward.
 
-```razor
+```razor demo="ImageResponsiveExample"
 @* The sizes say how wide the image is at each breakpoint; the browser picks the candidate of the srcset that fits. *@
 <KlyImage Src="/img/sample-waves.png" Alt="Layered waves from blue to violet" Width="640" Height="360"
          Sizes="100vw sm:50vw md:400px" Densities="@(new[] { 1, 2 })" Format="KlyImageFormat.WebP"
@@ -44,7 +44,7 @@ Sizes take space-separated responsive entries: an unprefixed entry is the defaul
 
 ### Placeholder and priority
 
-```razor
+```razor demo="ImagePlaceholderExample"
 @* KlyImagePlaceholder.Auto paints a tiny version from the provider behind the image while the real one loads.
    Eager loading with a high fetch priority is for the image visible at first paint. *@
 <div class="flex flex-wrap items-start gap-6">
@@ -59,7 +59,7 @@ Sizes take space-separated responsive entries: an unprefixed entry is the defaul
 
 A Caption wraps the image in a figure with a figcaption; nothing is wrapped without it.
 
-```razor
+```razor demo="ImageCaptionExample"
 <div class="w-full max-w-md">
     <KlyImage Src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Crect width='8' height='5' fill='%2310b981'/%3E%3C/svg%3E"
               Alt="A green rectangle" Caption="A green rectangle, drawn as an SVG" Width="480" Height="300" />

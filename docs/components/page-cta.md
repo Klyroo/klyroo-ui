@@ -2,7 +2,7 @@
 
 A call to action band with a title, a description and links, in four variants.
 
-[Run the examples](https://klyroo.xyz/components/page-cta) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-cta) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A call to action band with a title, a description and links, in four variants.
 
 In the solid variant use a neutral button: a primary one would disappear into the band.
 
-```razor
+```razor demo="PageCtaExample"
 <div class="w-full overflow-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)">
     <KlyPageCta Variant="KlyVariant.Solid" Title="Start building today" HeadingLevel="3"
                Description="Add the package, import the stylesheet and render your first component in a minute."

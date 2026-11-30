@@ -2,7 +2,7 @@
 
 An app sidebar that collapses to icons, can be resized, and becomes an off-canvas panel on small screens.
 
-[Run the examples](https://klyroo.xyz/components/sidebar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/sidebar) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An app sidebar that collapses to icons, can be resized, and becomes an off-canva
 
 The collapsed state lives in the browser and is stored in a cookie named after the Id. Below the lg breakpoint the same aside is an off-canvas panel (a popover made modal by the browser), so the content exists once.
 
-```razor
+```razor demo="SidebarExample"
 @* As="div": the docs page already sits inside a main landmark, and an aside must not. In a layout, keep the default.
    The group-data-[state=collapsed]/sidebar variant hides a label visually while it stays available to screen readers. *@
 <div class="flex h-96 w-full flex-col overflow-hidden rounded-xl border border-(--klyroo-border) lg:flex-row">
@@ -48,7 +48,7 @@ The collapsed state lives in the browser and is stored in a cookie named after t
 
 @bind-Collapsed reports the state to .NET; your state wins over the stored one.
 
-```razor
+```razor demo="SidebarBoundExample"
 <div class="flex h-72 w-full flex-col overflow-hidden rounded-xl border border-(--klyroo-border) lg:flex-row">
     <KlySidebar @bind-Collapsed="_collapsed" As="KlyElement.Div" data-testid="sidebar-bound">
         <Header>
@@ -79,7 +79,7 @@ The collapsed state lives in the browser and is stored in a cookie named after t
 
 ### Resizable
 
-```razor
+```razor demo="SidebarResizableExample"
 <div class="flex h-72 w-full flex-col overflow-hidden rounded-xl border border-(--klyroo-border) lg:flex-row">
     <KlySidebar Id="playground-sidebar-resizable" Resizable Collapsible="false" Width="224" As="KlyElement.Div" data-testid="sidebar-resizable">
         <Header>
@@ -108,7 +108,7 @@ The collapsed state lives in the browser and is stored in a cookie named after t
 
 A search, a radio group with a Name and an input: one copy each, in the column and in the panel.
 
-```razor
+```razor demo="SidebarContentExample"
 @inject NavigationManager Navigation
 
 @* Real components in a sidebar: the content is rendered once, whether the sidebar is the column or the off-canvas panel, so the search keeps its focus (it is

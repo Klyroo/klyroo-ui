@@ -2,7 +2,7 @@
 
 The root wrapper of an app: renders the toaster, resolves the locale and sets language and direction, and cascades global class overrides.
 
-[Run the examples](https://klyroo.xyz/components/app) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/app) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The root wrapper of an app: renders the toaster, resolves the locale and sets la
 
 Place it once in the layout, around the body, in place of a hand-placed toaster. The overrides do not cross a render mode boundary: with per-page interactivity use AddKlyrooUi for app-wide ones.
 
-```razor
+```razor demo="AppExample"
 @using Klyroo.UI.Theming
 @* In a real app this wraps @Body in MainLayout.razor and replaces <KlyToaster />:
    <KlyApp Lang="en" Overrides="_overrides">@Body</KlyApp>

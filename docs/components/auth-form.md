@@ -2,7 +2,7 @@
 
 A sign-in or sign-up form built from a description of its fields, with OAuth provider buttons, validation and a loading state. It posts in static rendering too.
 
-[Run the examples](https://klyroo.xyz/components/auth-form) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/auth-form) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A sign-in or sign-up form built from a description of its fields, with OAuth pro
 
 Fields are described by KlyAuthField records. Required fields, email format and a custom Validate callback run on submit; the password has a show/hide button that works without .NET.
 
-```razor
+```razor demo="AuthFormSignInExample"
 <div class="flex w-full flex-col items-center gap-4">
     <KlyAuthForm FormName="auth-sign-in" Title="Welcome back" Description="Sign in to your account to continue."
                 Icon="@KlyIcons.Named("lock")" Fields="Fields" Providers="Providers" SubmitLabel="Sign in"
@@ -67,7 +67,7 @@ Fields are described by KlyAuthField records. Required fields, email format and 
 
 Checkbox and select fields, a help text and a different color.
 
-```razor
+```razor demo="AuthFormSignUpExample"
 <div class="flex w-full flex-col items-center gap-4">
     <KlyAuthForm FormName="auth-sign-up" Title="Create your account" Description="Start your 14-day trial, no credit card needed."
                 Fields="Fields" SubmitLabel="Create account" OnValidSubmit="SignUpAsync" Color="KlyColor.Secondary"
@@ -107,7 +107,7 @@ Checkbox and select fields, a help text and a different color.
 
 An otp field is a KlyPinInput. Server-side messages come back through FieldErrors. Enhance updates the page without a reload.
 
-```razor
+```razor demo="AuthFormVerifyExample"
 <div class="flex w-full flex-col items-center gap-4">
     <KlyAuthForm FormName="auth-verify" Title="Check your email" Description="We sent a 6-digit code to you@example.com."
                 Fields="Fields" SubmitLabel="Verify" OnValidSubmit="VerifyAsync" FieldErrors="_fieldErrors" Enhance />

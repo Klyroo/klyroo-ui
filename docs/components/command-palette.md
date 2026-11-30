@@ -2,13 +2,13 @@
 
 A searchable list of commands, filtered in the browser as you type.
 
-[Run the examples](https://klyroo.xyz/components/command-palette) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/command-palette) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Inline
 
-```razor
+```razor demo="CommandPaletteExample"
 <div class="flex w-full max-w-lg flex-col items-center gap-3">
     <div class="w-full overflow-hidden rounded-[calc(var(--klyroo-radius)*2)] border border-(--klyroo-border) bg-(--klyroo-bg-overlay)">
         <KlyCommandPalette Groups="Groups" OnSelect="item => _last = item.Label" Placeholder="Type a command or search..." data-testid="palette" />
@@ -42,7 +42,7 @@ A searchable list of commands, filtered in the browser as you type.
 
 data-kly-hotkey opens the modal from the keyboard, without .NET.
 
-```razor
+```razor demo="CommandPaletteModalExample"
 <div class="flex flex-col items-center gap-3">
     <KlyModal AriaLabel="Command palette" Close="false" Ui="@(new ModalUi { Body = "p-0 sm:p-0" })">
         <ChildContent>
@@ -77,7 +77,7 @@ data-kly-hotkey opens the modal from the keyboard, without .NET.
 
 Count shows a number at the end of the row, before the shortcut. The search does not read it.
 
-```razor
+```razor demo="CommandPaletteCountExample"
 <div class="flex w-full max-w-lg flex-col items-center gap-3">
     <div class="w-full overflow-hidden rounded-[calc(var(--klyroo-radius)*2)] border border-(--klyroo-border) bg-(--klyroo-bg-overlay)">
         <KlyCommandPalette Groups="Groups" Label="Go to a mailbox" Placeholder="Go to a mailbox..." data-testid="count-palette" />

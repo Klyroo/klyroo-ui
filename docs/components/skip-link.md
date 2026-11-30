@@ -2,7 +2,7 @@
 
 The first link of a page: hidden until it has the focus, it moves the focus to the main content.
 
-[Run the examples](https://klyroo.xyz/components/skip-link) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/skip-link) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The first link of a page: hidden until it has the focus, it moves the focus to t
 
 Place it first in the layout and name the id of your main landmark (Target, "main" by default). A plain #main link would resolve against &lt;base href> and load the home page from any other page, and the router only scrolls a hash link: a small handler in the Klyroo.UI JS moves the focus on the current page and leaves the address alone, in every render mode and in a web view. The target gets tabindex=-1 when it has none. The text is translated.
 
-```razor
+```razor demo="SkipLinkExample"
 @* Put the link first in the page, before the header, and give the main landmark the id it names. Here a small block stands in for the main content. *@
 <div class="flex w-full flex-col gap-3 text-sm">
     <KlySkipLink Target="skip-link-example-main" data-testid="skip-link-example" />

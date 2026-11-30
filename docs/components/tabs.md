@@ -2,13 +2,13 @@
 
 WAI-ARIA tabs with automatic activation.
 
-[Run the examples](https://klyroo.xyz/components/tabs) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/tabs) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Pill
 
-```razor
+```razor demo="TabsExample"
 <div class="w-full max-w-md">
     <KlyTabs Items="Items" @bind-Value="_tab" AriaLabel="Account settings" />
     <p class="mt-2 text-sm text-(--klyroo-text-muted)" data-testid="tab-state">Selected: @(_tab ?? "account")</p>
@@ -28,7 +28,7 @@ WAI-ARIA tabs with automatic activation.
 
 ### Link
 
-```razor
+```razor demo="TabsLinkExample"
 <div class="w-full max-w-md">
     <KlyTabs Variant="TabsVariant.Link" AriaLabel="Project" Items="Items" />
 </div>

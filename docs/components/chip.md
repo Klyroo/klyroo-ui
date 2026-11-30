@@ -2,13 +2,13 @@
 
 A small dot or count placed on a corner of another element.
 
-[Run the examples](https://klyroo.xyz/components/chip) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chip) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Positions and states
 
-```razor
+```razor demo="ChipExample"
 <div class="flex flex-wrap items-center gap-8">
     <KlyChip Label="New messages">
         <KlyAvatar Alt="Ada Lovelace" Size="KlySize.Lg" />

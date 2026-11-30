@@ -2,7 +2,7 @@
 
 A numeric field with increment and decrement buttons, formatted for a culture.
 
-[Run the examples](https://klyroo.xyz/components/input-number) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input-number) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A numeric field with increment and decrement buttons, formatted for a culture.
 
 The posted value is always invariant, whatever the culture shown.
 
-```razor
+```razor demo="InputNumberExample"
 <div class="flex w-full max-w-xs flex-col gap-4">
     <KlyFormField Label="Quantity">
         <KlyInputNumber @bind-Value="_quantity" Min="0" Max="20" />
@@ -32,7 +32,7 @@ The posted value is always invariant, whatever the culture shown.
 
 The field binds to the type of the property: any built-in numeric type and its nullable form. Clearing a non-nullable field sets zero; a nullable one can be empty.
 
-```razor
+```razor demo="InputNumberTypedExample"
 <div class="flex w-full max-w-xs flex-col gap-4">
     <KlyFormField Label="Seats (int)">
         <KlyInputNumber @bind-Value="_seats" Min="1" Max="50" data-testid="seats" />
@@ -59,7 +59,7 @@ The field binds to the type of the property: any built-in numeric type and its n
 
 Without a binding the browser keeps the number, even when other parameters change.
 
-```razor
+```razor demo="InputNumberUnboundExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Seats">
         <KlyInputNumber Value="2m" Min="0" Max="@_max" Name="seats" />

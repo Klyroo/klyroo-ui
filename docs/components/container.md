@@ -2,13 +2,13 @@
 
 A centered wrapper with a maximum width and responsive padding.
 
-[Run the examples](https://klyroo.xyz/components/container) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/container) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Container
 
-```razor
+```razor demo="ContainerExample"
 <KlyContainer Size="KlySize.Xs" Class="rounded-(--klyroo-radius) bg-(--klyroo-bg-elevated) py-6 text-center text-sm">
     Centered, capped at 42rem, with responsive padding.
 </KlyContainer>

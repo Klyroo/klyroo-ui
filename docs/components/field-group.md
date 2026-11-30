@@ -2,13 +2,13 @@
 
 Attaches buttons and fields to each other: the children lose the inner radii, with CSS only.
 
-[Run the examples](https://klyroo.xyz/components/field-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/field-group) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Horizontal and vertical
 
-```razor
+```razor demo="FieldGroupExample"
 <div class="flex flex-col items-center gap-6">
     <KlyFieldGroup AriaLabel="Text alignment">
         <KlyButton Label="Left" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />

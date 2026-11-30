@@ -2,13 +2,13 @@
 
 A text field with a list of suggestions: free text, or restricted to the suggestions.
 
-[Run the examples](https://klyroo.xyz/components/input-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Free text and strict
 
-```razor
+```razor demo="InputMenuExample"
 <div class="flex w-full max-w-xs flex-col gap-4">
     <KlyFormField Label="Search a country (free text)">
         <KlyInputMenu Items="Countries" @bind-Value="_free" Placeholder="Type a country" />
@@ -32,7 +32,7 @@ A text field with a list of suggestions: free text, or restricted to the suggest
 
 The same Count, Icon and Group of the items as the other menus; a heading disappears with its last suggestion while you type.
 
-```razor
+```razor demo="InputMenuGroupsExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Assign to">
         <KlyInputMenu Items="People" Strict @bind-Value="_person" Placeholder="Pick a person or a team" />
@@ -58,7 +58,7 @@ The same Count, Icon and Group of the items as the other menus; a heading disapp
 
 OptionsProvider loads the suggestions from a source (simulated here, 400 ms per call) as you type, after Debounce; the next page loads as the list scrolls. The strict field restores its value from a cursor-paged source and ResolveSelected names it. Interactive only: a statically rendered page shows a free text field without suggestions, and a strict field read only.
 
-```razor
+```razor demo="InputMenuRemoteExample"
 <div class="flex w-full max-w-xs flex-col gap-4">
     <KlyFormField Label="City or country (free text)">
         <KlyInputMenu OptionsProvider="_free.ByPage" PageSize="20" Placeholder="Type to search" @bind-Value="_text" data-testid="remote-free" />
@@ -94,7 +94,7 @@ OptionsProvider loads the suggestions from a source (simulated here, 400 ms per 
 
 MinLength keeps a text shorter than two letters from being searched. When the provider throws, the list shows a translated error with a Retry button (Enter in the field also retries). Turn the switch on, type, turn it off and retry.
 
-```razor
+```razor demo="InputMenuRemoteErrorExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlySwitch @bind-Value="_failing" Label="The source is down" data-testid="remote-input-fail" />
     <KlyFormField Label="Look up a country">
@@ -123,7 +123,7 @@ MinLength keeps a text shorter than two letters from being searched. When the pr
 
 Items name a value without listing it: a strict field shows France, not fr, in every render mode, with no call to the source. OptionsKey works as on SelectMenu: when it changes, what was loaded is forgotten.
 
-```razor
+```razor demo="InputMenuRemoteNamedExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Home country, named">
         <KlyInputMenu TValue="string" OptionsProvider="_source.ByPage" Items="Known" Strict PageSize="20" Value="@_country" ValueChanged="@(v => _country = v)" data-testid="remote-named-strict" />

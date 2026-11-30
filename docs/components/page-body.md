@@ -2,13 +2,13 @@
 
 A wrapper that styles plain HTML content: headings, paragraphs, lists, code and quotes.
 
-[Run the examples](https://klyroo.xyz/components/page-body) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-body) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Prose
 
-```razor
+```razor demo="PageBodyExample"
 <div class="w-full max-w-2xl rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) px-6">
     <KlyPageBody Class="mt-0 pb-6 pt-2">
         <h2>Why static first</h2>

@@ -2,13 +2,13 @@
 
 Stacked headings that reveal their section.
 
-[Run the examples](https://klyroo.xyz/components/accordion) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/accordion) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Accordion
 
-```razor
+```razor demo="AccordionExample"
 <div class="w-full max-w-lg">
     <KlyAccordion Items="Items" Value="@(["render-modes"])" />
 </div>
@@ -25,7 +25,7 @@ Stacked headings that reveal their section.
 
 ### With controls inside
 
-```razor
+```razor demo="AccordionNestedExample"
 @* Components inside a panel keep their own behavior: opening the menu does not collapse the item. *@
 <div class="w-full max-w-lg">
     <KlyAccordion Items="Items" Value="@(["settings"])" />
@@ -46,7 +46,7 @@ Stacked headings that reveal their section.
 
 An item takes a Text instead of content, and DefaultOpen opens it first (the first such item only, without Multiple).
 
-```razor
+```razor demo="AccordionTextExample"
 <div class="w-full max-w-xl">
     <KlyAccordion Items="@(new[]
     {

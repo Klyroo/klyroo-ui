@@ -2,7 +2,7 @@
 
 An announcement bar. Its close button remembers the dismissal per Id in the browser, static pages included.
 
-[Run the examples](https://klyroo.xyz/components/banner) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/banner) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An announcement bar. Its close button remembers the dismissal per Id in the brow
 
 Close it and reload the page: it stays hidden.
 
-```razor
+```razor demo="BannerExample"
 <div class="w-full overflow-hidden rounded-(--klyroo-radius)">
     <KlyBanner Id="playground-launch" Title="Klyroo.UI 0.1 is out" Href="/docs" Icon='KlyIcons.Named("zap", "size-5")' Close data-testid="banner">
         <Actions>

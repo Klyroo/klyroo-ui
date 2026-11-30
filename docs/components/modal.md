@@ -2,13 +2,13 @@
 
 A native modal dialog: the page becomes inert and focus stays inside.
 
-[Run the examples](https://klyroo.xyz/components/modal) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/modal) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Modal
 
-```razor
+```razor demo="ModalExample"
 <KlyModal @bind-Open="_open" Title="Edit profile" Description="Changes are saved when you close the dialog.">
     <ChildContent><KlyButton Label="Edit profile" Variant="ButtonVariant.Outline" data-testid="modal-trigger" /></ChildContent>
     <Body>
@@ -33,7 +33,7 @@ A native modal dialog: the page becomes inert and focus stays inside.
 
 Not dismissible: Escape and the backdrop do nothing.
 
-```razor
+```razor demo="ModalConfirmExample"
 <KlyModal Title="Delete project?" Description="This removes the project and its history. It cannot be undone." Dismissible="false" Close="false" Size="KlySize.Sm">
     <ChildContent><KlyButton Label="Delete project" Color="KlyColor.Error" Variant="ButtonVariant.Soft" /></ChildContent>
     <Footer>
@@ -47,7 +47,7 @@ Not dismissible: Escape and the backdrop do nothing.
 
 A confirmation opened from a modal closes on its own.
 
-```razor
+```razor demo="ModalNestedExample"
 <KlyModal Title="Edit invoice" data-testid="outer-modal">
     <ChildContent><KlyButton Label="Edit invoice" Variant="ButtonVariant.Outline" /></ChildContent>
     <Body>
@@ -65,7 +65,7 @@ A confirmation opened from a modal closes on its own.
 
 Back closes the open list first, then the modal.
 
-```razor
+```razor demo="ModalSelectExample"
 <KlyModal Title="Shipping" Description="Choose where to ship the order.">
     <ChildContent><KlyButton Label="Ship order" Variant="ButtonVariant.Outline" data-testid="modal-select-trigger" /></ChildContent>
     <Body>

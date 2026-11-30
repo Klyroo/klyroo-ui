@@ -2,7 +2,7 @@
 
 A WAI-ARIA tree view with arrow-key navigation and optional selection.
 
-[Run the examples](https://klyroo.xyz/components/tree) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/tree) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A WAI-ARIA tree view with arrow-key navigation and optional selection.
 
 Up, Down, Left, Right, Home, End, Enter and Space; type a letter to jump.
 
-```razor
+```razor demo="TreeExample"
 <div class="w-full max-w-xs">
     <KlyTree Items="Items" @bind-Value="_selected" AriaLabel="Project files" />
     <p class="mt-3 text-sm text-(--klyroo-text-muted)" data-testid="tree-state">Selected: @(_selected ?? "none")</p>
@@ -43,7 +43,7 @@ Up, Down, Left, Right, Home, End, Enter and Space; type a letter to jump.
 
 Items with an Href follow the link on Enter; a parent also toggles once.
 
-```razor
+```razor demo="TreeLinksExample"
 <div class="w-full max-w-xs">
     <KlyTree Items="Items" AriaLabel="Sections" />
 </div>

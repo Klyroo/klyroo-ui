@@ -2,7 +2,7 @@
 
 A list of in-page anchors, typically the table of contents in a right column.
 
-[Run the examples](https://klyroo.xyz/components/page-anchors) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-anchors) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A list of in-page anchors, typically the table of contents in a right column.
 
 Plain anchors: an address-based active state would mark every fragment link as current.
 
-```razor
+```razor demo="PageAnchorsExample"
 <div class="grid w-full gap-6 sm:grid-cols-[12rem_1fr]">
     <KlyPageAnchors Links="_anchors" data-testid="anchors" />
     <div role="region" aria-label="Page content" tabindex="0" class="max-h-48 overflow-y-auto rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--klyroo-primary-text) border border-(--klyroo-border) bg-(--klyroo-bg) p-4 text-sm text-(--klyroo-text-muted)">

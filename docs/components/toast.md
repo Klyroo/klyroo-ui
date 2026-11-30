@@ -2,13 +2,13 @@
 
 Brief notifications, raised from .NET through IToastService.
 
-[Run the examples](https://klyroo.xyz/components/toast) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/toast) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Toasts
 
-```razor
+```razor demo="ToastExample"
 @inject IToastService Toasts
 
 <div class="flex flex-wrap gap-2">

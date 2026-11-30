@@ -2,7 +2,7 @@
 
 A responsive grid or a stacked list of blog posts.
 
-[Run the examples](https://klyroo.xyz/components/blog-posts) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/blog-posts) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A responsive grid or a stacked list of blog posts.
 
 One author shows a user, several show an avatar group named after them.
 
-```razor
+```razor demo="BlogPostsExample"
 <div class="w-full">
     <KlyBlogPosts>
         @foreach (var post in Posts)

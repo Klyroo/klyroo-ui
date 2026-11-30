@@ -2,13 +2,13 @@
 
 Content that scrolls endlessly; pure CSS, paused on hover and by reduced-motion preferences.
 
-[Run the examples](https://klyroo.xyz/components/marquee) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/marquee) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Marquee
 
-```razor
+```razor demo="MarqueeExample"
 <div class="flex w-full flex-col gap-4">
     <KlyMarquee Duration="25" data-testid="marquee">
         @foreach (var name in Names)

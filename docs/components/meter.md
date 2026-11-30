@@ -2,7 +2,7 @@
 
 A gauge: bar, ring or scale.
 
-[Run the examples](https://klyroo.xyz/components/meter) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/meter) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A gauge: bar, ring or scale.
 
 KlyMeter is a role="meter" measure (disk used, quota), not the progress of a task: use KlyProgress for that.
 
-```razor
+```razor demo="MeterExample"
 <div class="grid w-full gap-4 md:grid-cols-2">
     <KlyMeter Title="Storage" Value="92" WarningThreshold="75" ErrorThreshold="90" ValueText="92 GB of 100 GB" Surface="KlySurface.Bordered" />
     <KlyMeter Layout="KlyMeterLayout.Ring" Title="Quota" Value="64" Surface="KlySurface.Bordered" />

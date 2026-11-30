@@ -2,7 +2,7 @@
 
 The root of a dashboard: a sidebar and resizable panels in a row, with their sizes and collapsed state remembered under a storage key.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-group) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The root of a dashboard: a sidebar and resizable panels in a row, with their siz
 
 Sidebar, navbar, toolbar, panels and search. Ctrl+K opens the search; the sidebar and the panel sizes are remembered under the StorageKey.
 
-```razor
+```razor demo="DashboardExample"
 @* A complete dashboard in a frame of fixed height, so it does not replace the layout of the site. In an app the group
    fills the page: give it the whole viewport. As="div": the docs page already has a main landmark.
    The group-data-[state=collapsed]/sidebar variants keep labels for screen readers while the sidebar shows icons only. *@
@@ -107,7 +107,7 @@ Sidebar, navbar, toolbar, panels and search. Ctrl+K opens the search; the sideba
 
 @bind-Sizes and @bind-Collapsed report to .NET; your state wins over the stored one.
 
-```razor
+```razor demo="DashboardBoundExample"
 <div class="flex flex-col gap-3">
     <div class="h-72 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-bound">
         <KlyDashboardGroup StorageKey="playground-dashboard-bound" @bind-Sizes="_sizes">

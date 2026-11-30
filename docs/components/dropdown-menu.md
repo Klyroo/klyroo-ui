@@ -2,13 +2,13 @@
 
 A menu of actions and links, navigable with the keyboard.
 
-[Run the examples](https://klyroo.xyz/components/dropdown-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dropdown-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Dropdown menu
 
-```razor
+```razor demo="DropdownMenuExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDropdownMenu Items="Items" OnSelect="item => _last = item.Label">
         <KlyButton Label="Options" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-testid="menu-trigger">
@@ -38,7 +38,7 @@ A menu of actions and links, navigable with the keyboard.
 
 An item with Children opens a nested menu: right arrow, Enter, a click or a pause of the pointer opens it, left arrow or Escape closes it.
 
-```razor
+```razor demo="DropdownMenuSubmenuExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDropdownMenu Items="Items" OnSelect="item => _last = item.Label">
         <KlyButton Label="Share" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-testid="submenu-trigger">

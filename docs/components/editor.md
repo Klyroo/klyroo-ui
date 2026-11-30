@@ -2,7 +2,7 @@
 
 A rich text editor built on TipTap. The value is an HTML string; it loads from a separate file only on pages that have an editor, and static pages show the HTML read-only until it is ready.
 
-[Run the examples](https://klyroo.xyz/components/editor) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/editor) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A rich text editor built on TipTap. The value is an HTML string; it loads from a
 
 The value reaches .NET on blur and after 400 ms without typing, not on every key. The text below shows the bound HTML.
 
-```razor
+```razor demo="EditorExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <div class="ms-8">
         <KlyFormField Label="Release notes" Help="Type / for blocks, @@ to mention someone and : followed by a word for an emoji.">
@@ -42,7 +42,7 @@ The value reaches .NET on blur and after 400 ms without typing, not on every key
 
 Posts the HTML under the field name, with validation and aria-invalid, also in static rendering. The posted HTML is user input: sanitize it on the server.
 
-```razor
+```razor demo="EditorFormExample"
 @using System.ComponentModel.DataAnnotations
 
 <EditForm Model="Model" FormName="editor-notes" OnValidSubmit="Save" class="flex w-full max-w-2xl flex-col items-start gap-3">
@@ -82,7 +82,7 @@ Posts the HTML under the field name, with validation and aria-invalid, also in s
 
 Unbound: the editor keeps its own state in the browser and posts through a hidden input.
 
-```razor
+```razor demo="EditorBubbleExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Summary" Help="Select some text to format it.">
         <KlyEditor Value="@("<p>Select a few of these words, then use the floating toolbar or press Ctrl+B.</p>")" Name="summary" data-testid="editor-bubble">
@@ -99,7 +99,7 @@ Unbound: the editor keeps its own state in the browser and posts through a hidde
 
 MaxLength stops a text that is too long from being sent (OnLimit says so); ImageSchemes and LinkSchemes refuse the addresses a server would not keep, and say why.
 
-```razor
+```razor demo="EditorLimitsExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Short note" Help="At most 200 characters of HTML. Links take https and mailto addresses, images https addresses.">
         <KlyEditor @bind-Value="_html" MaxLength="200" OnLimit="OnLimit" ImageSchemes="_https" LinkSchemes="_links" Placeholder="Write a short note..." data-testid="limit-editor">

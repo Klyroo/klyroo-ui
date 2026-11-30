@@ -2,13 +2,13 @@
 
 A full-height panel that slides in from any edge, for details and forms.
 
-[Run the examples](https://klyroo.xyz/components/slideover) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/slideover) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Slideover
 
-```razor
+```razor demo="SlideoverExample"
 <div class="flex flex-col items-center gap-3">
     <KlySlideover @bind-Open="_open" Title="Edit profile" Description="Changes are saved when you press Save.">
         <ChildContent><KlyButton Label="Open slideover" Variant="ButtonVariant.Outline" data-testid="slideover-trigger" /></ChildContent>
@@ -33,7 +33,7 @@ A full-height panel that slides in from any edge, for details and forms.
 
 ### Sides
 
-```razor
+```razor demo="SlideoverSidesExample"
 <KlySlideover Side="SlideoverSide.Left" Title="Navigation">
     <ChildContent><KlyButton Label="Left" Variant="ButtonVariant.Outline" /></ChildContent>
     <Body><p class="text-sm text-(--klyroo-text-muted)">Slides in from the left.</p></Body>

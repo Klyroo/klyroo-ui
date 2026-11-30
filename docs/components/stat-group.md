@@ -2,13 +2,13 @@
 
 Small metrics side by side.
 
-[Run the examples](https://klyroo.xyz/components/stat-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/stat-group) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Metrics in a row
 
-```razor
+```razor demo="StatGroupExample"
 <div class="w-full max-w-2xl">
     <KlyStatGroup Title="This week" Surface="KlySurface.Bordered" Items="@(new[]
     {

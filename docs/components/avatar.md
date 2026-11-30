@@ -2,13 +2,13 @@
 
 An image of a person, falling back to initials when there is none or it fails to load.
 
-[Run the examples](https://klyroo.xyz/components/avatar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/avatar) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Images and fallbacks
 
-```razor
+```razor demo="AvatarExample"
 <div class="flex flex-wrap items-center gap-3">
     @foreach (var size in Enum.GetValues<KlySize>())
     {

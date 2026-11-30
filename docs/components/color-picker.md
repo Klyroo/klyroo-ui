@@ -2,7 +2,7 @@
 
 A saturation and brightness area, a hue slider and a hex field. The value is a #rrggbb string.
 
-[Run the examples](https://klyroo.xyz/components/color-picker) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/color-picker) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A saturation and brightness area, a hue slider and a hex field. The value is a #
 
 The area is two native sliders (saturation and brightness), so the keyboard works as on any slider.
 
-```razor
+```razor demo="ColorPickerExample"
 <div class="flex flex-col items-center gap-3">
     <KlyFormField Label="Brand color">
         <KlyColorPicker @bind-Value="_color" data-testid="brand" />
@@ -25,7 +25,7 @@ The area is two native sliders (saturation and brightness), so the keyboard work
 
 ### In an EditForm
 
-```razor
+```razor demo="ColorPickerFormExample"
 <EditForm Model="Model" FormName="theme" OnValidSubmit="Save" class="flex w-full max-w-xs flex-col items-start gap-3">
     <KlyFormField Label="Accent color" Description="Posted as #rrggbb." Field="FieldIdentifier.Create(() => Model!.Accent)">
         <KlyColorPicker @bind-Value="Model!.Accent" />

@@ -2,13 +2,13 @@
 
 A short hint shown on hover and keyboard focus.
 
-[Run the examples](https://klyroo.xyz/components/tooltip) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/tooltip) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Tooltip
 
-```razor
+```razor demo="TooltipExample"
 <div class="flex flex-wrap items-center gap-3">
     @foreach (var placement in new[] { KlyPlacement.Top, KlyPlacement.Right, KlyPlacement.Bottom, KlyPlacement.Left })
     {

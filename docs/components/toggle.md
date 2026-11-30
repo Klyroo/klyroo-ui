@@ -2,13 +2,13 @@
 
 A button that stays pressed. Works in the browser without being bound.
 
-[Run the examples](https://klyroo.xyz/components/toggle) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/toggle) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Toggle
 
-```razor
+```razor demo="ToggleExample"
 <div class="flex flex-col items-start gap-3">
     <div class="flex flex-wrap items-center gap-3">
         <KlyToggle Label="Bold" @bind-Value="_bold" />

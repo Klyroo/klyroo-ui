@@ -2,7 +2,7 @@
 
 A menu opened at the pointer by right click, long press, Shift+F10 or the ContextMenu key.
 
-[Run the examples](https://klyroo.xyz/components/context-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/context-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A menu opened at the pointer by right click, long press, Shift+F10 or the Contex
 
 Same items and keyboard behavior as DropdownMenu.
 
-```razor
+```razor demo="ContextMenuExample"
 <div class="flex w-full max-w-md flex-col items-center gap-3">
     <KlyContextMenu Items="Items" OnSelect="item => _last = item.Label" Label="Document actions" aria-label="Document, press Shift+F10 for actions" Class="w-full">
         <div class="flex h-36 w-full items-center justify-center rounded-(--klyroo-radius) border border-dashed border-(--klyroo-border-accented) px-4 text-center text-sm text-(--klyroo-text-muted)" data-testid="context-area">
@@ -39,7 +39,7 @@ Same items and keyboard behavior as DropdownMenu.
 
 @bind-Open follows the menu without moving it.
 
-```razor
+```razor demo="ContextMenuBoundExample"
 <div class="flex w-full max-w-md flex-col items-center gap-3">
     <KlyContextMenu Items="Items" @bind-Open="_open" Label="Document actions" aria-label="Document, press Shift+F10 for actions" Class="w-full">
         <div class="flex h-36 w-full items-center justify-center rounded-(--klyroo-radius) border border-dashed border-(--klyroo-border-accented) px-4 text-center text-sm text-(--klyroo-text-muted)" data-testid="bound-context-area">

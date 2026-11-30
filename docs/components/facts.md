@@ -2,7 +2,7 @@
 
 Label and value rows.
 
-[Run the examples](https://klyroo.xyz/components/facts) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/facts) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Label and value rows.
 
 Copy buttons write to the clipboard from .NET, so they are disabled until the page is interactive. Max and Step show a Show more button.
 
-```razor
+```razor demo="FactsExample"
 <div class="grid w-full gap-4 md:grid-cols-2">
     <KlyFacts Surface="KlySurface.Bordered" Items="@(new[]
     {

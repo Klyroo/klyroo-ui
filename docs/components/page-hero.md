@@ -2,7 +2,7 @@
 
 A landing hero with a headline, a title, a description, links and an optional media slot.
 
-[Run the examples](https://klyroo.xyz/components/page-hero) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-hero) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A landing hero with a headline, a title, a description, links and an optional me
 
 The media sits beside the text from the lg breakpoint; Reverse puts it first.
 
-```razor
+```razor demo="PageHeroExample"
 <div class="w-full overflow-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)">
     <KlyPageHero Headline="Open source" Title="Ship forms faster" HeadingLevel="3"
                 Description="Accessible form controls that validate in the browser and on the server, in every render mode."
@@ -41,7 +41,7 @@ The media sits beside the text from the lg breakpoint; Reverse puts it first.
 
 ### Vertical
 
-```razor
+```razor demo="PageHeroVerticalExample"
 <div class="w-full overflow-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)">
     <KlyPageHero Orientation="KlyOrientation.Vertical" Title="One stylesheet, every render mode" HeadingLevel="3"
                 Description="Server, WebAssembly, Auto and static pages share the same markup and the same theme."

@@ -2,7 +2,7 @@
 
 A button that collapses the sidebar to icons from the lg breakpoint up.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-sidebar-collapse) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-sidebar-collapse) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A button that collapses the sidebar to icons from the lg breakpoint up.
 
 aria-expanded and aria-controls are kept up to date in the browser, so it works in static rendering.
 
-```razor
+```razor demo="DashboardSidebarExample"
 @* The collapse button and the mobile toggle sit in the navbar, not in the sidebar: they find the sidebar through the
    group. Below the lg breakpoint the sidebar is replaced by the toggle, which opens it as an off-canvas panel. *@
 <div class="h-72 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-sidebar-frame">

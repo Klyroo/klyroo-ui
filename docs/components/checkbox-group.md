@@ -2,13 +2,13 @@
 
 A fieldset of native checkboxes bound to a list of values.
 
-[Run the examples](https://klyroo.xyz/components/checkbox-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/checkbox-group) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Checkbox group
 
-```razor
+```razor demo="CheckboxGroupExample"
 <div class="flex flex-col gap-6 sm:flex-row sm:gap-12">
     <KlyCheckboxGroup TValue="string" Legend="Notifications" Items="Items" @bind-Value="_selected" />
     <KlyCheckboxGroup TValue="int" Legend="Days" Orientation="KlyOrientation.Horizontal" Items="Days" Value="@([1, 3])" Color="KlyColor.Neutral" />

@@ -2,7 +2,7 @@
 
 A table of contents that follows the heading being read, and collapses behind its title on small screens.
 
-[Run the examples](https://klyroo.xyz/components/content-toc) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/content-toc) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A table of contents that follows the heading being read, and collapses behind it
 
 An IntersectionObserver in the browser marks the link of the heading being read. The right column of every component page is a ContentToc.
 
-```razor
+```razor demo="ContentTocExample"
 @* Scroll this article: the link of the heading being read is marked (aria-current="location"). The scroll-spy runs in
    the browser with an IntersectionObserver, and the list collapses behind its title below the lg breakpoint. *@
 <div class="grid w-full gap-8 lg:grid-cols-[minmax(0,1fr)_14rem]" data-testid="content-toc-example">

@@ -2,13 +2,13 @@
 
 A field that turns typed values into removable tags; each tag posts as its own entry.
 
-[Run the examples](https://klyroo.xyz/components/input-tags) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input-tags) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Tags
 
-```razor
+```razor demo="InputTagsExample"
 <div class="flex w-full max-w-sm flex-col gap-3">
     <KlyFormField Label="Topics" Help="Press Enter or comma to add, Backspace to remove. Three at most.">
         <KlyInputTags @bind-Value="_tags" Max="3" Placeholder="Add a topic" />
@@ -25,7 +25,7 @@ A field that turns typed values into removable tags; each tag posts as its own e
 
 Without a binding the browser keeps the tags.
 
-```razor
+```razor demo="InputTagsUnboundExample"
 <div class="flex w-full max-w-sm flex-col gap-3">
     <KlyFormField Label="Skills">
         <KlyInputTags Value="@(["svelte"])" Name="skills" Placeholder="Add a skill" />

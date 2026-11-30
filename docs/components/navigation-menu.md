@@ -2,7 +2,7 @@
 
 Links with an active state taken from the address; sub-items open in a panel or a collapsible group.
 
-[Run the examples](https://klyroo.xyz/components/navigation-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/navigation-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Links with an active state taken from the address; sub-items open in a panel or 
 
 A disclosure pattern, not role=menu.
 
-```razor
+```razor demo="NavigationMenuExample"
 <KlyNavigationMenu Items="Items" AriaLabel="Primary" />
 
 @code {
@@ -33,7 +33,7 @@ A disclosure pattern, not role=menu.
 
 ### Vertical
 
-```razor
+```razor demo="NavigationMenuVerticalExample"
 <div class="w-64">
     <KlyNavigationMenu Items="Items" Orientation="KlyOrientation.Vertical" AriaLabel="Sidebar" />
 </div>

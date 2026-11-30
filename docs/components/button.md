@@ -2,13 +2,13 @@
 
 A button, or a link styled as one, in every color and variant.
 
-[Run the examples](https://klyroo.xyz/components/button) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/button) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Variants
 
-```razor
+```razor demo="ButtonVariantsExample"
 <div class="flex flex-col gap-3">
     @foreach (var color in Colors)
     {
@@ -29,7 +29,7 @@ A button, or a link styled as one, in every color and variant.
 
 ### Sizes and icons
 
-```razor
+```razor demo="ButtonSizesExample"
 <div class="flex flex-wrap items-center gap-2">
     @foreach (var size in Enum.GetValues<KlySize>())
     {
@@ -48,7 +48,7 @@ A button, or a link styled as one, in every color and variant.
 
 A button with OnClick stays disabled until the page is interactive.
 
-```razor
+```razor demo="ButtonStatesExample"
 <div class="flex w-full max-w-md flex-col gap-3">
     <div class="flex flex-wrap items-center gap-2">
         <KlyButton Label="@($"Clicked {_clicks} times")" OnClick="() => _clicks++" data-testid="counter" />

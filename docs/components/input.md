@@ -2,13 +2,13 @@
 
 A single-line text field.
 
-[Run the examples](https://klyroo.xyz/components/input) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Variants and icons
 
-```razor
+```razor demo="InputExample"
 <div class="flex w-full max-w-sm flex-col gap-3">
     @foreach (var variant in Enum.GetValues<FieldVariant>())
     {
@@ -29,7 +29,7 @@ A single-line text field.
 
 Debounce reports once per pause, Enter reports at once and Escape clears (ClearOnEscape). The browser does the waiting: Server mode makes one round trip per pause, not per key. Reset calls SetValueAsync, and the form validates after each pause.
 
-```razor
+```razor demo="InputDebounceExample"
 @using System.ComponentModel.DataAnnotations
 <div class="flex w-full max-w-sm flex-col gap-3">
     <KlyInput @ref="_input" Value="@_query" ValueChanged="OnQuery" Debounce="400" ClearOnEscape Type="InputType.Search" Placeholder="Type, then pause" aria-label="Debounced search" data-testid="debounced" />
@@ -86,7 +86,7 @@ Debounce reports once per pause, Enter reports at once and Escape clears (ClearO
 
 The Escape that clears text is consumed; Escape on an empty field closes the dialog.
 
-```razor
+```razor demo="InputEscapeExample"
 <div @onkeydown="OnKeyDown" class="flex w-full max-w-sm flex-col gap-3">
     <KlyModal @bind-Open="_open" Title="Search" Description="Escape clears the text first, then closes the dialog.">
         <ChildContent><KlyButton Label="Open search" Variant="ButtonVariant.Outline" data-testid="escape-trigger" /></ChildContent>

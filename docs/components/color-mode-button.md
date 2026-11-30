@@ -2,7 +2,7 @@
 
 A button that switches between light and dark.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-button) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/color-mode-button) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A button that switches between light and dark.
 
 Handled in the browser: it works on static pages and every color mode control stays in sync.
 
-```razor
+```razor demo="ColorModeButtonExample"
 <KlyColorModeButton data-testid="color-mode-button" />
 <KlyColorModeButton Variant="ButtonVariant.Outline" Label="Theme" />
 <KlyColorModeButton Color="KlyColor.Primary" Variant="ButtonVariant.Soft" Size="KlySize.Lg" />

@@ -2,13 +2,13 @@
 
 A keyboard key or shortcut, in four variants and five sizes.
 
-[Run the examples](https://klyroo.xyz/components/kbd) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/kbd) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Variants, sizes and shortcuts
 
-```razor
+```razor demo="KbdExample"
 <div class="flex flex-col items-center gap-4">
     <div class="flex flex-wrap items-center gap-2">
         @foreach (var variant in Enum.GetValues<KlyVariant>())

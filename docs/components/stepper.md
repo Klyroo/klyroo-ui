@@ -2,7 +2,7 @@
 
 Steps of a process with a current and completed state.
 
-[Run the examples](https://klyroo.xyz/components/stepper) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/stepper) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Steps of a process with a current and completed state.
 
 Bind Current to let users click a step.
 
-```razor
+```razor demo="StepperExample"
 <div class="w-full max-w-2xl">
     <KlyStepper Items="Items" @bind-Current="_step" AriaLabel="Checkout" />
     <p class="mt-4 text-sm text-(--klyroo-text-muted)" data-testid="step-state">Step: @(_step + 1) of @Items.Length</p>
@@ -31,7 +31,7 @@ Bind Current to let users click a step.
 
 ### Vertical
 
-```razor
+```razor demo="StepperVerticalExample"
 <div class="w-full max-w-xs">
     <KlyStepper Items="Items" Current="1" Orientation="KlyOrientation.Vertical" Color="KlyColor.Success" AriaLabel="Onboarding" />
 </div>

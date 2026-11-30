@@ -2,7 +2,7 @@
 
 A slash menu that inserts blocks and formats. Items come from .NET; filtering and keys run in the browser.
 
-[Run the examples](https://klyroo.xyz/components/editor-suggestion-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/editor-suggestion-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A slash menu that inserts blocks and formats. Items come from .NET; filtering an
 
 Up and down move, Enter or Tab insert, Escape closes. The text field announces the list as a combobox while it is open.
 
-```razor
+```razor demo="EditorSuggestionMenuExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Slash menu" Help="Type / and keep typing to filter, then press Enter.">
         <KlyEditor Value="@("")" Name="slash" Placeholder="Type / for commands" data-testid="editor-slash">

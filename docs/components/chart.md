@@ -2,7 +2,7 @@
 
 A line, area, bar or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table.
 
-[Run the examples](https://klyroo.xyz/components/chart) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chart) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A line, area, bar or donut chart drawn as SVG by the server, with a tooltip, a l
 
 Hover a column, or focus a chart and use the arrow keys, Home and End. The values are announced as the focus moves.
 
-```razor
+```razor demo="ChartLineExample"
 @* The chart is drawn by the server as SVG. Hover a column, or focus a chart and use the arrow keys, to see the values. *@
 <div class="grid w-full gap-8 md:grid-cols-2">
     <div>
@@ -46,7 +46,7 @@ Hover a column, or focus a chart and use the arrow keys, Home and End. The value
 
 Grouped, stacked and horizontal. The data table is behind a disclosure; by default it is visually hidden but still read by screen readers.
 
-```razor
+```razor demo="ChartBarExample"
 @* Series differ by fill pattern as well as by color. The data table of the first chart is shown behind a disclosure. *@
 <div class="grid w-full gap-8 md:grid-cols-2">
     <div>
@@ -83,7 +83,7 @@ Grouped, stacked and horizontal. The data table is behind a disclosure; by defau
 
 One slice per row, sized by the first category. Series differ by fill pattern as well as by color.
 
-```razor
+```razor demo="ChartDonutExample"
 @* A donut has one slice per row, sized by the first category. The Center fragment sits over the hole. *@
 <div class="w-full">
     <KlyChart TItem="Browser" TIndex="string" Data="_data" Index="@(b => b.Name)" Categories="_categories" Type="KlyChartType.Donut"
@@ -111,7 +111,7 @@ One slice per row, sized by the first category. Series differ by fill pattern as
 
 Type=Funnel draws one bar per row, sized by the first category relative to the largest step, with the share of the previous step, as a list of steps.
 
-```razor
+```razor demo="ChartFunnelExample"
 <div class="w-full max-w-lg">
     <KlyChart TItem="Step" TIndex="string" Type="KlyChartType.Funnel" Data="_steps" Index="@(s => s.Label)"
               Categories="@(new[] { new KlyChartCategory<Step>("count", s => s.Count) { Label = "Visitors" } })" Width="480" Height="260" />
@@ -128,7 +128,7 @@ Type=Funnel draws one bar per row, sized by the first category relative to the l
 
 OnSelect reports the row, its index, the series, the value and the row item when a bar, point or slice is clicked, or chosen with Enter or Space on the row the arrow keys are on. Only a chart with a handler is clickable: it gets a pointer cursor and a keyboard hint that says Enter selects.
 
-```razor
+```razor demo="ChartSelectExample"
 @* OnSelect makes the bars, points and slices selectable: a click, or Enter and Space on the row the arrow keys are on. *@
 <div class="grid w-full gap-8 md:grid-cols-2">
     <div>

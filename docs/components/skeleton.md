@@ -2,7 +2,7 @@
 
 A pulsing placeholder for content that is loading. Mark the loading region with aria-busy.
 
-[Run the examples](https://klyroo.xyz/components/skeleton) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/skeleton) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A pulsing placeholder for content that is loading. Mark the loading region with 
 
 The placeholders are hidden from assistive technology; the busy region is announced once.
 
-```razor
+```razor demo="SkeletonExample"
 @* The region is marked busy and announced once; the placeholders themselves are hidden from assistive technology. *@
 <div aria-busy="true" class="flex items-center gap-4">
     <span role="status" class="sr-only">Loading profile</span>

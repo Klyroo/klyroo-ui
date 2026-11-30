@@ -2,13 +2,13 @@
 
 One box per character, with auto-advance and paste support.
 
-[Run the examples](https://klyroo.xyz/components/pin-input) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/pin-input) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Code and masked PIN
 
-```razor
+```razor demo="PinInputExample"
 <div class="flex flex-col items-start gap-4">
     <KlyFormField Label="Verification code" Help="Paste a code into any box to fill them all.">
         <KlyPinInput Length="6" @bind-Value="_code" />

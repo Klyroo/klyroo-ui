@@ -2,13 +2,13 @@
 
 A data table with sortable columns.
 
-[Run the examples](https://klyroo.xyz/components/table) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/table) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Sortable table
 
-```razor
+```razor demo="TableExample"
 <div class="w-full">
     <KlyTable Items="People" Caption="Team members" Class="rounded-xl border border-(--klyroo-border)">
         <KlyColumn Title="Name" Field="p => p.Name" Sortable Class="font-medium text-(--klyroo-text)" />
@@ -42,7 +42,7 @@ A data table with sortable columns.
 
 A column takes a Footer (or a FooterTemplate), Align, Numeric and Mono; Max with Step cuts the rows behind a Show more button.
 
-```razor
+```razor demo="TableFooterExample"
 <div class="w-full">
     <KlyTable Items="Lines" Caption="Order lines" Max="3" Step="3" Class="rounded-xl border border-(--klyroo-border)">
         <KlyColumn Title="Item" Field="l => l.Item" Footer="Total" />

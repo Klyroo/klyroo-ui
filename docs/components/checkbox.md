@@ -2,13 +2,13 @@
 
 A native checkbox with a label and a description.
 
-[Run the examples](https://klyroo.xyz/components/checkbox) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/checkbox) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Checkbox
 
-```razor
+```razor demo="CheckboxExample"
 <div class="flex flex-col gap-3">
     <KlyCheckbox @bind-Value="_updates" Label="Product updates" Description="A short email when something ships." />
     <KlyCheckbox Value="true" Label="Success color" Color="KlyColor.Success" />
@@ -25,7 +25,7 @@ A native checkbox with a label and a description.
 
 A select-all box in the mixed state; the parent owns it.
 
-```razor
+```razor demo="CheckboxIndeterminateExample"
 <div class="flex flex-col gap-4">
     <div class="flex flex-col gap-2">
         <KlyCheckbox Value="AllSelected" ValueChanged="SelectAll" Indeterminate="SomeSelected" Label="Select all" data-testid="select-all" />
