@@ -225,6 +225,7 @@ Goal: draw any icon by name, and change the icons the components use.
 `KlyIcon` takes a Lucide name (`search`), the Iconify form (`ph:house`) or the prefixed form (`i-ph-house`). The build
 scans your `.razor`, `.cshtml` and `.cs` files for icon names written as literals, downloads what it lacks from the
 Iconify API, and compiles the icons into your assembly. Nothing is requested when the page runs.
+Every Lucide icon is listed, with its code, in the [icon gallery](icons.md).
 
 ```razor
 <KlyIcon Name="ph:house" Size="KlySize.Lg" />
