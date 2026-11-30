@@ -2,7 +2,7 @@
 
 A colon menu that inserts an emoji.
 
-[Run the examples](https://klyroo.xyz/components/editor-emoji-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/editor-emoji-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A colon menu that inserts an emoji.
 
 The menu opens after the colon and one more character, so times like 12:30 are left alone.
 
-```razor
+```razor demo="EditorEmojiMenuExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Emoji" Help="Type : then at least one letter, for example :smile.">
         <KlyEditor Value="@("")" Name="emoji" Placeholder="Type :smile" data-testid="editor-emoji">

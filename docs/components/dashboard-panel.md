@@ -2,7 +2,7 @@
 
 A column with a header, a scrollable body and a footer, optionally resizable between limits.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-panel) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-panel) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A column with a header, a scrollable body and a footer, optionally resizable bet
 
 Sizes are percentages shared by the panels. Each limit applies to the panel and to its neighbour.
 
-```razor
+```razor demo="DashboardPanelExample"
 <div class="h-72 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-panels">
     <KlyDashboardGroup StorageKey="playground-dashboard-panels">
         <KlyDashboardPanel Resizable Size="25" MinSize="15" MaxSize="40" ResizeLabel="Resize list" data-testid="dashboard-panel-list">

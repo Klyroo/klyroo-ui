@@ -2,13 +2,13 @@
 
 A strip of logos, optionally scrolling as a marquee.
 
-[Run the examples](https://klyroo.xyz/components/page-logos) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-logos) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Logo list
 
-```razor
+```razor demo="PageLogosExample"
 <div class="w-full rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) p-6">
     <KlyPageLogos Title="Trusted by teams building on .NET" HeadingLevel="3" Items="_logos" />
 </div>
@@ -29,7 +29,7 @@ A strip of logos, optionally scrolling as a marquee.
 
 CSS only; the scrolling copies are hidden from assistive technology and the animation stops under prefers-reduced-motion.
 
-```razor
+```razor demo="PageLogosMarqueeExample"
 <div class="w-full rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) p-6">
     <KlyPageLogos Marquee Duration="20" Items="_logos" />
 </div>

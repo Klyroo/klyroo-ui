@@ -2,7 +2,7 @@
 
 A responsive group of plans, side by side or stacked.
 
-[Run the examples](https://klyroo.xyz/components/pricing-plans) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/pricing-plans) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A responsive group of plans, side by side or stacked.
 
 The prices are .NET state: the switch is disabled until the page is interactive.
 
-```razor
+```razor demo="PricingPlansExample"
 <div class="flex w-full flex-col items-center gap-8">
     @* The prices are .NET state, so the switch works once the page is interactive and stays disabled until then. *@
     <KlyToggleGroup Items="Cycles" AriaLabel="Billing cycle" Value="@(_yearly ? YearlyValue : MonthlyValue)" ValueChanged="Pick" Disabled="@(!RendererInfo.IsInteractive)" />
@@ -43,7 +43,7 @@ The prices are .NET state: the switch is disabled until the page is interactive.
 
 ### Stacked
 
-```razor
+```razor demo="PricingPlansVerticalExample"
 <KlyPricingPlans Orientation="KlyOrientation.Vertical" Class="max-w-4xl">
     <KlyPricingPlan Title="Hobby" Orientation="KlyOrientation.Horizontal" Description="Everything you need to try it out." Price="$0" BillingCycle="/month"
                    Features="@(["3 projects", "Community support"])" ButtonLabel="Start for free" ButtonHref="/docs" />

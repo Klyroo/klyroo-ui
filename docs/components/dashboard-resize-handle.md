@@ -2,7 +2,7 @@
 
 A separator that resizes the panel before it with the mouse or the keyboard.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-resize-handle) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-resize-handle) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A separator that resizes the panel before it with the mouse or the keyboard.
 
 Use Resizable on a panel for the common case; place a handle yourself to control where it goes.
 
-```razor
+```razor demo="DashboardResizeHandleExample"
 @* A handle placed between two panels, instead of Resizable on the first. It resizes the panel before it. *@
 <div class="h-56 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-handle-frame">
     <KlyDashboardGroup>

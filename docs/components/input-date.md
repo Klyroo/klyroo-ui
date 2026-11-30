@@ -2,13 +2,13 @@
 
 A date field typed in segments with a calendar popover. The value is always posted as yyyy-MM-dd.
 
-[Run the examples](https://klyroo.xyz/components/input-date) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input-date) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Bound
 
-```razor
+```razor demo="InputDateExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Birthday">
         <KlyInputDate @bind-Value="_date" Max="new DateOnly(2026, 12, 31)" data-testid="birthday" />
@@ -25,7 +25,7 @@ A date field typed in segments with a calendar popover. The value is always post
 
 Posts in static rendering too: the input is the browser's own date input.
 
-```razor
+```razor demo="InputDateFormExample"
 <EditForm Model="Model" FormName="appointment" OnValidSubmit="Save" class="flex w-full max-w-xs flex-col items-start gap-3">
     <KlyFormField Label="Appointment date" Description="Posted as yyyy-MM-dd." Field="FieldIdentifier.Create(() => Model!.Date)" class="w-full">
         <KlyInputDate @bind-Value="Model!.Date" data-testid="appointment" />
@@ -58,7 +58,7 @@ Posts in static rendering too: the input is the browser's own date input.
 
 The field binds to a DateOnly, a DateTime or a DateTimeOffset, nullable or not. Picking a day keeps the time of day and the offset of the value, and a value that was null starts at midnight; Min and Max stay days (DateOnly).
 
-```razor
+```razor demo="InputDateTypedExample"
 <div class="flex w-full max-w-xs flex-col gap-4">
     <KlyFormField Label="Due (DateTime)">
         <KlyInputDate @bind-Value="_due" Min="DateOnly.FromDateTime(_today)" data-testid="due" />

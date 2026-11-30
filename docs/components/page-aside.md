@@ -2,7 +2,7 @@
 
 A sticky aside for page navigation, shown from the lg breakpoint.
 
-[Run the examples](https://klyroo.xyz/components/page-aside) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-aside) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A sticky aside for page navigation, shown from the lg breakpoint.
 
 An aside is a complementary landmark: name it when the page has several, and render it as a div when it sits inside another landmark.
 
-```razor
+```razor demo="PageAsideExample"
 @* Sticky below the header and shown from the lg breakpoint. Rendered here with As="div" because the example sits inside a landmark. *@
 <div class="w-full max-w-xs rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) px-4">
     <KlyPageAside As="PageAsideElement.Div" Class="static block py-4">

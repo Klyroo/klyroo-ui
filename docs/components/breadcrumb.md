@@ -2,7 +2,7 @@
 
 The path to the current page, as a nav landmark with an ordered list.
 
-[Run the examples](https://klyroo.xyz/components/breadcrumb) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/breadcrumb) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The path to the current page, as a nav landmark with an ordered list.
 
 Pure markup: works in every render mode.
 
-```razor
+```razor demo="BreadcrumbExample"
 <KlyBreadcrumb Items="Items" AriaLabel="You are here" />
 
 @code {

@@ -2,13 +2,13 @@
 
 Plain, stepped or checked items.
 
-[Run the examples](https://klyroo.xyz/components/list) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/list) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Plain, steps and checks
 
-```razor
+```razor demo="ListExample"
 <div class="grid w-full gap-4 md:grid-cols-3">
     <KlyList Title="Plain" Surface="KlySurface.Bordered" Items="@(new[] { new KlyListItem("Compile") { Meta = "2 s" }, new KlyListItem("Test") { Meta = "14 s" }, new KlyListItem("Publish") })" />
     <KlyList Title="Steps" Variant="KlyListVariant.Steps" Surface="KlySurface.Bordered" Items="@(new[]

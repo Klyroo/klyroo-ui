@@ -2,13 +2,13 @@
 
 A line between sections, optionally with a label or an icon, horizontal or vertical.
 
-[Run the examples](https://klyroo.xyz/components/separator) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/separator) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Horizontal
 
-```razor
+```razor demo="SeparatorExample"
 <div class="flex w-full max-w-md flex-col gap-6">
     <KlySeparator />
     <KlySeparator Label="or" />
@@ -18,7 +18,7 @@ A line between sections, optionally with a label or an icon, horizontal or verti
 
 ### Vertical
 
-```razor
+```razor demo="SeparatorVerticalExample"
 <div class="flex h-10 items-center gap-4 text-sm">
     <span>Docs</span>
     <KlySeparator Orientation="KlyOrientation.Vertical" />

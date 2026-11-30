@@ -2,13 +2,13 @@
 
 A multi-line text field that can grow with its content.
 
-[Run the examples](https://klyroo.xyz/components/textarea) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/textarea) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Textarea
 
-```razor
+```razor demo="TextareaExample"
 <div class="flex w-full max-w-sm flex-col gap-3">
     <KlyTextarea Placeholder="Write a message…" aria-label="Message" />
     <KlyTextarea Placeholder="Grows with its content" AutoResize Variant="FieldVariant.Subtle" Rows="2" aria-label="Notes" />

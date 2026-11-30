@@ -2,7 +2,7 @@
 
 A calendar tile.
 
-[Run the examples](https://klyroo.xyz/components/date-tile) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/date-tile) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A calendar tile.
 
 Pass Now for a stable server render.
 
-```razor
+```razor demo="DateTileExample"
 <div class="grid w-full gap-4 sm:grid-cols-3">
     <KlyDateTile Mode="KlyDateTileMode.Date" Value="@_renewal" Title="Renewal" Description="Annual plan" Now="@_now" Surface="KlySurface.Bordered" />
     <KlyDateTile Mode="KlyDateTileMode.Countdown" Value="@_renewal" Title="Renewal" Now="@_now" Surface="KlySurface.Bordered" />

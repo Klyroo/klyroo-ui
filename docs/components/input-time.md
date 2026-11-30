@@ -2,13 +2,13 @@
 
 A time field made of spinbutton segments, with a 12 or 24 hour clock taken from the culture. Posts HH:mm.
 
-[Run the examples](https://klyroo.xyz/components/input-time) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input-time) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### 12 and 24 hours
 
-```razor
+```razor demo="InputTimeExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Alarm (24 hours)">
         <KlyInputTime @bind-Value="_alarm" Hour12="false" data-testid="alarm" />
@@ -29,7 +29,7 @@ A time field made of spinbutton segments, with a 12 or 24 hour clock taken from 
 
 Without a binding the browser keeps the typed time, even when other parameters change.
 
-```razor
+```razor demo="InputTimeUnboundExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Pickup time">
         <KlyInputTime Value="@(new TimeOnly(9, 0))" Hour12="_hour12" Name="pickup" data-testid="unbound-time" />
@@ -48,7 +48,7 @@ Without a binding the browser keeps the typed time, even when other parameters c
 
 Type digits, use the arrow keys, or Backspace to clear a segment.
 
-```razor
+```razor demo="InputTimeFormExample"
 <EditForm Model="Model" FormName="meeting" OnValidSubmit="Save" class="flex w-full max-w-xs flex-col items-start gap-3">
     <KlyFormField Label="Meeting starts" Description="Posted as HH:mm." Field="FieldIdentifier.Create(() => Model!.Start)" class="w-full">
         <KlyInputTime @bind-Value="Model!.Start" Hour12="false" data-testid="meeting" />

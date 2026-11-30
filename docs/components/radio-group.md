@@ -2,13 +2,13 @@
 
 A set of native radio buttons in a fieldset.
 
-[Run the examples](https://klyroo.xyz/components/radio-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/radio-group) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Radio group
 
-```razor
+```razor demo="RadioGroupExample"
 <div class="flex flex-col gap-6 sm:flex-row sm:gap-12">
     <KlyRadioGroup TValue="string" @bind-Value="_plan" Legend="Plan" Items="Plans" />
     <KlyRadioGroup TValue="string" Legend="Billing" Orientation="KlyOrientation.Horizontal" Color="KlyColor.Neutral"

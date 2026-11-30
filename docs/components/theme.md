@@ -2,7 +2,7 @@
 
 Cascades Ui overrides to every component of a type below it, without touching each instance.
 
-[Run the examples](https://klyroo.xyz/components/theme) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/theme) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Cascades Ui overrides to every component of a type below it, without touching ea
 
 Instance Ui and Class still win over the theme. A theme does not cross a render mode boundary: repeat it inside an interactive island, or use AddKlyrooUi.
 
-```razor
+```razor demo="ThemeExample"
 @using Klyroo.UI.Theming
 <div class="flex flex-wrap items-center gap-3">
     <KlyButton Label="Default" data-testid="theme-default" />
@@ -27,7 +27,7 @@ Instance Ui and Class still win over the theme. A theme does not cross a render 
 
 ### Several types, nested
 
-```razor
+```razor demo="ThemeNestedExample"
 @using Klyroo.UI.Theming
 @* One KlyTheme can carry several component types, and themes nest: the innermost wins. *@
 <KlyTheme Overrides="_outer">

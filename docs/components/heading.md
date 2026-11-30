@@ -2,13 +2,13 @@
 
 A section heading with a count.
 
-[Run the examples](https://klyroo.xyz/components/heading) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/heading) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Heading
 
-```razor
+```razor demo="HeadingExample"
 <div class="w-full max-w-xl">
     <KlyHeading Title="Subscriptions" Count="42" Description="Updated 5 minutes ago" HeadingLevel="2"
                 Action="@(new KlyActionItem("Export") { Href = "#" })">

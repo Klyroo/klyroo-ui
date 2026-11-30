@@ -2,13 +2,13 @@
 
 A site footer with top and bottom areas and left, center and right slots.
 
-[Run the examples](https://klyroo.xyz/components/footer) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/footer) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Footer
 
-```razor
+```razor demo="FooterExample"
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyFooter data-testid="footer">
         <Left>

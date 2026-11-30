@@ -2,13 +2,13 @@
 
 An always visible list of options for one or several values, with typeahead.
 
-[Run the examples](https://klyroo.xyz/components/listbox) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/listbox) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Single and multiple
 
-```razor
+```razor demo="ListboxExample"
 <div class="flex w-full flex-col gap-6 sm:flex-row sm:gap-12">
     <div class="w-full max-w-xs">
         <KlyFormField Label="Fruit">
@@ -36,7 +36,7 @@ An always visible list of options for one or several values, with typeahead.
 
 Without a binding the browser keeps the selection.
 
-```razor
+```razor demo="ListboxUnboundExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Color">
         <KlyListbox Items="Colors" Name="color" Value="@(["green"])" />
@@ -52,7 +52,7 @@ Without a binding the browser keeps the selection.
 
 Group lists the items under headings; the arrow keys and the typeahead skip the headings.
 
-```razor
+```razor demo="ListboxGroupsExample"
 <div class="w-full max-w-xs">
     <KlyFormField Label="Time zone">
         <KlyListbox Items="Zones" @bind-Value="_zone" />

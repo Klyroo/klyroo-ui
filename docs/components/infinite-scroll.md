@@ -2,7 +2,7 @@
 
 A sentinel that asks for the next items when it comes into view, with a button and a link for keyboards, screen readers and pages without .NET.
 
-[Run the examples](https://klyroo.xyz/components/infinite-scroll) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/infinite-scroll) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A sentinel that asks for the next items when it comes into view, with a button a
 
 OnLoadMore runs once each time the sentinel is reached, and not again until the load is over (an async handler counts as running until it returns). Static rendering and the moments before the page is interactive have no handler: the button is a link to Href and the next page loads from the address. The "Load more" button is always in the tab order and does the same by hand.
 
-```razor
+```razor demo="InfiniteScrollExample"
 @inject NavigationManager Navigation
 
 <div class="flex w-full max-w-md flex-col gap-3">
@@ -69,7 +69,7 @@ OnLoadMore runs once each time the sentinel is reached, and not again until the 
 
 Root names the scrolling element by selector, and the parent owns Loading: the sentinel is checked again when it turns false, so a sentinel still in view loads the next items. Without Href, the button waits for the page to be interactive.
 
-```razor
+```razor demo="InfiniteScrollControlledExample"
 <div class="flex w-full max-w-md flex-col gap-3">
     <div id="log-scroll" role="region" aria-label="Log" tabindex="0" data-testid="log-feed"
          class="h-64 overflow-y-auto rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)">
@@ -109,7 +109,7 @@ Root names the scrolling element by selector, and the parent owns Loading: the s
 
 After a load that did not grow the content (nothing to add, or it failed) nothing is asked again until the sentinel has left the view and come back, or the button is used: a sentinel that stays in view would loop. A real handler sets HasMore to false, or shows a retry.
 
-```razor
+```razor demo="InfiniteScrollEmptyExample"
 <div class="flex w-full max-w-md flex-col gap-3">
     <div class="rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)" data-testid="empty-feed">
         <ul>
@@ -138,7 +138,7 @@ After a load that did not grow the content (nothing to add, or it failed) nothin
 
 A wrapper with overflow-x-hidden has a computed overflow-y of auto though nothing scrolls in it: only an ancestor that really scrolls is taken as the root, else the viewport. Put aria-busy on your list while it loads: the component does not, because it would hide its own announcement.
 
-```razor
+```razor demo="InfiniteScrollWrapperExample"
 <div class="flex w-full max-w-md flex-col gap-3">
     @* overflow-x-hidden makes the computed overflow-y "auto" too, though nothing scrolls here: the page does. *@
     <div class="overflow-x-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)" data-testid="wrap-feed">

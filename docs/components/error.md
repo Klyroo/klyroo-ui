@@ -2,7 +2,7 @@
 
 The content of an error page: status code, message and a way back.
 
-[Run the examples](https://klyroo.xyz/components/error) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/error) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The content of an error page: status code, message and a way back.
 
 Use it as the body of the NotFound page.
 
-```razor
+```razor demo="ErrorExample"
 @* In a Blazor app, the body of the NotFound page: <KlyError StatusCode="404" />. HeadingLevel="3" only keeps this page's outline in order. *@
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyError StatusCode="404" HeadingLevel="3" data-testid="error" />
@@ -21,7 +21,7 @@ Use it as the body of the NotFound page.
 
 Pass the exception from ErrorContent; the details are shown only on request.
 
-```razor
+```razor demo="ErrorBoundaryExample"
 @* The ErrorContent of an ErrorBoundary hands over the exception: <KlyError Exception="exception" />.
    Its message stays hidden unless ShowDetails is set, because exception messages can leak internals. *@
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">

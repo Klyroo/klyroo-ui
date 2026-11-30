@@ -2,7 +2,7 @@
 
 A button that shows or hides a region, handled in the browser.
 
-[Run the examples](https://klyroo.xyz/components/collapsible) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/collapsible) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A button that shows or hides a region, handled in the browser.
 
 Closed content stays findable with find-in-page.
 
-```razor
+```razor demo="CollapsibleExample"
 <div class="flex w-full max-w-sm flex-col gap-4">
     <KlyCollapsible Label="Release notes" data-testid="plain">
         <p class="pt-2 text-sm text-(--klyroo-text-muted)" data-testid="plain-content">Everything new in this version, hidden until you ask.</p>

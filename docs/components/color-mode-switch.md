@@ -2,13 +2,13 @@
 
 A switch that is on in dark mode.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-switch) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/color-mode-switch) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Color mode switch
 
-```razor
+```razor demo="ColorModeSwitchExample"
 <KlyColorModeSwitch data-testid="color-mode-switch" />
 <KlyColorModeSwitch Label="Dark mode" Size="KlySize.Lg" />
 ```

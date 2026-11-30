@@ -2,7 +2,7 @@
 
 A full chat panel: messages that take the room that is left, and a prompt pinned under them. Put it in a modal, a slideover or any box with a height.
 
-[Run the examples](https://klyroo.xyz/components/chat-palette) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-palette) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A full chat panel: messages that take the room that is left, and a prompt pinned
 
 Interactive: tokens arrive one by one and Stop cancels. Static rendering: the prompt posts and the page renders the whole answer.
 
-```razor
+```razor demo="ChatPaletteExample"
 @* A chat panel that streams its answer: an IAsyncEnumerable of tokens with a delay stands in for the model.
    Interactive: tokens appear as they arrive and the stop button cancels the stream.
    Static rendering: the prompt posts, the page waits for the whole answer and renders it. *@

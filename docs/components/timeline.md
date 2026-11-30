@@ -2,13 +2,13 @@
 
 A chronological list of events.
 
-[Run the examples](https://klyroo.xyz/components/timeline) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/timeline) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Vertical
 
-```razor
+```razor demo="TimelineExample"
 <div class="w-full max-w-sm">
     <KlyTimeline Items="Items" Active="1" AriaLabel="Release history" />
 </div>
@@ -25,7 +25,7 @@ A chronological list of events.
 
 ### Horizontal
 
-```razor
+```razor demo="TimelineHorizontalExample"
 <div class="w-full max-w-2xl">
     <KlyTimeline Items="Items" Active="2" Orientation="KlyOrientation.Horizontal" Color="KlyColor.Secondary" AriaLabel="Order tracking" />
 </div>
@@ -45,7 +45,7 @@ A chronological list of events.
 
 Layout picks the look of the same events. The schedule is an agenda: events sorted by start and grouped by day under Today and Tomorrow, with a time column, the length of each event, all-day events and the events without a date last. Pass Now for a stable server render.
 
-```razor
+```razor demo="TimelineLayoutsExample"
 <div class="grid w-full gap-6 lg:grid-cols-2">
     <div>
         <p class="mb-2 text-sm font-medium text-(--klyroo-text-highlighted)">Pipeline</p>

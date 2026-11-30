@@ -2,13 +2,13 @@
 
 A short label for a status, a count or a category.
 
-[Run the examples](https://klyroo.xyz/components/badge) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/badge) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Variants
 
-```razor
+```razor demo="BadgeExample"
 <div class="flex flex-col items-center gap-3">
     @foreach (var variant in Enum.GetValues<KlyVariant>())
     {

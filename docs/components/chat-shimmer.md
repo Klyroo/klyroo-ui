@@ -2,13 +2,13 @@
 
 Text with a sweeping highlight, for loading states. With reduced motion it is static, muted text.
 
-[Run the examples](https://klyroo.xyz/components/chat-shimmer) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-shimmer) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Shimmering text
 
-```razor
+```razor demo="ChatShimmerExample"
 @* The sweep is plain CSS. With reduced motion the text is static and muted. *@
 <div class="flex flex-col items-start gap-2 text-sm" data-testid="chat-shimmer-example">
     <KlyChatShimmer Text="Thinking..." data-testid="chat-shimmer" />

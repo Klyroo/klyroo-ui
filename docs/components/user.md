@@ -2,13 +2,13 @@
 
 An avatar with a name and a description, optionally a link.
 
-[Run the examples](https://klyroo.xyz/components/user) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/user) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Sizes, link and vertical
 
-```razor
+```razor demo="UserExample"
 <div class="flex flex-wrap items-center gap-8">
     <KlyUser Name="Ada Lovelace" Description="Mathematician" />
     <KlyUser Name="Grace Hopper" Description="Rear admiral" Size="KlySize.Lg" Href="/docs" />
@@ -20,7 +20,7 @@ An avatar with a name and a description, optionally a link.
 
 A user takes a Badge and Contacts (a link or a copy button each), and shows a person icon without a name and a picture. KlyAvatarGroup puts the description and badge of each person in its tooltips.
 
-```razor
+```razor demo="UserBadgeExample"
 <div class="grid w-full gap-6 sm:grid-cols-2">
     <KlyUser Name="Ada Lovelace" Description="Analyst" AvatarColor="KlyColor.Secondary" Badge="@(new KlyBadgeItem("Admin") { Color = KlyColor.Primary })"
              Contacts="@(new[] { new KlyContactItem("ada@example.com") { Icon = "envelope", Href = "mailto:ada@example.com" }, new KlyContactItem("+44 20 7946 0000") { Icon = "phone" } })" />

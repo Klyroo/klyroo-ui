@@ -2,13 +2,13 @@
 
 A secondary bar under a navbar, for filters and bulk actions.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-toolbar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-toolbar) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Filters and a count
 
-```razor
+```razor demo="DashboardToolbarExample"
 <div class="h-64 w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyDashboardGroup>
         <KlyDashboardPanel>

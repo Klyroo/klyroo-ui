@@ -2,7 +2,7 @@
 
 A tool call of the assistant: its name, whether it runs or failed, and optionally its input and output in a collapsible part.
 
-[Run the examples](https://klyroo.xyz/components/chat-tool) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-tool) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A tool call of the assistant: its name, whether it runs or failed, and optionall
 
 Running, failed and done calls, and a card with allow and deny actions.
 
-```razor
+```razor demo="ChatToolExample"
 @* The default content makes the block collapsible. Actions sit under the name, outside the collapsible part. *@
 <div class="flex w-full max-w-xl flex-col gap-4" data-testid="chat-tool-example">
     <KlyChatTool Text="Searched the documentation" Suffix='"chat prompt"' Icon="@KlyIcons.Named("search", "size-4")" data-testid="chat-tool-done">

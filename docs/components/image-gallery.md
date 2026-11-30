@@ -2,13 +2,13 @@
 
 A grid of images.
 
-[Run the examples](https://klyroo.xyz/components/image-gallery) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/image-gallery) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Gallery
 
-```razor
+```razor demo="ImageGalleryExample"
 <div class="w-full max-w-xl">
     <KlyImageGallery Caption="Trip to the coast" Max="3" Columns="3" Images="@_photos" />
 </div>

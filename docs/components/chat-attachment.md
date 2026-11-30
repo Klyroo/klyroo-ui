@@ -2,7 +2,7 @@
 
 A file as a chip: an icon or an image preview, its name and size, and a remove button.
 
-[Run the examples](https://klyroo.xyz/components/chat-attachment) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-attachment) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A file as a chip: an icon or an image preview, its name and size, and a remove b
 
 Idle, uploading and failed states; removing needs interactivity.
 
-```razor
+```razor demo="ChatAttachmentExample"
 @* A data URI stands in for an uploaded picture. *@
 <div class="flex w-full max-w-xl flex-col gap-4" data-testid="chat-attachment-example">
     <div class="flex flex-wrap items-center gap-2">

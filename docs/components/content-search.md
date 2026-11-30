@@ -2,7 +2,7 @@
 
 A documentation search: a command palette in a modal over a list of pages and their headings, opened by a shortcut.
 
-[Run the examples](https://klyroo.xyz/components/content-search) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/content-search) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A documentation search: a command palette in a modal over a list of pages and th
 
 Ctrl+K (Cmd+K on a Mac) opens the search of this site, over the whole catalog. This example has its own Name and shortcut. Filtering and the shortcut run in the browser.
 
-```razor
+```razor demo="ContentSearchExample"
 @* The search of this site (Ctrl+K, or the button in the header) is a ContentSearch over the catalog. This one has its own
    Name and shortcut, so it opens next to it: use the button, or Alt+O. Pages are listed with their headings. *@
 <div class="flex flex-col items-start gap-3" data-testid="content-search-example">
@@ -48,7 +48,7 @@ Ctrl+K (Cmd+K on a Mac) opens the search of this site, over the whole catalog. T
 
 With IndexUrl the pages are a JSON file that the browser fetches the first time the search opens, so a large index is not part of every page. The button here, or Alt+L, opens it. The fetch is shown while it runs, and a failure says so with a button to try again.
 
-```razor
+```razor demo="ContentSearchLazyExample"
 @* The pages are not in this component: IndexUrl names a JSON file, which the browser fetches the first time the search opens (the button here, or
    Alt+L) and keeps for the page. A relative address is resolved against <base href>. Try it with the network tab open: nothing is requested until
    the first open. *@

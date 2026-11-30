@@ -2,7 +2,7 @@
 
 A select of locales that writes the ASP.NET Core culture cookie and reloads the page.
 
-[Run the examples](https://klyroo.xyz/components/locale-select) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/locale-select) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A select of locales that writes the ASP.NET Core culture cookie and reloads the 
 
 Server setup: app.UseRequestLocalization(...) with the same cultures; the default cookie provider reads the cookie. Components follow the culture automatically. In WebAssembly, render KlyCultureMeta in the head and call ApplyServerCultureAsync in the client Program.cs so the client picks the same culture.
 
-```razor
+```razor demo="LocaleSelectExample"
 @using System.Globalization
 @inject KlyrooOptions Options
 @* Needs app.UseRequestLocalization with the same cultures on the server: the select only writes the culture cookie.
@@ -31,7 +31,7 @@ Server setup: app.UseRequestLocalization(...) with the same cultures; the defaul
 
 KlyApp Locale sets the texts, the direction and the date and number culture of everything inside it. Arabic is right to left.
 
-```razor
+```razor demo="LocalePanelsExample"
 @* One KlyApp per locale: its texts, its writing direction and the culture of its dates and numbers apply to everything inside.
    Nothing here needs interactivity, so it renders the same in every mode. *@
 <div class="grid w-full gap-4 md:grid-cols-3">
@@ -55,7 +55,7 @@ KlyApp Locale sets the texts, the direction and the date and number culture of e
 
 Changing the Locale parameter re-renders the components below in the new language. The buttons need interactivity.
 
-```razor
+```razor demo="LocaleSwitchExample"
 @* Changing the Locale parameter of KlyApp re-renders every component below it, in the new language and direction.
    The buttons need interactivity (they render disabled until the page is interactive); to follow the language of the
    user on every load, rely on the automatic locale and KlyLocaleSelect instead. *@
@@ -85,7 +85,7 @@ Changing the Locale parameter re-renders the components below in the new languag
 
 KlyLocales.Extend keeps every message you do not override.
 
-```razor
+```razor demo="LocaleExtendExample"
 @* KlyLocales.Extend derives a locale and overrides only the messages you list; the others are kept. *@
 <KlyApp Locale="_canadian" Toaster="false" Class="flex w-full flex-col gap-3" data-testid="locale-extend">
     <p>Locale: <code data-testid="locale-extend-code">@_canadian.Code</code></p>

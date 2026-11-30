@@ -2,13 +2,13 @@
 
 A select of System, Light and Dark.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-select) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/color-mode-select) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Color mode select
 
-```razor
+```razor demo="ColorModeSelectExample"
 <div class="w-44">
     <KlyColorModeSelect data-testid="color-mode-select" />
 </div>

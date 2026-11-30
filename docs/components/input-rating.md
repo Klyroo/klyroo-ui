@@ -2,13 +2,13 @@
 
 A star rating built on radio buttons, with an optional half step and a read-only display.
 
-[Run the examples](https://klyroo.xyz/components/input-rating) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/input-rating) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Rating
 
-```razor
+```razor demo="InputRatingExample"
 <div class="flex flex-col items-start gap-4">
     <KlyFormField Label="Your rating">
         <KlyInputRating @bind-Value="_rating" />

@@ -2,7 +2,7 @@
 
 A drop zone around a native file input, with a file list, remove buttons and size, count and type limits.
 
-[Run the examples](https://klyroo.xyz/components/file-upload) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/file-upload) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A drop zone around a native file input, with a file list, remove buttons and siz
 
 Static rendering: the form posts the files (multipart) and they bind to a property of type IReadOnlyList&lt;IBrowserFile> named like the input. Interactive rendering: OnChange receives them from InputFile.
 
-```razor
+```razor demo="FileUploadExample"
 <form method="post" @formname="documents" @onsubmit="Save" enctype="multipart/form-data" class="flex w-full max-w-md flex-col items-start gap-3">
     <AntiforgeryToken />
     <KlyFormField Label="Documents" class="w-full">
@@ -52,7 +52,7 @@ Static rendering: the form posts the files (multipart) and they bind to a proper
 
 OnChange renders Blazor's InputFile, so reading the file needs an interactive render mode.
 
-```razor
+```razor demo="FileUploadInteractiveExample"
 <div class="flex w-full max-w-md flex-col gap-2">
     <KlyFileUpload Accept="image/*" Label="Choose an avatar" Hint="PNG or JPG" MaxSize="2097152" OnChange="OnChange" data-testid="avatar" />
     <p class="text-sm text-(--klyroo-text-muted)" data-testid="avatar-state">@_state</p>

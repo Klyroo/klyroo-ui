@@ -2,13 +2,13 @@
 
 A responsive grid of two to four columns.
 
-[Run the examples](https://klyroo.xyz/components/page-grid) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-grid) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Three columns
 
-```razor
+```razor demo="PageGridExample"
 <KlyPageGrid Columns="3" Class="w-full gap-4">
     @foreach (var (icon, title, text) in _items)
     {

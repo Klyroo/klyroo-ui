@@ -2,13 +2,13 @@
 
 Toggle buttons where one or several can be pressed, with arrow key navigation.
 
-[Run the examples](https://klyroo.xyz/components/toggle-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/toggle-group) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Single and multiple
 
-```razor
+```razor demo="ToggleGroupExample"
 <div class="flex flex-col items-start gap-4">
     <KlyToggleGroup Items="Alignments" AriaLabel="Text alignment" @bind-Value="_alignment" />
     <KlyToggleGroup Items="Styles" AriaLabel="Text style" Multiple Variant="ToggleVariant.Soft" Value="@(["bold"])" />
@@ -27,7 +27,7 @@ Toggle buttons where one or several can be pressed, with arrow key navigation.
 
 Without a binding the browser keeps what is pressed.
 
-```razor
+```razor demo="ToggleGroupUnboundExample"
 <KlyToggleGroup Items="Marks" AriaLabel="Text marks" Name="marks" Multiple Value="@(["bold"])" />
 
 @code {

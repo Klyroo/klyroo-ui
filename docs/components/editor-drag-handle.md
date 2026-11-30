@@ -2,7 +2,7 @@
 
 A handle beside the block under the pointer that drags it to a new place. Alt and the arrow keys move a block from the keyboard.
 
-[Run the examples](https://klyroo.xyz/components/editor-drag-handle) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/editor-drag-handle) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A handle beside the block under the pointer that drags it to a new place. Alt an
 
 The handle is hidden below the sm breakpoint; the keyboard shortcuts and the MoveUp and MoveDown toolbar buttons still work.
 
-```razor
+```razor demo="EditorDragHandleExample"
 <div class="ms-8 flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Blocks" Help="Drag a block by its handle. From the keyboard, use Alt and the up or down arrow in the text.">
         <KlyEditor Value="@("<p>One</p><p>Two</p><p>Three</p>")" Name="blocks" data-testid="editor-drag">

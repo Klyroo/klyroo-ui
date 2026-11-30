@@ -2,7 +2,7 @@
 
 A message form with a textarea that grows with its text. Enter sends, Shift+Enter adds a line, an IME composition never sends. It works in static server rendering as a form post.
 
-[Run the examples](https://klyroo.xyz/components/chat-prompt) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-prompt) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A message form with a textarea that grows with its text. Enter sends, Shift+Ente
 
 The same code runs in every mode: interactive modes report the text through the browser, static rendering posts the form under FormName.
 
-```razor
+```razor demo="ChatPromptExample"
 @* Enter sends, Shift+Enter adds a line, and an IME composition never sends. The same code works in every render mode:
    interactive, the text reaches OnSubmit through the browser; in static rendering the form posts under FormName and the page
    renders the reply (the list then holds only that exchange, since nothing remembers the earlier ones). *@
@@ -34,7 +34,7 @@ The same code runs in every mode: interactive modes report the text through the 
 
 Attachments above the field; a message may be sent with no text while some are attached.
 
-```razor
+```razor demo="ChatPromptAttachmentsExample"
 @* Attachments are yours to manage: show a chip per file and take it out of the list when it is removed. A message with
    attachments may be sent with no text. Removing needs interactivity. *@
 <div class="w-full max-w-xl" data-testid="chat-prompt-attachments-example">

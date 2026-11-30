@@ -2,7 +2,7 @@
 
 A month grid following the WAI-ARIA date picker pattern: arrow keys, Page Up/Down, Home and End, in single, multiple or range mode.
 
-[Run the examples](https://klyroo.xyz/components/calendar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/calendar) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A month grid following the WAI-ARIA date picker pattern: arrow keys, Page Up/Dow
 
 Dates outside the minimum and maximum, and the listed ones, are disabled.
 
-```razor
+```razor demo="CalendarExample"
 <div class="flex flex-col items-center gap-3">
     <KlyCalendar @bind-Value="_date" Min="_min" Max="_max" DisabledDates="_disabled" AriaLabel="Appointment date" data-testid="calendar" />
     <p class="text-sm text-(--klyroo-text-muted)" data-testid="calendar-state">Selected: @(_date?.ToString("yyyy-MM-dd") ?? "none")</p>
@@ -28,7 +28,7 @@ Dates outside the minimum and maximum, and the listed ones, are disabled.
 
 Multiple posts one entry per date; a range posts name.Start and name.End.
 
-```razor
+```razor demo="CalendarFormExample"
 @using System.ComponentModel.DataAnnotations
 
 <EditForm Model="Model" FormName="calendar-form" OnValidSubmit="Save" class="flex flex-col items-start gap-4" novalidate>
@@ -69,7 +69,7 @@ Multiple posts one entry per date; a range posts name.Start and name.End.
 
 Without a binding the browser keeps the selection, even when other parameters change.
 
-```razor
+```razor demo="CalendarUnboundExample"
 <div class="flex flex-col items-center gap-3">
     <KlyCalendar Value="@(new DateOnly(2026, 11, 10))" Min="_min" Name="visit" AriaLabel="Visit date" data-testid="unbound-calendar" />
     <KlyButton Variant="ButtonVariant.Outline" Label="Move the minimum" OnClick="Move" />
@@ -86,7 +86,7 @@ Without a binding the browser keeps the selection, even when other parameters ch
 
 Month and day names and the first day of the week come from the culture.
 
-```razor
+```razor demo="CalendarModesExample"
 <div class="flex flex-wrap items-start justify-center gap-8">
     <div class="flex flex-col items-center gap-2">
         <KlyCalendar Mode="KlyCalendarMode.Range" @bind-Range="_range" WeekStart="DayOfWeek.Monday" AriaLabel="Stay" data-testid="range" />

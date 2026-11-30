@@ -2,13 +2,13 @@
 
 An empty state with an icon, a title, a description and actions.
 
-[Run the examples](https://klyroo.xyz/components/empty) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/empty) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Empty state
 
-```razor
+```razor demo="EmptyExample"
 <div class="w-full max-w-lg">
     <KlyEmpty Title="No projects yet" Description="Create your first project to get started."
              Icon='KlyIcons.Named("inbox", "size-full")'>
@@ -24,7 +24,7 @@ An empty state with an icon, a title, a description and actions.
 
 ActionItems draws KlyActionItem records as small buttons, links included.
 
-```razor
+```razor demo="EmptyActionsExample"
 <div class="w-full max-w-md">
     <KlyEmpty Title="No invoices yet" Description="Create your first invoice to see it here."
               ActionItems="@(new[] { new KlyActionItem("New invoice") { Href = "#", Variant = ButtonVariant.Solid, Color = KlyColor.Primary }, new KlyActionItem("Import") })">

@@ -2,7 +2,7 @@
 
 A sheet docked to the bottom, top, left or right edge, on the native modal dialog.
 
-[Run the examples](https://klyroo.xyz/components/drawer) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/drawer) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A sheet docked to the bottom, top, left or right edge, on the native modal dialo
 
 Bound open state; the slide respects prefers-reduced-motion.
 
-```razor
+```razor demo="DrawerExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDrawer @bind-Open="_open" Title="Quick actions" Description="Pick something to do next.">
         <ChildContent><KlyButton Label="Open drawer" Variant="ButtonVariant.Outline" data-testid="drawer-trigger" /></ChildContent>
@@ -34,7 +34,7 @@ Bound open state; the slide respects prefers-reduced-motion.
 
 The handle shows on top and bottom drawers; Inset floats the drawer.
 
-```razor
+```razor demo="DrawerDirectionExample"
 <KlyDrawer Direction="DrawerDirection.Top" Title="From the top" Close>
     <ChildContent><KlyButton Label="Top" Variant="ButtonVariant.Outline" /></ChildContent>
     <Body><p class="text-sm text-(--klyroo-text-muted)">Handle at the bottom edge.</p></Body>

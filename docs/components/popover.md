@@ -2,13 +2,13 @@
 
 A non-modal panel anchored to a button.
 
-[Run the examples](https://klyroo.xyz/components/popover) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/popover) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Bound open state
 
-```razor
+```razor demo="PopoverExample"
 <div class="flex flex-wrap items-center gap-4">
     <KlyPopover @bind-Open="_open" Placement="KlyPlacement.BottomStart">
         <ChildContent><KlyButton Label="Open bound" Variant="ButtonVariant.Outline" data-testid="bound-trigger" /></ChildContent>
@@ -31,7 +31,7 @@ A non-modal panel anchored to a button.
 
 Opens and closes without leaving the browser.
 
-```razor
+```razor demo="PopoverUnboundExample"
 <KlyPopover Placement="KlyPlacement.Right">
     <ChildContent><KlyButton Label="Open unbound" Color="KlyColor.Neutral" Variant="ButtonVariant.Subtle" data-testid="unbound-trigger" /></ChildContent>
     <Content>

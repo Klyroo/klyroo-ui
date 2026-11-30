@@ -2,7 +2,7 @@
 
 A resizable sidebar that collapses to icons and becomes an off-canvas panel below the lg breakpoint. It builds on Sidebar.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-sidebar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-sidebar) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A resizable sidebar that collapses to icons and becomes an off-canvas panel belo
 
 The collapse button and the mobile toggle are separate components, placed in the navbar.
 
-```razor
+```razor demo="DashboardSidebarExample"
 @* The collapse button and the mobile toggle sit in the navbar, not in the sidebar: they find the sidebar through the
    group. Below the lg breakpoint the sidebar is replaced by the toggle, which opens it as an off-canvas panel. *@
 <div class="h-72 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-sidebar-frame">
@@ -48,7 +48,7 @@ The collapse button and the mobile toggle are separate components, placed in the
 
 ### In a complete dashboard
 
-```razor
+```razor demo="DashboardExample"
 @* A complete dashboard in a frame of fixed height, so it does not replace the layout of the site. In an app the group
    fills the page: give it the whole viewport. As="div": the docs page already has a main landmark.
    The group-data-[state=collapsed]/sidebar variants keep labels for screen readers while the sidebar shows icons only. *@

@@ -2,7 +2,7 @@
 
 A determinate or indeterminate progress bar, with optional step labels.
 
-[Run the examples](https://klyroo.xyz/components/progress) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/progress) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A determinate or indeterminate progress bar, with optional step labels.
 
 The indeterminate animation stops when the user prefers reduced motion.
 
-```razor
+```razor demo="ProgressExample"
 <div class="flex w-full max-w-md flex-col gap-6">
     <KlyProgress Value="45" AriaLabel="Upload" Status />
     <KlyProgress Value="80" Color="KlyColor.Success" Size="KlySize.Lg" AriaLabel="Storage used" />
@@ -23,7 +23,7 @@ The indeterminate animation stops when the user prefers reduced motion.
 
 The value is the index of the current step; a button with OnClick stays disabled until the page is interactive.
 
-```razor
+```razor demo="ProgressStepsExample"
 <div class="w-full max-w-md">
     <KlyProgress Value="@_step" Steps="Steps" AriaLabel="Checkout" />
     <div class="mt-4 flex justify-center gap-2">

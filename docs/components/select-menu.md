@@ -2,13 +2,13 @@
 
 A select with a filter field inside its list, for one or several values. Each value posts through a hidden input.
 
-[Run the examples](https://klyroo.xyz/components/select-menu) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/select-menu) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Single
 
-```razor
+```razor demo="SelectMenuExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Framework">
         <KlySelectMenu TValue="string" Items="Frameworks" Value="@_single" ValueChanged="@(v => _single = v ?? [])" Placeholder="Pick a framework" />
@@ -30,7 +30,7 @@ A select with a filter field inside its list, for one or several values. Each va
 
 Type a label that is not in the list to add it as a value.
 
-```razor
+```razor demo="SelectMenuMultipleExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Languages">
         <KlySelectMenu Items="Languages" Multiple Create @bind-Value="_values" Placeholder="Pick languages" />
@@ -52,7 +52,7 @@ Type a label that is not in the list to add it as a value.
 
 Posts in static rendering too: every selected value becomes one form entry.
 
-```razor
+```razor demo="SelectMenuFormExample"
 @using System.ComponentModel.DataAnnotations
 
 <EditForm Model="Model" FormName="select-menu-form" OnValidSubmit="Save" class="flex w-full max-w-sm flex-col items-start gap-4" novalidate>
@@ -95,7 +95,7 @@ Posts in static rendering too: every selected value becomes one form entry.
 
 Emptying a multiple selection posts one empty value, so a default list on the server is replaced instead of kept: ignore empty entries.
 
-```razor
+```razor demo="SelectMenuClearExample"
 @using System.ComponentModel.DataAnnotations
 
 <EditForm Model="Model" FormName="select-menu-clear" OnValidSubmit="Save" class="flex w-full max-w-sm flex-col items-start gap-4" novalidate>
@@ -135,7 +135,7 @@ Emptying a multiple selection posts one empty value, so a default list on the se
 
 Without a binding the browser keeps the selection and posts it under the name.
 
-```razor
+```razor demo="SelectMenuUnboundExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Editors">
         <KlySelectMenu Items="Editors" Name="editors" Multiple Value="@(["vim"])" Placeholder="Pick editors" />
@@ -151,7 +151,7 @@ Without a binding the browser keeps the selection and posts it under the name.
 
 Group puts items under a heading (role group, named by it); typing in the filter hides a heading together with its last matching item.
 
-```razor
+```razor demo="SelectMenuGroupsExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Destination">
         <KlySelectMenu TValue="string" Items="Countries" Value="@_values" ValueChanged="@(v => _values = v ?? [])" Placeholder="Pick a country" data-testid="destination" />
@@ -180,7 +180,7 @@ Group puts items under a heading (role group, named by it); typing in the filter
 
 OptionsProvider loads the options from a source (simulated here, 400 ms per call): the filter field searches it after Debounce (250 ms by default), the next page loads as the list scrolls, ResolveSelected names values that were never listed. Interactive only: a statically rendered page shows the field disabled, with the values it was given.
 
-```razor
+```razor demo="SelectMenuRemoteExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Country">
         <KlySelectMenu TValue="string" OptionsProvider="_source.ByPage" ResolveSelected="_source.Resolve" PageSize="20" Placeholder="Search a country"
@@ -203,7 +203,7 @@ OptionsProvider loads the options from a source (simulated here, 400 ms per call
 
 The provider returns NextCursor instead of counting with Skip, MinLength keeps short texts from being searched, and the two initial values are named by ResolveSelected without their page being loaded.
 
-```razor
+```razor demo="SelectMenuRemoteMultipleExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Offices">
         <KlySelectMenu TValue="string" OptionsProvider="_source.ByCursor" ResolveSelected="_source.Resolve" Multiple PageSize="20" Debounce="150" MinLength="2"
@@ -228,7 +228,7 @@ The provider returns NextCursor instead of counting with Skip, MinLength keeps s
 
 The list is aria-busy while it loads, announces it, and shows a translated error with a Retry button (Enter in the filter field also retries) when the provider throws. Turn the switch on, open the list, turn it off and retry.
 
-```razor
+```razor demo="SelectMenuRemoteErrorExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlySwitch @bind-Value="_failing" Label="The source is down" data-testid="remote-fail" />
     <KlyFormField Label="Country">
@@ -256,7 +256,7 @@ The list is aria-busy while it loads, announces it, and shows a translated error
 
 Items are not listed with a provider but name values: France shows as France in every render mode, with no call to the source.
 
-```razor
+```razor demo="SelectMenuRemoteNamedExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Home country">
         <KlySelectMenu TValue="string" OptionsProvider="_source.ByPage" Items="Known" PageSize="20" Value="_values" ValueChanged="@(v => _values = v ?? [])" data-testid="remote-named" />
@@ -277,7 +277,7 @@ Items are not listed with a provider but name values: France shows as France in 
 
 The option that creates the typed text follows the options that came back: it disappears when the source returns that exact option, and a text that is already a value shows no results instead of an empty list.
 
-```razor
+```razor demo="SelectMenuRemoteCreateExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Countries visited">
         <KlySelectMenu TValue="string" OptionsProvider="_source.ByPage" Multiple Create PageSize="20" Debounce="150" Placeholder="Search or add a country"
@@ -296,7 +296,7 @@ The option that creates the typed text follows the options that came back: it di
 
 OptionsKey is what the options depend on besides the text, here the country. When it changes the loaded pages, the search text, the cursor and the resolved labels are forgotten and the list loads again when it opens; a provider that is a new delegate on every render (as here) keeps what was loaded as long as the key is the same.
 
-```razor
+```razor demo="SelectMenuRemoteKeyExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Country of the city">
         <KlySelect TValue="string" Items="Countries" Value="_country" ValueChanged="OnCountryChanged" data-testid="key-country" />
@@ -334,7 +334,7 @@ OptionsKey is what the options depend on besides the text, here the country. Whe
 
 The values of the items have the type of the bound property: a list of ints for a multiple select menu, an int? for an input menu, which is then always strict (only a suggestion is a value). The options of a provider can carry any value type too (KlySelectItem&lt;int>), and ResolveSelected receives the text of the values.
 
-```razor
+```razor demo="SelectMenuTypedExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Tags (several ids)">
         <KlySelectMenu @bind-Value="_tagIds" Items="Tags" Multiple Placeholder="Pick tags" data-testid="tag-ids" />

@@ -2,13 +2,13 @@
 
 A select-only combobox with keyboard navigation and typeahead; it posts through a hidden input.
 
-[Run the examples](https://klyroo.xyz/components/select) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/select) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Select
 
-```razor
+```razor demo="SelectExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Country">
         <KlySelect @bind-Value="_country" Items="Countries" Placeholder="Choose a country" data-testid="country" />
@@ -35,7 +35,7 @@ A select-only combobox with keyboard navigation and typeahead; it posts through 
 
 Count shows a number at the end of the row, Icon an icon before the label (a name, like every icon of Klyroo.UI) and Group lists the item under a heading. The headings are not options: the arrow keys and the typeahead skip them. Items without these properties render as before.
 
-```razor
+```razor demo="SelectItemsExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Mailbox">
         <KlySelect @bind-Value="_mailbox" Items="Mailboxes" Placeholder="Choose a mailbox" data-testid="mailbox" />
@@ -64,7 +64,7 @@ Count shows a number at the end of the row, Icon an icon before the label (a nam
 
 A form to move through with a remote control: Select edits a field, Back leaves it.
 
-```razor
+```razor demo="SelectFormExample"
 @* A small form to move through with a remote control (TV mode): Select/Enter edits a field, Back or Enter leaves it. *@
 <div class="flex w-full max-w-xs flex-col gap-3" data-testid="tv-form">
     <KlyFormField Label="Name"><KlyInput Value="Ada Lovelace" data-testid="tv-name" /></KlyFormField>
@@ -87,7 +87,7 @@ A form to move through with a remote control: Select edits a field, Back leaves 
 
 The value of an item has the type of the bound property: KlySelectItems.From builds the items of a lookup table (the key is the value, a column the label), and AsNullable() makes them fit an int? property.
 
-```razor
+```razor demo="SelectIntExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Category">
         <KlySelect @bind-Value="_categoryId" Items="Categories" Placeholder="Choose a category" data-testid="category" />
@@ -119,7 +119,7 @@ The value of an item has the type of the bound property: KlySelectItems.From bui
 
 KlySelectItems.FromEnum lists the members of the enum in order, labeled by their name split into words or by a function you give it.
 
-```razor
+```razor demo="SelectEnumExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Status">
         <KlySelect @bind-Value="_status" Items="Statuses" data-testid="status" />
@@ -155,7 +155,7 @@ KlySelectItems.FromEnum lists the members of the enum in order, labeled by their
 
 Any value that has an invariant text works: it travels as that text and the control gives back the exact value of the option.
 
-```razor
+```razor demo="SelectGuidExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Assignee">
         <KlySelect @bind-Value="_assignee" Items="People" Placeholder="Choose a person" data-testid="assignee" />
@@ -184,7 +184,7 @@ Any value that has an invariant text works: it travels as that text and the cont
 
 A DateTime travels as ISO 8601, so the option with that exact instant is the selected one.
 
-```razor
+```razor demo="SelectDateTimeExample"
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlyFormField Label="Delivery slot">
         <KlySelect @bind-Value="_slot" Items="Slots" Placeholder="Pick a slot" data-testid="slot" />

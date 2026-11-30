@@ -2,7 +2,7 @@
 
 An anchor that knows whether it points at the current page and says so with aria-current.
 
-[Run the examples](https://klyroo.xyz/components/link) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/link) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An anchor that knows whether it points at the current page and says so with aria
 
 Matching ignores the query string and the fragment; the active state follows navigation in interactive pages.
 
-```razor
+```razor demo="LinkExample"
 @inject NavigationManager Navigation
 
 @* Links to the current page, to its section (a prefix of the path) and to another page. *@

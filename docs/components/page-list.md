@@ -2,7 +2,7 @@
 
 A vertical list with optional dividers, for stacks of users, posts or cards.
 
-[Run the examples](https://klyroo.xyz/components/page-list) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-list) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A vertical list with optional dividers, for stacks of users, posts or cards.
 
 The direct children are li elements.
 
-```razor
+```razor demo="PageListExample"
 <div class="w-full max-w-xl">
     <KlyPageList>
         @foreach (var (name, role) in _people)

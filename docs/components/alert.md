@@ -2,13 +2,13 @@
 
 A callout that draws attention to a message.
 
-[Run the examples](https://klyroo.xyz/components/alert) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/alert) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Variants
 
-```razor
+```razor demo="AlertExample"
 <div class="flex w-full max-w-xl flex-col gap-3">
     <KlyAlert Title="Heads up" Description="Solid alert in the primary color." />
     <KlyAlert Title="Deployed" Description="Your changes are live." Color="KlyColor.Success" Variant="KlyVariant.Subtle" Icon='KlyIcons.Named("circle-check")' />
@@ -19,7 +19,7 @@ A callout that draws attention to a message.
 
 ### Actions and close
 
-```razor
+```razor demo="AlertActionsExample"
 <div class="w-full max-w-xl">
     <KlyAlert Title="A new version is available" Description="Reload to get the latest features." Color="KlyColor.Info" Variant="KlyVariant.Subtle"
              Icon='KlyIcons.Named("info")' Close>
@@ -34,7 +34,7 @@ A callout that draws attention to a message.
 
 Details sits behind a Show details toggle, ActionItems draws KlyActionItem records, StatusIcon shows the icon of the color and Live (Polite or Assertive) makes it a live region for an alert inserted after the page loaded.
 
-```razor
+```razor demo="AlertDetailsExample"
 <div class="w-full max-w-xl">
     <KlyAlert Color="KlyColor.Warning" Variant="KlyVariant.Soft" StatusIcon="true" Live="KlyAlertLive.Polite" Title="Quota warning"
               Description="Your plan is almost full." Details="85% of the monthly volume is used. The next 15% costs 0.002 EUR per call."

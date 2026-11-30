@@ -2,13 +2,13 @@
 
 An image with one source per color mode.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-image) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/color-mode-image) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Color mode image
 
-```razor
+```razor demo="ColorModeImageExample"
 <KlyColorModeImage Light="@Scene("#fef3c7", "#f59e0b")" Dark="@Scene("#0f172a", "#e2e8f0")" Alt="A sun by day, a moon by night"
                   width="320" height="160" Class="rounded-lg" data-testid="color-mode-image" />
 
