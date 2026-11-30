@@ -2,8 +2,6 @@
 
 Label and value rows.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/facts)
-
 ## Examples
 
 ### Facts and groups

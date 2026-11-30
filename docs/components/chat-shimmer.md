@@ -2,8 +2,6 @@
 
 Text with a sweeping highlight, for loading states. With reduced motion it is static, muted text.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-shimmer)
-
 ## Examples
 
 ### Shimmering text

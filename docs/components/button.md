@@ -2,8 +2,6 @@
 
 A button, or a link styled as one, in every color and variant.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/button)
-
 ## Examples
 
 ### Variants

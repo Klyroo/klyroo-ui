@@ -2,8 +2,6 @@
 
 A non-modal panel anchored to a button.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/popover)
-
 ## Examples
 
 ### Bound open state

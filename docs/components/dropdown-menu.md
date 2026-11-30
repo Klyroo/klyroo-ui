@@ -2,8 +2,6 @@
 
 A menu of actions and links, navigable with the keyboard.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dropdown-menu)
-
 ## Examples
 
 ### Dropdown menu

@@ -2,8 +2,6 @@
 
 A handle beside the block under the pointer that drags it to a new place. Alt and the arrow keys move a block from the keyboard.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/editor-drag-handle)
-
 ## Examples
 
 ### Drag a block

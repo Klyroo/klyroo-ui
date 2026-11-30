@@ -2,8 +2,6 @@
 
 One message of a conversation, with an avatar, a surface, a header, attachments and actions. It renders the markup or text you give it: markdown is the app's job (render it with Markdig and pass the HTML as content).
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-message)
-
 ## Examples
 
 ### Roles and variants

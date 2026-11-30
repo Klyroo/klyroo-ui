@@ -2,8 +2,6 @@
 
 A single-line text field.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input)
-
 ## Examples
 
 ### Variants and icons

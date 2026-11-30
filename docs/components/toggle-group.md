@@ -2,8 +2,6 @@
 
 Toggle buttons where one or several can be pressed, with arrow key navigation.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/toggle-group)
-
 ## Examples
 
 ### Single and multiple

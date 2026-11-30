@@ -2,8 +2,6 @@
 
 One release: version, date, badge, rich description and authors, with a timeline indicator.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/changelog-version)
-
 ## Examples
 
 ### Versions

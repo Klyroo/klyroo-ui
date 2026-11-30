@@ -2,8 +2,6 @@
 
 An avatar with one image per color mode.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-avatar)
-
 ## Examples
 
 ### Color mode avatar

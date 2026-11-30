@@ -2,8 +2,6 @@
 
 Links to the previous and the next page, with their titles and descriptions.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/content-surround)
-
 ## Examples
 
 ### Previous and next

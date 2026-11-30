@@ -2,8 +2,6 @@
 
 A line between sections, optionally with a label or an icon, horizontal or vertical.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/separator)
-
 ## Examples
 
 ### Horizontal

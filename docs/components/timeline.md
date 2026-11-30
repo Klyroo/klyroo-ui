@@ -2,8 +2,6 @@
 
 A chronological list of events.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/timeline)
-
 ## Examples
 
 ### Vertical

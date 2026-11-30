@@ -2,8 +2,6 @@
 
 A select with a filter field inside its list, for one or several values. Each value posts through a hidden input.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/select-menu)
-
 ## Examples
 
 ### Single

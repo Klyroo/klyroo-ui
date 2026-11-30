@@ -2,8 +2,6 @@
 
 The top of a page: a headline, a title, a description and links.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-header)
-
 ## Examples
 
 ### Header with links

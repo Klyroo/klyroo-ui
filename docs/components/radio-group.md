@@ -2,8 +2,6 @@
 
 A set of native radio buttons in a fieldset.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/radio-group)
-
 ## Examples
 
 ### Radio group

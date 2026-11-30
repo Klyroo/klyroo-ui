@@ -2,8 +2,6 @@
 
 Before and after values.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/diff)
-
 ## Examples
 
 ### Typed comparisons

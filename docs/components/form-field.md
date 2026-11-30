@@ -2,8 +2,6 @@
 
 Label, description, hint and validation message wired to the control inside.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/form-field)
-
 ## Examples
 
 ### A complete form

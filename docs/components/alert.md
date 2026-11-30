@@ -2,8 +2,6 @@
 
 A callout that draws attention to a message.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/alert)
-
 ## Examples
 
 ### Variants

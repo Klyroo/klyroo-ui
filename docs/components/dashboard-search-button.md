@@ -2,8 +2,6 @@
 
 A button that opens the search and shows its shortcut.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-search-button)
-
 ## Examples
 
 ### With the search

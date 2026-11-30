@@ -2,8 +2,6 @@
 
 A searchable list of commands, filtered in the browser as you type.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/command-palette)
-
 ## Examples
 
 ### Inline

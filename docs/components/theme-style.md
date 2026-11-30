@@ -2,8 +2,6 @@
 
 Delivers the palettes configured in AddKlyrooUi to the page: the color variables and the rule of every extra semantic color.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/theme-style)
-
 ## Examples
 
 ### Palettes, live

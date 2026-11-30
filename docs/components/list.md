@@ -2,8 +2,6 @@
 
 Plain, stepped or checked items.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/list)
-
 ## Examples
 
 ### Plain, steps and checks

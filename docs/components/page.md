@@ -2,8 +2,6 @@
 
 A grid of up to three columns: optional left and right asides around the main content.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page)
-
 ## Examples
 
 ### Left, center and right

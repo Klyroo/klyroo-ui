@@ -2,8 +2,6 @@
 
 Page links or buttons with ellipses, siblings and first/last controls.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/pagination)
-
 ## Examples
 
 ### Bound page

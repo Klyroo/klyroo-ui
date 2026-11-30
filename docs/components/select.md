@@ -2,8 +2,6 @@
 
 A select-only combobox with keyboard navigation and typeahead; it posts through a hidden input.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/select)
-
 ## Examples
 
 ### Select

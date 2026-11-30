@@ -2,8 +2,6 @@
 
 A menu opened at the pointer by right click, long press, Shift+F10 or the ContextMenu key.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/context-menu)
-
 ## Examples
 
 ### Context menu

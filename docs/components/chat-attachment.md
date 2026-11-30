@@ -2,8 +2,6 @@
 
 A file as a chip: an icon or an image preview, its name and size, and a remove button.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-attachment)
-
 ## Examples
 
 ### Cards and thumbnails

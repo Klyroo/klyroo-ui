@@ -2,8 +2,6 @@
 
 One box per character, with auto-advance and paste support.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/pin-input)
-
 ## Examples
 
 ### Code and masked PIN

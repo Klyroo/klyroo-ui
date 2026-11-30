@@ -2,8 +2,6 @@
 
 A small dot or count placed on a corner of another element.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chip)
-
 ## Examples
 
 ### Positions and states

@@ -2,8 +2,6 @@
 
 Steps of a process with a current and completed state.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/stepper)
-
 ## Examples
 
 ### Interactive

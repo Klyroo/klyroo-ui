@@ -2,8 +2,6 @@
 
 A numeric field with increment and decrement buttons, formatted for a culture.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-number)
-
 ## Examples
 
 ### Quantity and price

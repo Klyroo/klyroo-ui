@@ -2,8 +2,6 @@
 
 A native range input for one value, or two thumbs for a range.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/slider)
-
 ## Examples
 
 ### Single and range

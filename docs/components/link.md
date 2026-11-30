@@ -2,8 +2,6 @@
 
 An anchor that knows whether it points at the current page and says so with aria-current.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/link)
-
 ## Examples
 
 ### Active state

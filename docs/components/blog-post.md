@@ -2,8 +2,6 @@
 
 A post card with a cover image, a culture formatted date, a badge and authors. The title is the only link and covers the card.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/blog-post)
-
 ## Examples
 
 ### Orientation and variants

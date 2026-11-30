@@ -2,8 +2,6 @@
 
 Brief notifications, raised from .NET through IToastService.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/toast)
-
 ## Examples
 
 ### Toasts

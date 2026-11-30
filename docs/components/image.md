@@ -2,8 +2,6 @@
 
 An img with the width, height, srcset, sizes and loading a provider fills in.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/image)
-
 ## Examples
 
 ### Size, format and fit

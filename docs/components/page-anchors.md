@@ -2,8 +2,6 @@
 
 A list of in-page anchors, typically the table of contents in a right column.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-anchors)
-
 ## Examples
 
 ### Anchors

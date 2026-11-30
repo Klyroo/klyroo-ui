@@ -2,8 +2,6 @@
 
 Entity rows with a trailing value.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/record-list)
-
 ## Examples
 
 ### Invoices

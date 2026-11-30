@@ -2,8 +2,6 @@
 
 WAI-ARIA tabs with automatic activation.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/tabs)
-
 ## Examples
 
 ### Pill

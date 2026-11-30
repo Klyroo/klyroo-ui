@@ -2,8 +2,6 @@
 
 A pulsing placeholder for content that is loading. Mark the loading region with aria-busy.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/skeleton)
-
 ## Examples
 
 ### Loading profile

@@ -2,8 +2,6 @@
 
 A table of contents that follows the heading being read, and collapses behind its title on small screens.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/content-toc)
-
 ## Examples
 
 ### Scroll-spy

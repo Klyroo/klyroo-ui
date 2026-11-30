@@ -2,8 +2,6 @@
 
 A responsive grid or a stacked list of blog posts.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/blog-posts)
-
 ## Examples
 
 ### Grid

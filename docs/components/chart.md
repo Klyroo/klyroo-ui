@@ -2,8 +2,6 @@
 
 A line, area, bar or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chart)
-
 ## Examples
 
 ### Lines and areas

@@ -2,8 +2,6 @@
 
 A strip of logos, optionally scrolling as a marquee.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-logos)
-
 ## Examples
 
 ### Logo list

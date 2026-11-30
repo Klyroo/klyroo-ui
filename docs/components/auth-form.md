@@ -2,8 +2,6 @@
 
 A sign-in or sign-up form built from a description of its fields, with OAuth provider buttons, validation and a loading state. It posts in static rendering too.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/auth-form)
-
 ## Examples
 
 ### Sign in

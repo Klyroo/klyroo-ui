@@ -2,8 +2,6 @@
 
 A keyboard key or shortcut, in four variants and five sizes.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/kbd)
-
 ## Examples
 
 ### Variants, sizes and shortcuts

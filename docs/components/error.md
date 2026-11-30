@@ -2,8 +2,6 @@
 
 The content of an error page: status code, message and a way back.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/error)
-
 ## Examples
 
 ### Not found

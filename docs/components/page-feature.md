@@ -2,8 +2,6 @@
 
 An icon, a title and a description, optionally one link over the whole feature.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-feature)
-
 ## Examples
 
 ### Horizontal, vertical and link

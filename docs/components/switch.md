@@ -2,8 +2,6 @@
 
 An on/off toggle built on a native checkbox, correct even without interactivity.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/switch)
-
 ## Examples
 
 ### Standalone

@@ -2,8 +2,6 @@
 
 Cascades Ui overrides to every component of a type below it, without touching each instance.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/theme)
-
 ## Examples
 
 ### One component type

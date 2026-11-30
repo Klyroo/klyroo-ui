@@ -2,8 +2,6 @@
 
 A call to action band with a title, a description and links, in four variants.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-cta)
-
 ## Examples
 
 ### Solid and soft

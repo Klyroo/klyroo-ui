@@ -2,8 +2,6 @@
 
 The timeline that joins changelog versions with a line.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/changelog-versions)
-
 ## Examples
 
 ### Timeline

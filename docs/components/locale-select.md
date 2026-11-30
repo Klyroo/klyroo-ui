@@ -2,8 +2,6 @@
 
 A select of locales that writes the ASP.NET Core culture cookie and reloads the page.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/locale-select)
-
 ## Examples
 
 ### Locale select

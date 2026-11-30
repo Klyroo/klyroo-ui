@@ -2,8 +2,6 @@
 
 A column with a header, a scrollable body and a footer, optionally resizable between limits.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-panel)
-
 ## Examples
 
 ### Resizable panels

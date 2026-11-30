@@ -2,8 +2,6 @@
 
 Stacked headings that reveal their section.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/accordion)
-
 ## Examples
 
 ### Accordion

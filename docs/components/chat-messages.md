@@ -2,8 +2,6 @@
 
 The log of a conversation. It follows new messages while you are at the bottom, stops when you scroll up and offers a button to jump back, shows a typing indicator while an answer is pending, and announces a finished answer once instead of token by token.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-messages)
-
 ## Examples
 
 ### Status and scrolling

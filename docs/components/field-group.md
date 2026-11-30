@@ -2,8 +2,6 @@
 
 Attaches buttons and fields to each other: the children lose the inner radii, with CSS only.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/field-group)
-
 ## Examples
 
 ### Horizontal and vertical

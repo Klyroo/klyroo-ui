@@ -2,8 +2,6 @@
 
 A short label for a status, a count or a category.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/badge)
-
 ## Examples
 
 ### Variants

@@ -2,8 +2,6 @@
 
 A button that stays pressed. Works in the browser without being bound.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/toggle)
-
 ## Examples
 
 ### Toggle

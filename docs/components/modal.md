@@ -2,8 +2,6 @@
 
 A native modal dialog: the page becomes inert and focus stays inside.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/modal)
-
 ## Examples
 
 ### Modal
