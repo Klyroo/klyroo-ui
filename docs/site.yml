@@ -217,6 +217,7 @@ nav:
 # END generated components navigation
   - group: Reference
     pages:
+      - icons
       - page: api-reference
         description: Every public type and member, generated from the compiled assemblies and their XML documentation.
         tocDepth: 4        # the table of contents lists the types, not only the packages and kinds

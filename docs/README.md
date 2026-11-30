@@ -15,6 +15,7 @@ reference that is generated from the code, and an explanation of the concepts.
 
 - [Components](components.md): one page per component, with its examples, parameters, events and slots, by family.
 - [API reference](api-reference.md): every public type and member of the four packages, generated from the code.
+- [Icons](icons.md): every Lucide icon with its code, and how to reach the other Iconify collections.
 - [Platforms](platforms.md): render modes, .NET MAUI Blazor Hybrid, trimming and NativeAOT.
 - [FAQ](faq.md): troubleshooting, known limitations and frequent questions.
 
