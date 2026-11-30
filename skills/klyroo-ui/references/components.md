@@ -3,7 +3,7 @@
 <!-- Generated from the Klyroo.UI docs bundle by build/Klyroo.Stack.DocsBundle. Do not edit: run
      dotnet run --project build/Klyroo.Stack.DocsBundle -- --skill-reference  to refresh it. -->
 
-158 components of Klyroo.UI 0.1.0-preview.2, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
+175 components of Klyroo.UI 0.1.0-preview.2, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
 
 ## Elements
 
@@ -1478,3 +1478,180 @@
   - `Ui` (`EditorMenuUi`): `Root`, `Content`, `Listbox`, `Item`, `Icon`, `Body`, `ItemLabel`, `ItemDescription`, `Empty`
 - `<EditorEmojiItem>`
   - Parameters: `Emoji`, `Keywords`, `Name`
+
+## Form engine
+
+### FormEngine
+
+`/components/form-engine`. Renders a form declared from a C# model with FormSchema.For<TModel>: fields, rules, conditions, repeatable rows and steps, with a header, a stepper and the footer actions. A schema is stateless and kept in a static field, because a new schema instance makes the component start a new controller and drop what was typed. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyFormEngine>`
+  - Parameters: `Class`, `Form`, `Model`, `OnSave`, `Schema`, `Shell`, `ShowReset`, `SubmitLabel`
+  - Events: `OnCancel`, `OnSubmit`
+  - Slots: `ChildContent`
+
+### FormPage
+
+`/components/form-page`. Renders a form whose fields are declared in sections as a page: a sidebar lists each section with its status (complete, pending, invalid or optional) and each section is a card. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyFormPage>`
+  - Parameters: `Class`, `Form`, `Model`, `OnSave`, `Schema`
+  - Events: `OnSubmit`
+  - Slots: `ChildContent`
+
+### FormFields
+
+`/components/form-fields`. Draws one field of a typed form where you want it (KlyFormFieldView) or replaces the control of a field with your own markup (KlyFieldTemplate), while the library still draws the label, description, help and error. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyFormFieldView>`
+  - Parameters: `Class`, `Field` (required), `Form`
+- `<KlyFieldTemplate>`
+  - Parameters: `Field` (required), `Form`
+  - Slots: `ChildContent`
+
+### FormErrorsAndGuard
+
+`/components/form-errors-and-guard`. Lists the errors of a form and announces them (KlyFormErrorSummary), and blocks navigation while a form has unsaved changes (KlyFormNavigationGuard). Both take a controller, typed or dynamic. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyFormErrorSummary>`
+  - Parameters: `Class`, `Form` (required)
+- `<KlyFormNavigationGuard>`
+  - Parameters: `Class`, `ConfirmExternalNavigation`, `ConfirmLeave`, `Disabled`, `Form` (required), `Message`
+
+### FormProvider
+
+`/components/form-provider`. Hosts the forms opened from code with FormService (typed) and DynamicFormService (runtime), in a modal, a drawer or full screen. Mount one provider in a layout and open a form from any component of the same scope. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyFormProvider>`
+  - Parameters: `Class`
+  - Slots: `ChildContent`
+
+### DynamicForm
+
+`/components/dynamic-form`. Renders a form that is plain data, a DynamicFormSchema of DynamicFieldSchema, for the cases where the fields are not known when you compile, such as a form stored as JSON. Values are keyed by field name and the output is a dictionary. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyDynamicFormEngine>`
+  - Parameters: `Class`, `FieldTemplates`, `Form`, `Input`, `OnSave`, `Schema`, `Shell`, `ShowReset`, `SubmitLabel`
+  - Events: `OnCancel`, `OnSubmit`
+
+### DynamicFormPage
+
+`/components/dynamic-form-page`. The page layout of a runtime form (KlyDynamicFormPage), a sidebar with the status of each section and one card per section, and KlyDynamicFieldView, which draws one field of a DynamicFormController by key where you want it. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
+
+- `<KlyDynamicFormPage>`
+  - Parameters: `Class`, `FieldTemplates`, `Form`, `OnSave`
+  - Events: `OnSubmit`
+- `<KlyDynamicFieldView>`
+  - Parameters: `Class`, `Field`, `FieldTemplates`, `Form` (required), `Key`
+
+## Dashboard engine
+
+### DashboardPage
+
+`/components/dashboard-engine-page`. The page and the grid of an analytical dashboard. KlyDashboardPage takes a DashboardController and draws the title, a refresh button, the view tabs and one control per filter, and it re-renders when the controller changes. KlyDashboardGrid lays the blocks out on 12 columns and sets the defaults of Menu and Freshness for the blocks inside it. The state lives in the controller (package Klyroo.Dashboard.Core), which has no UI dependency. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+
+- `<KlyDashboardPage>`
+  - Parameters: `Class`, `Dashboard`, `Description`, `ShowFilters`, `ShowRefresh`, `ShowTabs`, `Sticky`, `SyncUrl`, `Title`, `UrlPrefix`
+  - Slots: `Actions`, `CustomFilter`, `ChildContent`
+- `<KlyDashboardGrid>`
+  - Parameters: `Class`, `Columns`, `Freshness`, `Menu`, `Variant`
+  - Slots: `ChildContent`
+
+### DashboardCard
+
+`/components/dashboard-engine-card`. The base of every block (KlyDashboardCard): a card with a title, an optional menu (View as table, Download CSV, Expand), a footer and a phase drawn from the state of its Source. Use it for a block of your own. Without a Source it shows its content, or its empty state, at once. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+
+- `<KlyDashboardCard>`
+  - Parameters: `Card`, `Class`, `EmptyDescription`, `EmptyTitle`, `Expandable`, `Filters`, `Freshness`, `IsEmpty`, `Menu`, `Skeleton`, `Source`, `Span`, `Subtitle`, `Tabulate`, `Title`, `ViewAsTable`
+  - Events: `OnCsvExported`
+  - Slots: `Footer`, `HeaderRight`, `ChildContent`
+
+### DashboardStats
+
+`/components/dashboard-engine-stats`. Blocks for numbers: one metric with a change and a goal (KlyDashboardStat), several metrics in a block (KlyDashboardStats) and a value inside a range (KlyDashboardGauge). Values are formatted with a DashboardFormatPreset. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+
+- `<KlyDashboardStat>`
+  - Parameters: `Caption`, `Card`, `Class`, `Compare`, `CompareMode`, `Delta`, `DeltaFormat`, `Format`, `Freshness`, `Goal`, `InvertDelta`, `Label`, `Menu`, `Source`, `Span`, `Status`, `TextValue`, `Trend`, `Value`
+- `<KlyDashboardStats>`
+  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
+- `<KlyDashboardGauge>`
+  - Parameters: `Caption`, `Card`, `Class`, `Format`, `Freshness`, `Max`, `Menu`, `Min`, `Source`, `Span`, `Subtitle`, `Target`, `Title`, `Value`, `Variant`
+
+### DashboardCharts
+
+`/components/dashboard-engine-charts`. A chart of series by category (KlyDashboardChart: bars, lines, areas or a donut) and a list of horizontal bars (KlyDashboardBars) with a funnel variant. The chart is drawn by KlyChart of Klyroo.UI as SVG, without a charting library. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+
+- `<KlyDashboardChart>`
+  - Parameters: `Card`, `Categories`, `Class`, `Format`, `Freshness`, `Height`, `Horizontal`, `Menu`, `Series`, `ShowLabels`, `ShowLegend`, `Source`, `Span`, `Stacked`, `Subtitle`, `Title`, `Totals`, `Type`
+  - Events: `OnSelect`
+- `<KlyDashboardBars>`
+  - Parameters: `Card`, `Class`, `Emphasis`, `Format`, `Freshness`, `Items`, `Limit`, `Max`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
+  - Events: `OnSelect`
+
+### DashboardTable
+
+`/components/dashboard-engine-table`. A sortable table of rows of your own type (KlyDashboardTable<TRow>) and a ranked list (KlyDashboardList) with a value, a percentage and a change per row. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+
+- `<KlyDashboardTable>`
+  - Parameters: `Card`, `Class`, `Columns`, `Freshness`, `Limit`, `Menu`, `Rows`, `Sort` (@bind), `Source`, `Span`, `Subtitle`, `Title`
+  - Events: `OnRowClick`
+- `<KlyDashboardList>`
+  - Parameters: `Card`, `Class`, `Format`, `Freshness`, `Items`, `Limit`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`
+  - Events: `OnRowClick`
+
+### DashboardAlerts
+
+`/components/dashboard-engine-alerts`. Blocks for what is happening: alerts ordered by severity (KlyDashboardAlerts), a timeline of events (KlyDashboardFeed) and a list of labeled values (KlyDashboardDetails). Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+
+- `<KlyDashboardAlerts>`
+  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Limit`, `Menu`, `Order`, `Source`, `Span`, `Subtitle`, `Title`
+  - Events: `OnAction`
+- `<KlyDashboardFeed>`
+  - Parameters: `Card`, `Class`, `Freshness`, `GroupByDay`, `Items`, `Limit`, `Menu`, `Now`, `Source`, `Span`, `Subtitle`, `Title`
+- `<KlyDashboardDetails>`
+  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`
+
+## Display
+
+### CodeBlock
+
+`/components/code-block`. A block of source code with a label, syntax highlighting and a copy button (KlyCodeBlock), and a value that stays masked until the user reveals it (KlySecretBlock). The highlighter (CodeHighlighter in Klyroo.Display.Core) colors thirteen languages with the colors of the Klyroo.UI theme, and the text of a block is exactly the code, with any markup in it escaped. Package Klyroo.Display, not part of Klyroo.UI: `dotnet add package Klyroo.Display --prerelease`.
+
+- `<KlyCodeBlock>`
+  - Parameters: `Class`, `Code`, `Copy`, `Highlight`, `HighlightLines`, `Label`, `Language`, `LineNumbers`, `Ui`
+  - `Ui` (`CodeBlockUi`): `Root`, `Header`, `Label`, `Actions`, `Copy`, `CopyIcon`, `Pre`, `Line`, `LineIdle`, `LineHighlighted`, `LineNumbered`, `TokenKeyword`, `TokenString`, `TokenNumber`, `TokenComment`, `TokenType`, `TokenFunction`, `TokenProperty`, `TokenTag`, `TokenPunctuation`
+- `<KlySecretBlock>`
+  - Parameters: `Class`, `Copy`, `Label`, `Ui`, `Value`, `VisibleChars`
+  - `Ui` (`SecretBlockUi`): `Root`, `Header`, `Label`, `Actions`, `Toggle`, `ToggleIcon`, `Copy`, `CopyIcon`, `Pre`
+
+### FileList
+
+`/components/file-list`. A list of files, each with an extension badge, its name, its size and its date (KlyFileList), and the overlay that previews them (KlyFilePreviewProvider, driven through FilePreviewService). A click on a file opens the whole list as a gallery at that file, once a KlyFilePreviewProvider is mounted and the page is interactive. Otherwise the name is a plain link to Src. Package Klyroo.Display, not part of Klyroo.UI: `dotnet add package Klyroo.Display --prerelease`.
+
+- `<KlyFileList>`
+  - Parameters: `Class`, `Files`, `Max`, `Step`, `Title`, `Ui`
+  - `Ui` (`FileListUi`): `Root`, `Title`, `List`, `Item`, `Main`, `Badge`, `BadgeIdle`, `BadgeTone`, `BadgeIcon`, `Body`, `Name`, `Description`, `Meta`, `More`, `MoreIcon`
+- `<KlyFilePreviewProvider>`
+  - Parameters: `Class`, `MarkdownRenderer`
+  - Slots: `ChildContent`
+
+### MediaPlayers
+
+`/components/media-players`. An audio control bar (KlyAudioPlayer) and a video frame with a control bar (KlyVideoPlayer) that can restrict playback to a clip, to a number of plays and to a timeline that cannot be moved. The component drives the media element through a small JavaScript module once the page is interactive, and under static server rendering the control bar shows but nothing plays. Package Klyroo.Display, not part of Klyroo.UI: `dotnet add package Klyroo.Display --prerelease`.
+
+- `<KlyAudioPlayer>`
+  - Parameters: `Autoplay`, `Class`, `Compact`, `Disabled`, `Download`, `DownloadFileName`, `DownloadUrl`, `Duration`, `End`, `Hide`, `Keyboard`, `Loop`, `MaxPlays`, `Muted` (@bind), `Plays` (@bind), `Preload`, `Rate` (@bind), `Rates`, `Seekable`, `Src`, `Start`, `Title`, `Volume` (@bind)
+  - Events: `OnDownload`, `OnEnded`, `OnLimitReached`, `OnPause`, `OnPlay`, `OnTimeUpdate`
+- `<KlyVideoPlayer>`
+  - Parameters: `AspectRatio`, `Autoplay`, `Class`, `Compact`, `Disabled`, `Download`, `DownloadFileName`, `DownloadUrl`, `Duration`, `End`, `Hide`, `Keyboard`, `Loop`, `MaxPlays`, `Muted` (@bind), `Plays` (@bind), `PlaysInline`, `Poster`, `Preload`, `Rate` (@bind), `Rates`, `Seekable`, `Src`, `Start`, `Title`, `Tracks`, `Volume` (@bind)
+  - Events: `OnDownload`, `OnEnded`, `OnLimitReached`, `OnPause`, `OnPlay`, `OnTimeUpdate`
+
+## Import
+
+### SpreadsheetImport
+
+`/components/spreadsheet-import`. A wizard that imports a CSV, TSV, text, .xlsx or .xls file, or pasted rows, in five steps: file, columns, values, review and import (KlySpreadsheetImport). It renders a SpreadsheetImporter that you create from a typed schema, and it never touches your row class: it reads and edits cells as text. The importer holds the state, and OnSubmit of the schema receives the importable rows as typed values. Package Klyroo.Spreadsheet, not part of Klyroo.UI: `dotnet add package Klyroo.Spreadsheet --prerelease`.
+
+- `<KlySpreadsheetImport>`
+  - Parameters: `Class`, `Importer`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
+  - Events: `OnDownload`, `OnMappingProfileChanged`
