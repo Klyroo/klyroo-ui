@@ -2,7 +2,7 @@
 
 A grid of images.
 
-[Run the examples](https://klyroo.xyz/components/image-gallery) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/image-gallery)
 
 ## Examples
 

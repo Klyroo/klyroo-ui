@@ -2,7 +2,7 @@
 
 An avatar with one image per color mode.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-avatar) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-avatar)
 
 ## Examples
 

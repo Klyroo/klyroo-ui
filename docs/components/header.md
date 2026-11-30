@@ -2,7 +2,7 @@
 
 A site header with a title, links, actions and a mobile menu that opens in a slideover.
 
-[Run the examples](https://klyroo.xyz/components/header) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/header)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 A responsive grid or a stacked list of blog posts.
 
-[Run the examples](https://klyroo.xyz/components/blog-posts) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/blog-posts)
 
 ## Examples
 

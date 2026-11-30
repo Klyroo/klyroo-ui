@@ -2,7 +2,7 @@
 
 A field that turns typed values into removable tags; each tag posts as its own entry.
 
-[Run the examples](https://klyroo.xyz/components/input-tags) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-tags)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 A vertical list with optional dividers, for stacks of users, posts or cards.
 
-[Run the examples](https://klyroo.xyz/components/page-list) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-list)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 A native range input for one value, or two thumbs for a range.
 
-[Run the examples](https://klyroo.xyz/components/slider) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/slider)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 The top bar of a panel: sidebar toggle, title, and left, center and right areas.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-navbar) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-navbar)
 
 ## Examples
 

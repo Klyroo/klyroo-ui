@@ -2,7 +2,7 @@
 
 Formatting buttons for the editor, fixed above the text or floating over a selection, with pressed states that follow the cursor.
 
-[Run the examples](https://klyroo.xyz/components/editor-toolbar) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/editor-toolbar)
 
 ## Examples
 

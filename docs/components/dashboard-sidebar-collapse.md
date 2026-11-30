@@ -2,7 +2,7 @@
 
 A button that collapses the sidebar to icons from the lg breakpoint up.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-sidebar-collapse) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-sidebar-collapse)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 An icon, a title and a description, optionally one link over the whole feature.
 
-[Run the examples](https://klyroo.xyz/components/page-feature) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-feature)
 
 ## Examples
 

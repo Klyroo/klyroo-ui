@@ -2,7 +2,7 @@
 
 Resizable panels, with the mouse or the arrow keys.
 
-[Run the examples](https://klyroo.xyz/components/splitter) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/splitter)
 
 ## Examples
 

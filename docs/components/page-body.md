@@ -2,7 +2,7 @@
 
 A wrapper that styles plain HTML content: headings, paragraphs, lists, code and quotes.
 
-[Run the examples](https://klyroo.xyz/components/page-body) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-body)
 
 ## Examples
 

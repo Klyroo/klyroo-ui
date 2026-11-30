@@ -2,7 +2,7 @@
 
 A sentinel that asks for the next items when it comes into view, with a button and a link for keyboards, screen readers and pages without .NET.
 
-[Run the examples](https://klyroo.xyz/components/infinite-scroll) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/infinite-scroll)
 
 ## Examples
 

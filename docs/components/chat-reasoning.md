@@ -2,7 +2,7 @@
 
 The model's thinking as a collapsible block. It opens while streaming, closes shortly after, and tells how long it took.
 
-[Run the examples](https://klyroo.xyz/components/chat-reasoning) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-reasoning)
 
 ## Examples
 

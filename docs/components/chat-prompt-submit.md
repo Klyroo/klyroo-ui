@@ -2,7 +2,7 @@
 
 The prompt's button: send, stop while the answer is on its way, retry after an error.
 
-[Run the examples](https://klyroo.xyz/components/chat-prompt-submit) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-prompt-submit)
 
 ## Examples
 

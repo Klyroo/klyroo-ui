@@ -2,7 +2,7 @@
 
 A number with a delta and a sparkline.
 
-[Run the examples](https://klyroo.xyz/components/stat) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/stat)
 
 ## Examples
 

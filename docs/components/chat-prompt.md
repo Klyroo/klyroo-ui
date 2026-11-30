@@ -2,7 +2,7 @@
 
 A message form with a textarea that grows with its text. Enter sends, Shift+Enter adds a line, an IME composition never sends. It works in static server rendering as a form post.
 
-[Run the examples](https://klyroo.xyz/components/chat-prompt) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-prompt)
 
 ## Examples
 

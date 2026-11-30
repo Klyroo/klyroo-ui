@@ -2,7 +2,7 @@
 
 An empty state with an icon, a title, a description and actions.
 
-[Run the examples](https://klyroo.xyz/components/empty) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/empty)
 
 ## Examples
 

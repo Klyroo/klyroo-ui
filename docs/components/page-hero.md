@@ -2,7 +2,7 @@
 
 A landing hero with a headline, a title, a description, links and an optional media slot.
 
-[Run the examples](https://klyroo.xyz/components/page-hero) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-hero)
 
 ## Examples
 

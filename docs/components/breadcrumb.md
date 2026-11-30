@@ -2,7 +2,7 @@
 
 The path to the current page, as a nav landmark with an ordered list.
 
-[Run the examples](https://klyroo.xyz/components/breadcrumb) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/breadcrumb)
 
 ## Examples
 

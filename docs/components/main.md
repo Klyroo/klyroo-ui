@@ -2,7 +2,7 @@
 
 The main landmark, tall enough to keep the footer at the bottom of the screen.
 
-[Run the examples](https://klyroo.xyz/components/main) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/main)
 
 ## Examples
 
