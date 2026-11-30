@@ -2,7 +2,7 @@
 
 A select of System, Light and Dark.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-select) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-select)
 
 ## Examples
 

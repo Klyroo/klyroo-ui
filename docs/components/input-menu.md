@@ -2,7 +2,7 @@
 
 A text field with a list of suggestions: free text, or restricted to the suggestions.
 
-[Run the examples](https://klyroo.xyz/components/input-menu) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-menu)
 
 ## Examples
 

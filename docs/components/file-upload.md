@@ -2,7 +2,7 @@
 
 A drop zone around a native file input, with a file list, remove buttons and size, count and type limits.
 
-[Run the examples](https://klyroo.xyz/components/file-upload) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/file-upload)
 
 ## Examples
 

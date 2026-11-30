@@ -2,7 +2,7 @@
 
 A short label for a status, a count or a category.
 
-[Run the examples](https://klyroo.xyz/components/badge) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/badge)
 
 ## Examples
 

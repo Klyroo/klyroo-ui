@@ -2,7 +2,7 @@
 
 A feature comparison across tiers: sticky header, check and minus icons with hidden text, tiers stacked on small screens.
 
-[Run the examples](https://klyroo.xyz/components/pricing-table) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/pricing-table)
 
 ## Examples
 

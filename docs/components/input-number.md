@@ -2,7 +2,7 @@
 
 A numeric field with increment and decrement buttons, formatted for a culture.
 
-[Run the examples](https://klyroo.xyz/components/input-number) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-number)
 
 ## Examples
 

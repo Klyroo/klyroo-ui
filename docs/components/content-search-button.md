@@ -2,7 +2,7 @@
 
 A button that opens the search and shows its shortcut.
 
-[Run the examples](https://klyroo.xyz/components/content-search-button) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/content-search-button)
 
 ## Examples
 

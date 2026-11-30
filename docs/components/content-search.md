@@ -2,7 +2,7 @@
 
 A documentation search: a command palette in a modal over a list of pages and their headings, opened by a shortcut.
 
-[Run the examples](https://klyroo.xyz/components/content-search) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/content-search)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 An on/off toggle built on a native checkbox, correct even without interactivity.
 
-[Run the examples](https://klyroo.xyz/components/switch) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/switch)
 
 ## Examples
 

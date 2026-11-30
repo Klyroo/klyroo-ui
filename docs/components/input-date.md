@@ -2,7 +2,7 @@
 
 A date field typed in segments with a calendar popover. The value is always posted as yyyy-MM-dd.
 
-[Run the examples](https://klyroo.xyz/components/input-date) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-date)
 
 ## Examples
 

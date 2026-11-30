@@ -2,7 +2,7 @@
 
 A single-line text field.
 
-[Run the examples](https://klyroo.xyz/components/input) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input)
 
 ## Examples
 

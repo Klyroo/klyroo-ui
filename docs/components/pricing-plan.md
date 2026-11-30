@@ -2,7 +2,7 @@
 
 A card for one plan: title, badge, price with an optional discount, feature list and a call to action.
 
-[Run the examples](https://klyroo.xyz/components/pricing-plan) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/pricing-plan)
 
 ## Examples
 

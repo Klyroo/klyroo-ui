@@ -2,7 +2,7 @@
 
 The content of an error page: status code, message and a way back.
 
-[Run the examples](https://klyroo.xyz/components/error) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/error)
 
 ## Examples
 

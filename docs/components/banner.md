@@ -2,7 +2,7 @@
 
 An announcement bar. Its close button remembers the dismissal per Id in the browser, static pages included.
 
-[Run the examples](https://klyroo.xyz/components/banner) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/banner)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 A titled list of links that marks the current page with aria-current.
 
-[Run the examples](https://klyroo.xyz/components/page-links) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-links)
 
 ## Examples
 

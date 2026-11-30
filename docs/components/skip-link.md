@@ -2,7 +2,7 @@
 
 The first link of a page: hidden until it has the focus, it moves the focus to the main content.
 
-[Run the examples](https://klyroo.xyz/components/skip-link) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/skip-link)
 
 ## Examples
 

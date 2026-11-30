@@ -2,7 +2,7 @@
 
 A rich text editor built on TipTap. The value is an HTML string; it loads from a separate file only on pages that have an editor, and static pages show the HTML read-only until it is ready.
 
-[Run the examples](https://klyroo.xyz/components/editor) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/editor)
 
 ## Examples
 
