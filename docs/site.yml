@@ -41,6 +41,180 @@ nav:
   - group: How-to guides
     pages:
       - guides
+  - components
+# BEGIN generated components navigation
+  - group: Elements
+    pages:
+      - components/button
+      - components/badge
+      - components/avatar
+      - components/card
+      - components/alert
+      - components/kbd
+      - components/separator
+      - components/skeleton
+      - components/infinite-scroll
+      - components/chip
+      - components/link
+      - components/icon
+      - components/container
+      - components/progress
+      - components/banner
+      - components/empty
+      - components/user
+      - components/avatar-group
+      - components/image
+      - components/field-group
+  - group: Form
+    pages:
+      - components/input
+      - components/textarea
+      - components/checkbox
+      - components/switch
+      - components/radio-group
+      - components/select
+      - components/form-field
+      - components/calendar
+      - components/input-date
+      - components/input-time
+      - components/color-picker
+      - components/file-upload
+      - components/select-menu
+      - components/input-menu
+      - components/input-number
+      - components/input-tags
+      - components/pin-input
+      - components/slider
+      - components/checkbox-group
+      - components/toggle
+      - components/toggle-group
+      - components/listbox
+      - components/input-rating
+      - components/form
+  - group: Overlay
+    pages:
+      - components/modal
+      - components/popover
+      - components/tooltip
+      - components/dropdown-menu
+      - components/toast
+      - components/drawer
+      - components/slideover
+      - components/context-menu
+      - components/command-palette
+      - components/color-mode-button
+      - components/color-mode-switch
+      - components/color-mode-select
+      - components/color-mode-avatar
+      - components/color-mode-image
+  - group: Navigation
+    pages:
+      - components/tabs
+      - components/accordion
+      - components/breadcrumb
+      - components/pagination
+      - components/stepper
+      - components/timeline
+      - components/navigation-menu
+      - components/collapsible
+      - components/tree
+      - components/marquee
+      - components/scroll-area
+      - components/splitter
+      - components/content-navigation
+      - components/content-search
+      - components/content-search-button
+      - components/content-surround
+      - components/content-toc
+  - group: Data
+    pages:
+      - components/table
+      - components/carousel
+      - components/chart
+  - group: Blocks
+    pages:
+      - components/heading
+      - components/text
+      - components/stat
+      - components/stat-group
+      - components/facts
+      - components/breakdown
+      - components/diff
+      - components/record-list
+      - components/list
+      - components/date-tile
+      - components/meter
+      - components/image-gallery
+  - group: Layout
+    pages:
+      - components/app
+      - components/header
+      - components/footer
+      - components/footer-columns
+      - components/main
+      - components/skip-link
+      - components/sidebar
+      - components/error
+      - components/locale-select
+      - components/theme
+      - components/theme-style
+  - group: Page
+    pages:
+      - components/page
+      - components/page-header
+      - components/page-hero
+      - components/page-section
+      - components/page-feature
+      - components/page-grid
+      - components/page-columns
+      - components/page-card
+      - components/page-cta
+      - components/page-links
+      - components/page-list
+      - components/page-logos
+      - components/page-anchors
+      - components/page-aside
+      - components/page-body
+      - components/auth-form
+      - components/pricing-plan
+      - components/pricing-plans
+      - components/pricing-table
+      - components/blog-post
+      - components/blog-posts
+      - components/changelog-version
+      - components/changelog-versions
+  - group: Dashboard
+    pages:
+      - components/dashboard-group
+      - components/dashboard-sidebar
+      - components/dashboard-sidebar-collapse
+      - components/dashboard-sidebar-toggle
+      - components/dashboard-panel
+      - components/dashboard-resize-handle
+      - components/dashboard-navbar
+      - components/dashboard-toolbar
+      - components/dashboard-search
+      - components/dashboard-search-button
+  - group: Chat
+    pages:
+      - components/chat-message
+      - components/chat-messages
+      - components/chat-prompt
+      - components/chat-prompt-submit
+      - components/chat-palette
+      - components/chat-attachment
+      - components/chat-reasoning
+      - components/chat-shimmer
+      - components/chat-tool
+  - group: Editor
+    pages:
+      - components/editor
+      - components/editor-toolbar
+      - components/editor-drag-handle
+      - components/editor-suggestion-menu
+      - components/editor-mention-menu
+      - components/editor-emoji-menu
+# END generated components navigation
   - group: Reference
     pages:
       - page: api-reference
