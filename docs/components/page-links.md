@@ -2,7 +2,7 @@
 
 A titled list of links that marks the current page with aria-current.
 
-[Run the examples](https://klyroo.xyz/components/page-links) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-links) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A titled list of links that marks the current page with aria-current.
 
 The navigation is named by its title; a link opening a new tab says so to screen readers.
 
-```razor
+```razor demo="PageLinksExample"
 <div class="grid w-full gap-8 sm:grid-cols-2">
     <KlyPageLinks Title="Resources" Links="_resources" />
     <KlyPageLinks Title="Account" Links="_account" />

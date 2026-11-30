@@ -2,7 +2,7 @@
 
 A grid of up to three columns: optional left and right asides around the main content.
 
-[Run the examples](https://klyroo.xyz/components/page) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A grid of up to three columns: optional left and right asides around the main co
 
 The side columns show from the lg breakpoint and stack in reading order below it.
 
-```razor
+```razor demo="PageLayoutExample"
 @* The side columns show from the lg breakpoint. In a real layout the asides sit at the top level of the page. *@
 <div class="w-full overflow-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) px-6">
     <KlyPage>

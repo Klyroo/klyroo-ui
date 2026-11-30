@@ -2,7 +2,7 @@
 
 A card for one plan: title, badge, price with an optional discount, feature list and a call to action.
 
-[Run the examples](https://klyroo.xyz/components/pricing-plan) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/pricing-plan) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A card for one plan: title, badge, price with an optional discount, feature list
 
 A discount shows the original price struck through, and spells both prices out for screen readers.
 
-```razor
+```razor demo="PricingPlanExample"
 <div class="grid w-full gap-6 lg:grid-cols-2">
     <KlyPricingPlan Title="Pro" Badge="Launch offer" Description="For growing teams that ship every week."
                    Tagline="Save 20% for the first year" Price="$120" Discount="$96" BillingCycle="/year" Terms="Renews at $120 a year."

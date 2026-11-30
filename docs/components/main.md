@@ -2,7 +2,7 @@
 
 The main landmark, tall enough to keep the footer at the bottom of the screen.
 
-[Run the examples](https://klyroo.xyz/components/main) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/main) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The main landmark, tall enough to keep the footer at the bottom of the screen.
 
 A page has one main landmark: use As="div" when the layout already has one.
 
-```razor
+```razor demo="MainExample"
 @* The site's own layout already has a main element, and a page has only one: As="div" here.
    Class="min-h-48" replaces the viewport-high minimum so the frame stays small. *@
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">

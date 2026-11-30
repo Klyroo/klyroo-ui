@@ -2,7 +2,7 @@
 
 Resizable panels, with the mouse or the arrow keys.
 
-[Run the examples](https://klyroo.xyz/components/splitter) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/splitter) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Resizable panels, with the mouse or the arrow keys.
 
 Drag the handle, or focus it and use the arrow keys, Home and End.
 
-```razor
+```razor demo="SplitterExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <div class="h-40 rounded-lg border border-(--klyroo-border)">
         <KlySplitter Panels="Panels" @bind-Sizes="_sizes" data-testid="splitter" />
@@ -31,7 +31,7 @@ Drag the handle, or focus it and use the arrow keys, Home and End.
 
 ### Vertical
 
-```razor
+```razor demo="SplitterVerticalExample"
 <div class="h-64 w-full max-w-md rounded-lg border border-(--klyroo-border)">
     <KlySplitter Panels="Panels" Orientation="KlyOrientation.Vertical" Color="KlyColor.Secondary" />
 </div>

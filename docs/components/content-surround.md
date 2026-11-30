@@ -2,7 +2,7 @@
 
 Links to the previous and the next page, with their titles and descriptions.
 
-[Run the examples](https://klyroo.xyz/components/content-surround) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/content-surround) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Links to the previous and the next page, with their titles and descriptions.
 
 The bottom of every component page of this site is a ContentSurround, in the order of the sidebar.
 
-```razor
+```razor demo="ContentSurroundExample"
 @* Plain links with rel="prev" and rel="next". Without a previous page the next one stays in the second column. *@
 <div class="grid w-full gap-6">
     <KlyContentSurround Previous="_previous" Next="_next" AriaLabel="Example pages" data-testid="content-surround-example" />

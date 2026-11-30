@@ -2,7 +2,7 @@
 
 The navigation of a documentation site: a tree of pages with collapsible groups, icons and badges.
 
-[Run the examples](https://klyroo.xyz/components/content-navigation) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/content-navigation) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The navigation of a documentation site: a tree of pages with collapsible groups,
 
 Groups open and close in the browser. The current page is marked with aria-current="page" from the address; this site's sidebar is a ContentNavigation.
 
-```razor
+```razor demo="ContentNavigationExample"
 @* The sidebar of this site is a ContentNavigation too. The current page is compared with each Href (aria-current="page");
    here Active is forced so the example does not depend on the address of the docs page that hosts it. *@
 <div class="w-72 rounded-xl border border-(--klyroo-border) p-3" data-testid="content-navigation-example">

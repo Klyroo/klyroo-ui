@@ -2,7 +2,7 @@
 
 A marketing section with a headline, a title, a description, features, links and media.
 
-[Run the examples](https://klyroo.xyz/components/page-section) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-section) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A marketing section with a headline, a title, a description, features, links and
 
 The section is a landmark named by its title. A feature with an Href is one link over the whole feature.
 
-```razor
+```razor demo="PageSectionExample"
 <div class="w-full overflow-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg)">
     <KlyPageSection Icon="zap" Headline="Features" Title="Built for the way Blazor renders" HeadingLevel="3"
                    Description="Components that work before the runtime starts and keep working after it does."

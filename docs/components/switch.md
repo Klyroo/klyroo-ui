@@ -2,13 +2,13 @@
 
 An on/off toggle built on a native checkbox, correct even without interactivity.
 
-[Run the examples](https://klyroo.xyz/components/switch) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/switch) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Standalone
 
-```razor
+```razor demo="SwitchExample"
 <div class="flex flex-col gap-4">
     <KlySwitch @bind-Value="_notify" Label="Email notifications" Description="One digest per week." data-testid="notify" />
     <p class="text-sm text-(--klyroo-text-muted)" data-testid="notify-state">Notifications: @(_notify ? "on" : "off")</p>
@@ -30,7 +30,7 @@ An on/off toggle built on a native checkbox, correct even without interactivity.
 
 Posts in static rendering too.
 
-```razor
+```razor demo="SwitchFormExample"
 @using System.ComponentModel.DataAnnotations
 
 <EditForm Model="Model" FormName="terms" OnValidSubmit="Save" class="flex flex-col items-start gap-3">

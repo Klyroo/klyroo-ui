@@ -2,7 +2,7 @@
 
 An icon, a title and a description, optionally one link over the whole feature.
 
-[Run the examples](https://klyroo.xyz/components/page-feature) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-feature) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An icon, a title and a description, optionally one link over the whole feature.
 
 With an Href the title is the only link and its box stretches over the feature: one focus stop, no nested links.
 
-```razor
+```razor demo="PageFeatureExample"
 <div class="grid w-full gap-8 sm:grid-cols-2">
     <KlyPageFeature Icon="zap" Title="Fast by default" Description="Static pages ship no script of their own." />
     <KlyPageFeature Icon="lock" Title="Secure forms" Description="Antiforgery and validation work out of the box." Color="KlyColor.Success" />

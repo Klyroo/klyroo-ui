@@ -2,7 +2,7 @@
 
 Page links or buttons with ellipses, siblings and first/last controls.
 
-[Run the examples](https://klyroo.xyz/components/pagination) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/pagination) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Page links or buttons with ellipses, siblings and first/last controls.
 
 Buttons report through PageChanged and stay disabled until the page is interactive.
 
-```razor
+```razor demo="PaginationExample"
 <div class="flex flex-col items-center gap-3">
     <KlyPagination Total="250" PageSize="10" @bind-Page="_page" ShowFirstLast="true" AriaLabel="Results" />
     <p class="text-sm text-(--klyroo-text-muted)" data-testid="page-state">Page: @_page</p>
@@ -25,7 +25,7 @@ Buttons report through PageChanged and stay disabled until the page is interacti
 
 With HrefTemplate every page is a link: it works in static rendering.
 
-```razor
+```razor demo="PaginationLinksExample"
 @implements IDisposable
 @inject NavigationManager Navigation
 
@@ -68,7 +68,7 @@ With HrefTemplate every page is a link: it works in static rendering.
 
 Size xs: 24px buttons 4px apart. On a touch screen each keeps its own box as its hit area, because the extended hit area never covers a neighbour.
 
-```razor
+```razor demo="PaginationSmallExample"
 <div class="flex flex-col items-center gap-3">
     <KlyPagination Total="250" PageSize="10" @bind-Page="_page" Size="KlySize.Xs" ShowFirstLast="true" AriaLabel="Compact pages" data-testid="pagination-xs" />
 </div>

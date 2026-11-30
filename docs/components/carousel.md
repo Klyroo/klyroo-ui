@@ -2,7 +2,7 @@
 
 Slides in a scroll-snap viewport with previous and next buttons, a slide picker and optional autoplay that can be paused.
 
-[Run the examples](https://klyroo.xyz/components/carousel) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/carousel) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Slides in a scroll-snap viewport with previous and next buttons, a slide picker 
 
 Arrow keys move between slides while the slides have focus.
 
-```razor
+```razor demo="CarouselExample"
 <div class="w-full max-w-md">
     <KlyCarousel Items="Items" @bind-Index="_index" Loop AriaLabel="Featured places" data-testid="places" />
     <p class="mt-2 text-sm text-(--klyroo-text-muted)" data-testid="places-state">Slide: @(_index + 1)</p>
@@ -39,7 +39,7 @@ Arrow keys move between slides while the slides have focus.
 
 Without a binding the browser keeps the current slide, even when other parameters change.
 
-```razor
+```razor demo="CarouselUnboundExample"
 <div class="w-full max-w-md">
     <KlyCarousel Items="Items" Loop="_loop" AriaLabel="Unbound slides" data-testid="unbound-carousel" />
     <KlyButton Variant="ButtonVariant.Outline" Label="Toggle looping" OnClick="Toggle" class="mt-2" />
@@ -66,7 +66,7 @@ Without a binding the browser keeps the current slide, even when other parameter
 
 Autoplay pauses on hover and focus and has a pause button; it stays off for visitors who prefer reduced motion.
 
-```razor
+```razor demo="CarouselAutoplayExample"
 <div class="w-full max-w-md">
     <KlyCarousel Items="Items" AutoPlay="2000" Loop Arrows="false" AriaLabel="News" data-testid="news" />
 </div>

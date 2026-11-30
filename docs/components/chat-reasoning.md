@@ -2,7 +2,7 @@
 
 The model's thinking as a collapsible block. It opens while streaming, closes shortly after, and tells how long it took.
 
-[Run the examples](https://klyroo.xyz/components/chat-reasoning) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-reasoning) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The model's thinking as a collapsible block. It opens while streaming, closes sh
 
 Opening and closing run in the browser; toggling it yourself during the stream wins over the automatic close.
 
-```razor
+```razor demo="ChatReasoningExample"
 @* While Streaming the block opens by itself, its label shimmers, and when the stream ends it closes after a moment and tells how
    long it took, unless you opened or closed it in between. Simulating the stream needs interactivity. *@
 <div class="flex w-full max-w-xl flex-col gap-6" data-testid="chat-reasoning-example">

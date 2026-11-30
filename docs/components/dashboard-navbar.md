@@ -2,13 +2,13 @@
 
 The top bar of a panel: sidebar toggle, title, and left, center and right areas.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-navbar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-navbar) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Title and actions
 
-```razor
+```razor demo="DashboardNavbarExample"
 <div class="h-64 w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyDashboardGroup>
         <KlyDashboardPanel>

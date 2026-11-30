@@ -2,7 +2,7 @@
 
 The log of a conversation. It follows new messages while you are at the bottom, stops when you scroll up and offers a button to jump back, shows a typing indicator while an answer is pending, and announces a finished answer once instead of token by token.
 
-[Run the examples](https://klyroo.xyz/components/chat-messages) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/chat-messages) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The log of a conversation. It follows new messages while you are at the bottom, 
 
 Add messages and change the status. Scroll up in the list, add a message, then use Jump to latest.
 
-```razor
+```razor demo="ChatMessagesExample"
 @* The list follows new messages while you are at the bottom. Scroll up and it stops; "Jump to latest" brings you back.
    The buttons need interactivity, since they change the list from .NET. *@
 <div class="flex w-full max-w-xl flex-col gap-3">
@@ -51,7 +51,7 @@ Add messages and change the status. Scroll up in the list, add a message, then u
 
 A chat panel streaming an IAsyncEnumerable of tokens, with a stop button.
 
-```razor
+```razor demo="ChatPaletteExample"
 @* A chat panel that streams its answer: an IAsyncEnumerable of tokens with a delay stands in for the model.
    Interactive: tokens appear as they arrive and the stop button cancels the stream.
    Static rendering: the prompt posts, the page waits for the whole answer and renders it. *@

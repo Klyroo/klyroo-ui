@@ -2,13 +2,13 @@
 
 A surface grouping a header, a body and a footer.
 
-[Run the examples](https://klyroo.xyz/components/card) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/card) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Card
 
-```razor
+```razor demo="CardExample"
 <div class="grid w-full gap-4 md:grid-cols-3">
     @foreach (var variant in Enum.GetValues<CardVariant>())
     {

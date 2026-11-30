@@ -2,7 +2,7 @@
 
 A card with an icon, a title and a description, in four variants, optionally one link over the whole card.
 
-[Run the examples](https://klyroo.xyz/components/page-card) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-card) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A card with an icon, a title and a description, in four variants, optionally one
 
 The spotlight glow is CSS only and off under prefers-reduced-motion.
 
-```razor
+```razor demo="PageCardVariantsExample"
 <div class="grid w-full gap-4 sm:grid-cols-2">
     @foreach (var variant in Enum.GetValues<PageCardVariant>())
     {
@@ -24,7 +24,7 @@ The spotlight glow is CSS only and off under prefers-reduced-motion.
 
 The title is the only link; clicking anywhere on the card follows it. Interactive content inside the card needs relative z-10 to stay clickable.
 
-```razor
+```razor demo="PageCardLinkExample"
 @* The title is the only link; it stretches over the card, so a click anywhere follows it: header and footer included. *@
 <div class="grid w-full gap-4 sm:grid-cols-2">
     <KlyPageCard Variant="PageCardVariant.Spotlight" Icon="file" Title="Documentation" Href="/docs/installation"

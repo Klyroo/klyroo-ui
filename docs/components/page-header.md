@@ -2,7 +2,7 @@
 
 The top of a page: a headline, a title, a description and links.
 
-[Run the examples](https://klyroo.xyz/components/page-header) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-header) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ The top of a page: a headline, a title, a description and links.
 
 The title is the main heading of the page by default; set HeadingLevel when it sits under another heading.
 
-```razor
+```razor demo="PageHeaderExample"
 <div class="w-full rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) px-6">
     <KlyPageHeader Headline="Changelog" Title="What shipped this month" HeadingLevel="3"
                   Description="Every release, with the fixes and the features that came with it."

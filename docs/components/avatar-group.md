@@ -2,13 +2,13 @@
 
 A stack of avatars with a +N avatar for the overflow.
 
-[Run the examples](https://klyroo.xyz/components/avatar-group) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/avatar-group) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Max and overflow
 
-```razor
+```razor demo="AvatarGroupExample"
 <div class="flex flex-wrap items-center gap-8">
     <KlyAvatarGroup Items="People" Max="3" AriaLabel="Project members" />
     <KlyAvatarGroup Items="People" Size="KlySize.Lg" AriaLabel="All members" />

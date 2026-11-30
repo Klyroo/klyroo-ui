@@ -2,7 +2,7 @@
 
 A command palette in a modal, opened by a shortcut (Ctrl or Cmd plus K by default).
 
-[Run the examples](https://klyroo.xyz/components/dashboard-search) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-search) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A command palette in a modal, opened by a shortcut (Ctrl or Cmd plus K by defaul
 
 Links navigate, other commands raise OnSelect. Everything else, including the shortcut, runs in the browser.
 
-```razor
+```razor demo="DashboardSearchExample"
 @* Press Ctrl+K (Cmd+K on a Mac), or use the button. The shortcut and the button are handled in the browser, so they work
    in static rendering too. *@
 <div class="flex flex-col items-start gap-3" data-testid="dashboard-search-example">

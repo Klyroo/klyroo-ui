@@ -2,7 +2,7 @@
 
 A site header with a title, links, actions and a mobile menu that opens in a slideover.
 
-[Run the examples](https://klyroo.xyz/components/header) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/header) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A site header with a title, links, actions and a mobile menu that opens in a sli
 
 The mobile menu is a native dialog handled in the browser: it works in static rendering and closes when a link is followed.
 
-```razor
+```razor demo="HeaderExample"
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyHeader Title="Acme" Items="_items" Sticky="false" AriaLabel="Site" MenuTitle="Site menu" data-testid="header">
         <Right>
@@ -42,7 +42,7 @@ The mobile menu is a native dialog handled in the browser: it works in static re
 
 Left, center, right and the mobile body are all replaceable.
 
-```razor
+```razor demo="HeaderCustomExample"
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyHeader Sticky="false" MenuTitle="Product menu" MenuSide="SlideoverSide.Left" data-testid="header-custom">
         <Left>

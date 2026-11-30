@@ -2,7 +2,7 @@
 
 A button that opens the search and shows its shortcut.
 
-[Run the examples](https://klyroo.xyz/components/content-search-button) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/content-search-button) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A button that opens the search and shows its shortcut.
 
 These buttons open the search of this site, the one in the header.
 
-```razor
+```razor demo="ContentSearchButtonExample"
 @* The button opens the search it names (the unnamed one by default, which is the search of this site). *@
 <div class="flex flex-wrap items-center gap-3" data-testid="content-search-button-example">
     <KlyContentSearchButton Collapsed="false" data-testid="content-search-button-full" />

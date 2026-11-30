@@ -2,13 +2,13 @@
 
 A thin wrapper over EditForm: validation summary and a busy state while submitting.
 
-[Run the examples](https://klyroo.xyz/components/form) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/form) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Busy while submitting
 
-```razor
+```razor demo="FormExample"
 @using System.ComponentModel.DataAnnotations
 
 <KlyForm Model="Model" FormName="kly-form" OnValidSubmit="SaveAsync" ShowSummary class="flex w-full max-w-sm flex-col">
@@ -55,7 +55,7 @@ A thin wrapper over EditForm: validation summary and a busy state while submitti
 
 Static rendering with Enhance: the post updates the page in place, and what the server renders back wins over what the browser showed.
 
-```razor
+```razor demo="FormEnhancedExample"
 @using System.ComponentModel.DataAnnotations
 
 <KlyForm Model="Model" FormName="enhanced-form" Enhance OnValidSubmit="Save" class="flex w-full max-w-sm flex-col">

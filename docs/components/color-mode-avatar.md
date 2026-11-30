@@ -2,7 +2,7 @@
 
 An avatar with one image per color mode.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-avatar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/color-mode-avatar) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ An avatar with one image per color mode.
 
 Both images are rendered and CSS shows the right one.
 
-```razor
+```razor demo="ColorModeAvatarExample"
 <KlyColorModeAvatar Light="@Avatar("#ffd23f", "#0a0b0c")" Dark="@Avatar("#0a0b0c", "#ffd23f")" Alt="Ada Lovelace" Size="KlySize.Xl" data-testid="color-mode-avatar" />
 <KlyColorModeAvatar Light="@Avatar("#14b8a6", "#ffffff")" Dark="@Avatar("#134e4a", "#5eead4")" Alt="Grace Hopper" />
 

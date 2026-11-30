@@ -2,7 +2,7 @@
 
 Before and after values.
 
-[Run the examples](https://klyroo.xyz/components/diff) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/diff) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Before and after values.
 
 KlyDiffItem.Compare builds an item from two typed values and decides Changed by equality. The values are formatted when the block renders, with the Culture of the block.
 
-```razor
+```razor demo="DiffExample"
 <div class="grid w-full gap-4 md:grid-cols-2">
     <KlyDiff Title="English" Surface="KlySurface.Bordered" Culture="@_en" ShowUnchanged Items="@_items" />
     <KlyDiff Title="German" Surface="KlySurface.Bordered" Culture="@_de" Items="@_items" />

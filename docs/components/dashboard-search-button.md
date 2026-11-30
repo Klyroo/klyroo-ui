@@ -2,7 +2,7 @@
 
 A button that opens the search and shows its shortcut.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-search-button) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-search-button) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A button that opens the search and shows its shortcut.
 
 Inside a collapsed sidebar only the icon is shown.
 
-```razor
+```razor demo="DashboardSearchExample"
 @* Press Ctrl+K (Cmd+K on a Mac), or use the button. The shortcut and the button are handled in the browser, so they work
    in static rendering too. *@
 <div class="flex flex-col items-start gap-3" data-testid="dashboard-search-example">

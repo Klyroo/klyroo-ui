@@ -2,7 +2,7 @@
 
 Amounts with subtotals and a total.
 
-[Run the examples](https://klyroo.xyz/components/breakdown) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/breakdown) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Amounts with subtotals and a total.
 
 Amounts are decimals, formatted with Format and Culture. Two amounts per line switch the block to two columns, and Collapsible hides the lines while keeping the total.
 
-```razor
+```razor demo="BreakdownExample"
 <div class="grid w-full gap-4 md:grid-cols-2">
     <KlyBreakdown Title="Invoice" Format="C2" Culture="@_fr" Lines="@_lines" Total="@(new KlyBreakdownLine("Total") { Amount = 1234.5m })" Footnote="VAT included" Surface="KlySurface.Bordered" />
     <KlyBreakdown Title="Year over year" Format="C0" Culture="@_en" Collapsible CompareColumns="@(new KlyBreakdownColumns("2026", "2025"))" Lines="@_compare"

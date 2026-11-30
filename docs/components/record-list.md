@@ -2,13 +2,13 @@
 
 Entity rows with a trailing value.
 
-[Run the examples](https://klyroo.xyz/components/record-list) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/record-list) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Invoices
 
-```razor
+```razor demo="RecordListExample"
 <div class="w-full max-w-2xl">
     <KlyRecordList Title="Invoices" Count="3" Max="2" Step="2" Surface="KlySurface.Bordered" Items="@(new[]
     {

@@ -2,13 +2,13 @@
 
 The timeline that joins changelog versions with a line.
 
-[Run the examples](https://klyroo.xyz/components/changelog-versions) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/changelog-versions) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Timeline
 
-```razor
+```razor demo="ChangelogVersionsExample"
 <div class="w-full max-w-2xl">
     <KlyChangelogVersions>
         <KlyChangelogVersion Title="v1.2.0" Badge="Latest" Date="@(new DateTimeOffset(2026, 11, 18, 0, 0, 0, TimeSpan.Zero))" Href="/docs"

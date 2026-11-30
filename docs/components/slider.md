@@ -2,13 +2,13 @@
 
 A native range input for one value, or two thumbs for a range.
 
-[Run the examples](https://klyroo.xyz/components/slider) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/slider) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Single and range
 
-```razor
+```razor demo="SliderExample"
 <div class="flex w-full max-w-sm flex-col gap-6">
     <KlyFormField Label="Volume">
         <KlySlider @bind-Value="_volume" Min="0" Max="100" Step="5" />
@@ -29,7 +29,7 @@ A native range input for one value, or two thumbs for a range.
 
 KlySlider&lt;TNumber> takes any built-in numeric type; Min, Max and Step stay doubles.
 
-```razor
+```razor demo="SliderTypedExample"
 <div class="flex w-full max-w-sm flex-col gap-6">
     <KlyFormField Label="Volume (int)">
         <KlySlider @bind-Value="_volume" Min="0" Max="100" Step="5" />

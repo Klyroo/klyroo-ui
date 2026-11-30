@@ -2,7 +2,7 @@
 
 A number with a delta and a sparkline.
 
-[Run the examples](https://klyroo.xyz/components/stat) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/stat) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A number with a delta and a sparkline.
 
 Value and Delta are numbers, formatted with Format and Culture; the sign of the delta picks its color unless DeltaDirection is set. Write a number as an expression (Value="@_revenue"): a bare attribute value is text. A nullable value shows a dash.
 
-```razor
+```razor demo="StatExample"
 <div class="grid w-full gap-4 md:grid-cols-2">
     <KlyStat Title="Monthly revenue" Value="@_revenue" Format="C0" Culture="@_en" Delta="@_change" DeltaFormat="+0.0;-0.0" DeltaUnit="%"
              Trend="@_trend" Caption="vs last month" Surface="KlySurface.Bordered" />

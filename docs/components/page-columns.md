@@ -2,7 +2,7 @@
 
 Masonry-style CSS columns: items of different heights pack without gaps.
 
-[Run the examples](https://klyroo.xyz/components/page-columns) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/page-columns) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Masonry-style CSS columns: items of different heights pack without gaps.
 
 Items run down each column in reading order, then continue in the next.
 
-```razor
+```razor demo="PageColumnsExample"
 <KlyPageColumns Columns="3" Class="w-full gap-4 *:mb-4">
     @foreach (var (title, text) in _items)
     {

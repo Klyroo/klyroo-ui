@@ -2,13 +2,13 @@
 
 Label, description, hint and validation message wired to the control inside.
 
-[Run the examples](https://klyroo.xyz/components/form-field) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/form-field) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### A complete form
 
-```razor
+```razor demo="FormFieldExample"
 @using System.ComponentModel.DataAnnotations
 
 <EditForm Model="Model" FormName="signup" OnValidSubmit="Submit" class="flex w-full max-w-sm flex-col gap-4" novalidate>

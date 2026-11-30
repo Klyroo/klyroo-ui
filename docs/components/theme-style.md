@@ -2,7 +2,7 @@
 
 Delivers the palettes configured in AddKlyrooUi to the page: the color variables and the rule of every extra semantic color.
 
-[Run the examples](https://klyroo.xyz/components/theme-style) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/theme-style) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Delivers the palettes configured in AddKlyrooUi to the page: the color variables
 
 Normally KlyThemeStyle goes in &lt;head> without parameters and renders nothing while the colors are the defaults. Here Colors and Scope preview a palette inside one block, in light and dark mode.
 
-```razor
+```razor demo="ThemeStyleExample"
 @* A live preview: the palettes are rendered by KlyThemeStyle into a scope, so only this block changes color.
    In your app the same options go in AddKlyrooUi and KlyThemeStyle sits in <head> without parameters.
    Choosing a palette needs interactivity: in static rendering the buttons stay disabled on Indigo. *@

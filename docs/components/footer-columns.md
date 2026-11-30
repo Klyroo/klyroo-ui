@@ -2,13 +2,13 @@
 
 Columns of links under headings, for the top of a footer.
 
-[Run the examples](https://klyroo.xyz/components/footer-columns) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/footer-columns) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Columns in a footer
 
-```razor
+```razor demo="FooterColumnsExample"
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyFooter>
         <Top>

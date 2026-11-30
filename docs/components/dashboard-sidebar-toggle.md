@@ -2,7 +2,7 @@
 
 A button that opens the sidebar as an off-canvas panel below the lg breakpoint.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-sidebar-toggle) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/dashboard-sidebar-toggle) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A button that opens the sidebar as an off-canvas panel below the lg breakpoint.
 
 The navbar shows it by default. Narrow the window below the lg breakpoint to see it.
 
-```razor
+```razor demo="DashboardSidebarExample"
 @* The collapse button and the mobile toggle sit in the navbar, not in the sidebar: they find the sidebar through the
    group. Below the lg breakpoint the sidebar is replaced by the toggle, which opens it as an off-canvas panel. *@
 <div class="h-72 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-sidebar-frame">

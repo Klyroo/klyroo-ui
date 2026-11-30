@@ -2,13 +2,13 @@
 
 One release: version, date, badge, rich description and authors, with a timeline indicator.
 
-[Run the examples](https://klyroo.xyz/components/changelog-version) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/changelog-version) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Versions
 
-```razor
+```razor demo="ChangelogVersionsExample"
 <div class="w-full max-w-2xl">
     <KlyChangelogVersions>
         <KlyChangelogVersion Title="v1.2.0" Badge="Latest" Date="@(new DateTimeOffset(2026, 11, 18, 0, 0, 0, TimeSpan.Zero))" Href="/docs"

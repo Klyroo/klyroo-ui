@@ -2,13 +2,13 @@
 
 Any Iconify icon by name (i-ph-house, mdi:home, a bare Lucide name), bundled into the app at build time, with the Lucide icons that components use built in.
 
-[Run the examples](https://klyroo.xyz/components/icon) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/icon) with their full state on klyroo.xyz.
 
 ## Examples
 
 ### Built-in icons
 
-```razor
+```razor demo="IconExample"
 @* The Lucide icons are built into the library, by bare name or as i-lucide-{name} / lucide:{name}. An unknown name renders an empty icon marked data-kly-missing-icon. *@
 <div class="flex flex-wrap items-center gap-4">
     @foreach (var name in new[] { "search", "bell", "mail", "calendar", "heart", "star", "download", "globe" })
@@ -23,7 +23,7 @@ Any Iconify icon by name (i-ph-house, mdi:home, a bare Lucide name), bundled int
 
 The build finds these names in the example's source, downloads them from the Iconify API and compiles them into the app. custom:klyroo comes from a folder of SVG files. See the Icons guide.
 
-```razor
+```razor demo="IconCollectionsExample"
 @* Any Iconify icon works by name: i-{collection}-{name} or {collection}:{name}. Names written as literals are found in this file
    when the project is built; the build downloads them from the Iconify API and compiles them into the app. *@
 <div class="flex flex-wrap items-center gap-4" data-testid="icon-collections">
@@ -41,7 +41,7 @@ The build finds these names in the example's source, downloads them from the Ico
 
 The scan reads literals only: the icons such a name can produce are listed in KlyrooIcon items of the project file.
 
-```razor
+```razor demo="IconDynamicExample"
 @* A name built at runtime cannot be found in the source. List the icons it can produce in a KlyrooIcon item of the project file:
    <KlyrooIcon Include="ph:cube;ph:cube-fill;ph:cube-bold" /> *@
 <div class="flex flex-wrap items-center gap-4" data-testid="icon-dynamic">

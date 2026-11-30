@@ -2,7 +2,7 @@
 
 Formatting buttons for the editor, fixed above the text or floating over a selection, with pressed states that follow the cursor.
 
-[Run the examples](https://klyroo.xyz/components/editor-toolbar) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/editor-toolbar) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ Formatting buttons for the editor, fixed above the text or floating over a selec
 
 A WAI-ARIA toolbar: one tab stop, arrow keys, Home and End move between buttons; Escape returns to the text.
 
-```razor
+```razor demo="EditorToolbarExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Custom toolbar" Help="Arrow keys move between buttons, Alt+F10 reaches the toolbar from the text.">
         <KlyEditor Value="@("<p>First block</p><p>Second block</p>")" Name="custom" data-testid="editor-toolbar">
@@ -35,7 +35,7 @@ A WAI-ARIA toolbar: one tab stop, arrow keys, Home and End move between buttons;
 
 ### Floating
 
-```razor
+```razor demo="EditorBubbleExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Summary" Help="Select some text to format it.">
         <KlyEditor Value="@("<p>Select a few of these words, then use the floating toolbar or press Ctrl+B.</p>")" Name="summary" data-testid="editor-bubble">
@@ -52,7 +52,7 @@ A WAI-ARIA toolbar: one tab stop, arrow keys, Home and End move between buttons;
 
 Replacing Items while the editor is open: each button shows the pressed and disabled state of the action it now stands for.
 
-```razor
+```razor demo="EditorToolbarChangingExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Changing buttons" Help="Items can change while the editor is open: the buttons show the state of the action they now stand for.">
         <KlyEditor Value="@("<p><strong><em>Bold and italic</em></strong></p>")" Name="changing" data-testid="editor-changing">

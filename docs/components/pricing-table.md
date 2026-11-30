@@ -2,7 +2,7 @@
 
 A feature comparison across tiers: sticky header, check and minus icons with hidden text, tiers stacked on small screens.
 
-[Run the examples](https://klyroo.xyz/components/pricing-table) on klyroo.xyz.
+[Run the examples](https://klyroo.xyz/components/pricing-table) with their full state on klyroo.xyz.
 
 ## Examples
 
@@ -10,7 +10,7 @@ A feature comparison across tiers: sticky header, check and minus icons with hid
 
 Cells are a boolean (check or minus), or text. Below the md breakpoint each tier becomes a card and every row names its tier.
 
-```razor
+```razor demo="PricingTableExample"
 <div class="w-full">
     <KlyPricingTable Caption="Compare the Starter, Pro and Team plans" Tiers="Tiers" Sections="Sections" />
 </div>
