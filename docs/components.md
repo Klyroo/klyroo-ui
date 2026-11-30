@@ -19,7 +19,7 @@
 - [Separator](components/separator.md)\
   A line between sections, optionally with a label or an icon, horizontal or vertical.
 - [Skeleton](components/skeleton.md)\
-  A pulsing placeholder for content that is loading. Mark the loading region with aria-busy.
+  A pulsing placeholder for content that is loading.
 - [InfiniteScroll](components/infinite-scroll.md)\
   A sentinel that asks for the next items when it comes into view, with a button and a link for keyboards, screen readers and pages without .NET.
 - [Chip](components/chip.md)\
@@ -33,7 +33,7 @@
 - [Progress](components/progress.md)\
   A determinate or indeterminate progress bar, with optional step labels.
 - [Banner](components/banner.md)\
-  An announcement bar. Its close button remembers the dismissal per Id in the browser, static pages included.
+  An announcement bar.
 - [Empty](components/empty.md)\
   An empty state with an icon, a title, a description and actions.
 - [User](components/user.md)\
@@ -64,15 +64,15 @@
 - [Calendar](components/calendar.md)\
   A month grid following the WAI-ARIA date picker pattern: arrow keys, Page Up/Down, Home and End, in single, multiple or range mode.
 - [InputDate](components/input-date.md)\
-  A date field typed in segments with a calendar popover. The value is always posted as yyyy-MM-dd.
+  A date field typed in segments with a calendar popover.
 - [InputTime](components/input-time.md)\
-  A time field made of spinbutton segments, with a 12 or 24 hour clock taken from the culture. Posts HH:mm.
+  A time field made of spinbutton segments, with a 12 or 24 hour clock taken from the culture.
 - [ColorPicker](components/color-picker.md)\
-  A saturation and brightness area, a hue slider and a hex field. The value is a #rrggbb string.
+  A saturation and brightness area, a hue slider and a hex field.
 - [FileUpload](components/file-upload.md)\
   A drop zone around a native file input, with a file list, remove buttons and size, count and type limits.
 - [SelectMenu](components/select-menu.md)\
-  A select with a filter field inside its list, for one or several values. Each value posts through a hidden input.
+  A select with a filter field inside its list, for one or several values.
 - [InputMenu](components/input-menu.md)\
   A text field with a list of suggestions: free text, or restricted to the suggestions.
 - [InputNumber](components/input-number.md)\
@@ -86,7 +86,7 @@
 - [CheckboxGroup](components/checkbox-group.md)\
   A fieldset of native checkboxes bound to a list of values.
 - [Toggle](components/toggle.md)\
-  A button that stays pressed. Works in the browser without being bound.
+  A button that stays pressed.
 - [ToggleGroup](components/toggle-group.md)\
   Toggle buttons where one or several can be pressed, with arrow key navigation.
 - [Listbox](components/listbox.md)\
@@ -258,7 +258,7 @@
 - [PageBody](components/page-body.md)\
   A wrapper that styles plain HTML content: headings, paragraphs, lists, code and quotes.
 - [AuthForm](components/auth-form.md)\
-  A sign-in or sign-up form built from a description of its fields, with OAuth provider buttons, validation and a loading state. It posts in static rendering too.
+  A sign-in or sign-up form built from a description of its fields, with OAuth provider buttons, validation and a loading state.
 - [PricingPlan](components/pricing-plan.md)\
   A card for one plan: title, badge, price with an optional discount, feature list and a call to action.
 - [PricingPlans](components/pricing-plans.md)\
@@ -266,7 +266,7 @@
 - [PricingTable](components/pricing-table.md)\
   A feature comparison across tiers: sticky header, check and minus icons with hidden text, tiers stacked on small screens.
 - [BlogPost](components/blog-post.md)\
-  A post card with a cover image, a culture formatted date, a badge and authors. The title is the only link and covers the card.
+  A post card with a cover image, a culture formatted date, a badge and authors.
 - [BlogPosts](components/blog-posts.md)\
   A responsive grid or a stacked list of blog posts.
 - [ChangelogVersion](components/changelog-version.md)\
@@ -279,7 +279,7 @@
 - [DashboardGroup](components/dashboard-group.md)\
   The root of a dashboard: a sidebar and resizable panels in a row, with their sizes and collapsed state remembered under a storage key.
 - [DashboardSidebar](components/dashboard-sidebar.md)\
-  A resizable sidebar that collapses to icons and becomes an off-canvas panel below the lg breakpoint. It builds on Sidebar.
+  A resizable sidebar that collapses to icons and becomes an off-canvas panel below the lg breakpoint.
 - [DashboardSidebarCollapse](components/dashboard-sidebar-collapse.md)\
   A button that collapses the sidebar to icons from the lg breakpoint up.
 - [DashboardSidebarToggle](components/dashboard-sidebar-toggle.md)\
@@ -300,34 +300,34 @@
 ## Chat
 
 - [ChatMessage](components/chat-message.md)\
-  One message of a conversation, with an avatar, a surface, a header, attachments and actions. It renders the markup or text you give it: markdown is the app's job (render it with Markdig and pass the HTML as content).
+  One message of a conversation, with an avatar, a surface, a header, attachments and actions.
 - [ChatMessages](components/chat-messages.md)\
-  The log of a conversation. It follows new messages while you are at the bottom, stops when you scroll up and offers a button to jump back, shows a typing indicator while an answer is pending, and announces a finished answer once instead of token by token.
+  The log of a conversation.
 - [ChatPrompt](components/chat-prompt.md)\
-  A message form with a textarea that grows with its text. Enter sends, Shift+Enter adds a line, an IME composition never sends. It works in static server rendering as a form post.
+  A message form with a textarea that grows with its text.
 - [ChatPromptSubmit](components/chat-prompt-submit.md)\
   The prompt's button: send, stop while the answer is on its way, retry after an error.
 - [ChatPalette](components/chat-palette.md)\
-  A full chat panel: messages that take the room that is left, and a prompt pinned under them. Put it in a modal, a slideover or any box with a height.
+  A full chat panel: messages that take the room that is left, and a prompt pinned under them.
 - [ChatAttachment](components/chat-attachment.md)\
   A file as a chip: an icon or an image preview, its name and size, and a remove button.
 - [ChatReasoning](components/chat-reasoning.md)\
-  The model's thinking as a collapsible block. It opens while streaming, closes shortly after, and tells how long it took.
+  The model's thinking as a collapsible block.
 - [ChatShimmer](components/chat-shimmer.md)\
-  Text with a sweeping highlight, for loading states. With reduced motion it is static, muted text.
+  Text with a sweeping highlight, for loading states.
 - [ChatTool](components/chat-tool.md)\
   A tool call of the assistant: its name, whether it runs or failed, and optionally its input and output in a collapsible part.
 
 ## Editor
 
 - [Editor](components/editor.md)\
-  A rich text editor built on TipTap. The value is an HTML string; it loads from a separate file only on pages that have an editor, and static pages show the HTML read-only until it is ready.
+  A rich text editor built on TipTap.
 - [EditorToolbar](components/editor-toolbar.md)\
   Formatting buttons for the editor, fixed above the text or floating over a selection, with pressed states that follow the cursor.
 - [EditorDragHandle](components/editor-drag-handle.md)\
-  A handle beside the block under the pointer that drags it to a new place. Alt and the arrow keys move a block from the keyboard.
+  A handle beside the block under the pointer that drags it to a new place.
 - [EditorSuggestionMenu](components/editor-suggestion-menu.md)\
-  A slash menu that inserts blocks and formats. Items come from .NET; filtering and keys run in the browser.
+  A slash menu that inserts blocks and formats.
 - [EditorMentionMenu](components/editor-mention-menu.md)\
   An @ menu that inserts a mention from a list of items.
 - [EditorEmojiMenu](components/editor-emoji-menu.md)\
