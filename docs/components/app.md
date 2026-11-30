@@ -2,7 +2,7 @@
 
 The root wrapper of an app: renders the toaster, resolves the locale and sets language and direction, and cascades global class overrides.
 
-[Run the examples](https://klyroo.xyz/components/app) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/app)
 
 ## Examples
 

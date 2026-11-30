@@ -2,7 +2,7 @@
 
 A native modal dialog: the page becomes inert and focus stays inside.
 
-[Run the examples](https://klyroo.xyz/components/modal) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/modal)
 
 ## Examples
 

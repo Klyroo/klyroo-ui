@@ -2,7 +2,7 @@
 
 A tool call of the assistant: its name, whether it runs or failed, and optionally its input and output in a collapsible part.
 
-[Run the examples](https://klyroo.xyz/components/chat-tool) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-tool)
 
 ## Examples
 

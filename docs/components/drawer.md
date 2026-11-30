@@ -2,7 +2,7 @@
 
 A sheet docked to the bottom, top, left or right edge, on the native modal dialog.
 
-[Run the examples](https://klyroo.xyz/components/drawer) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/drawer)
 
 ## Examples
 

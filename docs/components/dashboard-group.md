@@ -2,7 +2,7 @@
 
 The root of a dashboard: a sidebar and resizable panels in a row, with their sizes and collapsed state remembered under a storage key.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-group) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-group)
 
 ## Examples
 

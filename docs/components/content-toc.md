@@ -2,7 +2,7 @@
 
 A table of contents that follows the heading being read, and collapses behind its title on small screens.
 
-[Run the examples](https://klyroo.xyz/components/content-toc) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/content-toc)
 
 ## Examples
 

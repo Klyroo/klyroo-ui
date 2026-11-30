@@ -2,7 +2,7 @@
 
 A site footer with top and bottom areas and left, center and right slots.
 
-[Run the examples](https://klyroo.xyz/components/footer) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/footer)
 
 ## Examples
 

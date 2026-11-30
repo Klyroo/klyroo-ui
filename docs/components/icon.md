@@ -2,7 +2,7 @@
 
 Any Iconify icon by name (i-ph-house, mdi:home, a bare Lucide name), bundled into the app at build time, with the Lucide icons that components use built in.
 
-[Run the examples](https://klyroo.xyz/components/icon) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/icon)
 
 ## Examples
 

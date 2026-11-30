@@ -2,7 +2,7 @@
 
 An always visible list of options for one or several values, with typeahead.
 
-[Run the examples](https://klyroo.xyz/components/listbox) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/listbox)
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 A multi-line text field that can grow with its content.
 
-[Run the examples](https://klyroo.xyz/components/textarea) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/textarea)
 
 ## Examples
 

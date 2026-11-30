@@ -2,7 +2,7 @@
 
 An image with one source per color mode.
 
-[Run the examples](https://klyroo.xyz/components/color-mode-image) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-image)
 
 ## Examples
 

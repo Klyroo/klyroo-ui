@@ -2,7 +2,7 @@
 
 A colon menu that inserts an emoji.
 
-[Run the examples](https://klyroo.xyz/components/editor-emoji-menu) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/editor-emoji-menu)
 
 ## Examples
 

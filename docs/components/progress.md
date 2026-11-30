@@ -2,7 +2,7 @@
 
 A determinate or indeterminate progress bar, with optional step labels.
 
-[Run the examples](https://klyroo.xyz/components/progress) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/progress)
 
 ## Examples
 

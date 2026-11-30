@@ -2,7 +2,7 @@
 
 A keyboard key or shortcut, in four variants and five sizes.
 
-[Run the examples](https://klyroo.xyz/components/kbd) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/kbd)
 
 ## Examples
 

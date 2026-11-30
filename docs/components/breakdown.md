@@ -2,7 +2,7 @@
 
 Amounts with subtotals and a total.
 
-[Run the examples](https://klyroo.xyz/components/breakdown) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/breakdown)
 
 ## Examples
 

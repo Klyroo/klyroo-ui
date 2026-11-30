@@ -2,7 +2,7 @@
 
 A card with an icon, a title and a description, in four variants, optionally one link over the whole card.
 
-[Run the examples](https://klyroo.xyz/components/page-card) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-card)
 
 ## Examples
 

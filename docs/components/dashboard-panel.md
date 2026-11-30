@@ -2,7 +2,7 @@
 
 A column with a header, a scrollable body and a footer, optionally resizable between limits.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-panel) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-panel)
 
 ## Examples
 

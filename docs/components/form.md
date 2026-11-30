@@ -2,7 +2,7 @@
 
 A thin wrapper over EditForm: validation summary and a busy state while submitting.
 
-[Run the examples](https://klyroo.xyz/components/form) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/form)
 
 ## Examples
 

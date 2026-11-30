@@ -2,7 +2,7 @@
 
 A pulsing placeholder for content that is loading. Mark the loading region with aria-busy.
 
-[Run the examples](https://klyroo.xyz/components/skeleton) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/skeleton)
 
 ## Examples
 

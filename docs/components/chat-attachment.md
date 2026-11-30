@@ -2,7 +2,7 @@
 
 A file as a chip: an icon or an image preview, its name and size, and a remove button.
 
-[Run the examples](https://klyroo.xyz/components/chat-attachment) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-attachment)
 
 ## Examples
 

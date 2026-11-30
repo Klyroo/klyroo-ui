@@ -2,7 +2,7 @@
 
 A resizable sidebar that collapses to icons and becomes an off-canvas panel below the lg breakpoint. It builds on Sidebar.
 
-[Run the examples](https://klyroo.xyz/components/dashboard-sidebar) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-sidebar)
 
 ## Examples
 

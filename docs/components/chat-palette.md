@@ -2,7 +2,7 @@
 
 A full chat panel: messages that take the room that is left, and a prompt pinned under them. Put it in a modal, a slideover or any box with a height.
 
-[Run the examples](https://klyroo.xyz/components/chat-palette) with their full state on klyroo.xyz.
+[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-palette)
 
 ## Examples
 
