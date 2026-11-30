@@ -122,6 +122,9 @@ guide pages. Nothing generated is committed, except the component reference of t
   pick it up on the next build.
 - After changing components or the catalog, refresh `skills/klyroo-ui/references/components.md` with
   `dotnet run --project build/Klyroo.Stack.DocsBundle -- --skill-reference` from klyroo-stack; a test there fails while it is stale.
+- The component pages of the documentation site (`docs/components.md`, `docs/components/*.md` and the generated groups of `docs/site.yml`) are generated
+  from the same bundle. After changing components, examples or the catalog, refresh them with
+  `dotnet run --project build/Klyroo.Stack.DocsBundle -- --component-pages` from klyroo-stack; a test there fails while they are stale.
 - Document parameters with XML comments: they are the descriptions the tools return, and `docs/api-reference.md` is generated
   from them.
 
