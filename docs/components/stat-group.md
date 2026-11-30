@@ -2,8 +2,6 @@
 
 Small metrics side by side.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/stat-group)
-
 ## Examples
 
 ### Metrics in a row

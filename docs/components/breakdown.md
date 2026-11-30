@@ -2,8 +2,6 @@
 
 Amounts with subtotals and a total.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/breakdown)
-
 ## Examples
 
 ### Invoice and comparison

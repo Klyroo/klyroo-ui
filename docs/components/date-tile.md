@@ -2,8 +2,6 @@
 
 A calendar tile.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/date-tile)
-
 ## Examples
 
 ### Date, countdown and range

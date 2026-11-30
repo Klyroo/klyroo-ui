@@ -2,8 +2,6 @@
 
 Resizable panels, with the mouse or the arrow keys.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/splitter)
-
 ## Examples
 
 ### Horizontal

@@ -2,8 +2,6 @@
 
 A marketing section with a headline, a title, a description, features, links and media.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-section)
-
 ## Examples
 
 ### Features and media

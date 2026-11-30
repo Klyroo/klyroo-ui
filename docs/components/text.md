@@ -2,8 +2,6 @@
 
 Paragraphs, a quote, clamped text.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/text)
-
 ## Examples
 
 ### Clamped text and a quote

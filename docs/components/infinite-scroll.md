@@ -2,8 +2,6 @@
 
 A sentinel that asks for the next items when it comes into view, with a button and a link for keyboards, screen readers and pages without .NET.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/infinite-scroll)
-
 ## Examples
 
 ### Closest scrollable ancestor

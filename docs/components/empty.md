@@ -2,8 +2,6 @@
 
 An empty state with an icon, a title, a description and actions.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/empty)
-
 ## Examples
 
 ### Empty state

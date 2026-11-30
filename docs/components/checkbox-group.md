@@ -2,8 +2,6 @@
 
 A fieldset of native checkboxes bound to a list of values.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/checkbox-group)
-
 ## Examples
 
 ### Checkbox group

@@ -2,8 +2,6 @@
 
 A centered wrapper with a maximum width and responsive padding.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/container)
-
 ## Examples
 
 ### Container

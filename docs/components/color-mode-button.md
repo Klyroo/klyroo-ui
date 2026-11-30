@@ -2,8 +2,6 @@
 
 A button that switches between light and dark.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-button)
-
 ## Examples
 
 ### Color mode button

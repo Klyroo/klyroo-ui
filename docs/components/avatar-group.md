@@ -2,8 +2,6 @@
 
 A stack of avatars with a +N avatar for the overflow.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/avatar-group)
-
 ## Examples
 
 ### Max and overflow

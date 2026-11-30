@@ -2,8 +2,6 @@
 
 A button that shows or hides a region, handled in the browser.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/collapsible)
-
 ## Examples
 
 ### Collapsible

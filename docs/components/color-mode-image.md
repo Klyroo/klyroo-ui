@@ -2,8 +2,6 @@
 
 An image with one source per color mode.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-image)
-
 ## Examples
 
 ### Color mode image

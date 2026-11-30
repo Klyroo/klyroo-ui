@@ -2,8 +2,6 @@
 
 An avatar with a name and a description, optionally a link.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/user)
-
 ## Examples
 
 ### Sizes, link and vertical

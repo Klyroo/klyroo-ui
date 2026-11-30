@@ -2,8 +2,6 @@
 
 A vertical list with optional dividers, for stacks of users, posts or cards.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-list)
-
 ## Examples
 
 ### With dividers

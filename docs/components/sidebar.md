@@ -2,8 +2,6 @@
 
 An app sidebar that collapses to icons, can be resized, and becomes an off-canvas panel on small screens.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/sidebar)
-
 ## Examples
 
 ### Collapsible, remembered

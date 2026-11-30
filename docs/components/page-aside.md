@@ -2,8 +2,6 @@
 
 A sticky aside for page navigation, shown from the lg breakpoint.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-aside)
-
 ## Examples
 
 ### Top, body and bottom

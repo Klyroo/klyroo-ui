@@ -2,8 +2,6 @@
 
 A gauge: bar, ring or scale.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/meter)
-
 ## Examples
 
 ### Bar, ring, parts and scale

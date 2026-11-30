@@ -2,8 +2,6 @@
 
 A command palette in a modal, opened by a shortcut (Ctrl or Cmd plus K by default).
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-search)
-
 ## Examples
 
 ### Links and actions

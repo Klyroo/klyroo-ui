@@ -2,8 +2,6 @@
 
 The model's thinking as a collapsible block. It opens while streaming, closes shortly after, and tells how long it took.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/chat-reasoning)
-
 ## Examples
 
 ### Thinking, live and done

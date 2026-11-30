@@ -2,8 +2,6 @@
 
 A star rating built on radio buttons, with an optional half step and a read-only display.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-rating)
-
 ## Examples
 
 ### Rating

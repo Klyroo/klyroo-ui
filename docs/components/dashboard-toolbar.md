@@ -2,8 +2,6 @@
 
 A secondary bar under a navbar, for filters and bulk actions.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-toolbar)
-
 ## Examples
 
 ### Filters and a count

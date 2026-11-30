@@ -2,8 +2,6 @@
 
 A native checkbox with a label and a description.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/checkbox)
-
 ## Examples
 
 ### Checkbox

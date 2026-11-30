@@ -2,8 +2,6 @@
 
 A responsive group of plans, side by side or stacked.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/pricing-plans)
-
 ## Examples
 
 ### Billing cycle switch

@@ -2,8 +2,6 @@
 
 A button that opens the sidebar as an off-canvas panel below the lg breakpoint.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-sidebar-toggle)
-
 ## Examples
 
 ### In a navbar

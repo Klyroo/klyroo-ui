@@ -2,8 +2,6 @@
 
 A number with a delta and a sparkline.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/stat)
-
 ## Examples
 
 ### Typed numbers

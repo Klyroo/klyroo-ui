@@ -2,8 +2,6 @@
 
 A thin wrapper over EditForm: validation summary and a busy state while submitting.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/form)
-
 ## Examples
 
 ### Busy while submitting

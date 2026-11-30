@@ -2,8 +2,6 @@
 
 A full-height panel that slides in from any edge, for details and forms.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/slideover)
-
 ## Examples
 
 ### Slideover

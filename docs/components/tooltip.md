@@ -2,8 +2,6 @@
 
 A short hint shown on hover and keyboard focus.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/tooltip)
-
 ## Examples
 
 ### Tooltip

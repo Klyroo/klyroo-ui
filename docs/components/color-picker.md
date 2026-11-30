@@ -2,8 +2,6 @@
 
 A saturation and brightness area, a hue slider and a hex field. The value is a #rrggbb string.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-picker)
-
 ## Examples
 
 ### Bound

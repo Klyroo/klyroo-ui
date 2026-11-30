@@ -2,8 +2,6 @@
 
 A styled scroll container that stays reachable with the keyboard.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/scroll-area)
-
 ## Examples
 
 ### Scroll area

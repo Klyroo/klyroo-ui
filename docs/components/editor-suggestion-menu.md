@@ -2,8 +2,6 @@
 
 A slash menu that inserts blocks and formats. Items come from .NET; filtering and keys run in the browser.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/editor-suggestion-menu)
-
 ## Examples
 
 ### Custom commands

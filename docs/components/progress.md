@@ -2,8 +2,6 @@
 
 A determinate or indeterminate progress bar, with optional step labels.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/progress)
-
 ## Examples
 
 ### Determinate and indeterminate

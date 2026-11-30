@@ -2,8 +2,6 @@
 
 A multi-line text field that can grow with its content.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/textarea)
-
 ## Examples
 
 ### Textarea

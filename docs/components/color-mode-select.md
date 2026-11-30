@@ -2,8 +2,6 @@
 
 A select of System, Light and Dark.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-select)
-
 ## Examples
 
 ### Color mode select

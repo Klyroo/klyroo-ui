@@ -2,8 +2,6 @@
 
 A switch that is on in dark mode.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/color-mode-switch)
-
 ## Examples
 
 ### Color mode switch

@@ -2,8 +2,6 @@
 
 Links with an active state taken from the address; sub-items open in a panel or a collapsible group.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/navigation-menu)
-
 ## Examples
 
 ### Horizontal

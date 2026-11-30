@@ -2,8 +2,6 @@
 
 A time field made of spinbutton segments, with a 12 or 24 hour clock taken from the culture. Posts HH:mm.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/input-time)
-
 ## Examples
 
 ### 12 and 24 hours

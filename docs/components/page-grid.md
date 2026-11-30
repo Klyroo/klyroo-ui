@@ -2,8 +2,6 @@
 
 A responsive grid of two to four columns.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-grid)
-
 ## Examples
 
 ### Three columns

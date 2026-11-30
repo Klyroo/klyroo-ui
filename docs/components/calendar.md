@@ -2,8 +2,6 @@
 
 A month grid following the WAI-ARIA date picker pattern: arrow keys, Page Up/Down, Home and End, in single, multiple or range mode.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/calendar)
-
 ## Examples
 
 ### Single date

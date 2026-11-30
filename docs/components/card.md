@@ -2,8 +2,6 @@
 
 A surface grouping a header, a body and a footer.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/card)
-
 ## Examples
 
 ### Card

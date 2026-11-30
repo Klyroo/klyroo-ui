@@ -2,8 +2,6 @@
 
 The main landmark, tall enough to keep the footer at the bottom of the screen.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/main)
-
 ## Examples
 
 ### Main between a header and a footer

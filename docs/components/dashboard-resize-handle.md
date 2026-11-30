@@ -2,8 +2,6 @@
 
 A separator that resizes the panel before it with the mouse or the keyboard.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/dashboard-resize-handle)
-
 ## Examples
 
 ### Between two panels

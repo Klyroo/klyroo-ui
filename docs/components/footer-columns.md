@@ -2,8 +2,6 @@
 
 Columns of links under headings, for the top of a footer.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/footer-columns)
-
 ## Examples
 
 ### Columns in a footer

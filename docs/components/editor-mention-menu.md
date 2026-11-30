@@ -2,8 +2,6 @@
 
 An @ menu that inserts a mention from a list of items.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/editor-mention-menu)
-
 ## Examples
 
 ### Mentions

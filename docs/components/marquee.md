@@ -2,8 +2,6 @@
 
 Content that scrolls endlessly; pure CSS, paused on hover and by reduced-motion preferences.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/marquee)
-
 ## Examples
 
 ### Marquee

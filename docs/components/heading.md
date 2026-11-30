@@ -2,8 +2,6 @@
 
 A section heading with a count.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/heading)
-
 ## Examples
 
 ### Heading

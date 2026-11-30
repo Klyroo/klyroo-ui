@@ -2,8 +2,6 @@
 
 An always visible list of options for one or several values, with typeahead.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/listbox)
-
 ## Examples
 
 ### Single and multiple

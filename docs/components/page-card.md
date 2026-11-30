@@ -2,8 +2,6 @@
 
 A card with an icon, a title and a description, in four variants, optionally one link over the whole card.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-card)
-
 ## Examples
 
 ### Variants

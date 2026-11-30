@@ -2,8 +2,6 @@
 
 A data table with sortable columns.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/table)
-
 ## Examples
 
 ### Sortable table

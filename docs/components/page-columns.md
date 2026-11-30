@@ -2,8 +2,6 @@
 
 Masonry-style CSS columns: items of different heights pack without gaps.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/page-columns)
-
 ## Examples
 
 ### Three columns

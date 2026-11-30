@@ -2,8 +2,6 @@
 
 An announcement bar. Its close button remembers the dismissal per Id in the browser, static pages included.
 
-[Open the interactive page on klyroo.xyz](https://klyroo.xyz/components/banner)
-
 ## Examples
 
 ### Banner
