@@ -251,7 +251,7 @@ Klyroo.UI is built in the open, and a contribution of any size helps, from a cle
 
 [CONTRIBUTING.md](https://github.com/klyroo/klyroo-ui/blob/main/CONTRIBUTING.md) walks you from a fresh clone to an open pull request, with a map of the code and the rules every component follows. Please follow the [code of conduct](https://github.com/klyroo/klyroo-ui/blob/main/CODE_OF_CONDUCT.md), and report security issues privately as described in [SECURITY.md](https://github.com/klyroo/klyroo-ui/blob/main/SECURITY.md).
 
-Thanks to everyone who has contributed to Klyroo.UI:
+The [contributor graph](https://github.com/Klyroo/klyroo-ui/graphs/contributors) lists everyone who has helped build Klyroo.UI, and new names appear below once a first pull request is merged:
 
 [![Contributors to Klyroo.UI](https://contrib.rocks/image?repo=Klyroo/klyroo-ui)](https://github.com/Klyroo/klyroo-ui/graphs/contributors)
 
