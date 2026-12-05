@@ -1,19 +1,95 @@
-# Adding components to klyroo-ui
+# Contributing to klyroo-ui
 
-klyroo-ui follows Nuxt UI's catalog and API where it makes sense, adapted to Blazor and to its render modes.
-Reference for a component's features: `https://ui.nuxt.com/raw/docs/components/<slug>.md`.
-This file is the checklist for adding or changing a component.
+Thanks for helping build Klyroo. This guide takes you from a fresh clone to a merged pull request: what kind of help is most useful, how to get a working build, where the code lives, the rules every component follows, and what a reviewer looks for. Klyroo is a family of independent repositories, each with its own issues, tests, versions and releases, so a change usually belongs to exactly one of them. This one is **Klyroo.UI**, the base components that the other libraries build on.
 
-## Set up
+klyroo-ui follows Nuxt UI's catalog and API where it makes sense, adapted to Blazor and to its render modes. Reference for a component's features: `https://ui.nuxt.com/raw/docs/components/<slug>.md`. The sections from [Rules that are not negotiable](#rules-that-are-not-negotiable) to [Done means](#done-means) are the checklist for adding or changing a component.
 
-- The .NET 10 SDK (`global.json` rolls forward to a newer SDK).
-- Node.js and `npm ci`, only to rebuild the generated assets (icons, theme classes, `klyroo.css`, JS bundles) with `npm run build`.
-- Clones of `klyroo-query` and `klyroo-stack` next to this repository: the test projects reference them by relative path.
+## Ways to contribute
 
-  ```bash
-  mkdir klyroo && cd klyroo
-  for r in ui query stack; do git clone https://github.com/klyroo/klyroo-$r.git; done
-  ```
+You do not need to write C# to make a difference here, and none of these needs permission first:
+
+| Contribution | Where to start | Good to know |
+| :--- | :--- | :--- |
+| Fix a small, well-scoped problem | Issues labelled [good first issue](https://github.com/Klyroo/klyroo-ui/issues?q=is%3Aopen+label%3A%22good+first+issue%22) | Each one names the files involved and how to check the result. Comment on it to say you are taking it. |
+| Review a translation | `src/Klyroo.UI/Localization/Locales` | Only `en` and `fr` are listed in `KlyLocales.ReviewedCodes`. The other ten files hold drafts, and the messages added since the first review are marked "Draft translations" in a comment. A native speaker's review of one file, and adding its code to that list, is a complete pull request. |
+| Improve the docs | `README.md`, `docs/guides.md`, `docs/getting-started.md`, `docs/concepts.md`, `docs/platforms.md`, `docs/faq.md` | Every page of [ui.klyroo.xyz](https://ui.klyroo.xyz/) links to its source with "Edit this page". `docs/components.md`, `docs/components/*.md` and `docs/api-reference.md` are generated: fix their text at the source (see [AI tooling](#ai-tooling)). |
+| Add a test | `tests/Klyroo.UI.Tests` (bUnit) and `tests/js` (`node --test`) | A test that pins down a behavior the docs promise but no test checks is always welcome. Many browser modules in `src/Klyroo.UI/js` have no `node --test` file yet. |
+| Try the native MAUI controls on a device | `src/Klyroo.UI.Maui` and `samples/Klyroo.Maui.Native` | Most native controls were only checked by unit tests and an Android build, and none has run on iOS, Mac Catalyst or Windows (see the Status section of `src/Klyroo.UI.Maui/README.md`). A report of what looks or behaves wrong on your device is a good issue. |
+| Help someone else | [Discussions](https://github.com/Klyroo/klyroo-ui/discussions) and open issues | Reproducing a reported bug, or answering a question you know the answer to, saves a maintainer an hour. |
+
+For anything larger than a bug fix (a new component, a new parameter, a change of behavior), open an issue or a discussion first so the design is agreed before you write code. That conversation is short, and it avoids a pull request that cannot be merged as written.
+
+## Your first pull request
+
+1. **Clone the repository next to its siblings.** Projects reference other Klyroo repositories by relative path: the test projects compile files of `klyroo-query` and `klyroo-stack`, and the Dashboard template builds against `klyroo-table` (which needs `klyroo-query`). CI checks out every sibling the same way, so the simplest setup is the whole family in one folder:
+
+   ```bash
+   mkdir klyroo && cd klyroo
+   for r in ui query table form dashboard display spreadsheet agent stack; do
+     git clone https://github.com/klyroo/klyroo-$r.git
+   done
+   cd klyroo-ui
+   ```
+
+   Fork `klyroo-ui` on GitHub first if you do not have write access, and clone your fork in its place. The documentation site, its component pages and its live examples live in `klyroo-stack` (`site/`), which references this repository by relative path, so keep the two next to each other.
+
+2. **Install the .NET 11 SDK.** `global.json` pins 11.0.100 and rolls forward to a newer major. Install it from [dot.net](https://dot.net). Node.js (22 in CI) and `npm ci` are only needed to rebuild the generated assets (icons, theme classes, `klyroo.css`, JavaScript bundles) with `npm run build`, and to run the JavaScript tests.
+
+3. **Build and run the tests** to confirm your setup before you change anything. This is the quick run of CI, without the browser tests of the templates:
+
+   ```bash
+   dotnet build Klyroo.UI.slnx -c Release
+   dotnet test Klyroo.UI.slnx -c Release --no-build --ignore-exit-code 8 -- --filter-not-namespace Klyroo.UI.E2E
+   ```
+
+4. **Branch, change, test.** Name the branch after the change (`fix/popover-focus-return`, `docs/localize-example`), make the change with a test, and run the tests again. After a change to a theme or to `js/`, run `npm run build` and commit the generated files.
+
+5. **Format and open the pull request.** Run `dotnet format Klyroo.UI.slnx --include src/ tests/` on the files you touched, push, and open a pull request against `main`. CI reports the formatting of `src/`, `tests/`, `build/` and `samples/` without failing on it yet, because the code predates `.editorconfig`. The template lists what the reviewer will check.
+
+## How the code is organised
+
+```mermaid
+flowchart LR
+    BT["Klyroo.UI.Build.Tasks<br/>MSBuild tasks: fonts, icons, Tailwind"] -. "build only" .-> UI["Klyroo.UI<br/>components, themes, locales, JS"]
+    UI --> B["Klyroo.UI.Blazor<br/>meta-package"]
+    UI --> S["Klyroo.UI.Server<br/>request cookies"]
+    UI --> I["Klyroo.UI.Images<br/>CDN providers"]
+    I --> IL["Klyroo.UI.Images.Local<br/>libvips endpoint"]
+    UI --> CE["Klyroo.UI.ClassExtractor<br/>(build/) theme classes"]
+    UI --> TPL["templates/*<br/>package swapped for the source"]
+    UI --> TBL["Klyroo.Table<br/>(klyroo-table)"]
+    TBL --> TPL
+    M["Klyroo.UI.Maui<br/>native controls, no Blazor"]
+```
+
+An arrow goes from a project to the one that references it. `Klyroo.UI` holds every component and is checked by the trimming and AOT analyzers (`IsAotCompatible`), so code there must not use reflection that the trimmer cannot see. `Klyroo.UI.Maui` references no other Klyroo project: it follows the same design tokens with native views, is built apart from the solution, and has its own `Directory.Build.props` and `global.json`.
+
+| Path | What lives there |
+| :--- | :--- |
+| `src/Klyroo.UI/Components/<Name>` | One folder per component family: the `.razor` files, their code-behind, the item records and the `<Name>Ui` slot records. |
+| `src/Klyroo.UI/js` | The custom elements that hold the UI state in the browser, imported by `js/index.js` and bundled by esbuild into `wwwroot/Klyroo.UI.lib.module.js` (the editor engine into `wwwroot/klyroo-editor.js`). |
+| `src/Klyroo.UI/Theming` | The themes of every family (`Themes.<Family>.cs`), the options (`KlyrooOptions.<Family>.cs`), the palettes and their contrast math, and the default tokens (`KlyThemeTokens.cs`). |
+| `src/Klyroo.UI/Localization` | `KlyMessages` (every user-visible text, split by family in `Messages/`), one locale per language in `Locales/`, and `KlyLocales`. |
+| `src/Klyroo.UI/Images` | `KlyImage` settings and the provider abstraction. |
+| `src/Klyroo.UI/styles`, `src/Klyroo.UI/wwwroot` | The Tailwind sources and tokens (`klyroo.base.css`, `generated/`) and the generated stylesheets and bundles. Both are committed. |
+| `src/Klyroo.UI/buildTransitive` | The build targets the package brings to an app: self-hosted fonts, bundled icons, Tailwind and the tasks they run. |
+| `src/Klyroo.UI.Build.Tasks` | The MSBuild tasks behind those targets (`netstandard2.0`, not packed on its own). |
+| `src/Klyroo.UI.Blazor` | A meta-package that brings in `Klyroo.UI`. |
+| `src/Klyroo.UI.Server` | Request cookies over `HttpContext` for static rendering and prerendering. |
+| `src/Klyroo.UI.Images`, `src/Klyroo.UI.Images.Local` | The CDN providers of `KlyImage`, and the libvips endpoint with its provider. |
+| `src/Klyroo.UI.Maui` | The native .NET MAUI controls. It needs the MAUI workload and is not in `Klyroo.UI.slnx`. |
+| `build/` | The scripts: `gen-icons.mjs`, `verify-package.mjs`, `verify-templates.mjs`, `export-template.mjs`, `maui-coverage.mjs`, the class extractor, `Version.props` and `ExactProjectReferences.targets`. |
+| `tests/Klyroo.UI.Tests` | bUnit tests of the components, the themes, the locales and the generated assets. |
+| `tests/Klyroo.UI.Images.Tests`, `tests/Klyroo.UI.Images.Local.Tests`, `tests/Klyroo.UI.Server.Tests` | Tests of the other packages. |
+| `tests/Klyroo.Templates.Tests`, `tests/Klyroo.UI.E2E` | The shared content code of the templates, and the templates driven in a real browser. |
+| `tests/Klyroo.UI.Maui.Tests` | Unit tests of the native controls (run on `net11.0`). |
+| `tests/js` | `node --test` tests of the browser modules. |
+| `templates/` | The nine project templates (Starter, Dashboard, Landing, Docs, SaaS, Portfolio, Changelog, Chat, Editor) and `_shared/Content`. |
+| `samples/Klyroo.Maui`, `samples/Klyroo.Maui.Native` | A .NET MAUI Blazor Hybrid sample and a native MAUI sample. |
+| `skills/klyroo-ui` | The agent skill and its generated component reference. |
+| `docs/` | The pages of [ui.klyroo.xyz](https://ui.klyroo.xyz/). The component pages, `docs/icons/lucide.json` and `docs/api-reference.md` are generated: do not edit them by hand. |
+
+[Concepts](docs/concepts.md) explains what runs in the browser and what runs in .NET, and is the best page to read before a change to a component's state.
 
 ## Rules that are not negotiable
 
@@ -30,6 +106,7 @@ This file is the checklist for adding or changing a component.
    - adds `@onkly...:stopPropagation="true"` so nested components don't trigger each other;
    - puts `[DynamicDependency(PublicConstructors | PublicProperties, typeof(KlyChangeEventArgs))]` (or the toggle args)
      on the handler, or trimming removes the event args.
+
    The element observes `data-kly-seq` and its state attribute, ignores renders older than its last report
    (`reporter.isStale()`), and re-applies the rendered state in a `queueMicrotask` when `data-kly-seq` changes.
    Reuse `kly-change` / `kly-toggle`; a new event type needs registering in `js/index.js` and `EventHandlers.cs`.
@@ -79,6 +156,66 @@ This file is the checklist for adding or changing a component.
 Form controls derive from `KlyFieldBase<T>` (EditForm integration, `FormFieldContext`); custom markup that must post
 uses `EditBridge` and a hidden input, like `KlySelect`. Overlays build on `<kly-popover>` / `<kly-modal>` patterns.
 
+## Build, test, format
+
+```bash
+export DOTNET_ROOT=$HOME/.dotnet PATH=$HOME/.dotnet:$PATH DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1   # when the SDK lives in ~/.dotnet
+npm ci                     # or symlink node_modules from the main checkout
+npm run build              # icons, theme classes, klyroo.css, JS bundles: commit the results
+npm run test:js            # JavaScript tests
+dotnet build Klyroo.UI.slnx  # warnings are errors
+dotnet test --project tests/Klyroo.UI.Tests
+dotnet test --project tests/Klyroo.UI.Images.Tests         # provider URLs
+dotnet test --project tests/Klyroo.UI.Images.Local.Tests   # optimizer parameters, security, resizing
+dotnet test --project tests/Klyroo.UI.Server.Tests         # Klyroo.UI.Server: request cookies over IHttpContextAccessor
+dotnet test --project tests/Klyroo.Templates.Tests         # shared content code of the templates
+dotnet test --project tests/Klyroo.UI.E2E                  # the templates in a real browser (see below)
+dotnet format Klyroo.UI.slnx --include src/ tests/         # fix formatting of the files you touched
+```
+
+The build treats warnings as errors and nullable reference types are enabled everywhere: fix a warning instead of suppressing it. The component end-to-end tests and the MCP tools are tested in klyroo-stack.
+
+`GeneratedAssetsTests` fails when a theme class is missing from `klyroo.css` (typo, invalid Tailwind syntax) or
+`npm run build` was not run. Generated files (`src/Klyroo.UI/wwwroot` and `src/Klyroo.UI/styles/generated`) are committed, so run `npm run build` after changing a theme and commit the result.
+
+### Browser tests of the templates
+
+`tests/Klyroo.UI.E2E` starts each template of `templates/` as a real app on a free port, waits until it answers, and drives it with Playwright: the same
+scenarios the templates were verified with (the pages, the forms, the data list, the editor, the chat, accessibility with axe, a path base, no horizontal
+scroll, no failed request, no console error). Building the project builds the nine web projects first, and the tests start them with `dotnet run --no-build` in
+Development. Two scenarios are about what a deployed app does (the WebAssembly hand-off of the Starter, the 503 page of a Changelog that has no releases to show):
+they run the output of `dotnet publish` in Production, made once per run in a temporary folder.
+
+Playwright needs a browser. In CI and on a machine with PowerShell:
+
+```bash
+dotnet build tests/Klyroo.UI.E2E -c Release
+pwsh tests/Klyroo.UI.E2E/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+dotnet test --project tests/Klyroo.UI.E2E -c Release --no-build
+```
+
+Without PowerShell, point the tests at a browser that is already installed: `KLYROO_BROWSER_EXECUTABLE=/usr/bin/google-chrome` (any Chromium-based browser) or
+`KLYROO_BROWSER_CHANNEL=chrome`. `KLYROO_BROWSER` picks `chromium` (default), `firefox` or `webkit`. A class runs on its own with `-- --filter-class Klyroo.UI.E2E.LandingTemplateTests`.
+The whole run takes about ten minutes. `build/verify-templates.mjs` runs the same classes against the published output of an exported template, through
+`KLYROO_TEMPLATE_PUBLISHED` and `KLYROO_TEMPLATE_ASSEMBLY`.
+
+The project is in `Klyroo.UI.slnx`, but a plain `dotnet test Klyroo.UI.slnx` would run it too, so the CI workflow leaves it out of the quick run
+(`--filter-not-namespace Klyroo.UI.E2E`) and runs it in a job of its own, on every push to `main` and by hand (Actions, Run workflow); a pull request does not wait for it.
+The checks of a template are compiled by klyroo-stack too (`tests/Klyroo.Stack.E2E`), which runs them against the live demo of the template behind the docs host.
+
+## Native .NET MAUI controls
+
+`src/Klyroo.UI.Maui` is built apart from the Blazor libraries: its `Directory.Build.props` stops the repository's own props (central package versions) from leaking in, it imports `build/Version.props` for the shared version, and it is not in `Klyroo.UI.slnx`. It needs the MAUI workload. The `MAUI` workflow (`.github/workflows/maui.yml`) builds it for Android with its tests and the native sample, for iOS and Mac Catalyst, and for Windows (on iOS and Windows, it packs the package and builds an app that consumes it).
+
+```bash
+dotnet workload install maui-android
+dotnet test --project tests/Klyroo.UI.Maui.Tests
+dotnet build samples/Klyroo.Maui.Native -t:Run   # an emulator or a device must be running
+node build/maui-coverage.mjs                      # every Blazor component of the family has a native control, or a reason in build/maui-coverage.json
+```
+
+A new Blazor component needs a native control of the same name in `src/Klyroo.UI.Maui`, or an entry with its reason in `build/maui-coverage.json`: `maui-coverage.mjs` exits with code 1 otherwise.
+
 ## Sister packages
 
 The libraries that build on Klyroo.UI (tables, forms, dashboards and the others of the family) live in their own repositories and
@@ -90,19 +227,6 @@ follow the rules above. Two rules apply to every one of them:
   import `obj/klyroo/klyroo-tools.theme.css` (see `Klyroo.UI.Tailwind.targets`).
 - **Version lockstep.** Import `build/ExactProjectReferences.targets` in the csproj: the nuspec then depends on `[x.y.z]` of Klyroo.UI and of the other Klyroo packages, not on a minimum.
   Give the `Klyroo.UI` reference `PrivateAssets="contentfiles;analyzers"` so its build assets still flow to the app. `build/verify-package.mjs` checks both.
-
-## Documentation site
-
-The documentation site, its component pages and its live examples live in the klyroo-stack repository (`site/`), which
-references this repository by relative path: clone the two next to each other. Generated files (`src/Klyroo.UI/wwwroot` and
-`src/Klyroo.UI/styles/generated`) are committed. `GeneratedAssetsTests` fails when a theme class is missing from `klyroo.css`,
-so run `npm run build` after changing a theme and commit the result.
-
-The Markdown documentation (`README.md` and `docs/`) has its own site at https://ui.klyroo.xyz/, published by `.github/workflows/docs.yml`. The site reads the files as they are, and `docs/site.yml` holds what the Markdown cannot say: the title and tagline of the home page, the install command, the NuGet packages linked from the header, the order and grouping of the pages and the accent color. It is built from the klyroo-stack repository (`docs-site/`, whose README lists every setting). Preview it from the folder that holds this repository, `klyroo-stack` and `klyroo-ui`:
-
-```bash
-dotnet run -c Release --project klyroo-stack/docs-site/Klyroo.Docs.Site -- --repo klyroo-ui   # http://localhost:5000/
-```
 
 ## Images
 
@@ -132,21 +256,21 @@ guide pages. Nothing generated is committed, except the component reference of t
 
 `templates/<name>/` is a complete repository: it becomes a GitHub template repository, so it has its own README, LICENSE, `.gitignore`,
 `global.json`, `Directory.Packages.props` (Klyroo.UI pinned to the version of `build/Version.props`), solution, CI workflow, VS Code tasks and a
-`rename.cs` (a .NET 10 file-based app: `dotnet run rename.cs MyApp`). A template never has a `Directory.Build.props` or `.targets`: the settings
+`rename.cs` (a file-based app: `dotnet run rename.cs MyApp`). A template never has a `Directory.Build.props` or `.targets`: the settings
 live in each project file, like the output of `dotnet new`, and it refers to the `Klyroo.UI` package.
 
 - Inside this repository, `templates/Directory.Build.props` and `templates/Directory.Build.targets` (the only ones, shared by every template) stop the
   repository's own props from leaking in and swap the package for the source of the library: a PackageReference to `Klyroo.UI` becomes a
   ProjectReference and the build features (fonts, icons, Tailwind) are imported from `src/Klyroo.UI/buildTransitive`. So
   `dotnet build templates/starter/src/Starter.Web` builds against your working tree. The web projects are in `Klyroo.UI.slnx`; the MAUI heads are not
-  (they need workloads).
+  (they need workloads). A PackageReference to `Klyroo.Table` or `Klyroo.Query` (the Dashboard template) becomes a ProjectReference to the sibling clone.
 - `node build/export-template.mjs <name> <out-dir>` copies a template (without bin and obj), runs `git init` and makes one commit. It rewrites nothing.
 - `node build/verify-templates.mjs [name]` is the check of what a user gets: every template is exported to a clean temporary folder, built in
   Release with warnings as errors against the packed library, run (the page answers, its stylesheet holds a utility only the template uses, it
   works below a path base), and a second export is renamed with `rename.cs` and built. It needs the network.
 - `verify-templates` does not build the MAUI heads because it has no workloads. Build a head from the source of the library with the MAUI
   workload installed.
-- The browser check of `verify-templates` publishes the web project and runs the browser class of the template (`browserClass` in the script: `TemplateTests` for the Starter, `LandingTemplateTests` for the Landing, `DocsTemplateTests` for the Docs, `SaasTemplateTests` for the SaaS, `PortfolioTemplateTests` for the Portfolio, `ChangelogTemplateTests` for the Changelog, which runs with the sample releases, `Changelog:Source=File`: no network) against the published folder in
+- The browser check of `verify-templates` publishes the web project and runs the browser class of the template (`browserClass` in the script: `TemplateTests` for the Starter, `DashboardTemplateTests` for the Dashboard, `LandingTemplateTests` for the Landing, `DocsTemplateTests` for the Docs, `SaasTemplateTests` for the SaaS, `PortfolioTemplateTests` for the Portfolio, `ChangelogTemplateTests` for the Changelog, which runs with the sample releases, `Changelog:Source=File`: no network, `ChatTemplateTests` for the Chat, `EditorTemplateTests` for the Editor) against the published folder in
   Production (it needs Chromium for Playwright; `--no-browser` skips it).
 - `templates/_shared/Content` is not a template: it is the reference copy of the Markdown content code (Markdig and YamlDotNet: front matter, navigation, search index,
   highlighting, sanitizing) that every content template (Docs and Changelog, then SaaS and Portfolio) carries in its own `src/<Project>/Content` folder, so each stays a
@@ -164,51 +288,26 @@ demo from another program on the port. The settings and the guarantees of the ho
 
 Tests of the shared content code and of the copies: `tests/Klyroo.Templates.Tests`.
 
-## Commands
+## Documentation site
+
+There are two sites. The component site, its component pages and its live examples live in the klyroo-stack repository (`site/`), which references this repository by relative path.
+
+The Markdown documentation (`README.md` and the pages of `docs/`) is published as a site at https://ui.klyroo.xyz/ by `.github/workflows/docs.yml`, on every push to `main` that touches them. The site reads the files as they are (the title of a page is its first heading), so edit the Markdown. What the Markdown cannot say is in `docs/site.yml`: the title and tagline of the home page, the install command, the NuGet packages linked from the header, the order and grouping of the pages and the accent color. The site itself is built from the klyroo-stack repository (`docs-site/`, whose README lists every setting).
+
+A few rules keep the README and the site in agreement:
+
+- The site does not render raw HTML, so write plain Markdown.
+- The home page reads the `Features` list, the `Packages` table and the `Klyroo ecosystem` table of the README: keep their headings and their shape.
+- A line made only of linked images (the badges, the screenshot, the contributors) is shown on GitHub and left out of the site, which has its own header and demonstration.
+- Images in the README use absolute `https://raw.githubusercontent.com/...` addresses: the site does not serve files from the repository.
+
+Preview it from the folder that holds this repository, `klyroo-stack` and `klyroo-ui`:
 
 ```bash
-export DOTNET_ROOT=$HOME/.dotnet PATH=$HOME/.dotnet:$PATH DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
-npm ci                     # or symlink node_modules from the main checkout
-npm run build              # icons, theme classes, klyroo.css, JS bundles: commit the results
-npm run test:js            # JavaScript tests
-dotnet build Klyroo.UI.slnx  # warnings are errors
-dotnet test --project tests/Klyroo.UI.Tests
-dotnet test --project tests/Klyroo.UI.Images.Tests         # provider URLs
-dotnet test --project tests/Klyroo.UI.Images.Local.Tests   # optimizer parameters, security, resizing
-dotnet test --project tests/Klyroo.UI.Server.Tests         # Klyroo.UI.Server: request cookies over IHttpContextAccessor
-dotnet test --project tests/Klyroo.Templates.Tests         # shared content code of the templates
-dotnet test --project tests/Klyroo.UI.E2E                  # the templates in a real browser (see below)
+dotnet run -c Release --project klyroo-stack/docs-site/Klyroo.Docs.Site -- --repo klyroo-ui   # http://localhost:5000/
 ```
 
-The component end-to-end tests and the MCP tools are tested in klyroo-stack.
-
-### Browser tests of the templates
-
-`tests/Klyroo.UI.E2E` starts each template of `templates/` as a real app on a free port, waits until it answers, and drives it with Playwright: the same
-scenarios the templates were verified with (the pages, the forms, the data list, the editor, the chat, accessibility with axe, a path base, no horizontal
-scroll, no failed request, no console error). Building the project builds the nine web projects first, and the tests start them with `dotnet run --no-build` in
-Development. Two scenarios are about what a deployed app does (the WebAssembly hand-off of the Starter, the 503 page of a Changelog that has no releases to show):
-they run the output of `dotnet publish` in Production, made once per run in a temporary folder.
-
-Playwright needs a browser. In CI and on a machine with PowerShell:
-
-```bash
-dotnet build tests/Klyroo.UI.E2E -c Release
-pwsh tests/Klyroo.UI.E2E/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
-dotnet test --project tests/Klyroo.UI.E2E -c Release --no-build
-```
-
-Without PowerShell, point the tests at a browser that is already installed: `KLYROO_BROWSER_EXECUTABLE=/usr/bin/google-chrome` (any Chromium-based browser) or
-`KLYROO_BROWSER_CHANNEL=chrome`. `KLYROO_BROWSER` picks `chromium` (default), `firefox` or `webkit`. A class runs on its own with `-- --filter-class Klyroo.UI.E2E.LandingTemplateTests`.
-The whole run takes about ten minutes. `build/verify-templates.mjs` runs the same classes against the published output of an exported template, through
-`KLYROO_TEMPLATE_PUBLISHED` and `KLYROO_TEMPLATE_ASSEMBLY`.
-
-The project is in `Klyroo.UI.slnx`, but a plain `dotnet test Klyroo.UI.slnx` would run it too, so the CI workflow leaves it out of the quick run
-(`--filter-not-namespace Klyroo.UI.E2E`) and runs it in a job of its own, on every push to `main` and by hand (Actions, Run workflow); a pull request does not wait for it.
-The checks of a template are compiled by klyroo-stack too (`tests/Klyroo.Stack.E2E`), which runs them against the live demo of the template behind the docs host.
-
-`GeneratedAssetsTests` fails when a theme class is missing from `klyroo.css` (typo, invalid Tailwind syntax) or
-`npm run build` was not run.
+The build of the site stops on a link, an anchor or a file that leads nowhere, so a link to another page of `docs/` or to a file of the repository has to be right.
 
 ## Done means
 
@@ -216,11 +315,44 @@ The checks of a template are compiled by klyroo-stack too (`tests/Klyroo.Stack.E
 - `dotnet build` has no warnings and all unit tests pass; the family's E2E tests in klyroo-stack pass (Chromium at least), and so do the browser tests of a template you changed (`tests/Klyroo.UI.E2E`).
 - Generated assets are rebuilt and committed.
 
-## Cutting a release
+## Workflow
+
+1. **Discuss first** for anything larger than a bug fix: open an issue (or comment on an existing one) so the design is agreed before you write code.
+2. **Fork and branch** from `main`. Name the branch after the change: `feat/<short-topic>`, `fix/<short-topic>`, `docs/<short-topic>`, `refactor/...`, `test/...`, `ci/...` or `chore/...`.
+3. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/):
+
+   ```text
+   <type>(<optional scope>): <summary in the imperative, lower case, no period>
+
+   <body: what and why, wrapped at 100 columns>
+
+   BREAKING CHANGE: <what breaks and how to migrate>   # only when it applies
+   ```
+
+   Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. A `!` after the type (`feat!:`) or a `BREAKING CHANGE:` footer marks a breaking change.
+4. **Open a pull request** against `main` and fill in the template. A draft pull request is a good way to ask for early feedback on a direction.
+
+## What a pull request needs
+
+- **One concern per pull request.** Unrelated refactors or reformatting go in their own pull request.
+- **Tests.** A bug fix comes with a test that fails without it; a feature comes with tests of its public behavior. Never delete or disable a test to make a build pass: fix the cause, or explain in the pull request why the test was wrong.
+- **Public API.** Every public type and member has XML documentation. A change to a public API, a CSS token or a behavior is called out in the pull request; a breaking one needs a `BREAKING CHANGE:` footer and an entry in `CHANGELOG.md`.
+- **Documentation.** Update `README.md` and `docs/` when behavior or usage changes, and the docs catalog and examples in klyroo-stack for a component. Examples must compile against the real API: never document an API that does not exist.
+- **Changelog.** Add a line under `## [Unreleased]` in `CHANGELOG.md` for any user-visible change.
+- **Generated assets.** `npm run build` leaves no change behind, and the component pages and the skill reference are refreshed after a change to components or the catalog (see [AI tooling](#ai-tooling)).
+- **CI is green**: restore, build, tests, JavaScript tests and packaging, and the `MAUI` workflow for a change to `src/Klyroo.UI.Maui`.
+
+## Review
+
+A maintainer reviews every pull request. Expect questions about the public API, render modes (Static SSR, Interactive Server, WebAssembly, MAUI Blazor Hybrid), accessibility, the JS/.NET protocol and NativeAOT compatibility: they are the places where a change that works in one app can break another. A pull request is merged once a maintainer has approved it and CI is green; it is squash-merged, so its title must be a valid Conventional Commit. If a review asks for changes, push new commits to the same branch rather than force-pushing, so the reviewer can see what changed since their last pass.
+
+## Versioning and releases
 
 Versions follow [Semantic Versioning](https://semver.org). While below 1.0 a minor version (0.2.0) may contain breaking
 changes and a patch (0.1.1) only fixes; prereleases carry a suffix (`0.2.0-beta.1`). The version lives in one place,
 `VersionPrefix` and `VersionSuffix` in `build/Version.props`, which `Directory.Build.props` imports for every project (an empty suffix is a stable release). A project must not import `build/Version.props` itself: a second import raises MSB4011.
+
+Maintainers cut a release this way:
 
 1. Make sure `main` is green: build, unit tests, and `npm run build` leaves the generated assets unchanged.
 2. In `CHANGELOG.md`, move the `[Unreleased]` content into a `## [X.Y.Z] - YYYY-MM-DD` section (Added, Changed, Fixed,
@@ -242,3 +374,17 @@ changes and a patch (0.1.1) only fixes; prereleases carry a suffix (`0.2.0-beta.
    Klyroo.UI.Images, Klyroo.UI.Images.Local and Klyroo.UI.Server, all with the same version) to nuget.org through NuGet Trusted
    Publishing, and creates the GitHub Release from the changelog section. The job runs in the `nuget` environment: create it in the
    repository settings, with required reviewers if every release should be approved by hand.
+
+## Issues
+
+- **Bug**: use the bug template, with the package version, the render mode or platform, and a minimal reproduction.
+- **Feature**: use the feature template and describe the problem before the solution.
+- **Documentation**: use the documentation template, with the address of the page and what is wrong or missing.
+- **Security**: never in a public issue; follow [SECURITY.md](./SECURITY.md).
+- **Question**: use [GitHub Discussions](https://github.com/Klyroo/klyroo-ui/discussions).
+
+## Recognition
+
+Every contributor appears in the contributors section of the README and in the [contributor graph](https://github.com/Klyroo/klyroo-ui/graphs/contributors) of the repository once their first pull request is merged.
+
+By contributing you agree that your contribution is licensed under the [MIT License](./LICENSE) and that you follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
