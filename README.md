@@ -19,7 +19,7 @@ components work in static server rendering, Interactive Server, WebAssembly and 
 `AddKlyrooUi()` and `<KlyApp>` give a Blazor app the component layer you would otherwise write and test yourself, with the parts that are easy to get wrong already handled:
 
 - **Overlays work before the page is interactive.** A popover, a menu or a modal opens, closes, moves focus and handles the keyboard in a custom element in the browser, so it works in static server rendering and needs no JavaScript interop code from you; .NET only hears about the state you bind.
-- **A brand palette cannot break contrast.** You map the semantic colors to a palette in C#, Klyroo.UI computes the fill, text and on-fill shades for light and dark mode, and a palette that cannot meet the contrast ratios throws an exception naming the color and the rule, instead of shipping unreadable buttons.
+- **A brand palette is checked for contrast.** You map the semantic colors to a palette in C#, Klyroo.UI computes the fill, text and on-fill shades for light and dark mode, and by default a palette that cannot meet the contrast ratios throws an exception naming the color and the rule (unless you set `o.Colors.AllowLowContrast`), instead of shipping unreadable buttons.
 - **The build brings icons, fonts and Tailwind.** Any Iconify icon is bundled by name, fonts are self-hosted and Tailwind v4 is compiled by the standalone binary, so the app needs no Node.js and makes no request to a third party when the page runs.
 - **Every text comes from a locale.** Components read their labels, announcements and units from twelve built-in locales, follow the culture of the user and render Arabic right to left, and the tests fail when a locale misses a message.
 - **Accessibility is tested, not assumed.** Components follow the WAI-ARIA Authoring Practices patterns on native elements (`<dialog>`, `popover`, `<input>`), and the end-to-end tests of the documentation site run axe on every component page in every render mode.
@@ -251,7 +251,7 @@ Klyroo.UI is built in the open, and a contribution of any size helps, from a cle
 
 [CONTRIBUTING.md](https://github.com/klyroo/klyroo-ui/blob/main/CONTRIBUTING.md) walks you from a fresh clone to an open pull request, with a map of the code and the rules every component follows. Please follow the [code of conduct](https://github.com/klyroo/klyroo-ui/blob/main/CODE_OF_CONDUCT.md), and report security issues privately as described in [SECURITY.md](https://github.com/klyroo/klyroo-ui/blob/main/SECURITY.md).
 
-The [contributor graph](https://github.com/Klyroo/klyroo-ui/graphs/contributors) lists everyone who has helped build Klyroo.UI, and new names appear below once a first pull request is merged:
+The [contributor graph](https://github.com/Klyroo/klyroo-ui/graphs/contributors) lists everyone who has helped build Klyroo.UI.
 
 [![Contributors to Klyroo.UI](https://contrib.rocks/image?repo=Klyroo/klyroo-ui)](https://github.com/Klyroo/klyroo-ui/graphs/contributors)
 

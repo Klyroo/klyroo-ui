@@ -15,9 +15,9 @@ You do not need to write C# to make a difference here, and none of these needs p
 | Improve the docs | `README.md`, `docs/guides.md`, `docs/getting-started.md`, `docs/concepts.md`, `docs/platforms.md`, `docs/faq.md` | Every page of [ui.klyroo.xyz](https://ui.klyroo.xyz/) links to its source with "Edit this page". `docs/components.md`, `docs/components/*.md` and `docs/api-reference.md` are generated: fix their text at the source (see [AI tooling](#ai-tooling)). |
 | Add a test | `tests/Klyroo.UI.Tests` (bUnit) and `tests/js` (`node --test`) | A test that pins down a behavior the docs promise but no test checks is always welcome. Many browser modules in `src/Klyroo.UI/js` have no `node --test` file yet. |
 | Try the native MAUI controls on a device | `src/Klyroo.UI.Maui` and `samples/Klyroo.Maui.Native` | Most native controls were only checked by unit tests and an Android build, and none has run on iOS, Mac Catalyst or Windows (see the Status section of `src/Klyroo.UI.Maui/README.md`). A report of what looks or behaves wrong on your device is a good issue. |
-| Help someone else | [Discussions](https://github.com/Klyroo/klyroo-ui/discussions) and open issues | Reproducing a reported bug, or answering a question you know the answer to, saves a maintainer an hour. |
+| Help someone else | [Discussions](https://github.com/Klyroo/klyroo-ui/discussions) and open issues | Reproducing a reported bug, or answering a question you know the answer to, saves a maintainer time. |
 
-For anything larger than a bug fix (a new component, a new parameter, a change of behavior), open an issue or a discussion first so the design is agreed before you write code. That conversation is short, and it avoids a pull request that cannot be merged as written.
+For anything larger than a bug fix (a new component, a new parameter, a change of behavior), open an issue or a discussion first so the design is agreed before you write code. That conversation avoids a pull request that cannot be merged as written.
 
 ## Your first pull request
 
@@ -25,7 +25,7 @@ For anything larger than a bug fix (a new component, a new parameter, a change o
 
    ```bash
    mkdir klyroo && cd klyroo
-   for r in ui query table form dashboard display spreadsheet agent stack; do
+   for r in ui query table form dashboard display spreadsheet agent hotkey stack; do
      git clone https://github.com/klyroo/klyroo-$r.git
    done
    cd klyroo-ui
@@ -78,7 +78,7 @@ An arrow goes from a project to the one that references it. `Klyroo.UI` holds ev
 | `src/Klyroo.UI.Server` | Request cookies over `HttpContext` for static rendering and prerendering. |
 | `src/Klyroo.UI.Images`, `src/Klyroo.UI.Images.Local` | The CDN providers of `KlyImage`, and the libvips endpoint with its provider. |
 | `src/Klyroo.UI.Maui` | The native .NET MAUI controls. It needs the MAUI workload and is not in `Klyroo.UI.slnx`. |
-| `build/` | The scripts: `gen-icons.mjs`, `verify-package.mjs`, `verify-templates.mjs`, `export-template.mjs`, `maui-coverage.mjs`, the class extractor, `Version.props` and `ExactProjectReferences.targets`. |
+| `build/` | The build scripts, among them `gen-icons.mjs`, `verify-package.mjs`, `verify-templates.mjs`, `export-template.mjs`, `maui-coverage.mjs`, the class extractor, `Version.props` and `ExactProjectReferences.targets`. |
 | `tests/Klyroo.UI.Tests` | bUnit tests of the components, the themes, the locales and the generated assets. |
 | `tests/Klyroo.UI.Images.Tests`, `tests/Klyroo.UI.Images.Local.Tests`, `tests/Klyroo.UI.Server.Tests` | Tests of the other packages. |
 | `tests/Klyroo.Templates.Tests`, `tests/Klyroo.UI.E2E` | The shared content code of the templates, and the templates driven in a real browser. |
@@ -299,7 +299,7 @@ A few rules keep the README and the site in agreement:
 - The site does not render raw HTML, so write plain Markdown.
 - The home page reads the `Features` list, the `Packages` table and the `Klyroo ecosystem` table of the README: keep their headings and their shape.
 - A line made only of linked images (the badges, the screenshot, the contributors) is shown on GitHub and left out of the site, which has its own header and demonstration.
-- Images in the README use absolute `https://raw.githubusercontent.com/...` addresses: the site does not serve files from the repository.
+- Images use absolute `https://` addresses, and an image stored in the repository is linked through `https://raw.githubusercontent.com/...`: the site does not serve files from the repository.
 
 Preview it from the folder that holds this repository, `klyroo-stack` and `klyroo-ui`:
 
@@ -363,7 +363,7 @@ Maintainers cut a release this way:
    cache; add `--online` if framework packages are missing from it. `--packages <folder>` checks packages that were already
    packed (`dotnet pack -c Release -o <folder>`) instead of packing again, which is what the `verify-package` job of the
    release workflow does on the packages it is about to publish: that job is required, so `publish` waits for it.
-5. Commit (`Release X.Y.Z`) and push `main`. The nine Klyroo repositories release together with the same version, so do
+5. Commit (`Release X.Y.Z`) and push `main`. The ten Klyroo repositories release together with the same version, so do
    steps 2, 3 and 5 in each of them, then run `build/tag-release.sh` from klyroo-stack: it checks that every repository is
    clean, on an up-to-date `main`, at that version and with a changelog section for it, and `--tag` creates the `vX.Y.Z`
    tags without pushing them. Push the tags it lists.
@@ -385,6 +385,6 @@ Maintainers cut a release this way:
 
 ## Recognition
 
-Every contributor appears in the contributors section of the README and in the [contributor graph](https://github.com/Klyroo/klyroo-ui/graphs/contributors) of the repository once their first pull request is merged.
+Once your first pull request is merged, your name appears in the [contributor graph](https://github.com/Klyroo/klyroo-ui/graphs/contributors) of the repository, and in the contributors image of the README the next time contrib.rocks refreshes it.
 
 By contributing you agree that your contribution is licensed under the [MIT License](./LICENSE) and that you follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
