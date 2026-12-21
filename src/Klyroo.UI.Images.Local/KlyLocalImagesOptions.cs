@@ -99,7 +99,7 @@ public sealed class KlyLocalImagesOptions
     /// <summary><c>max-age</c> of responses to URLs without the <c>v</c> token. Default 1 hour.</summary>
     public TimeSpan CacheMaxAge { get; set; } = TimeSpan.FromHours(1);
 
-    /// <summary>How long a cached variant of a remote image is reused before it is fetched again. Default 24 hours.</summary>
+    /// <summary>How long a cached variant of a remote image is reused before it is fetched again. Default 24 hours. The age is read from the <see cref="TimeProvider"/> registered in the app, if any, otherwise from the system clock.</summary>
     public TimeSpan RemoteCacheTtl { get; set; } = TimeSpan.FromHours(24);
 
     /// <summary>

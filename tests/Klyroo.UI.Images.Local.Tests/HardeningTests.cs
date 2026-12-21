@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using Microsoft.Extensions.DependencyInjection;
 using NetVips;
 
 namespace Klyroo.UI.Images.Local.Tests;
@@ -389,22 +390,25 @@ public class HardeningTests(EndpointFixture fixture) : IClassFixture<EndpointFix
     [Fact]
     public async Task The_etag_of_a_remote_image_follows_its_content_and_a_304_respects_the_ttl()
     {
+        // The time to live is read from the TimeProvider of the app: a clock moved by hand, so a slow machine cannot outlive it between two requests.
+        var clock = new ManualClock();
         var content = EndpointFixture.Png(600, 300);
         var (app, client) = await fixture.StartAsync(o =>
         {
-            o.RemoteCacheTtl = TimeSpan.FromMilliseconds(100);
+            o.RemoteCacheTtl = TimeSpan.FromMinutes(5);
             o.AllowedRemoteHosts.Add("images.test");
             o.RemoteHandlerFactory = () => new StubHandler(_ => Png(content));
-        });
+        }, services: s => s.AddSingleton<TimeProvider>(clock));
         await using var _ = app;
         const string url = $"{Url}https://images.test/a.png&w=256&f=webp";
 
         var first = await client.GetAsync(url);
         content = EndpointFixture.Png(600, 301);
+        clock.Advance(TimeSpan.FromMinutes(4));
         var fresh = new HttpRequestMessage(HttpMethod.Get, url);
         fresh.Headers.IfNoneMatch.Add(first.Headers.ETag!);
         var whileFresh = await client.SendAsync(fresh);
-        await Task.Delay(250);
+        clock.Advance(TimeSpan.FromMinutes(2));
         var stale = new HttpRequestMessage(HttpMethod.Get, url);
         stale.Headers.IfNoneMatch.Add(first.Headers.ETag!);
         var afterTtl = await client.SendAsync(stale);
@@ -412,6 +416,15 @@ public class HardeningTests(EndpointFixture fixture) : IClassFixture<EndpointFix
         Assert.Equal(HttpStatusCode.NotModified, whileFresh.StatusCode);
         Assert.Equal(HttpStatusCode.OK, afterTtl.StatusCode);
         Assert.NotEqual(first.Headers.ETag, afterTtl.Headers.ETag);
+    }
+
+    private sealed class ManualClock : TimeProvider
+    {
+        private DateTimeOffset _now = new(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
+
+        public void Advance(TimeSpan by) => _now += by;
+
+        public override DateTimeOffset GetUtcNow() => _now;
     }
 
     // 12. gif

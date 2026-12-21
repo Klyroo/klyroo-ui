@@ -83,10 +83,11 @@ public sealed class EndpointFixture : IAsyncLifetime
         return ValueTask.CompletedTask;
     }
 
-    public async Task<(WebApplication App, HttpClient Client)> StartAsync(Action<KlyLocalImagesOptions>? configure = null, string? pathBase = null)
+    public async Task<(WebApplication App, HttpClient Client)> StartAsync(Action<KlyLocalImagesOptions>? configure = null, string? pathBase = null, Action<IServiceCollection>? services = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { WebRootPath = WebRoot, ContentRootPath = Directory, EnvironmentName = "Production" });
         builder.WebHost.UseTestServer();
+        services?.Invoke(builder.Services);
         builder.Services.AddKlyrooImagesLocal(o =>
         {
             o.CacheDirectory = Path.Combine(Cache, Guid.NewGuid().ToString("N"));
