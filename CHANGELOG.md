@@ -80,6 +80,7 @@ All notable changes to this project are documented in this file. The format is b
 - The view box of an icon is HTML-encoded in the markup that script reads (`data-icon-*` attributes), and a cached icon whose view box is not four numbers is not trusted: a cache file written by someone else could otherwise inject markup.
 - The fonts task removes only font files (`.woff2`, `.woff`, `.ttf`, `.otf`) left by an earlier run from its output folder: it deleted every other file of it, which lost the files of an app that pointed `KlyrooFontsOutputDir` at a folder of its own.
 - The theme resolver no longer keeps alive a `ComponentTheme` that a component builds for itself: its cache, which lives as long as the app, now holds themes weakly.
+- Tailwind is run again when only a script of the project changes (`.js`, `.mjs`, `.ts`, `.jsx`, `.tsx`): the CLI reads classes from them, but the build only watched Razor, C#, HTML and CSS files, so a class added in a collocated `.razor.js` was missing until another file changed.
 
 ## [0.1.0-preview.2]
 
