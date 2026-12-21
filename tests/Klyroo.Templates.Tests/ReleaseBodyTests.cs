@@ -537,11 +537,27 @@ public partial class ReleaseBodyTests
     {
         var hostile = string.Concat(Enumerable.Repeat("[", 20_000)) + string.Concat(Enumerable.Repeat("*", 20_000)) + string.Concat(Enumerable.Repeat("> ", 500)) + "x\n"
             + string.Concat(Enumerable.Repeat("- ", 400)) + "y\n" + string.Concat(Enumerable.Repeat("@a #1 ", 5_000));
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var ordinary = string.Concat(Enumerable.Repeat("Some words of a release note, with a [link](https://example.com) and *emphasis*.\n\n", hostile.Length / 80 + 1))[..hostile.Length];
 
-        var html = Html(hostile);
+        AssertSafe(Html(hostile));
 
-        AssertSafe(html);
-        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(10), $"took {watch.Elapsed}");
+        // Compared with an ordinary note of the same size rendered by the same machine at the same time, not with a clock: a loaded machine
+        // slows both. Each is the fastest of three runs, which leaves out the pauses the machine adds. A parser that backtracks or rescans
+        // on this input costs hundreds of times more; measured on a loaded machine, it costs about eight times more.
+        var hostileTime = Fastest(() => Html(hostile));
+        var ordinaryTime = Fastest(() => Html(ordinary));
+        Assert.True(hostileTime < ordinaryTime * 25, $"hostile {hostileTime.TotalMilliseconds:F0} ms, ordinary {ordinaryTime.TotalMilliseconds:F0} ms");
+    }
+
+    private static TimeSpan Fastest(Action render)
+    {
+        var fastest = TimeSpan.MaxValue;
+        for (var i = 0; i < 3; i++)
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            render();
+            if (watch.Elapsed < fastest) fastest = watch.Elapsed;
+        }
+        return fastest;
     }
 }

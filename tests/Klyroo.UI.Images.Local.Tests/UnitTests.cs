@@ -141,10 +141,12 @@ public class FlightTests
         var flights = new KlyFlights<int>();
         var started = 0;
         var tokens = new List<CancellationToken>();
+        var running = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         Task<int> Run(CancellationToken caller) => flights.RunAsync("k", async token =>
         {
             lock (tokens) tokens.Add(token);
             Interlocked.Increment(ref started);
+            running.TrySetResult();
             await Task.Delay(Timeout.Infinite, token);
             return 0;
         }, caller);
@@ -153,7 +155,8 @@ public class FlightTests
 
         var a = Run(first.Token);
         var b = Run(second.Token);
-        await Task.Delay(100);
+        // Wait for the work to start, not for a fixed time a loaded machine may not give it.
+        await running.Task.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
         first.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => a);
         Assert.False(tokens[0].IsCancellationRequested);
