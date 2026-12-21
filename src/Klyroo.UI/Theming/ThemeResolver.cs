@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 
 namespace Klyroo.UI.Theming;
 
@@ -10,7 +11,8 @@ internal sealed class ThemeResolver(IClassMerger merger)
 {
     private const int MaxCachedSelectionsPerTheme = 512;
 
-    private readonly ConcurrentDictionary<ComponentTheme, ConcurrentDictionary<string, IReadOnlyDictionary<string, string>>> _cache = new();
+    // Keyed weakly: the resolver lives as long as the app, a theme only as long as what holds it (its options, or a component that builds its own).
+    private readonly ConditionalWeakTable<ComponentTheme, ConcurrentDictionary<string, IReadOnlyDictionary<string, string>>> _cache = new();
 
     public IReadOnlyDictionary<string, string> Resolve(ComponentTheme theme, IReadOnlyDictionary<string, string?> selection)
     {
@@ -18,7 +20,7 @@ internal sealed class ThemeResolver(IClassMerger merger)
         theme.Freeze();
         var effective = Effective(theme, selection);
         var key = string.Join('|', effective.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + "=" + p.Value));
-        var perTheme = _cache.GetOrAdd(theme, _ => new());
+        var perTheme = _cache.GetValue(theme, static _ => new());
         if (perTheme.TryGetValue(key, out var cached))
         {
             return cached;
