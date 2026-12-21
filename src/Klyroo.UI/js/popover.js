@@ -88,6 +88,8 @@ export class KlyPopoverElement extends HTMLElement {
   #sync() {
     const content = this.querySelector(':scope > [popover]');
     if (content !== this.#content) {
+      // The browser hides a removed popover without a toggle event: let go of the panel that was open, then show the new one if it should be.
+      if (this.#stopFloating) this.#closed();
       this.#content = content;
       if (content && this.hasAttribute('open')) this.#show();
     }
@@ -152,6 +154,15 @@ export class KlyPopoverElement extends HTMLElement {
       content.setAttribute('aria-labelledby', trigger.id);
       content.setAttribute('data-kly-labelledby', '');
     }
+  }
+
+  /** Forgets an open panel that went away: it no longer follows the trigger and nothing says it is open. */
+  #closed() {
+    this.#stopFloating();
+    this.#stopFloating = null;
+    clearTimeout(this.#hoverTimer);
+    this.dataset.state = 'closed';
+    this.#trigger?.setAttribute('aria-expanded', 'false');
   }
 
   #show() {

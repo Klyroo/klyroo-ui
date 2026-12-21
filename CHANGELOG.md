@@ -85,6 +85,7 @@ All notable changes to this project are documented in this file. The format is b
 - Escape that hides an open `KlyTooltip` no longer also closes the dialog or the popover the tooltip sits in: the key is spent on the tooltip, the topmost layer.
 - The agent runtime no longer keeps every component it gave a ref to in memory: it remembers the refs it handed out, not the elements, so a component removed from the page (a closed dialog, a replaced list) can be collected.
 - In a right-to-left page (`dir="rtl"`), Left and Right are swapped in `KlyTree` (Left expands or enters a node, Right collapses it or goes to its parent) and in `KlyPinInput` (Left goes to the next box, which sits on the left), as in the tabs and toggle groups.
+- A `KlyPopover` whose panel is replaced or removed by a render while it is open stops positioning the old panel (its Floating UI `autoUpdate` kept listening to scroll and resize) and no longer keeps `data-state="open"` and `aria-expanded="true"`; a panel the popover should still show opens in its place.
 
 ## [0.1.0-preview.2]
 
