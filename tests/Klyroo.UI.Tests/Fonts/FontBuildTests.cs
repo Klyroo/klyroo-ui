@@ -341,6 +341,25 @@ public class FontBuilderTests : IDisposable
     }
 
     [Fact]
+    public void A_run_removes_the_fonts_an_earlier_run_left_but_no_other_file_of_the_folder()
+    {
+        // KlyrooFontsOutputDir can point anywhere (wwwroot/fonts, say): only font files are the build's to remove.
+        var spec = Spec("Geist", "sans");
+        var options = Options(spec);
+        Directory.CreateDirectory(options.OutputDir);
+        File.WriteAllText(Path.Combine(options.OutputDir, "Old-400-normal-latin.0123abcd.woff2"), "old");
+        File.WriteAllText(Path.Combine(options.OutputDir, "site.js"), "app");
+        File.WriteAllText(Path.Combine(options.OutputDir, "README.txt"), "app");
+
+        var result = FontBuilder.Run(options, Network(spec));
+
+        Assert.Empty(result.Errors);
+        Assert.False(File.Exists(Path.Combine(options.OutputDir, "Old-400-normal-latin.0123abcd.woff2")));
+        Assert.True(File.Exists(Path.Combine(options.OutputDir, "site.js")));
+        Assert.True(File.Exists(Path.Combine(options.OutputDir, "README.txt")));
+    }
+
+    [Fact]
     public void A_second_run_with_the_same_input_does_not_ask_anything()
     {
         var spec = Spec("Geist", "sans");
