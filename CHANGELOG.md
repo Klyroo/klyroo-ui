@@ -74,6 +74,7 @@ All notable changes to this project are documented in this file. The format is b
 - A `KlySelect` or `KlySelectMenu` whose list was open when the element was moved in the page (a keyed list re-ordered) or removed kept `data-state="open"`, and once back in the page its list opened without being placed next to its trigger (the select menu also kept the search text and the filter of the previous opening). The browser hides such a list without a `toggle` event: the elements now close it themselves when they leave the page.
 - In a right-to-left page (Arabic, Hebrew, Persian), ArrowLeft moves to the next tab of a horizontal `KlyTabs` and to the next button of a horizontal `KlyToggleGroup`, and ArrowRight to the previous one, as the WAI-ARIA Authoring Practices ask; they went the other way. The previous arrow pressed while the focus is in a roving list but on none of its items goes to the last item instead of the one before it.
 - The project templates pinned `Klyroo.UI` (and the Dashboard `Klyroo.Table` and `Klyroo.UI.Server`) to `0.1.0-alpha`, a version that was never published, so an app made from an exported template failed to restore. They now pin the version of `build/Version.props`, and a test of `Klyroo.Templates.Tests` fails when a pin differs from it.
+- `KlyTable` merged the Tailwind classes of a cell once per row and column on every render (400 merges for 200 rows and 2 columns): the class of a body cell depends only on its column, so it is now merged once per column.
 
 ## [0.1.0-preview.2]
 

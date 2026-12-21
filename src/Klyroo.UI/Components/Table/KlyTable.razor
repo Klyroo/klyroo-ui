@@ -50,12 +50,15 @@
                             <td colspan="@_columns.Count" class="@_slots["empty"]">@(Empty ?? (RenderFragment)(b => b.AddContent(0, Messages.NoData)))</td>
                         </tr>
                     }
+                    @* The class of a cell depends on its column only: merged once per column, not once per row. *@
+                    @{ var cellClasses = _columns.Select(column => CellClass(_slots["td"], column, true)).ToArray(); }
                     @foreach (var item in rows)
                     {
                         <tr class="@_slots["tr"]">
-                            @foreach (var column in _columns)
+                            @for (var c = 0; c < _columns.Count; c++)
                             {
-                                <td class="@CellClass(_slots["td"], column, true)">
+                                var column = _columns[c];
+                                <td class="@cellClasses[c]">
                                     @column.Cell(item)
                                 </td>
                             }
