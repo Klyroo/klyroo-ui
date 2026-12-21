@@ -131,7 +131,7 @@ export function rovingKey(event, items, current, { vertical = true } = {}) {
   const previous = vertical ? 'ArrowUp' : 'ArrowLeft';
   let target = null;
   if (event.key === next) target = items[(index + 1) % items.length];
-  else if (event.key === previous) target = items[(index - 1 + items.length) % items.length];
+  else if (event.key === previous) target = items[index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length];
   else if (event.key === 'Home') target = items[0];
   else if (event.key === 'End') target = items[items.length - 1];
   else if (event.key.length === 1 && /\S/.test(event.key)) {
