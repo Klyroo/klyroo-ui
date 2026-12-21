@@ -5,6 +5,9 @@ namespace Klyroo.UI;
 /// <summary>Decides whether an address is the current page, shared by every component that marks an active link.</summary>
 internal static class LinkMatcher
 {
+    /// <summary>How many times this thread compared an address with the current page: two <see cref="Uri"/> parses each. For the tests.</summary>
+    [ThreadStatic] internal static int Calls;
+
     /// <summary>
     /// True when <paramref name="href"/> resolves to the current path, or, unless <paramref name="exact"/>, to one of its
     /// ancestors. Comparison ignores case, the query string and the fragment, resolves relative addresses against the
@@ -12,6 +15,7 @@ internal static class LinkMatcher
     /// </summary>
     public static bool Matches(NavigationManager navigation, string href, bool exact)
     {
+        Calls++;
         var baseUri = new Uri(navigation.BaseUri);
         if (!Uri.TryCreate(baseUri, href, out var target) || !Uri.TryCreate(navigation.Uri, UriKind.Absolute, out var current))
         {

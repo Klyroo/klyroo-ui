@@ -4,13 +4,14 @@
 @implements IDisposable
 @inject NavigationManager Navigation
 
-@* A disabled link has no href, so it cannot be followed or focused. *@
+@* A disabled link has no href, so it cannot be followed or focused. Whether it is the current page costs two address parses: once per render. *@
+@{ var active = IsActive; }
 <a href="@(Disabled ? null : SafeHref(Href))"
    target="@Target?.Value"
    role="@(Disabled ? "link" : null)"
    aria-disabled="@(Disabled ? "true" : null)"
-   aria-current="@(IsActive ? "page" : null)"
-   class="@ClassValue(IsActive)"
+   aria-current="@(active ? "page" : null)"
+   class="@ClassValue(active)"
    @attributes="AdditionalAttributes"
    rel="@LinkRel.For(Target, AdditionalAttributes)">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Label)))@if (!Disabled && Target is { IsBlank: true }) {<span class="sr-only"> @Messages.OpensInNewTab</span>}</a>
 
