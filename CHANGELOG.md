@@ -81,6 +81,7 @@ All notable changes to this project are documented in this file. The format is b
 - The fonts task removes only font files (`.woff2`, `.woff`, `.ttf`, `.otf`) left by an earlier run from its output folder: it deleted every other file of it, which lost the files of an app that pointed `KlyrooFontsOutputDir` at a folder of its own.
 - The theme resolver no longer keeps alive a `ComponentTheme` that a component builds for itself: its cache, which lives as long as the app, now holds themes weakly.
 - Tailwind is run again when only a script of the project changes (`.js`, `.mjs`, `.ts`, `.jsx`, `.tsx`): the CLI reads classes from them, but the build only watched Razor, C#, HTML and CSS files, so a class added in a collocated `.razor.js` was missing until another file changed.
+- Escape that hides an open `KlyTooltip` no longer also closes the dialog or the popover the tooltip sits in: the key is spent on the tooltip, the topmost layer.
 
 ## [0.1.0-preview.2]
 

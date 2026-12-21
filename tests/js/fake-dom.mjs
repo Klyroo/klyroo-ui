@@ -191,8 +191,9 @@ export function installFakeDom() {
     activeElement: null,
     querySelectorAll: (s) => root.querySelectorAll(s),
     querySelector: (s) => root.querySelector(s),
-    addEventListener() {},
-    removeEventListener() {},
+    // Listeners of the document sit on the root element: every event of the tree that bubbles reaches them.
+    addEventListener: (type, listener, options) => root.addEventListener(type, listener, options),
+    removeEventListener: (type, listener, options) => root.removeEventListener(type, listener, options),
     createElement: (tag) => new FakeElement(tag),
   };
   return root;

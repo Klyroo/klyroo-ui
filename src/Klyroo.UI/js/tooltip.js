@@ -130,8 +130,11 @@ export class KlyTooltipElement extends HTMLElement {
 
   #onFocusOut = () => this.#hide();
 
+  // The tooltip is the topmost layer: the Escape that hides it is spent on it, so it does not also close the dialog or popover it sits in.
   #onEscape = (event) => {
-    if (event.key === 'Escape') this.#hide();
+    if (event.key !== 'Escape' || !this.#content?.matches(':popover-open')) return;
+    this.#hide();
+    event.preventDefault();
   };
 }
 
