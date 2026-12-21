@@ -15,7 +15,7 @@
             }
             else if (Title is not null)
             {
-                <a href="@Href" class="@_slots["title"]">@Title</a>
+                <a href="@SafeHref(Href)" class="@_slots["title"]">@Title</a>
             }
         </div>
         <div class="@_slots["center"]">

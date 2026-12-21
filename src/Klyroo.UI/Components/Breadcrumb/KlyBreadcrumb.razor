@@ -12,7 +12,7 @@
             <li class="@_slots["item"]">
                 @if (item.Href is not null)
                 {
-                    <a href="@item.Href" aria-current="@(last ? "page" : null)" class="@_slots["link"]">@Inner(item)</a>
+                    <a href="@SafeHref(item.Href)" aria-current="@(last ? "page" : null)" class="@_slots["link"]">@Inner(item)</a>
                 }
                 else
                 {

@@ -5,7 +5,7 @@
 @inject NavigationManager Navigation
 
 @* A disabled link has no href, so it cannot be followed or focused. *@
-<a href="@(Disabled ? null : Href)"
+<a href="@(Disabled ? null : SafeHref(Href))"
    target="@Target?.Value"
    role="@(Disabled ? "link" : null)"
    aria-disabled="@(Disabled ? "true" : null)"
@@ -17,7 +17,7 @@
 @code {
     private bool _subscribed;
 
-    /// <summary>Address the link points to. A link without it is not followable.</summary>
+    /// <summary>Address the link points to. A link without it is not followable. A <c>javascript:</c>, <c>vbscript:</c> or <c>data:</c> address is left out unless <see cref="KlyrooOptions.AllowUnsafeLinks"/> is set.</summary>
     [Parameter] public string? Href { get; set; }
     /// <summary>Text of the link. Use <c>ChildContent</c> for markup.</summary>
     [Parameter] public string? Label { get; set; }

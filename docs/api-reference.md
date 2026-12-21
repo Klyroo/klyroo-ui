@@ -1848,7 +1848,7 @@ Anchor that marks itself active when its address matches the current page, with 
 | `ChildContent` | `RenderFragment?` | Content of the link. |
 | `Disabled` | `bool` | Renders the link without an `href`, so it cannot be followed or focused. |
 | `Exact` | `bool` | Requires the whole path to match to be active. Without it the link is also active on the pages below its path ("/docs" is active on "/docs/theming"), except a link to the root of the app, which is always exact. The query string and the fragment never take part in the comparison. |
-| `Href` | `string?` | Address the link points to. A link without it is not followable. |
+| `Href` | `string?` | Address the link points to. A link without it is not followable. A `javascript:`, `vbscript:` or `data:` address is left out unless `KlyrooOptions.AllowUnsafeLinks` is set. |
 | `InactiveClass` | `string?` | Classes added while the link is not active, merged after the theme. |
 | `Label` | `string?` | Text of the link. Use `ChildContent` for markup. |
 | `Raw` | `bool` | Drops the theme classes, keeping only `KlyComponentBase.Class`, `KlyLink.ActiveClass` and `KlyLink.InactiveClass`. |
@@ -3624,6 +3624,7 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | :--- | :--- | :--- |
 | `Accordion` | `ComponentTheme` | Theme of `KlyAccordion`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Alert` | `ComponentTheme` | Theme of `KlyAlert`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
+| `AllowUnsafeLinks` (get, set) | `bool` | Lets the link components (`KlyLink`, `KlyButton`, the items of breadcrumbs, menus, lists, trees and the like) draw any address. By default an address whose scheme is `javascript:`, `vbscript:` or `data:` is left out of `href` (read the way a browser reads it: case, tabs, line breaks, leading spaces and control characters ignored), because addresses often come from data and such a link runs script when clicked. Set it only when the app puts such addresses in its links itself and never from data. |
 | `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the `ComponentTheme` properties of this class, whichever file declares them, then those of each registered `KlyrooOptions.Extension``. Feeds the Tailwind build and the generated-assets tests. |
 | `App` | `ComponentTheme` | Theme of `KlyApp`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `AuthForm` | `ComponentTheme` | Theme of `KlyAuthForm`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |

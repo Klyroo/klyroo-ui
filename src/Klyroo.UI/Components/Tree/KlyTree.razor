@@ -96,7 +96,7 @@
                     }
                     @if (item.Href is not null && !item.Disabled)
                     {
-                        <a id="@labelId" href="@item.Href" tabindex="-1" class="@_slots["label"]">@item.Label</a>
+                        <a id="@labelId" href="@SafeHref(item.Href)" tabindex="-1" class="@_slots["label"]">@item.Label</a>
                     }
                     else
                     {

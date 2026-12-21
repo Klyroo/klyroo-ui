@@ -49,7 +49,7 @@
                         }
                         @if (!string.IsNullOrEmpty(record.Href))
                         {
-                            <a href="@record.Href" class="@_slots["link"]" data-slot="record-title" @onclick="Click(record)">@record.Title</a>
+                            <a href="@SafeHref(record.Href)" class="@_slots["link"]" data-slot="record-title" @onclick="Click(record)">@record.Title</a>
                         }
                         else if (record.OnClick.HasDelegate)
                         {

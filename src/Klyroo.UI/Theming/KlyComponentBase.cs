@@ -102,6 +102,12 @@ public abstract class KlyComponentBase : ComponentBase
     /// <summary>Whether <paramref name="name"/> is an icon <see cref="RenderIcon"/> can draw (registered on <c>Options.Icons</c>, bundled with the app or built in). An unknown name renders an empty icon, so a component that has a fallback to show tests it first.</summary>
     protected bool HasIcon(string? name) => IconResolver.TryResolve(name, Options?.Icons, out _);
 
+    /// <summary>
+    /// <paramref name="href"/> as a link of this component may draw it: a <c>javascript:</c>, <c>vbscript:</c> or <c>data:</c> address becomes
+    /// <see langword="null"/> (no <c>href</c>), unless <see cref="KlyrooOptions.AllowUnsafeLinks"/> is set.
+    /// </summary>
+    private protected string? SafeHref(string? href) => Options?.AllowUnsafeLinks == true ? href : Klyroo.UI.Internal.SafeLinks.Filter(href);
+
     /// <summary>A short element id such as <c>kly-tabs-1a2b3c4d5e6f</c>, unique per call.</summary>
     protected static string NewId(string prefix) => $"kly-{prefix}-{Guid.NewGuid():N}"[..(prefix.Length + 13)];
 }
