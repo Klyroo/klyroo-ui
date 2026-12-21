@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
 import { installFakeDom, h } from './fake-dom.mjs';
+
+setFlagsFromString('--expose-gc');
+const gc = runInNewContext('gc');
 
 const root = installFakeDom();
 const { createAgent } = await import('../../src/Klyroo.UI/js/agent.js');
@@ -52,4 +57,21 @@ test('A step on an element that needs no confirmation runs without a policy', as
 
   assert.equal(result.ok, true);
   assert.equal(clicks, 1);
+});
+
+test('The runtime does not keep the components it gave a ref once they leave the page', async () => {
+  const held = (() => {
+    const input = h('input', { 'aria-label': 'Temporary' });
+    page(input);
+    createAgent().snapshot();
+    input.remove();
+    return new WeakRef(input);
+  })();
+
+  for (let i = 0; i < 10 && held.deref(); i++) {
+    await new Promise((resolve) => setImmediate(resolve));
+    gc();
+  }
+
+  assert.equal(held.deref(), undefined);
 });

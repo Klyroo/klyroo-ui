@@ -3,7 +3,8 @@
 
 const observers = new Set();
 const elementRefs = new WeakMap();
-const refToElement = new Map();
+// The refs handed out, never the elements: a component removed from the page must not stay in memory because an agent saw it once.
+const knownRefs = new Set();
 let refCounter = 0;
 
 /** Normalizes text for accent- and case-insensitive label/query matching. */
@@ -65,7 +66,7 @@ function assignRef(el) {
   if (!ref) {
     ref = `c${++refCounter}`;
     elementRefs.set(el, ref);
-    refToElement.set(ref, el);
+    knownRefs.add(ref);
   }
   return ref;
 }
@@ -309,7 +310,7 @@ export function createAgent({ allow = null } = {}) {
       if (matches.length === 0) {
         return { ok: false, steps: appliedSteps, values, error: `Step ${i + 1}: component "${step.ref}" not found.` };
       }
-      if (matches.length > 1 && !refToElement.has(step.ref)) {
+      if (matches.length > 1 && !knownRefs.has(step.ref)) {
         return {
           ok: false,
           steps: appliedSteps,
