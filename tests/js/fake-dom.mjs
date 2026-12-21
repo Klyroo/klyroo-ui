@@ -134,6 +134,7 @@ export class FakeElement {
   }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
   focus() { globalThis.document.activeElement = this; }
+  click() { this.fire({ type: 'click' }); }
   scrollIntoView() {}
 
   addEventListener(type, listener, options) {
@@ -178,6 +179,10 @@ export class FakeElement {
 export function installFakeDom() {
   const registry = new Map();
   globalThis.HTMLElement = FakeElement;
+  globalThis.Element = FakeElement;
+  // Only the native controls need a class of their own (`instanceof HTMLInputElement`): none of the fake elements is one.
+  globalThis.HTMLInputElement = class {};
+  globalThis.HTMLSelectElement = class {};
   globalThis.customElements = { get: (name) => registry.get(name), define: (name, type) => { type.prototype.fakeTag = name; registry.set(name, type); } };
   globalThis.MutationObserver = class { observe() {} disconnect() {} };
   globalThis.CustomEvent = class { constructor(type, init) { this.type = type; this.detail = init?.detail; this.bubbles = init?.bubbles ?? false; } };

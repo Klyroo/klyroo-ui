@@ -56,6 +56,7 @@ All notable changes to this project are documented in this file. The format is b
   - `KlyImage.Densities` and `KlyImageOptions.Densities` are an `IReadOnlyList<int>?` (`[1, 2]`) instead of the text `"x1 x2"`. A density below 1 throws an `ArgumentException`, a repeated one counts once.
 - The release workflow has a required `verify-package` job that runs `build/verify-package.mjs --packages` on the packed `.nupkg` files before `publish`, and `verify-package.mjs` no longer expects the `Klyroo.UI.Tools` packages that this repository no longer contains. `Directory.Build.props` imports `build/Version.props` once instead of repeating the default version.
 - `Klyroo.UI`, `Klyroo.UI.Images` and `Klyroo.UI.Server` declare `IsAotCompatible` (it implies trimmable and turns on the trimming, AOT and single-file analyzers, which report no warning).
+- **Security:** the agent runtime (`Klyroo.agent`, `Klyroo.createAgent`, `Klyroo.registerWebMcp`) refuses a step on an element marked `data-agent-confirm` (or inside one) when no `allow` policy is set, and runs it only when a policy returns exactly `true`, like the runtime of klyroo-agent. Before, such a step ran when no policy was set, so a WebMCP agent could press a button marked for confirmation without asking anyone. Pass `allow` to `createAgent`, `act` or `registerWebMcp` to approve those steps.
 
 ### Fixed
 
