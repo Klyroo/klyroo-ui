@@ -333,6 +333,19 @@ public class BlocksTests : KlyrooTestContext
     }
 
     [Fact]
+    public void A_copy_the_interop_refuses_is_not_an_error_of_the_page()
+    {
+        // JSRuntime throws InvalidOperationException when interop is not available (a render that is no longer interactive); an exception of an
+        // event handler ends an Interactive Server circuit.
+        JSInterop.SetupVoid("navigator.clipboard.writeText", _ => true).SetException(new InvalidOperationException("JavaScript interop calls cannot be issued at this time."));
+        var cut = Render<KlyFacts>(p => p.Add(x => x.Items, [new KlyFact("Key") { Value = "abc", Copy = true }]));
+
+        cut.Find("[data-slot=fact-copy]").Click();
+
+        Assert.Single(JSInterop.Invocations, i => i.Identifier == "navigator.clipboard.writeText");
+    }
+
+    [Fact]
     public void Facts_groups_replace_the_flat_rows_and_show_their_title_and_aside()
     {
         var cut = Render<KlyFacts>(p => p
