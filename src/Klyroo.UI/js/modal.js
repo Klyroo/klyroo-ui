@@ -32,6 +32,8 @@ export class KlyModalElement extends HTMLElement {
     this.removeEventListener('keydown', this.#onKeyDown);
     this.#observer?.disconnect();
     this.#unbind();
+    // Moving the element (a keyed list re-ordered) disconnects and connects it again: #sync must bind the same dialog afresh.
+    this.#dialog = null;
   }
 
   attributeChangedCallback(name) {
