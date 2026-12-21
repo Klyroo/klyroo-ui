@@ -124,9 +124,11 @@ export class KlyModalElement extends HTMLElement {
     this.#pressedBackdrop = event.target === this.#dialog;
   };
 
-  // A cancelable "cancel" event is not guaranteed for repeated Escape presses, so stop the key itself as well.
+  // A cancelable "cancel" event is not guaranteed for repeated Escape presses, so stop the key itself as well. Not while a popover of the
+  // dialog is open (a dropdown, a select list): the browser closes it on Escape only when the key is not canceled, and it closes first anyway.
   #onKeyDown = (event) => {
-    if (event.key === 'Escape' && !this.hasAttribute('dismissible') && event.target.closest?.('kly-modal') === this) {
+    if (event.key === 'Escape' && !this.hasAttribute('dismissible') && event.target.closest?.('kly-modal') === this
+      && !this.querySelector('[popover]:not([popover="manual"]):popover-open')) {
       event.preventDefault();
     }
   };

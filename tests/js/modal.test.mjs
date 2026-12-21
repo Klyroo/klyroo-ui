@@ -41,3 +41,24 @@ test('a modal moved in the document (a keyed list re-ordered) still reports its 
   first.remove();
   second.remove();
 });
+
+test('Escape in a modal that cannot be dismissed is stopped, so the dialog stays open', () => {
+  const field = h('input');
+  const { element } = modal({}, field);
+  root.append(element);
+  assert.equal(field.fire({ type: 'keydown', key: 'Escape' }), false);
+  element.remove();
+});
+
+test('Escape inside an open popover of a modal that cannot be dismissed is left to the popover', () => {
+  // The browser closes a popover="auto" on Escape only when the keydown is not canceled.
+  const item = h('button', { role: 'menuitem' });
+  const popover = h('div', { popover: 'auto' }, item);
+  const { element } = modal({}, h('kly-dropdown-menu', {}, popover));
+  root.append(element);
+  popover.popoverOpen = true;
+  assert.equal(item.fire({ type: 'keydown', key: 'Escape' }), true);
+  popover.popoverOpen = false;
+  assert.equal(item.fire({ type: 'keydown', key: 'Escape' }), false);
+  element.remove();
+});
