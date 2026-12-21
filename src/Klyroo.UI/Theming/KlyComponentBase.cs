@@ -74,19 +74,47 @@ public abstract class KlyComponentBase : ComponentBase
         ISlotOverrides? ui,
         string rootSlot)
     {
-        var resolved = Resolver.Resolve(theme, selection);
-        var result = new Dictionary<string, string>(resolved.Count, StringComparer.Ordinal);
-        foreach (var (slot, classes) in resolved)
+        // The theme part is cached by the resolver per selection; with nothing of the instance on top, it is the result.
+        var resolved = Resolver.ResolveSet(theme, selection);
+        var scope = ThemeScope;
+        if (scope is null && ui is null && Class is null)
         {
-            var scopeClasses = ThemeScope?.ClassesFor(GetType(), slot);
+            return resolved;
+        }
+
+        // A render that changes neither the variants nor what the instance adds gets the slots it got last time, without merging again.
+        _slotMemo ??= new SlotMemo[SlotMemoSize];
+        foreach (var memo in _slotMemo)
+        {
+            if (memo is not null && ReferenceEquals(memo.Resolved, resolved) && ReferenceEquals(memo.Scope, scope) && ReferenceEquals(memo.Ui, ui)
+                && string.Equals(memo.RootSlot, rootSlot, StringComparison.Ordinal) && string.Equals(memo.Class, Class, StringComparison.Ordinal))
+            {
+                return memo.Result;
+            }
+        }
+
+        var result = new Dictionary<string, string>(resolved.Classes.Count, StringComparer.Ordinal);
+        foreach (var (slot, classes) in resolved.Classes)
+        {
+            var scopeClasses = scope?.ClassesFor(GetType(), slot);
             var overrideClasses = ui?.For(slot);
             var instanceClasses = slot == rootSlot ? Class : null;
             result[slot] = scopeClasses is null && overrideClasses is null && instanceClasses is null
                 ? classes
                 : Resolver.Merge(classes, scopeClasses, overrideClasses, instanceClasses);
         }
-        return new SlotSet(result);
+        var set = new SlotSet(result);
+        _slotMemo[_slotMemoNext] = new SlotMemo(resolved, scope, ui, rootSlot, Class, set);
+        _slotMemoNext = (_slotMemoNext + 1) % SlotMemoSize;
+        return set;
     }
+
+    // A component resolves one theme or a few (a table, a link in each of its states): the last few results are enough.
+    private const int SlotMemoSize = 4;
+    private SlotMemo?[]? _slotMemo;
+    private int _slotMemoNext;
+
+    private sealed record SlotMemo(SlotSet Resolved, KlyThemeScope? Scope, ISlotOverrides? Ui, string RootSlot, string? Class, SlotSet Result);
 
     // Null-safe: Blazor and reflection-based tooling may read a parameter before the services are injected.
 
@@ -118,6 +146,9 @@ public sealed class SlotSet
     private readonly IReadOnlyDictionary<string, string> _classes;
 
     internal SlotSet(IReadOnlyDictionary<string, string> classes) => _classes = classes;
+
+    /// <summary>The classes of every slot.</summary>
+    internal IReadOnlyDictionary<string, string> Classes => _classes;
 
     /// <summary>The classes of a slot. Throws <see cref="KeyNotFoundException"/> when the theme has no such slot.</summary>
     public string this[string slot] => _classes[slot];
