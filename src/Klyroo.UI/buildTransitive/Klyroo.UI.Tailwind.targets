@@ -132,6 +132,9 @@
                       Overwrite="true"
                       WriteOnlyWhenDifferent="true" />
     <ItemGroup>
+      <FileWrites Include="$(_KlyrooTailwindWrapper)" />
+    </ItemGroup>
+    <ItemGroup>
       <!-- What the CLI scans for class names, scripts included (a collocated .razor.js that adds a class): a change to one of them makes the CSS stale. -->
       <_KlyrooTailwindInput Include="$(MSBuildProjectDirectory)/**/*.razor;$(MSBuildProjectDirectory)/**/*.cs;$(MSBuildProjectDirectory)/**/*.cshtml;$(MSBuildProjectDirectory)/**/*.html;$(MSBuildProjectDirectory)/**/*.css;$(MSBuildProjectDirectory)/**/*.js;$(MSBuildProjectDirectory)/**/*.mjs;$(MSBuildProjectDirectory)/**/*.ts;$(MSBuildProjectDirectory)/**/*.jsx;$(MSBuildProjectDirectory)/**/*.tsx"
                           Exclude="$(_KlyrooTailwindObj)**;$(_KlyrooTailwindBin)**;$(MSBuildProjectDirectory)/node_modules/**" />
