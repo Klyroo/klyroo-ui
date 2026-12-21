@@ -85,7 +85,9 @@ export class KlyToggleGroupElement extends HTMLElement {
     const items = this.#enabled();
     const index = items.indexOf(item);
     const vertical = this.dataset.orientation === 'vertical';
-    const [back, forward] = vertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
+    // In a right-to-left page the next button is on the left.
+    const rtl = !vertical && getComputedStyle(this).direction === 'rtl';
+    const [back, forward] = vertical ? ['ArrowUp', 'ArrowDown'] : rtl ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
     let next = null;
     if (event.key === forward) next = items[(index + 1) % items.length];
     else if (event.key === back) next = items[(index - 1 + items.length) % items.length];

@@ -73,7 +73,8 @@ export class KlyTabsElement extends HTMLElement {
     if (!tab || tab.closest('kly-tabs') !== this) return;
     const vertical = this.getAttribute('orientation') === 'vertical';
     if (event.key.length === 1) return; // no typeahead in tab lists
-    if (rovingKey(event, this.#tabs(), tab, { vertical })) this.#select(document.activeElement.dataset.value, true);
+    const rtl = !vertical && getComputedStyle(this).direction === 'rtl';
+    if (rovingKey(event, this.#tabs(), tab, { vertical, rtl })) this.#select(document.activeElement.dataset.value, true);
   };
 }
 

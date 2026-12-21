@@ -23,3 +23,10 @@ test('from outside the items, the next arrow goes to the first and the previous 
   assert.equal(press('ArrowUp', null), 'Date');
   assert.equal(press('ArrowLeft', null, { vertical: false }), 'Date');
 });
+
+test('in a right-to-left page the horizontal arrows are swapped: ArrowLeft goes forward', () => {
+  assert.equal(press('ArrowLeft', items[0], { vertical: false, rtl: true }), 'Banana');
+  assert.equal(press('ArrowRight', items[0], { vertical: false, rtl: true }), 'Date');
+  // Vertical lists are not concerned.
+  assert.equal(press('ArrowDown', items[0], { rtl: true }), 'Banana');
+});

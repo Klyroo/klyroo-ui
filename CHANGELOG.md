@@ -72,6 +72,7 @@ All notable changes to this project are documented in this file. The format is b
 - A `KlyModal` moved in the page (a row of a keyed list that was sorted, with its Edit dialog) no longer stops reporting its close: the element dropped its listeners on the dialog when it was disconnected and did not bind them again when it was connected, so `@bind-Open` stayed `true` after the dialog closed.
 - Escape closes a dropdown menu, a select list or another popover opened inside a `KlyModal` that is not `Dismissible`. The modal canceled every Escape pressed inside it to stay open, and a canceled key does not close a popover either, so the list stayed open.
 - A `KlySelect` or `KlySelectMenu` whose list was open when the element was moved in the page (a keyed list re-ordered) or removed kept `data-state="open"`, and once back in the page its list opened without being placed next to its trigger (the select menu also kept the search text and the filter of the previous opening). The browser hides such a list without a `toggle` event: the elements now close it themselves when they leave the page.
+- In a right-to-left page (Arabic, Hebrew, Persian), ArrowLeft moves to the next tab of a horizontal `KlyTabs` and to the next button of a horizontal `KlyToggleGroup`, and ArrowRight to the previous one, as the WAI-ARIA Authoring Practices ask; they went the other way. The previous arrow pressed while the focus is in a roving list but on none of its items goes to the last item instead of the one before it.
 
 ## [0.1.0-preview.2]
 

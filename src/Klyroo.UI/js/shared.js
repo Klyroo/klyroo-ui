@@ -123,12 +123,15 @@ export function shortcutState(element) {
   return consume ? 'consume' : 'run';
 }
 
-/** Moves focus within items with arrow keys, Home, End and first-letter typeahead. Returns true when handled. */
-export function rovingKey(event, items, current, { vertical = true } = {}) {
+/**
+ * Moves focus within items with arrow keys, Home, End and first-letter typeahead. Returns true when handled.
+ * A horizontal list in a right-to-left page (rtl) goes forward with ArrowLeft, as the WAI-ARIA Authoring Practices ask.
+ */
+export function rovingKey(event, items, current, { vertical = true, rtl = false } = {}) {
   if (items.length === 0) return false;
   const index = items.indexOf(current);
-  const next = vertical ? 'ArrowDown' : 'ArrowRight';
-  const previous = vertical ? 'ArrowUp' : 'ArrowLeft';
+  const next = vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
+  const previous = vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
   let target = null;
   if (event.key === next) target = items[(index + 1) % items.length];
   else if (event.key === previous) target = items[index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length];

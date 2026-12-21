@@ -85,7 +85,8 @@ export function createRovingFocus(context, { vertical = true, selector = FOCUSAB
     keydown(event, container = context?.element?.('root')) {
       if (!container) return false;
       const items = [...container.querySelectorAll(selector)].filter((el) => !el.disabled && el.offsetParent !== null);
-      return rovingKey(event, items, document.activeElement, { vertical });
+      const rtl = !vertical && getComputedStyle(container).direction === 'rtl';
+      return rovingKey(event, items, document.activeElement, { vertical, rtl });
     },
   };
 }
