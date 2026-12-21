@@ -77,6 +77,7 @@ All notable changes to this project are documented in this file. The format is b
 - `KlyTable` merged the Tailwind classes of a cell once per row and column on every render (400 merges for 200 rows and 2 columns): the class of a body cell depends only on its column, so it is now merged once per column.
 - The copy button of `KlyFacts` and `KlyUser` no longer ends an Interactive Server circuit when the interop call throws `InvalidOperationException` or `TaskCanceledException`: they are ignored like a refused clipboard.
 - The icon sanitizer drops a presentation or animation attribute that holds a CSS escape (`fill="\75 rl(https://…)"` is `url(` once parsed as CSS) or a function that loads an image (`image-set()`, `cross-fade()`, `image()`, `element()`, `src()`): an icon could make the page fetch an outside address.
+- The view box of an icon is HTML-encoded in the markup that script reads (`data-icon-*` attributes), and a cached icon whose view box is not four numbers is not trusted: a cache file written by someone else could otherwise inject markup.
 
 ## [0.1.0-preview.2]
 
