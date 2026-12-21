@@ -115,11 +115,13 @@ export class FakeElement {
   }
   connect() { this.connectedCallback?.(); for (const child of this.children) child.connect(); }
   disconnect() {
-    // A browser hides a removed popover and takes a removed dialog out of the top layer without firing any event.
-    this.popoverOpen = false;
-    this.modal = false;
-    this.disconnectedCallback?.();
-    for (const child of this.children) child.disconnect();
+    // A browser hides a removed popover and takes a removed dialog out of the top layer without firing any event, during the removal:
+    // the disconnected callbacks run once the whole subtree is out.
+    for (const node of [this, ...this.descendants()]) {
+      node.popoverOpen = false;
+      node.modal = false;
+    }
+    for (const node of [this, ...this.descendants()]) node.disconnectedCallback?.();
   }
 
   contains(node) { for (; node; node = node.parentElement) if (node === this) return true; return false; }
@@ -134,23 +136,32 @@ export class FakeElement {
   focus() { globalThis.document.activeElement = this; }
   scrollIntoView() {}
 
-  addEventListener(type, listener) {
+  addEventListener(type, listener, options) {
+    const capture = options === true || options?.capture === true;
     const list = this.listeners.get(type) ?? [];
-    if (!list.includes(listener)) list.push(listener);
+    if (!list.some((l) => l.listener === listener && l.capture === capture)) list.push({ listener, capture });
     this.listeners.set(type, list);
   }
-  removeEventListener(type, listener) {
-    this.listeners.set(type, (this.listeners.get(type) ?? []).filter((l) => l !== listener));
+  removeEventListener(type, listener, options) {
+    const capture = options === true || options?.capture === true;
+    this.listeners.set(type, (this.listeners.get(type) ?? []).filter((l) => l.listener !== listener || l.capture !== capture));
   }
   listenerCount(type) { return this.listeners.get(type)?.length ?? 0; }
 
-  /** Dispatches `init` (a plain object with a type) from this element up to the root, as a bubbling event. Returns false when it was canceled. */
+  /**
+   * Dispatches `init` (a plain object with a type) at this element: capturing listeners from the root down, then the element, then, when it
+   * bubbles (the default), its ancestors. Returns false when it was canceled.
+   */
   fire(init) {
     const event = { bubbles: true, defaultPrevented: false, ...init, target: this, preventDefault() { this.defaultPrevented = true; } };
-    for (let node = this; node; node = node.parentElement) {
-      for (const listener of [...(node.listeners.get(event.type) ?? [])]) listener.call(node, event);
-      if (!event.bubbles) break;
-    }
+    const path = [];
+    for (let node = this; node; node = node.parentElement) path.push(node);
+    const call = (node, capture) => {
+      for (const l of [...(node.listeners.get(event.type) ?? [])]) if (node === this || l.capture === capture) l.listener.call(node, event);
+    };
+    for (const node of path.slice(1).reverse()) call(node, true);
+    call(this);
+    if (event.bubbles) for (const node of path.slice(1)) call(node, false);
     return !event.defaultPrevented;
   }
   dispatchEvent(event) {

@@ -33,7 +33,8 @@ export class KlySelectElement extends HTMLElement {
 
   disconnectedCallback() {
     this.#observer?.disconnect();
-    this.#stopFloating?.();
+    // A list open when the element leaves the document (removed, or moved by a keyed re-order) is hidden by the browser without a toggle event.
+    if (this.#stopFloating) this.#closed();
   }
 
   attributeChangedCallback(name) {
@@ -154,12 +155,16 @@ export class KlySelectElement extends HTMLElement {
       this.#trigger.focus({ preventScroll: true });
       return;
     }
+    this.#closed();
+  };
+
+  #closed() {
     this.#trigger.setAttribute('aria-expanded', 'false');
-    this.dataset.state = content.dataset.state = 'closed';
+    this.dataset.state = this.#content.dataset.state = 'closed';
     this.#stopFloating?.();
     this.#stopFloating = null;
     this.#highlight(null);
-  };
+  }
 
   #onKeyDown = (event) => {
     const trigger = this.#trigger;

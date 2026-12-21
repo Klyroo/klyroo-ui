@@ -53,7 +53,8 @@ export class KlySelectMenuElement extends HTMLElement {
   disconnectedCallback() {
     this.#observer?.disconnect();
     this.#generations?.disconnect();
-    this.#stopFloating?.();
+    // A list open when the element leaves the document (removed, or moved by a keyed re-order) is hidden by the browser without a toggle event.
+    if (this.#stopFloating) this.#closed();
     this.#debouncer.cancel();
   }
 
