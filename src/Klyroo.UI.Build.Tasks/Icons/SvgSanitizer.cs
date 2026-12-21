@@ -100,6 +100,8 @@ namespace Klyroo.UI.Internal
         private static readonly Regex UrlCall = new Regex(@"url\(\s*(?:""(?<a>[^""]*)""|'(?<a>[^']*)'|(?<a>[^)'""]*))\s*\)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex LocalId = new Regex(@"^#[A-Za-z_][\w.:-]*$", RegexOptions.Compiled);
         private static readonly Regex FunctionName = new Regex(@"([A-Za-z-]+)\s*\(", RegexOptions.Compiled);
+        // CSS functions other than url() that fetch an image, with their prefixed forms (on a value without white space, lower-cased).
+        private static readonly Regex ImageFunction = new Regex(@"(?<![a-z0-9_-])(?:-[a-z]+-)?(?:image-set|image|cross-fade|element|src)\(", RegexOptions.Compiled);
         private static readonly Regex Hidden = new Regex(@"[\u0000- \u007f-\u009f­​-‏  ﻿]", RegexOptions.Compiled);
 
         private static Dictionary<string, string> Build(params string[][] lists)
@@ -319,12 +321,17 @@ namespace Klyroo.UI.Internal
             return true;
         }
 
-        /// <summary>No script or data link, and every <c>url()</c> points to an id of the same image (written back as <c>url(#id)</c>).</summary>
+        /// <summary>
+        /// No script or data link, no CSS escape (<c>\75 rl(</c> is <c>url(</c> once parsed as CSS, which presentation attributes are), no function that
+        /// loads an image (<c>image-set()</c>, <c>cross-fade()</c>...), and every <c>url()</c> points to an id of the same image (written back as <c>url(#id)</c>).
+        /// </summary>
         private static bool CleanValue(string raw, out string value)
         {
             value = raw;
+            if (raw.IndexOf('\\') >= 0) return false;
             var hidden = Hidden.Replace(raw, "").ToLowerInvariant();
             if (hidden.Contains("javascript:") || hidden.Contains("vbscript:") || hidden.Contains("data:")) return false;
+            if (ImageFunction.IsMatch(hidden)) return false;
             if (hidden.IndexOf("url(", StringComparison.Ordinal) < 0)
             {
                 return hidden.IndexOf("@import", StringComparison.Ordinal) < 0 && hidden.IndexOf("expression(", StringComparison.Ordinal) < 0;

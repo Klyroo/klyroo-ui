@@ -76,6 +76,7 @@ All notable changes to this project are documented in this file. The format is b
 - The project templates pinned `Klyroo.UI` (and the Dashboard `Klyroo.Table` and `Klyroo.UI.Server`) to `0.1.0-alpha`, a version that was never published, so an app made from an exported template failed to restore. They now pin the version of `build/Version.props`, and a test of `Klyroo.Templates.Tests` fails when a pin differs from it.
 - `KlyTable` merged the Tailwind classes of a cell once per row and column on every render (400 merges for 200 rows and 2 columns): the class of a body cell depends only on its column, so it is now merged once per column.
 - The copy button of `KlyFacts` and `KlyUser` no longer ends an Interactive Server circuit when the interop call throws `InvalidOperationException` or `TaskCanceledException`: they are ignored like a refused clipboard.
+- The icon sanitizer drops a presentation or animation attribute that holds a CSS escape (`fill="\75 rl(https://…)"` is `url(` once parsed as CSS) or a function that loads an image (`image-set()`, `cross-fade()`, `image()`, `element()`, `src()`): an icon could make the page fetch an outside address.
 
 ## [0.1.0-preview.2]
 
