@@ -27,6 +27,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The index axis placed by value (the time and linear scales of KlyChart) is the same file as in the SVG chart of Klyroo.UI. -->
+    <Compile Include="..\Klyroo.UI\Components\Chart\ChartIndexAxis.cs" Link="Data\ChartIndexAxis.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Klyroo.UI.Maui.Tests" />
     <InternalsVisibleTo Include="Klyroo.Display.Maui" />
     <InternalsVisibleTo Include="Klyroo.Dashboard.Maui" />

@@ -52,7 +52,8 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
             var m = _model;
             _layout = ChartDataLayout.Build(
                 m.Type, m.Horizontal, m.Stacked, m.Curve, m.Index, m.Values.Select(v => (IReadOnlyList<double?>)v).ToList(),
-                width, height, m.XAxis, m.YAxis, m.XLabel is not null, m.YLabel is not null, m.Thickness, m.Format);
+                width, height, m.XAxis, m.YAxis, m.XLabel is not null, m.YLabel is not null, m.Thickness, m.Format,
+                m.Donut ? null : m.IndexAxis(width, height), m.Sizes.Select(z => (IReadOnlyList<double?>?)z).ToList(), m.References);
             _laidOutFor = size;
         }
         return _layout;
@@ -132,10 +133,18 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
             canvas.RestoreState();
         }
 
+        // Bands lie behind the series, lines over them.
+        DrawReferences(canvas, layout, m, true);
+
         for (var s = 0; s < m.Series.Count && s < layout.Series.Count; s++)
         {
             var shape = layout.Series[s];
             var color = m.Series[s].Colors.Text.Resolve();
+            if (m.Type == KlyChartType.Scatter)
+            {
+                foreach (var point in shape.Points) DrawMarker(canvas, s, point.X, point.Y, color, point.R, 0.35f);
+                continue;
+            }
             if (m.Type == KlyChartType.Area)
             {
                 foreach (var area in shape.Areas) FillPattern(canvas, area, area.Bounds, s, color, false);
@@ -164,8 +173,24 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
             }
         }
 
+        DrawReferences(canvas, layout, m, false);
+
         // The active row: a light band over it and a marker on each of its values. A line chart with Points marks every value.
-        if (ActiveRow >= 0)
+        if (ActiveRow >= 0 && m.Type == KlyChartType.Scatter)
+        {
+            // The marks of a scatter chart are always drawn: the active ones get a ring.
+            for (var s = 0; s < m.Series.Count && s < layout.Series.Count; s++)
+            {
+                foreach (var point in layout.Series[s].Points.Where(p => p.Row == ActiveRow))
+                {
+                    canvas.StrokeColor = KlyTheme.TextHighlighted.Resolve();
+                    canvas.StrokeSize = 2;
+                    canvas.StrokeDashPattern = null;
+                    canvas.DrawCircle((float)point.X, (float)point.Y, (float)point.R + 4);
+                }
+            }
+        }
+        else if (ActiveRow >= 0)
         {
             var hit = layout.Hits.FirstOrDefault(h => h.Row == ActiveRow);
             if (hit != default)
@@ -174,7 +199,7 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
                 canvas.FillRectangle((float)hit.X, (float)hit.Y, (float)hit.Width, (float)hit.Height);
             }
         }
-        if (m.Type != KlyChartType.Bar)
+        if (m.Type is not (KlyChartType.Bar or KlyChartType.Scatter))
         {
             for (var s = 0; s < m.Series.Count && s < layout.Series.Count; s++)
             {
@@ -182,6 +207,43 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
                 {
                     if (point.Row == ActiveRow || (m.Points && m.Type == KlyChartType.Line)) DrawMarker(canvas, s, point.X, point.Y, m.Series[s].Colors.Text.Resolve());
                 }
+            }
+        }
+    }
+
+    // A reference band (a light fill) or line (dashed), with its label at the end of a line across the plot or at the top of one that stands up.
+    private static void DrawReferences(ICanvas canvas, ChartDataLayout layout, ChartDataModel m, bool bands)
+    {
+        foreach (var shape in layout.References.Where(r => r.Band == bands))
+        {
+            if (shape.Source >= m.ReferenceLooks.Count) continue;
+            var (label, colors) = m.ReferenceLooks[shape.Source];
+            var color = colors.Text.Resolve();
+            if (shape.Band)
+            {
+                canvas.FillColor = colors.Fill.Resolve().WithAlpha(0.15f);
+                canvas.FillRectangle((float)shape.X, (float)shape.Y, (float)Math.Max(shape.Width, 1), (float)Math.Max(shape.Height, 1));
+            }
+            else
+            {
+                canvas.StrokeColor = color;
+                canvas.StrokeSize = 1.5f;
+                canvas.StrokeDashPattern = [6, 4];
+                canvas.DrawLine((float)shape.X, (float)shape.Y, (float)(shape.X + shape.Width), (float)(shape.Y + shape.Height));
+                canvas.StrokeDashPattern = null;
+            }
+            if (label.Length == 0) continue;
+            canvas.FontColor = color;
+            canvas.FontSize = 11;
+            canvas.Font = GraphicsFont.DefaultBold;
+            if (shape.Across)
+            {
+                var top = shape.Band ? shape.Y + 2 : shape.Y - 16;
+                canvas.DrawString(label, (float)shape.X, (float)top, (float)Math.Max(shape.Width - 4, 1), 14, HorizontalAlignment.Right, VerticalAlignment.Center);
+            }
+            else
+            {
+                canvas.DrawString(label, (float)shape.X + 4, (float)shape.Y + 2, 200, 14, HorizontalAlignment.Left, VerticalAlignment.Center);
             }
         }
     }
@@ -235,9 +297,9 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
     }
 
     // The marker shape cycles circle, square, triangle, diamond, so a series is told apart without color.
-    private static void DrawMarker(ICanvas canvas, int series, double px, double py, Color color)
+    private static void DrawMarker(ICanvas canvas, int series, double px, double py, Color color, double radius = ChartDataLayout.MinRadius, float fill = 0)
     {
-        const float r = 4;
+        var r = (float)radius;
         float x = (float)px, y = (float)py;
         var path = new PathF();
         switch (series % 4)
@@ -262,7 +324,8 @@ internal sealed class ChartDataCanvas : ThemedGraphicsView
                 path.Close();
                 break;
         }
-        canvas.FillColor = KlyTheme.Background.Resolve();
+        // A line marker is hollow; a mark of a scatter chart is filled with its color, light enough for the marks under it to show.
+        canvas.FillColor = fill > 0 ? color.WithAlpha(fill) : KlyTheme.Background.Resolve();
         canvas.FillPath(path);
         canvas.StrokeColor = color;
         canvas.StrokeSize = 2;

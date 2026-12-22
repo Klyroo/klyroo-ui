@@ -173,7 +173,7 @@ public class ChartScatterTests : KlyrooTestContext
     {
         var layout = ChartLayout.Build(KlyChartType.Scatter, false, false, KlyChartCurve.Linear, ["1", "2"],
             [(IReadOnlyList<double?>)new double?[] { 1, 2 }], 640, 300, true, true, false, false, 24, v => v.ToString(CultureInfo.InvariantCulture),
-            ChartIndexAxis.Linear([1, 2], [], 6, v => v.ToString(CultureInfo.InvariantCulture)));
+            ChartIndexAxis.Linear([1, 2], [], 6, v => v.ToString(CultureInfo.InvariantCulture), ChartLayout.NiceScale));
 
         Assert.All(layout.Series[0].Points, p => Assert.Equal(ChartLayout.MinRadius, p.R));
         Assert.Equal(2, layout.Hits.Count);

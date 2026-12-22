@@ -74,13 +74,16 @@ internal sealed record ChartIndexAxis(ChartIndexKind Kind, IReadOnlyList<double?
     };
 
     /// <summary>
-    /// Builds a linear axis over the positions and the extra values (reference lines), rounded out to nice ticks, with about <paramref name="target"/> of them.
+    /// Builds a linear axis over the positions and the extra values (reference lines), rounded out to nice ticks by <paramref name="nice"/> (the nice scale of the
+    /// chart that draws it: the SVG one, or the native one, which share this file), with about <paramref name="target"/> of them.
     /// </summary>
-    public static ChartIndexAxis Linear(IReadOnlyList<double?> positions, IEnumerable<double> extra, int target, Func<double, string> label)
+    public static ChartIndexAxis Linear(
+        IReadOnlyList<double?> positions, IEnumerable<double> extra, int target, Func<double, string> label,
+        Func<double, double, int, (double Min, double Max, double Step, List<double> Ticks)> nice)
     {
         var values = positions.Where(p => p is not null).Select(p => p!.Value).Concat(extra.Where(double.IsFinite)).ToList();
         var (min, max) = values.Count == 0 ? (0, 1) : (values.Min(), values.Max());
-        var scale = ChartLayout.NiceScale(min, max, Math.Max(2, target));
+        var scale = nice(min, max, Math.Max(2, target));
         return new ChartIndexAxis(ChartIndexKind.Linear, positions, scale.Min, scale.Max, scale.Ticks.Select(t => (t, label(t))).ToList())
         {
             Order = SortedRows(positions),

@@ -691,7 +691,7 @@ else
             .Where(p => p is not null).Select(p => p!.Value).ToList();
         return _indexKind == ChartIndexKind.Time
             ? ChartIndexAxis.Time(positions, extra, target, Cult, IndexFormat, TimeGap)
-            : ChartIndexAxis.Linear(positions, extra, target, v => v.ToString(IndexFormat ?? "#,0.##", Cult));
+            : ChartIndexAxis.Linear(positions, extra, target, v => v.ToString(IndexFormat ?? "#,0.##", Cult), ChartLayout.NiceScale);
     }
 
     // The references as the layout places them: value ones as they are, index ones at their position on an axis placed by value, or at the row whose index equals them.

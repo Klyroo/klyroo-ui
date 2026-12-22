@@ -18,7 +18,7 @@ Every component of Klyroo.UI has a native control of the same name, with the sam
 - **Layout and dashboard shell:** `KlyApp`, `KlyContainer`, `KlyMain`, `KlyHeader`, `KlyFooter`, `KlyFooterColumns`, `KlySidebar`, `KlyError`, `KlyThemeStyle`, `KlyDashboardGroup` and the dashboard sidebar, panel, resize handle, navbar, toolbar and search controls.
 - **Pages:** `KlyPage` and its sections (`KlyPageHeader`, `KlyPageHero`, `KlyPageSection`, `KlyPageFeature`, `KlyPageGrid`, ...), `KlyAuthForm`, the pricing, blog and changelog blocks, and the content navigation, search and table of contents.
 - **Chat:** `KlyChatMessages`, `KlyChatMessage`, `KlyChatPrompt`, `KlyChatPromptSubmit`, `KlyChatAttachment`, `KlyChatReasoning`, `KlyChatTool`, `KlyChatShimmer`, `KlyChatPalette`.
-- **Data:** `KlyChart` (line, area, bar, donut, funnel), `KlyTable`, `KlyColumn`, `KlyTemplateColumn`.
+- **Data:** `KlyChart` (line, area, bar, donut, funnel, scatter and bubble; a time or number index axis with `IndexScale`; reference lines and bands with `References` and `IndexReferences`), `KlyTable`, `KlyColumn`, `KlyTemplateColumn`.
 - **Editor:** `KlyEditor` edits Markdown with a toolbar (`KlyEditorToolbar`), a block drag handle and the suggestion, mention and emoji menus. MAUI has no rich text control, so the formatting marks stay visible in the text.
 
 Not applicable on a device (they act on the HTML page): `KlyHead`, `KlyFonts`, `KlyCultureMeta`, `KlySkipLink` and `KlyColorModeScript` (its native counterpart is `KlyColorMode.ApplyStored()` at app start).
