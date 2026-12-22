@@ -13,6 +13,7 @@ Each section solves one task. The code is complete for the task it shows. For th
 - [Validate a form in every render mode](#validate-a-form-in-every-render-mode)
 - [Bind inputs to the types of your model](#bind-inputs-to-the-types-of-your-model)
 - [React to a click on a chart](#react-to-a-click-on-a-chart)
+- [Plot values over time](#plot-values-over-time)
 - [Control the color mode](#control-the-color-mode)
 - [Open a dialog from code](#open-a-dialog-from-code)
 - [Test components with bUnit](#test-components-with-bunit)
@@ -547,6 +548,24 @@ Goal: drill down when the user picks a bar, a point or a slice.
 `KlyChart<TItem, TIndex>` has two type arguments: the row type and the type of the x value that `Index` returns (a `string`, a `DateOnly`, a number). Blazor infers both from `Data` and `Index`, so you can leave `TItem` and `TIndex` out when you have no handler. A handler written as a method group, as above, needs them spelled out because Blazor cannot infer through it; with inferred types write the handler as a lambda that names the argument type: `OnSelect="@((KlyChartSelectEventArgs<Sale, DateOnly> pick) => Pick(pick))"`.
 
 The arguments carry the position of the row (`Row`), its `Index` (the x value, typed as `TIndex`), the `SeriesKey` and `SeriesIndex` of the series that was picked, its `Value` (null for a gap) and the row `Item`. A click on a bar reports the bar under the pointer, a click on a line or area chart the series whose point is nearest the pointer, a slice the single category; from the keyboard, with several series, no series is named (`SeriesIndex` is -1, `SeriesKey` and `Value` are null) and your handler chooses from `Item`, while a chart with one series always names it. Enter and Space select the row the arrow keys are on, not the one the pointer hovers. The pick is reported by the browser, so it needs an interactive render, and it needs `Tooltip` (the default), since the row of the keyboard is the highlighted one.
+
+## Plot values over time
+
+Goal: draw readings at their date and time, so a missing day shows as a gap instead of being squeezed out.
+
+By default `KlyChart` gives every row an even slot, in the order of the data, whatever its index. `IndexScale="KlyChartIndexScale.Time"` places each row of a line, area or bar chart at its date and time instead: the index is a `DateTime`, `DateTimeOffset` or `DateOnly` (nullable or not).
+
+```razor
+<KlyChart Data="_readings" Index="@(r => r.At)" Categories="_categories" IndexScale="KlyChartIndexScale.Time" TimeGap="TimeSpan.FromHours(1)" />
+```
+
+- The ticks fall on whole seconds, minutes, hours, days, weeks (from the first day of the week of the culture), months or years, about one every 100 pixels, and are labeled in the patterns of the culture of the chart: `9:00 AM`, `Mar 2` (`2 mars` in French), `Oct 2025` then `Nov`. A tick at midnight on an axis of hours names the day. `IndexFormat` replaces those labels, and the tooltip and the table name the time of day when a value has one.
+- Rows are joined from the earliest to the latest, whatever their order in the data, and the table lists them in that order. A row whose index is null is left out of the drawing and stays in the table. A `DateTimeOffset` is placed at its instant, read in the offset of the first value.
+- `TimeGap` breaks a line or an area where two neighbors are farther apart than it, as a missing value does, so an outage reads as a hole. Without it every neighbor is joined.
+- Bars are as wide as the two closest rows allow, so the first and the last bar fit.
+- `KlyChartIndexScale.Linear` does the same with a number as the index, on nice ticks.
+
+An index that the scale cannot place (a `string` with `Time`) keeps the even slots.
 
 ## Show read-only information
 

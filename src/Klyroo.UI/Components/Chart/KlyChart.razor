@@ -276,6 +276,11 @@ else
     private List<string> _index = [];
     private List<double?[]> _values = [];
     private Dictionary<int, ChartPoint>[] _points = [];
+    // How the rows are placed along the index axis, and the rows in the order of that axis (every row, those it cannot place last).
+    private ChartIndexKind _indexKind;
+    private List<int> _order = [];
+    // The standard format of a date in the tooltip and the table: the short date, or the date and the time on a time axis whose values have a time of day.
+    private string _dateFormat = "d";
     private List<int> _tipRows = [];
     private string _kind = "";
     private string _label = "";
@@ -334,8 +339,25 @@ else
     /// <summary>Formats the values on the value axis, in the tooltip and in the table. Defaults to the format culture of the locale in effect (the regional current culture when it has the same language).</summary>
     [Parameter] public Func<double, string>? Format { get; set; }
 
-    /// <summary>The format string of an index that is formattable (a date, a number).</summary>
+    /// <summary>The format string of an index that is formattable (a date, a number). On an axis placed by value (<see cref="IndexScale"/>) it also writes the labels of the ticks.</summary>
     [Parameter] public string? IndexFormat { get; set; }
+
+    /// <summary>
+    /// Opt-in: how the rows are placed along the index axis. <see cref="KlyChartIndexScale.Time"/> places a line, area or bar chart whose index is a <see cref="DateTime"/>,
+    /// <see cref="DateTimeOffset"/> or <see cref="DateOnly"/> at its date and time, so a missing day or an hour without data leaves a wider gap, with ticks on whole
+    /// minutes, hours, days, weeks (from the first day of the week of the culture), months or years labeled in the patterns of <see cref="Culture"/>; a tooltip names the
+    /// time of day when a value has one. <see cref="KlyChartIndexScale.Linear"/> does the same with a numeric index on nice ticks. Rows are joined from the lowest index to
+    /// the highest, bars are as wide as the two closest rows allow, a row with no index (a null) is left out of the drawing and stays in the table, and the table lists the
+    /// rows in the order of the axis. An index the scale cannot place (a text with <c>Time</c>) keeps the category axis. <see langword="null"/>, the default, is
+    /// <see cref="KlyChartIndexScale.Category"/>: one even slot per row in the order of the data, as before.
+    /// </summary>
+    [Parameter] public KlyChartIndexScale? IndexScale { get; set; }
+
+    /// <summary>
+    /// On a time axis (<see cref="IndexScale"/>), the longest time between two neighboring rows that a line or an area still joins: farther apart, the line breaks, as it
+    /// does at a missing value, so an outage reads as a hole and not as a straight line across it. <see langword="null"/>, the default, joins every neighbor.
+    /// </summary>
+    [Parameter] public TimeSpan? TimeGap { get; set; }
 
     /// <summary>
     /// Shows the value under the pointer, and under the focus when the chart is focused: the arrow keys move between points.
@@ -456,8 +478,8 @@ else
     private string IndexText(TIndex index) => (object?)index switch
     {
         null => "",
-        DateTime date => date.ToString(IndexFormat ?? "d", Cult),
-        DateTimeOffset date => date.ToString(IndexFormat ?? "d", Cult),
+        DateTime date => date.ToString(IndexFormat ?? _dateFormat, Cult),
+        DateTimeOffset date => date.ToString(IndexFormat ?? _dateFormat, Cult),
         DateOnly date => date.ToString(IndexFormat ?? "d", Cult),
         IFormattable formattable => formattable.ToString(IndexFormat, Cult),
         _ => index?.ToString() ?? "",
@@ -501,6 +523,9 @@ else
             return;
         }
 
+        var indexes = Data.Select(item => (object?)Index(item)).ToList();
+        _indexKind = IndexKind(indexes);
+        _dateFormat = _indexKind == ChartIndexKind.Time && indexes.Any(x => ChartIndexAxis.TimeOf(x) is { TimeOfDay.Ticks: > 0 }) ? "g" : "d";
         _index = Data.Select(item => IndexText(Index(item))).ToList();
         // A donut colors the slices, so it has one "series" per row; the others one per category.
         var categories = donut ? Categories.Take(1).ToList() : Categories.ToList();
@@ -525,9 +550,11 @@ else
 
         var drawnWidth = donut ? Height : FittedWidth;
         var drawnHeight = donut ? Height : FittedHeight(drawnWidth);
+        var axis = donut ? null : IndexAxis(indexes, drawnWidth, drawnHeight);
         _layout = ChartLayout.Build(
             Type, Horizontal, Stacked, Curve, _index, _values.Select(v => (IReadOnlyList<double?>)v).ToList(),
-            drawnWidth, drawnHeight, XAxis, YAxis, XLabel is not null, YLabel is not null, Thickness, FormatValue);
+            drawnWidth, drawnHeight, XAxis, YAxis, XLabel is not null, YLabel is not null, Thickness, FormatValue, axis);
+        _order = axis is null ? Enumerable.Range(0, Data.Count).ToList() : [.. axis.Order, .. Enumerable.Range(0, Data.Count).Except(axis.Order)];
         // The chart is never wider than Width, however narrow it is drawn.
         _naturalWidth = donut ? _layout.Width : Math.Max(Width, _layout.Width);
         _points = _layout.Series.Select(shape => shape.Points.ToDictionary(p => p.Row)).ToArray();
@@ -551,6 +578,33 @@ else
             ["points"] = VariantValue.Of(Points),
             ["selectable"] = VariantValue.Of(_selectable),
         }, Ui, "root");
+    }
+
+    // The scale asked for, when every index of the data can be placed on it; else the category axis.
+    private ChartIndexKind IndexKind(List<object?> indexes)
+    {
+        if (Type is KlyChartType.Donut or KlyChartType.Funnel) return ChartIndexKind.Category;
+        var wanted = IndexScale switch
+        {
+            KlyChartIndexScale.Linear => ChartIndexKind.Linear,
+            KlyChartIndexScale.Time => ChartIndexKind.Time,
+            _ => ChartIndexKind.Category,
+        };
+        if (wanted == ChartIndexKind.Category) return wanted;
+        var present = indexes.Where(x => x is not null).ToList();
+        return present.Count > 0 && present.All(x => ChartIndexAxis.Supports(x, wanted)) ? wanted : ChartIndexKind.Category;
+    }
+
+    // The axis of a chart placed by value: about one tick every 100 pixels across, or every 36 down the side of horizontal bars.
+    private ChartIndexAxis? IndexAxis(List<object?> indexes, int width, int height)
+    {
+        if (_indexKind == ChartIndexKind.Category) return null;
+        var offset = indexes.OfType<DateTimeOffset>().Select(d => (TimeSpan?)d.Offset).FirstOrDefault();
+        var positions = indexes.Select(x => ChartIndexAxis.PositionOf(x, _indexKind, offset)).ToList();
+        var target = Type == KlyChartType.Bar && Horizontal ? height / 36 : width / 100;
+        return _indexKind == ChartIndexKind.Time
+            ? ChartIndexAxis.Time(positions, [], target, Cult, IndexFormat, TimeGap)
+            : ChartIndexAxis.Linear(positions, [], target, v => v.ToString(IndexFormat ?? "#,0.##", Cult));
     }
 
     private bool Fits => Responsive && Type is not (KlyChartType.Donut or KlyChartType.Funnel);
@@ -622,7 +676,8 @@ else
                 ? _series[s].Name
                 : string.Format(Cult, strings.ChartRange, _series[s].Name, FormatValue(present.Min()), FormatValue(present.Max()));
         });
-        return string.Format(Cult, strings.ChartSummary, _kind, _index.Count, _index[0], _index[^1], string.Join(", ", ranges));
+        var placed = _layout.Hits.Count > 0 ? _layout.Hits.Select(h => h.Row).ToList() : _order;
+        return string.Format(Cult, strings.ChartSummary, _kind, _index.Count, _index[placed[0]], _index[placed[^1]], string.Join(", ", ranges));
     }
 
     /// <summary>What a screen reader hears when the keyboard reaches a row: the same text as the tooltip.</summary>
@@ -688,7 +743,7 @@ else
                 </tr>
             </thead>
             <tbody>
-                @for (var row = 0; row < _index.Count; row++)
+                @foreach (var row in _order)
                 {
                     var r = row;
                     <tr class="@_slots["tr"]">

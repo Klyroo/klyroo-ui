@@ -31,6 +31,26 @@ public enum KlyChartCurve
     Step,
 }
 
+/// <summary>How <see cref="KlyChart{TItem, TIndex}"/> places its rows along the index axis (<c>IndexScale</c>).</summary>
+public enum KlyChartIndexScale
+{
+    /// <summary>One even slot per row, in the order of the data, each labeled with its index: the chart of a list of categories.</summary>
+    Category,
+
+    /// <summary>
+    /// Each row at its number (an index of a built-in numeric type) on a linear scale rounded out to nice ticks. Rows are joined from the lowest index to the
+    /// highest, whatever their order in the data.
+    /// </summary>
+    Linear,
+
+    /// <summary>
+    /// Each row at its date and time (an index of type <see cref="DateTime"/>, <see cref="DateTimeOffset"/> or <see cref="DateOnly"/>, nullable or not) on a time
+    /// scale: a missing day leaves a wider gap, and the ticks fall on whole minutes, hours, days, weeks, months or years labeled for the culture of the chart.
+    /// Rows are joined from the earliest to the latest, whatever their order in the data.
+    /// </summary>
+    Time,
+}
+
 /// <summary>Where the table with the chart's data goes.</summary>
 public enum KlyChartTable
 {
