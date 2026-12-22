@@ -11,6 +11,8 @@ public static partial class KlyLocales
             ChartBar = "مخطط أعمدة",
             ChartBarHorizontal = "مخطط أشرطة أفقي",
             ChartDonut = "مخطط حلقي",
+            ChartScatter = "مخطط مبعثر",
+            ChartSizeOf = "حجم {0}",
             ChartSummary = "{0} يضم {1} نقطة بيانات من {2} إلى {3}. السلاسل: {4}.",
             ChartSummaryDonut = "{0}. القطاعات: {1}.",
             ChartRange = "{0} ({1} إلى {2})",

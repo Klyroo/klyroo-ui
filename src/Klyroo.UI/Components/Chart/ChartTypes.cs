@@ -17,6 +17,13 @@ public enum KlyChartType
 
     /// <summary>One horizontal bar per row, sized by the first category relative to the largest one, with the share kept from the previous step: a conversion funnel. Rows are the steps in order.</summary>
     Funnel,
+
+    /// <summary>
+    /// One mark per value, at the index of its row across and at the value up: the relation between two measures. The index is placed by its number or its date
+    /// (<c>IndexScale</c> defaults to <see cref="KlyChartIndexScale.Linear"/> or <see cref="KlyChartIndexScale.Time"/> for it), the value axis fits the values without
+    /// starting at zero, and a category with a <see cref="KlyChartCategory{TItem}.Size"/> draws bubbles. Every mark can be reached with the pointer and the arrow keys.
+    /// </summary>
+    Scatter,
 }
 
 /// <summary>The shape of the line between values of a line or area chart.</summary>
@@ -76,6 +83,13 @@ public sealed record KlyChartCategory<TItem>(string Key, Func<TItem, double?> Va
     /// <summary>The color of the series, through the <c>--kly-color</c> tokens. Defaults to the chart's palette, in order.</summary>
     public KlyColor? Color { get; init; }
 
+    /// <summary>
+    /// Opt-in, for <see cref="KlyChartType.Scatter"/>: a third measure of the row that sets the area of its mark (a bubble chart). The largest size of the chart gets the
+    /// largest bubble and the area grows with the size, so a size twice as large looks twice as large; a missing, zero or negative size gets the smallest mark. The tooltip
+    /// and the table show it. Other chart types ignore it.
+    /// </summary>
+    public Func<TItem, double?>? Size { get; init; }
+
     internal string Name => Label ?? Key;
 }
 
@@ -113,6 +127,8 @@ public sealed record ChartUi : ISlotOverrides
     public string? Bar { get; init; }
     /// <summary>Classes merged into the <c>marker</c> slot of <see cref="KlyChart{TItem, TIndex}"/>, after the theme and the app configuration.</summary>
     public string? Marker { get; init; }
+    /// <summary>Classes merged into the <c>point</c> slot of <see cref="KlyChart{TItem, TIndex}"/> (a mark of a scatter chart), after the theme and the app configuration.</summary>
+    public string? Point { get; init; }
     /// <summary>Classes merged into the <c>hit</c> slot of <see cref="KlyChart{TItem, TIndex}"/>, after the theme and the app configuration.</summary>
     public string? Hit { get; init; }
     /// <summary>Classes merged into the <c>hitArea</c> slot of <see cref="KlyChart{TItem, TIndex}"/>, after the theme and the app configuration.</summary>
@@ -183,6 +199,7 @@ public sealed record ChartUi : ISlotOverrides
         "line" => Line,
         "bar" => Bar,
         "marker" => Marker,
+        "point" => Point,
         "hit" => Hit,
         "hitArea" => HitArea,
         "slice" => Slice,

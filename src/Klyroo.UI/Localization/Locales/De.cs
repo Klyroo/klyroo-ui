@@ -11,6 +11,8 @@ public static partial class KlyLocales
             ChartBar = "Säulendiagramm",
             ChartBarHorizontal = "Balkendiagramm",
             ChartDonut = "Ringdiagramm",
+            ChartScatter = "Streudiagramm",
+            ChartSizeOf = "Größe von {0}",
             ChartSummary = "{0} mit {1} Datenpunkten von {2} bis {3}. Datenreihen: {4}.",
             ChartSummaryDonut = "{0}. Segmente: {1}.",
             ChartRange = "{0} ({1} bis {2})",

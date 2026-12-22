@@ -11,6 +11,8 @@ public static partial class KlyLocales
             ChartBar = "Столбчатая диаграмма",
             ChartBarHorizontal = "Горизонтальная столбчатая диаграмма",
             ChartDonut = "Кольцевая диаграмма",
+            ChartScatter = "Точечная диаграмма",
+            ChartSizeOf = "Размер: {0}",
             ChartSummary = "{0}: точек данных — {1}, от {2} до {3}. Ряды: {4}.",
             ChartSummaryDonut = "{0}. Сектора: {1}.",
             ChartRange = "{0} (от {1} до {2})",

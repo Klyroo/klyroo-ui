@@ -13,6 +13,12 @@ public sealed partial record KlyMessages
     /// <summary>Accessible name of a donut chart (<see cref="KlyChart{TItem, TIndex}"/>), read before its generated description.</summary>
     public string ChartDonut { get; init; } = "Donut chart";
 
+    /// <summary>Accessible name of a scatter chart (<see cref="KlyChart{TItem, TIndex}"/>), read before its generated description.</summary>
+    public string ChartScatter { get; init; } = "Scatter chart";
+
+    /// <summary>The size of a bubble of a scatter chart, in the tooltip and as the header of its column in the data table. {0} is the name of the series.</summary>
+    public string ChartSizeOf { get; init; } = "Size of {0}";
+
     /// <summary>
     /// Generated description of a line, area or bar chart. {0} kind, {1} number of points, {2} first, {3} last, {4} the series
     /// (each formatted with <see cref="ChartRange"/>).

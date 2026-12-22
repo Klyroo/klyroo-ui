@@ -11,6 +11,8 @@ public static partial class KlyLocales
             ChartBar = "Grafico a barre",
             ChartBarHorizontal = "Grafico a barre orizzontali",
             ChartDonut = "Grafico ad anello",
+            ChartScatter = "Grafico a dispersione",
+            ChartSizeOf = "Dimensione di {0}",
             ChartSummary = "{0} con {1} punti dati da {2} a {3}. Serie: {4}.",
             ChartSummaryDonut = "{0}. Settori: {1}.",
             ChartRange = "{0} (da {1} a {2})",

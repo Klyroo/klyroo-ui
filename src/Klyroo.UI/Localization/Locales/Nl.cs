@@ -11,6 +11,8 @@ public static partial class KlyLocales
             ChartBar = "Staafdiagram",
             ChartBarHorizontal = "Horizontaal staafdiagram",
             ChartDonut = "Ringdiagram",
+            ChartScatter = "Spreidingsdiagram",
+            ChartSizeOf = "Grootte van {0}",
             ChartSummary = "{0} met {1} gegevenspunten van {2} tot {3}. Reeksen: {4}.",
             ChartSummaryDonut = "{0}. Segmenten: {1}.",
             ChartRange = "{0} ({1} tot {2})",

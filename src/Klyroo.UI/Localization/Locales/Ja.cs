@@ -11,6 +11,8 @@ public static partial class KlyLocales
             ChartBar = "棒グラフ",
             ChartBarHorizontal = "横棒グラフ",
             ChartDonut = "ドーナツグラフ",
+            ChartScatter = "散布図",
+            ChartSizeOf = "{0} のサイズ",
             ChartSummary = "{0}、{2}から{3}までの{1}個のデータポイント。系列: {4}。",
             ChartSummaryDonut = "{0}。セグメント: {1}。",
             ChartRange = "{0}({1}から{2})",

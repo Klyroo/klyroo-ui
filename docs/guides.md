@@ -14,6 +14,7 @@ Each section solves one task. The code is complete for the task it shows. For th
 - [Bind inputs to the types of your model](#bind-inputs-to-the-types-of-your-model)
 - [React to a click on a chart](#react-to-a-click-on-a-chart)
 - [Plot values over time](#plot-values-over-time)
+- [Show the relation between two measures](#show-the-relation-between-two-measures)
 - [Control the color mode](#control-the-color-mode)
 - [Open a dialog from code](#open-a-dialog-from-code)
 - [Test components with bUnit](#test-components-with-bunit)
@@ -566,6 +567,21 @@ By default `KlyChart` gives every row an even slot, in the order of the data, wh
 - `KlyChartIndexScale.Linear` does the same with a number as the index, on nice ticks.
 
 An index that the scale cannot place (a `string` with `Time`) keeps the even slots.
+
+## Show the relation between two measures
+
+Goal: plot one measure against another, such as the consumption of cars against their weight, with a third as the size of the marks.
+
+`Type="KlyChartType.Scatter"` draws one mark per value: across at the index of its row, up at its value. The index is placed by its number, or by its date and time (the `IndexScale` it gets by default; any other index keeps even slots), the value axis fits the values without starting at zero, and the grid runs both ways. Each category is a series with marks of its own shape (circle, square, triangle, diamond) as well as its color. A `Size` on a category turns its marks into bubbles: the area grows with the size, from a third of the largest bubble for the smallest size to the largest one.
+
+```razor
+<KlyChart Type="KlyChartType.Scatter" Data="_cars" Index="@(c => c.Weight)" XLabel="Weight (t)" YLabel="Miles per gallon"
+          Categories="@([new KlyChartCategory<Car>("mpg", c => c.Mpg) { Label = "Consumption", Size = c => c.Horsepower }])" />
+```
+
+The tooltip names the axis (`Weight (t): 3.1`) and gives the value and the size, the data table has a column for the size (`Size of Consumption`), and the arrow keys go through the marks from left to right. `OnSelect` reports the mark that was clicked, its series and its value. A row may leave a series empty (a null value): give each series its own rows to plot series measured at different points.
+
+Every mark is an element of the page, with a hit area and a tip. The chart draws all of them, so for thousands of points sample the data first (keep every n-th row, or aggregate into bins): Largest-Triangle-Three-Buckets, which suits a line, does not apply to a cloud of points.
 
 ## Show read-only information
 

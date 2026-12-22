@@ -241,6 +241,27 @@ test('a marker chart picks the nearest marker for a pointer and none for the key
   assert.deepEqual(picks, [{ row: 0, series: 1 }, { row: 0, series: 0 }, { row: 2, series: 0 }, { row: 0, series: -1 }]);
 });
 
+test('a scatter chart picks the mark nearest the pointer across as well as up', () => {
+  const chart = new KlyChartElement('kly-chart', { 'data-selectable': '' });
+  const plot = new FakeElement('div', { 'data-slot': 'plot' }, box(0, 0, 400, 200));
+  // Two marks of one row at the same height, one on the left and one on the right: only the distance across tells them apart.
+  const hit = new FakeElement('g', { 'data-hit': '', 'data-index': '0' }, box(40, 80, 220, 40)).add(
+    new FakeElement('circle', { 'data-series': '0' }, box(40, 80, 40, 40)),
+    new FakeElement('circle', { 'data-series': '1' }, box(220, 80, 40, 40)),
+  );
+  plot.add(new FakeElement('svg').add(hit), new FakeElement('div', { 'data-slot': 'tooltip' }), new FakeElement('div', { 'data-slot': 'status' }),
+    new FakeElement('div', { 'data-slot': 'tips', hidden: '' }).add(new FakeElement('div', { 'data-tip': '0', 'data-text': 'a' })));
+  chart.add(plot);
+  const picks = [];
+  chart.addEventListener('kly-pick', (event) => picks.push(event.detail));
+  chart.connectedCallback();
+
+  click(hit.children[1], 245, 100);
+  click(hit.children[0], 55, 100);
+
+  assert.deepEqual(picks, [{ row: 0, series: 1 }, { row: 0, series: 0 }]);
+});
+
 test('a responsive chart reports its width once connected and again after a move of 8 pixels, never while hidden', () => {
   const observers = [];
   globalThis.ResizeObserver = class {
