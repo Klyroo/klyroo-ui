@@ -47,7 +47,7 @@ Anchor that marks itself active when its address matches the current page, with 
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Disabled` | `bool` | `false` | Renders the link without an href , so it cannot be followed or focused. |
 | `Exact` | `bool` | `false` | Requires the whole path to match to be active. Without it the link is also active on the pages below its path ("/docs" is active on "/docs/theming"), except a link to the root of the app, which is always exact. The query string and the fragment never take part in the comparison. |
-| `Href` | `string` |  | Address the link points to. A link without it is not followable. |
+| `Href` | `string` |  | Address the link points to. A link without it is not followable. A javascript: , vbscript: or data: address is left out unless AllowUnsafeLinks is set. |
 | `InactiveClass` | `string` |  | Classes added while the link is not active, merged after the theme. |
 | `Label` | `string` |  | Text of the link. Use ChildContent for markup. |
 | `Raw` | `bool` | `false` | Drops the theme classes, keeping only Class , ActiveClass and InactiveClass . |
