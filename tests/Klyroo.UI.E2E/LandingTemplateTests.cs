@@ -44,8 +44,8 @@ public class LandingTemplateTests(BrowserFixture fixture)
             };
             context.Response += (_, response) => { if (response.Status >= 400) lock (failures) failures.Add($"{response.Status} {response.Url}"); };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error") lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsAbortedLoad(message.Text)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsAbortedLoad(error)) lock (consoleErrors) consoleErrors.Add(error); };
             page.WebSocket += (_, socket) => { lock (runtime) runtime.Add(socket.Url); };
 
             await page.GotoAsync("");

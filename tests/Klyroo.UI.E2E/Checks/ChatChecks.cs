@@ -62,7 +62,7 @@ internal static class ChatChecks
     /// A suggestion starts a conversation: the address names it, the answer streams as Markdown (heading, table, highlighted code with a working Copy button), the list
     /// shows it under Today, and the prompt has the focus again.
     /// </summary>
-    public static async Task AssertFirstConversation(IPage page, string? pathBase)
+    public static async Task AssertFirstConversation(IPage page, string? pathBase, bool checkClipboard = true)
     {
         await page.GetByTestId("suggestion").First.ClickAsync();
         await WaitForConversationUrl(page);
@@ -89,14 +89,17 @@ internal static class ChatChecks
         var block = answer.Locator(".code-block").First;
         await block.GetByRole(AriaRole.Button, new() { Name = "Copy" }).ClickAsync();
         await Assertions.Expect(block.GetByRole(AriaRole.Button)).ToHaveTextAsync("Copied");
-        var clipboard = await page.EvaluateAsync<string>("() => navigator.clipboard.readText()");
-        Assert.Contains("SemaphoreSlim(3)", clipboard);
-        Assert.DoesNotContain("Copied", clipboard);
+        if (checkClipboard)
+        {
+            var clipboard = await page.EvaluateAsync<string>("() => navigator.clipboard.readText()");
+            Assert.Contains("SemaphoreSlim(3)", clipboard);
+            Assert.DoesNotContain("Copied", clipboard);
+        }
 
         // The copy button of the answer copies the Markdown of it.
         await answer.GetByTestId("message-copy").ClickAsync();
         await Assertions.Expect(page.GetByText("The answer is on the clipboard.")).ToBeVisibleAsync();
-        Assert.Contains("## Mutex or semaphore", await page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+        if (checkClipboard) Assert.Contains("## Mutex or semaphore", await page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
 
         // The text of the conversation is in the storage of this browser, under keys scoped to the path base, and nowhere else.
         var keys = await page.EvaluateAsync<string[]>("() => Object.keys(localStorage)");

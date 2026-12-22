@@ -188,7 +188,9 @@ internal static class PortfolioChecks
         await form.GetByRole(AriaRole.Radio, new() { Name = "A talk or a workshop" }).CheckAsync();
         await page.GetByRole(AriaRole.Button, new() { Name = "Send the message" }).ClickAsync();
 
-        await page.WaitForUrlMatchingAsync(@"/contact\?sent=1$");
+        // A full document load (the post, then its redirect): awaited by the browser, since a page without script cannot be polled (Firefox
+        // runs no function in it, see PageUrlWaits).
+        await page.WaitForURLAsync(new Regex(@"/contact\?sent=1$"));
         await Assertions.Expect(page.GetByTestId("contact-result")).ToContainTextAsync("nothing was sent and nothing was stored");
     }
 
