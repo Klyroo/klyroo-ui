@@ -288,7 +288,7 @@ internal static class ChatChecks
         await toggle.ClickAsync();
         await Assertions.Expect(panel).ToBeVisibleAsync();
         await page.WaitForFunctionAsync("() => document.getAnimations().length === 0");
-        var violations = await AxeViolations(page);
+        var violations = await AxeViolations(page, AxePanelOptions.For(page));
         Assert.True(violations.Count == 0, "Panel open:\n" + string.Join("\n", violations));
         await Items(page).First.ClickAsync();
         await WaitForConversationUrl(page);
@@ -307,9 +307,9 @@ internal static class ChatChecks
         await page.SetViewportSizeAsync(1280, 800);
     }
 
-    public static async Task<List<string>> AxeViolations(IPage page)
+    public static async Task<List<string>> AxeViolations(IPage page, AxeRunOptions? options = null)
     {
-        var result = await page.RunAxe();
+        var result = await page.RunAxe(options);
         return result.Violations
             .SelectMany(v => v.Nodes.Select(n => $"{v.Id}: {n.Html} -> {string.Join("; ", n.Any.Select(c => c.Message))}"))
             .ToList();

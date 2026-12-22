@@ -28,7 +28,7 @@ public sealed class BrowserFixture : IAsyncLifetime
             _ => _playwright.Chromium,
         };
         var options = new BrowserTypeLaunchOptions();
-        // Firefox has no clipboard permissions to grant: these preferences let a page read the clipboard without a prompt, as Chromium does once
+        // Firefox has no clipboard permissions to grant: these preferences let a page read and write the clipboard without a prompt, as Chromium does once
         // granted (see GrantClipboardAsync).
         if (browserType == _playwright.Firefox)
         {
@@ -36,6 +36,7 @@ public sealed class BrowserFixture : IAsyncLifetime
             {
                 ["dom.events.asyncClipboard.readText"] = true,
                 ["dom.events.testing.asyncClipboard"] = true,
+                ["dom.events.asyncClipboard.clipboardItem"] = true,
             };
         }
         if (Environment.GetEnvironmentVariable("KLYROO_BROWSER_EXECUTABLE") is { Length: > 0 } executable) options.ExecutablePath = executable;
@@ -69,15 +70,23 @@ public sealed class BrowserFixture : IAsyncLifetime
         await context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"], origin is null ? null : new() { Origin = origin });
     }
 
-    // The first line of what Firefox and WebKit log when a navigation cuts short a fetch of the Blazor scripts or the WebAssembly runtime.
+    // The first line of what Firefox and WebKit log when a navigation cuts short a fetch of the Blazor scripts or the WebAssembly runtime (the runtime
+    // reports a file it could not download with the status 0 of an aborted request, or as aborted in Firefox), the call of a Blazor Server circuit
+    // that Firefox cancels when the page closes its connection, and the ResizeObserver notice WebKit logs as an error where Chromium does not (the
+    // observations it names are delivered on the next frame).
     private static readonly Regex AbortedLoad = new(
         @"^(Unhandled Promise Rejection: )?TypeError: (NetworkError when attempting to fetch resource\.|Load failed)$"
-        + @"|^Fetch API cannot load \S+/_framework/\S+ due to access control checks\.$",
+        + @"|^Fetch API cannot load \S+/_framework/\S+ due to access control checks\.$"
+        + @"|^(Error in mono_download_assets: |Unhandled Promise Rejection: )?Error: download '\S+/_framework/\S+' for \S+ failed 0 TypeError: (Load failed|NetworkError when attempting to fetch resource\.)$"
+        + @"|^(Error in mono_download_assets: |MONO_WASM: )?(AbortError: )?The operation was aborted\.$"
+        + @"|^Error: Invocation canceled due to the underlying connection being closed\.$"
+        + @"|^:? ?ResizeObserver loop completed with undelivered notifications\.$",
         RegexOptions.CultureInvariant);
 
     /// <summary>
-    /// Whether a console error or page error is a load that a navigation cut short. Chromium logs nothing for it; Firefox and WebKit report
-    /// the fetch of <c>blazor.web.js</c> or of the runtime as failed when the page goes away while it runs. Any other error still fails a test.
+    /// Whether a console error or page error is a load that a navigation cut short, or WebKit's ResizeObserver notice. Chromium logs neither;
+    /// Firefox and WebKit report the fetch of <c>blazor.web.js</c> or of the runtime as failed when the page goes away while it runs. Any other
+    /// error still fails a test.
     /// </summary>
     public bool IsAbortedLoad(string text) =>
         Browser.BrowserType.Name != "chromium" && AbortedLoad.IsMatch(text.Split('\n', 2)[0].Trim());
