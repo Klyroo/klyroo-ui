@@ -3,7 +3,7 @@
 <!-- Generated from the Klyroo.UI docs bundle by build/Klyroo.Stack.DocsBundle. Do not edit: run
      dotnet run --project build/Klyroo.Stack.DocsBundle -- --skill-reference  to refresh it. -->
 
-175 components of Klyroo.UI 0.1.0-preview.2, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
+176 components of Klyroo.UI 0.1.0-preview.2, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
 
 ## Elements
 
@@ -1655,3 +1655,15 @@
 - `<KlySpreadsheetImport>`
   - Parameters: `Class`, `Importer`, `KeyboardNavigation`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
   - Events: `OnDownload`, `OnMappingProfileChanged`
+
+## Agent
+
+### AgentChat
+
+`/components/agent-chat`. A streaming chat for any Microsoft.Extensions.AI IChatClient (KlyAgentChat), drawn with the chat components of Klyroo.UI. The answer streams in as safe Markdown, Stop and Escape cancel it, tool calls are cards with their input and output, a tool that needs approval waits for Approve or Deny in the answer, and a failed request shows why with Retry. The state behind it is AgentChatSession of Klyroo.Agent.AI. The package is an add-on that Klyroo.Stack does not include: register it with AddKlyrooAgentChat. Package Klyroo.Agent.Chat, not part of Klyroo.UI: `dotnet add package Klyroo.Agent.Chat --prerelease`.
+
+- `<KlyAgentChat>`
+  - Parameters: `AllowCopy`, `AllowEdit`, `AllowRegenerate`, `Autofocus`, `Bridge`, `ChatOptions`, `Class`, `Client`, `Confirmation`, `Disabled`, `Label`, `MaxMessages`, `Placeholder`, `PromptLabel`, `Reducer`, `Session`, `SystemPrompt`, `ToolTitle`, `Tools`, `Ui`, `UpdateInterval`
+  - Events: `OnError`
+  - Slots: `EmptyContent`, `PromptFooter`, `ToolTemplate`
+  - `Ui` (`AgentChatUi`): `Root`, `Messages`, `Empty`, `Markdown`, `Code`, `CodeHeader`, `CodeLanguage`, `Pre`, `ToolDetails`, `ToolHeading`, `ToolJson`, `Approval`, `ApprovalQuestion`, `ApprovalSteps`, `ApprovalActions`, `Stopped`, `Error`, `Editing`, `Prompt`, `Announcer`, `Placeholder`, `PlaceholderTitle`, `PlaceholderText`
