@@ -56,7 +56,8 @@
                       Api="$(KlyrooIconsApi)"
                       FailOnError="$(KlyrooIconsFailOnError)"
                       Offline="$(KlyrooOffline)"
-                      CacheDays="$(KlyrooIconsCacheDays)">
+                      CacheDays="$(KlyrooIconsCacheDays)"
+                      NetworkRetryMinutes="$(KlyrooNetworkRetryMinutes)">
       <Output TaskParameter="HasIcons" PropertyName="_KlyrooIconsHasIcons" />
     </KlyrooResolveIcons>
 

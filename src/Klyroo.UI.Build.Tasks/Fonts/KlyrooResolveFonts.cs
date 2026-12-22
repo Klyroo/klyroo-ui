@@ -38,6 +38,12 @@ namespace Klyroo.UI.Build
         /// <summary>How long a provider's answer is reused before it is asked again.</summary>
         public int CacheDays { get; set; } = 7;
 
+        /// <summary>
+        /// How long a host the network did not reach is not asked again (KlyrooNetworkRetryMinutes, 60): the build uses the cache instead of
+        /// waiting for the timeout of every request. 0 asks on every build.
+        /// </summary>
+        public int NetworkRetryMinutes { get; set; } = 60;
+
         /// <summary>C# file that receives the manifest as an assembly attribute, read by KlyFonts.</summary>
         public string ManifestSourceFile { get; set; } = "";
 
@@ -81,7 +87,7 @@ namespace Klyroo.UI.Build
             FontBuildResult result;
             try
             {
-                result = FontBuilder.Run(options, new HttpNetwork());
+                result = FontBuilder.Run(options, UnreachableHosts.For(new HttpNetwork(), CacheDir, NetworkRetryMinutes, options.Info));
             }
             catch (Exception e) when (!(e is OutOfMemoryException))
             {

@@ -218,6 +218,19 @@ Declaring the items in a Blazor WebAssembly project is an error (`KLYFONT010`), 
 in Release (`KlyrooFontsFailOnError`). Answers are cached in `obj/klyroo/fonts-cache`; `KlyrooOffline` never touches the
 network. `KlyrooFonts=false` turns the feature off.
 
+### Build without network
+
+The fonts and the icons are downloaded once and kept in the cache (`KlyrooCacheDir`, `obj/klyroo/` by default; keep it
+between CI runs). A build that finds no network uses what the cache holds. When a provider does not answer at all (no
+connection, a timeout, a name that does not resolve), the build writes it down and does not ask it again for an hour, so
+the next builds take the cache at once instead of waiting 60 seconds per request. A provider that answers, even with an
+error, is asked as usual.
+
+| Property | Default | Meaning |
+| :--- | :--- | :--- |
+| `KlyrooOffline` | `false` | Never touches the network: everything must already be in the cache. |
+| `KlyrooNetworkRetryMinutes` | `60` | How long a provider that did not answer is not asked again. `0` asks on every build. The note is a file in the `unreachable` folder of the cache of the feature; delete it to ask again now. |
+
 ## Use and replace icons
 
 Goal: draw any icon by name, and change the icons the components use.

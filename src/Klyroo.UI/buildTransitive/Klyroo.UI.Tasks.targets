@@ -7,6 +7,9 @@
     Conventions of the features that download:
       KlyrooCacheDir  root of the caches, one sub folder per feature (default obj/klyroo/); keep it between CI runs to build faster.
       KlyrooOffline   true: never touch the network, everything must already be in the cache.
+      KlyrooNetworkRetryMinutes  how long a host the network did not reach is not asked again (default 60; 0 asks on every build): the
+                      icons and fonts are then taken from the cache at once instead of after a timeout per request. The note is a file
+                      in unreachable/ of the feature's cache folder.
       A resource that cannot be resolved is a warning in Debug and an error in Release (each feature has a switch to change that).
   -->
   <PropertyGroup>
@@ -15,6 +18,7 @@
     <KlyrooBuildTasksAssembly Condition="'$(KlyrooBuildTasksAssembly)' == ''">$(MSBuildThisFileDirectory)tasks/Klyroo.UI.Build.Tasks.dll</KlyrooBuildTasksAssembly>
     <KlyrooCacheDir Condition="'$(KlyrooCacheDir)' == ''">$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(BaseIntermediateOutputPath), klyroo))</KlyrooCacheDir>
     <KlyrooOffline Condition="'$(KlyrooOffline)' == ''">false</KlyrooOffline>
+    <KlyrooNetworkRetryMinutes Condition="'$(KlyrooNetworkRetryMinutes)' == ''">60</KlyrooNetworkRetryMinutes>
   </PropertyGroup>
 
   <!--
