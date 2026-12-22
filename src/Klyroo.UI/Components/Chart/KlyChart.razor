@@ -26,7 +26,7 @@ else
              aria-label="@(_interactive ? _label : null)" aria-describedby="@(_interactive ? PlotDescribedBy : null)">
             <svg viewBox="0 0 @Num(_layout.Width) @Num(_layout.Height)" role="@(_interactive ? null : "img")" aria-label="@(_interactive ? null : _label)"
                  aria-hidden="@(_interactive ? "true" : null)"
-                 aria-describedby="@(AriaDescription is null || _interactive ? null : _id + "-description")" class="@_slots["svg"]">
+                 aria-describedby="@(_interactive ? null : ImageDescribedBy)" class="@_slots["svg"]">
                 @if (Type is not (KlyChartType.Line or KlyChartType.Scatter) && _series.Count > 0)
                 {
                     <defs>
@@ -105,6 +105,12 @@ else
                         }
                     }
 
+                    @* Bands lie behind the series, lines over them. *@
+                    @foreach (var reference in _layout.References.Where(r => r.Band))
+                    {
+                        @ReferenceView(reference)
+                    }
+
                     @for (var s = 0; s < _series.Count; s++)
                     {
                         var shape = _layout.Series[s];
@@ -140,6 +146,11 @@ else
                                 }
                             }
                         </g>
+                    }
+
+                    @foreach (var reference in _layout.References.Where(r => !r.Band))
+                    {
+                        @ReferenceView(reference)
                     }
 
                     @foreach (var hit in _layout.Hits)
@@ -186,6 +197,10 @@ else
             @if (AriaDescription is not null && !_interactive)
             {
                 <span id="@(_id + "-description")" class="sr-only">@AriaDescription</span>
+            }
+            @if (_referenceText is not null && !_interactive)
+            {
+                <span id="@(_id + "-references")" class="sr-only">@_referenceText</span>
             }
             @if (Type == KlyChartType.Donut && Center is not null)
             {
@@ -243,6 +258,10 @@ else
             @if (AriaDescription is not null)
             {
                 <span id="@(_id + "-description")" hidden>@AriaDescription</span>
+            }
+            @if (_referenceText is not null)
+            {
+                <span id="@(_id + "-references")" hidden>@_referenceText</span>
             }
         }
         @if (_showLegend)
@@ -316,6 +335,10 @@ else
     private List<int> _order = [];
     // The standard format of a date in the tooltip and the table: the short date, or the date and the time on a time axis whose values have a time of day.
     private string _dateFormat = "d";
+    // The references as the layout takes them, the color of each (value ones first, then index ones), and the text that describes them; null without any.
+    private List<ChartReferenceInput> _referenceInputs = [];
+    private List<(string Label, KlyColor Color)> _referenceLooks = [];
+    private string? _referenceText;
     private List<int> _tipRows = [];
     private string _kind = "";
     private string _label = "";
@@ -437,6 +460,20 @@ else
     /// <summary>Where the table with the chart's data goes. It is always rendered; by default it is visually hidden.</summary>
     [Parameter] public KlyChartTable Table { get; set; } = KlyChartTable.Hidden;
 
+    /// <summary>
+    /// Opt-in: lines and bands on the value axis, such as a target or a normal range (<see cref="KlyChartReference"/>). A band is drawn behind the series and a line,
+    /// dashed, over them, each with its label at the end and in the neutral color unless it has its own. The value axis stretches to include them. They are not data:
+    /// the chart names them, with their values, after its description for a screen reader and in the caption of its data table. A donut and a funnel ignore them.
+    /// </summary>
+    [Parameter] public IReadOnlyList<KlyChartReference>? References { get; set; }
+
+    /// <summary>
+    /// Opt-in: lines and bands on the index axis, such as a release date or a weekend (<see cref="KlyChartIndexReference{TIndex}"/>). On an axis placed by value
+    /// (<see cref="IndexScale"/>, or a scatter chart) each stands at its value and the axis stretches to include it; on a category axis it stands at the row whose
+    /// index equals it, a band covering the rows from one end to the other, and one that matches no row is left out. They are described as <see cref="References"/> are.
+    /// </summary>
+    [Parameter] public IReadOnlyList<KlyChartIndexReference<TIndex>>? IndexReferences { get; set; }
+
     /// <summary>Content over the hole of a donut: a total, a caption.</summary>
     [Parameter] public RenderFragment? Center { get; set; }
     /// <summary>
@@ -499,7 +536,11 @@ else
         }
     }
 
-    private string PlotDescribedBy => AriaDescription is null ? _id + "-hint" : _id + "-hint " + _id + "-description";
+    private string PlotDescribedBy => string.Join(' ', new[] { _id + "-hint", AriaDescription is null ? null : _id + "-description", _referenceText is null ? null : _id + "-references" }.Where(x => x is not null));
+
+    private string? ImageDescribedBy => AriaDescription is null && _referenceText is null
+        ? null
+        : string.Join(' ', new[] { AriaDescription is null ? null : _id + "-description", _referenceText is null ? null : _id + "-references" }.Where(x => x is not null));
 
     private int PatternCount => _series.Count;
 
@@ -587,10 +628,11 @@ else
         var drawnWidth = donut ? Height : FittedWidth;
         var drawnHeight = donut ? Height : FittedHeight(drawnWidth);
         var axis = donut ? null : IndexAxis(indexes, drawnWidth, drawnHeight);
+        BuildReferences(indexes, axis);
         _layout = ChartLayout.Build(
             Type, Horizontal, Stacked, Curve, _index, _values.Select(v => (IReadOnlyList<double?>)v).ToList(),
             drawnWidth, drawnHeight, XAxis, YAxis, XLabel is not null, YLabel is not null, Thickness, FormatValue, axis,
-            _sizes.Select(z => (IReadOnlyList<double?>?)z).ToList());
+            _sizes.Select(z => (IReadOnlyList<double?>?)z).ToList(), _referenceInputs);
         _order = axis is null ? Enumerable.Range(0, Data.Count).ToList() : [.. axis.Order, .. Enumerable.Range(0, Data.Count).Except(axis.Order)];
         // The chart is never wider than Width, however narrow it is drawn.
         _naturalWidth = donut ? _layout.Width : Math.Max(Width, _layout.Width);
@@ -644,9 +686,60 @@ else
         var offset = indexes.OfType<DateTimeOffset>().Select(d => (TimeSpan?)d.Offset).FirstOrDefault();
         var positions = indexes.Select(x => ChartIndexAxis.PositionOf(x, _indexKind, offset)).ToList();
         var target = Type == KlyChartType.Bar && Horizontal ? height / 36 : width / 100;
+        // The index references stretch the axis, as the values do.
+        var extra = (IndexReferences ?? []).SelectMany(r => new[] { ChartIndexAxis.PositionOf(r.From, _indexKind, offset), ChartIndexAxis.PositionOf(r.To, _indexKind, offset) })
+            .Where(p => p is not null).Select(p => p!.Value).ToList();
         return _indexKind == ChartIndexKind.Time
-            ? ChartIndexAxis.Time(positions, [], target, Cult, IndexFormat, TimeGap)
-            : ChartIndexAxis.Linear(positions, [], target, v => v.ToString(IndexFormat ?? "#,0.##", Cult));
+            ? ChartIndexAxis.Time(positions, extra, target, Cult, IndexFormat, TimeGap)
+            : ChartIndexAxis.Linear(positions, extra, target, v => v.ToString(IndexFormat ?? "#,0.##", Cult));
+    }
+
+    // The references as the layout places them: value ones as they are, index ones at their position on an axis placed by value, or at the row whose index equals them.
+    private void BuildReferences(List<object?> indexes, ChartIndexAxis? axis)
+    {
+        _referenceInputs = [];
+        _referenceLooks = [];
+        var parts = new List<string>();
+        var strings = Messages;
+        if (Type is KlyChartType.Donut or KlyChartType.Funnel)
+        {
+            _referenceText = null;
+            return;
+        }
+        string Describe(string? label, bool band, string from, string to) => band
+            ? string.Format(Cult, strings.ChartReferenceBand, label ?? strings.ChartReference, from, to)
+            : string.Format(Cult, strings.ChartReferenceLine, label ?? strings.ChartReference, from);
+
+        foreach (var reference in References ?? [])
+        {
+            if (!double.IsFinite(reference.From) || !double.IsFinite(reference.To)) continue;
+            _referenceInputs.Add(new ChartReferenceInput(_referenceLooks.Count, false, reference.From, reference.To, reference.IsBand));
+            _referenceLooks.Add((reference.Label ?? "", reference.Color ?? KlyColor.Neutral));
+            parts.Add(Describe(reference.Label, reference.IsBand, FormatValue(Math.Min(reference.From, reference.To)), FormatValue(Math.Max(reference.From, reference.To))));
+        }
+        var offset = indexes.OfType<DateTimeOffset>().Select(d => (TimeSpan?)d.Offset).FirstOrDefault();
+        var comparer = EqualityComparer<TIndex>.Default;
+        foreach (var reference in IndexReferences ?? [])
+        {
+            double from, to;
+            if (axis is not null)
+            {
+                if (ChartIndexAxis.PositionOf(reference.From, _indexKind, offset) is not { } a || ChartIndexAxis.PositionOf(reference.To, _indexKind, offset) is not { } b) continue;
+                (from, to) = (a, b);
+            }
+            else
+            {
+                var a = Enumerable.Range(0, Data.Count).FirstOrDefault(i => comparer.Equals(Index(Data[i]), reference.From), -1);
+                var b = Enumerable.Range(0, Data.Count).FirstOrDefault(i => comparer.Equals(Index(Data[i]), reference.To), -1);
+                if (a < 0 || b < 0) continue;
+                (from, to) = (a, b);
+            }
+            _referenceInputs.Add(new ChartReferenceInput(_referenceLooks.Count, true, from, to, reference.IsBand));
+            _referenceLooks.Add((reference.Label ?? "", reference.Color ?? KlyColor.Neutral));
+            var (first, last) = from <= to ? (reference.From, reference.To) : (reference.To, reference.From);
+            parts.Add(Describe(reference.Label, reference.IsBand, IndexText(first), IndexText(last)));
+        }
+        _referenceText = parts.Count == 0 ? null : string.Format(Cult, strings.ChartReferences, string.Join(", ", parts));
     }
 
     private bool Fits => Responsive && Type is not (KlyChartType.Donut or KlyChartType.Funnel);
@@ -746,6 +839,33 @@ else
         return $"{TipTitle(row)}: {string.Join(", ", parts)}";
     }
 
+    // A reference line or band with its label: across the plot at the end of a line of the vertical axis, along the top of a line of the horizontal one.
+    private RenderFragment ReferenceView(ChartReferenceShape shape)
+    {
+        var (label, color) = _referenceLooks[shape.Source];
+        return @<g data-reference="@shape.Source" data-color="@color.Value">
+            @if (shape.Band)
+            {
+                <rect x="@Num(shape.X)" y="@Num(shape.Y)" width="@Num(Math.Max(shape.Width, 1))" height="@Num(Math.Max(shape.Height, 1))" class="@_slots["referenceBand"]" />
+            }
+            else
+            {
+                <line x1="@Num(shape.X)" y1="@Num(shape.Y)" x2="@Num(shape.X + shape.Width)" y2="@Num(shape.Y + shape.Height)" stroke-dasharray="6 4" class="@_slots["reference"]" />
+            }
+            @if (label.Length > 0)
+            {
+                @if (shape.Across)
+                {
+                    @SvgText(_slots["referenceLabel"], label, shape.X + shape.Width - 4, shape.Band ? shape.Y + 12 : shape.Y - 4, "end")
+                }
+                else
+                {
+                    @SvgText(_slots["referenceLabel"], label, shape.X + 4, shape.Y + 12, "start")
+                }
+            }
+        </g>;
+    }
+
     // Distinguishes series without color: the marker shape cycles circle, square, triangle, diamond.
     private static string MarkerPath(int series, double x, double y, double r = ChartLayout.MinRadius)
     {
@@ -778,7 +898,7 @@ else
 
     private RenderFragment DataTable =>
         @<table class="@_slots["table"]">
-            <caption class="@_slots["caption"]">@(AriaLabel ?? _kind)</caption>
+            <caption class="@_slots["caption"]">@(AriaLabel ?? _kind)@(_referenceText is null ? null : " " + _referenceText)</caption>
             <thead>
                 <tr class="@_slots["tr"]">
                     <th scope="col" class="@_slots["th"]">@(XLabel ?? Messages.ChartIndex)</th>

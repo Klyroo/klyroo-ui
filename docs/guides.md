@@ -15,6 +15,7 @@ Each section solves one task. The code is complete for the task it shows. For th
 - [React to a click on a chart](#react-to-a-click-on-a-chart)
 - [Plot values over time](#plot-values-over-time)
 - [Show the relation between two measures](#show-the-relation-between-two-measures)
+- [Mark a target, a range or a date on a chart](#mark-a-target-a-range-or-a-date-on-a-chart)
 - [Control the color mode](#control-the-color-mode)
 - [Open a dialog from code](#open-a-dialog-from-code)
 - [Test components with bUnit](#test-components-with-bunit)
@@ -582,6 +583,23 @@ Goal: plot one measure against another, such as the consumption of cars against 
 The tooltip names the axis (`Weight (t): 3.1`) and gives the value and the size, the data table has a column for the size (`Size of Consumption`), and the arrow keys go through the marks from left to right. `OnSelect` reports the mark that was clicked, its series and its value. A row may leave a series empty (a null value): give each series its own rows to plot series measured at different points.
 
 Every mark is an element of the page, with a hit area and a tip. The chart draws all of them, so for thousands of points sample the data first (keep every n-th row, or aggregate into bins): Largest-Triangle-Three-Buckets, which suits a line, does not apply to a cloud of points.
+
+## Mark a target, a range or a date on a chart
+
+Goal: draw a target line, a normal range or a release date over the data, as Recharts' `ReferenceLine` and `ReferenceArea` or the thresholds of a Grafana panel do.
+
+`References` takes lines and bands of the value axis, `IndexReferences` lines and bands of the index axis. A band is drawn behind the series and a line, dashed, over them, each with its label at the end, in the neutral color unless it has its own `Color`.
+
+```razor
+<KlyChart Data="_readings" Index="@(r => r.At)" Categories="_categories" IndexScale="KlyChartIndexScale.Time"
+          References="@([new KlyChartReference(250, "Target"), new KlyChartReference(90, 140, "Normal") { Color = KlyColor.Success }])"
+          IndexReferences="@([new KlyChartIndexReference<DateTime>(new DateTime(2026, 3, 9), "Release")])" />
+```
+
+- The value axis stretches to include every value reference, so a target above every value is still drawn. An index reference on an axis placed by value (`IndexScale`, or a scatter chart) stretches that axis too; on a category axis it stands at the row whose index equals it (a band covers the rows from one end to the other), and one that matches no row is left out.
+- On horizontal bars the value axis lies across, so a value line stands up and an index line lies across.
+- They are not data, so they are not in the tooltip or in the rows of the table. The chart names them with their values (`Reference lines: Target at 250, Normal from 90 to 140.`) in its description for a screen reader and in the caption of its data table. A reference without a label is called `Reference` there and has no text on the plot.
+- A donut and a funnel ignore them.
 
 ## Show read-only information
 
