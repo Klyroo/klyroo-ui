@@ -123,6 +123,8 @@ export class KlyInfiniteScrollElement extends HTMLElement {
 
   /** Re-applies the state after an enhanced navigation merged server HTML over the element. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#fired = false;
     this.#stalled = false;
     this.#before = null;

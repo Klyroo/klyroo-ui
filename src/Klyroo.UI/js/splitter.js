@@ -37,9 +37,12 @@ export class KlySplitterElement extends HTMLElement {
     this.#observer?.disconnect();
   }
 
-  /** Re-applies the layout, e.g. after enhanced navigation merged server HTML over the panel styles. */
+  /** Re-applies the rendered sizes and the layout, e.g. after enhanced navigation merged server HTML over the panel styles. */
   refresh() {
-    this.#layout();
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
+    if (this.#reporter.bound && !this.#drag) this.#apply();
+    else this.#layout();
   }
 
   attributeChangedCallback(name) {

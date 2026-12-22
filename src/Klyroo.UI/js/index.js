@@ -36,7 +36,7 @@ import './content.js';
 import './platform-keys.js';
 import './spatial-nav.js';
 import './switch-hit.js';
-import './input-commit.js';
+import { refreshInputCommits } from './input-commit.js';
 import { syncIndeterminate } from './indeterminate.js';
 import { markHost, isHybrid } from './host.js';
 import { toast } from './toaster.js';
@@ -154,6 +154,7 @@ export function afterWebStarted(blazor) {
     syncIndeterminate();
     // Enhanced navigation merges server HTML over attributes the elements set: let them re-apply.
     refreshElements();
+    refreshInputCommits();
   });
 }
 

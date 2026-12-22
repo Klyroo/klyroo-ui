@@ -47,8 +47,12 @@ export class KlyModalElement extends HTMLElement {
     this.hasAttribute('open') ? this.#open() : this.#close();
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the open state it renders wins over what the user did before. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#sync();
+    if (this.#reporter.bound) this.#apply();
   }
 
   get #trigger() {

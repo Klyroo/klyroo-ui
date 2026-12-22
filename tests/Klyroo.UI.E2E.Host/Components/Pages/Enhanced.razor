@@ -1,0 +1,127 @@
+@page "/enhanced/{Step:int}"
+
+@*
+    Bound elements on a statically rendered page: their component listens (it renders data-kly-seq), though no circuit ever receives what they
+    report. Each step renders another state; the link to the other step is an enhanced navigation, which merges this page into the open one and
+    keeps the elements, with the sequence of the reports they made in between. The state each step renders must win over what the user did before.
+*@
+<PageTitle>Enhanced navigation, step @Step</PageTitle>
+
+<main class="flex flex-col gap-6 p-6">
+    <nav class="flex gap-4">
+        <a href="enhanced/1" data-testid="step-1">Step 1</a>
+        <a href="enhanced/2" data-testid="step-2">Step 2</a>
+        <a href="enhanced/2?open=true" data-testid="step-2-open">Step 2, dialog and popover open</a>
+        <span data-testid="step">Step @Step</span>
+    </nav>
+
+    <section data-testid="modal-section">
+        <KlyModal @bind-Open="_modalOpen" Title="Server dialog" Dismissible="true">
+            <ChildContent><KlyButton Label="Open dialog" data-testid="modal-trigger" /></ChildContent>
+            <Body><p>Opened by the server on step 2.</p></Body>
+            <Footer><KlyButton Label="Close" data-kly-close data-testid="modal-close" /></Footer>
+        </KlyModal>
+    </section>
+
+    <section data-testid="popover-section">
+        <KlyPopover @bind-Open="_popoverOpen">
+            <ChildContent><KlyButton Label="Open popover" data-testid="popover-trigger" /></ChildContent>
+            <Content><p class="p-4" data-testid="popover-panel">Opened by the server on step 2.</p></Content>
+        </KlyPopover>
+    </section>
+
+    <section data-testid="context-section">
+        <KlyContextMenu Items="MenuItems" @bind-Open="_menuOpen" Label="Actions">
+            <div class="h-24 w-64 border border-dashed" data-testid="context-area">Right click here</div>
+        </KlyContextMenu>
+    </section>
+
+    <section class="h-32 w-[32rem] border" data-testid="splitter-section">
+        <KlySplitter Panels="Panels" @bind-Sizes="_sizes" data-testid="splitter" />
+    </section>
+
+    <section data-testid="tabs-section">
+        <KlyTabs Items="TabItems" @bind-Value="_tab" AriaLabel="Steps" />
+    </section>
+
+    <section data-testid="tree-section">
+        <KlyTree Items="TreeItems" @bind-Value="_node" AriaLabel="Files" />
+    </section>
+
+    <section data-testid="accordion-section">
+        <KlyAccordion Items="AccordionItems" @bind-Value="_open" />
+    </section>
+
+    <section data-testid="collapsible-section">
+        <KlyCollapsible Label="Details" @bind-Open="_collapsibleOpen" data-testid="collapsible">
+            <p data-testid="collapsible-content">Open on step 2.</p>
+        </KlyCollapsible>
+    </section>
+
+    <section class="w-64" data-testid="select-section">
+        <KlySelect @bind-Value="_choice" Items="Choices" aria-label="Choice" data-testid="select" />
+    </section>
+
+    <section class="w-64" data-testid="input-section">
+        <KlyInput @bind-Value="_text" Debounce="200" aria-label="Text" data-testid="input" />
+    </section>
+</main>
+
+@code {
+    [Parameter] public int Step { get; set; }
+
+    /// <summary>Step 2 with the dialog and the popover open (they cover the page: the other tests leave them closed).</summary>
+    [SupplyParameterFromQuery] public bool Open { get; set; }
+
+    private bool _modalOpen;
+    private bool _popoverOpen;
+    private bool _menuOpen;
+    private bool _collapsibleOpen;
+    private IReadOnlyList<double>? _sizes;
+    private string? _tab;
+    private string? _node;
+    private IReadOnlyList<string>? _open;
+    private string? _choice;
+    private string? _text;
+
+    protected override void OnParametersSet()
+    {
+        var two = Step == 2;
+        _modalOpen = two && Open;
+        _popoverOpen = two && Open;
+        _menuOpen = false;
+        _collapsibleOpen = two;
+        _sizes = two ? [30, 70] : [50, 50];
+        _tab = two ? "b" : "a";
+        _node = two ? "two" : "one";
+        _open = two ? ["b"] : ["a"];
+        _choice = two ? "b" : "a";
+        _text = two ? "from step 2" : "from step 1";
+    }
+
+    private static readonly KlyMenuItem[] MenuItems = [new() { Label = "Rename" }, new() { Label = "Delete" }];
+
+    private static readonly KlySplitterPanel[] Panels =
+    [
+        new() { MinSize = 10, Content = @<p class="p-2">Left</p> },
+        new() { MinSize = 10, Content = @<p class="p-2">Right</p> },
+    ];
+
+    private static readonly KlyTabItem[] TabItems =
+    [
+        new("Tab A") { Value = "a", Content = @<p>A</p> },
+        new("Tab B") { Value = "b", Content = @<p>B</p> },
+        new("Tab C") { Value = "c", Content = @<p>C</p> },
+    ];
+
+    private static readonly KlyTreeItem[] TreeItems = [new("one") { Value = "one" }, new("two") { Value = "two" }, new("three") { Value = "three" }];
+
+    private static readonly KlyAccordionItem[] AccordionItems =
+    [
+        new("Item A") { Value = "a", Content = @<p>A</p> },
+        new("Item B") { Value = "b", Content = @<p>B</p> },
+        new("Item C") { Value = "c", Content = @<p>C</p> },
+    ];
+
+    private static readonly KlySelectItem[] Choices = [new("a", "Choice A"), new("b", "Choice B"), new("c", "Choice C")];
+}

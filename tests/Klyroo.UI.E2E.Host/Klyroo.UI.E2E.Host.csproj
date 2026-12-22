@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    A small statically rendered app for the browser tests of Klyroo.UI.E2E that no template covers: pages made only to drive the elements of the
+    library through what a real browser does (an enhanced navigation that merges the server's HTML over elements that keep their own state).
+    Never packed, never published: Klyroo.UI.E2E builds it first and starts it with dotnet run, as it does the templates.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Klyroo.UI\Klyroo.UI.csproj" />
+  </ItemGroup>
+
+</Project>

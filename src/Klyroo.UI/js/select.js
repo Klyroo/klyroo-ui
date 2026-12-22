@@ -50,8 +50,12 @@ export class KlySelectElement extends HTMLElement {
     this.#apply(option ?? null, false);
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the wiring and the value it renders. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#wire();
+    if (this.#reporter.bound) this.#applyValue();
   }
 
   get #trigger() {

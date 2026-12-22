@@ -70,9 +70,12 @@ export class KlyPopoverElement extends HTMLElement {
     this.hasAttribute('open') ? this.#show() : this.#hide();
   }
 
-  /** Re-applies the wiring, e.g. after enhanced navigation merged server HTML over attributes set here. */
+  /** Re-applies the wiring and the rendered open state, e.g. after enhanced navigation merged server HTML over attributes set here. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#sync();
+    if (this.#reporter.bound) this.#apply();
   }
 
   get #isMenu() {

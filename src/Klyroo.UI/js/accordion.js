@@ -32,6 +32,13 @@ export class KlyAccordionElement extends HTMLElement {
     else this.#apply();
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the items it renders open are the open ones. */
+  refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
+    if (this.#reporter.bound) this.#apply();
+  }
+
   #apply() {
     if (this.#reporter.isStale()) return;
     const value = this.getAttribute('value');

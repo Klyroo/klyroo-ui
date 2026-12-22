@@ -65,8 +65,12 @@ export class KlyContextMenuElement extends HTMLElement {
     else if (name === 'open') this.#apply();
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the open state it renders wins. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#sync();
+    if (this.#reporter.bound) this.#apply();
   }
 
   get #area() {

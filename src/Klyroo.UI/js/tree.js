@@ -39,8 +39,11 @@ export class KlyTreeElement extends HTMLElement {
     this.#observer?.disconnect();
   }
 
-  /** Re-applies the roving tabindex, e.g. after enhanced navigation merged server HTML over it. */
+  /** Re-applies the rendered selection and the roving tabindex, e.g. after enhanced navigation merged server HTML over them. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
+    if (this.#reporter.bound) this.#apply();
     this.#syncTabIndex();
   }
 

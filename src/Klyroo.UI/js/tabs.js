@@ -33,6 +33,14 @@ export class KlyTabsElement extends HTMLElement {
     else this.#apply();
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the tab it renders selected, and the roving tabindex. */
+  refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
+    if (this.#reporter.bound) this.#apply();
+    this.#syncTabIndex();
+  }
+
   #apply() {
     const value = this.getAttribute('value');
     if (value !== null && !this.#reporter.isStale()) this.#select(value, false);

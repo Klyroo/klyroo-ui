@@ -36,6 +36,8 @@ export class KlyCommandPaletteElement extends HTMLElement {
   }
 
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#refilter(false);
   }
 
