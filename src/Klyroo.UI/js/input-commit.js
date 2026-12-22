@@ -28,7 +28,8 @@ const read = (input) => valueProperty.get.call(input);
 function stateOf(input) {
   let state = states.get(input);
   if (state) return state;
-  state = { dirty: false, composing: false, silent: false, reporter: new Reporter(input), debouncer: null };
+  // rendered: the value attribute of the last render the field took as its baseline (see refreshInputCommits).
+  state = { dirty: false, composing: false, silent: false, reporter: new Reporter(input), debouncer: null, rendered: input.getAttribute('value') };
   // A new <input> can appear while the component lives (its sequence is already N): continue from the rendered one.
   state.reporter.adopt();
   state.debouncer = createDebouncer(() => commit(input));
@@ -48,16 +49,20 @@ function stateOf(input) {
 
 /**
  * After an enhanced navigation merged the server's page (index.js calls this on enhancedload): every field in use takes the sequence the server
- * rendered as its baseline (see Reporter.adopt). A bound field then shows the value that render holds: the merge wrote it, but the guard of the
- * field refused it as older than its last report, since on a static page nothing ever renders the sequence of those reports. Text typed and not
- * reported yet (or a composition in progress) is still kept.
+ * rendered as its baseline (see Reporter.adopt). When that render holds another value than the last one the field took, a bound field shows it:
+ * the merge wrote it, but the guard of the field refused it as older than its last report, since on a static page nothing ever renders the
+ * sequence of those reports. A render of the same value (the same page again) keeps the text, and so does text typed and not reported yet
+ * (or a composition in progress).
  */
 export function refreshInputCommits(root = document) {
   for (const input of root.querySelectorAll(SELECTOR)) {
     const state = states.get(input);
     if (!state) continue;
     state.reporter.adopt();
-    if (state.reporter.bound) input.value = input.getAttribute('value') ?? '';
+    const rendered = input.getAttribute('value');
+    if (rendered === state.rendered) continue;
+    state.rendered = rendered;
+    if (state.reporter.bound) input.value = rendered ?? '';
   }
 }
 

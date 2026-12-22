@@ -37,6 +37,7 @@ export class Reporter {
   #host;
   #sequence = 0;
   #taken = new Map();
+  #missed = false;
 
   constructor(host) {
     this.#host = host;
@@ -81,14 +82,26 @@ export class Reporter {
   }
 
   /**
+   * Called by attributeChangedCallback for the attribute that holds the state (open, value, sizes): a render older than
+   * the last report that changes it is ignored now, and remembered for adopt().
+   */
+  noteRender(oldValue, newValue) {
+    if (oldValue !== newValue && this.isStale()) this.#missed = true;
+  }
+
+  /**
    * After an enhanced navigation or form post the server has rendered the page again. A static page has no .NET
    * runtime to receive reports, so the sequence the server rendered (always the initial one) becomes the baseline:
-   * without this, every later server render would look older than the element's own reports and be ignored. The
-   * render that was just merged was ignored the same way when it changed an attribute: the refresh() of a bound element
-   * calls this, then applies the state that render holds (an unbound element is never stale, it applied the change).
+   * without this, every later server render would look older than the element's own reports and be ignored.
+   * Returns true when the render just merged changed the state while it looked older than a report (see noteRender):
+   * the page the navigation brought renders another state, which the refresh() of the element then shows. A render
+   * that left the state as it was (the same page again) keeps what the user did.
    */
   adopt() {
     this.#sequence = Number(this.#host.getAttribute('data-kly-seq') ?? 0);
+    const missed = this.#missed;
+    this.#missed = false;
+    return missed;
   }
 }
 

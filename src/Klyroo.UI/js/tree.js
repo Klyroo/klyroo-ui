@@ -41,13 +41,13 @@ export class KlyTreeElement extends HTMLElement {
 
   /** Re-applies the rendered selection and the roving tabindex, e.g. after enhanced navigation merged server HTML over them. */
   refresh() {
-    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
-    this.#reporter.adopt();
-    if (this.#reporter.bound) this.#apply();
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    if (this.#reporter.adopt()) this.#apply();
     this.#syncTabIndex();
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'value') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else this.#apply();

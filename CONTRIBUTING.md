@@ -115,6 +115,9 @@ An arrow goes from a project to the one that references it. `Klyroo.UI` holds ev
    arrived, so an **unbound** element never undoes the user when Blazor re-renders or children change.
    Give the element a `refresh()` that calls `reporter.adopt()` and re-applies what an enhanced-navigation merge resets
    (attributes it set, tabindex, hidden inputs); every `kly-*` element with `refresh()` is called after `enhancedload`.
+   Call `reporter.noteRender(oldValue, newValue)` in `attributeChangedCallback` for the attribute that holds the state:
+   `adopt()` then returns true when the merge changed that state while it looked stale (another page renders another
+   state), and `refresh()` shows it; a render of the same state (the same page again) keeps what the user did.
 4. **Never fight Blazor over the DOM.** The element may set attributes Blazor does not render, and may change
    attributes Blazor rendered only when Blazor would render the same value afterwards (bound) or never re-render them
    (unbound). It never replaces text nodes or elements Blazor rendered: put a label in an attribute and show it with
@@ -206,7 +209,7 @@ The checks of a template are compiled by klyroo-stack too (`tests/Klyroo.Stack.E
 
 `EnhancedNavigationTests` drives `tests/Klyroo.UI.E2E.Host`, a static server app (no circuit) whose page `/enhanced/{step}` renders bound elements
 with other state on step 2: after the user changed each of them on step 1, an enhanced navigation to step 2 must show what step 2 renders
-(the `refresh()` of an element calls `Reporter.adopt()`, see "Element JavaScript" above). It runs on its own with `-- --filter-class Klyroo.UI.E2E.EnhancedNavigationTests`.
+(see `noteRender` and `adopt` above; the same page again keeps what the user did, which `NavTests` of klyroo-stack checks for the splitter). It runs on its own with `-- --filter-class Klyroo.UI.E2E.EnhancedNavigationTests`.
 
 ## Native .NET MAUI controls
 

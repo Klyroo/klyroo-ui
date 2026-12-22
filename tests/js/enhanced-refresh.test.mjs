@@ -1,7 +1,8 @@
 // What refresh() does after an enhanced navigation (index.js calls it on enhancedload, after Blazor merged the server's page into the open one).
 // A bound element on a static page renders data-kly-seq="0" forever: no circuit renders the sequence of the reports it makes. So every change the
 // user makes leaves the element with a sequence above the rendered one, and the merge that follows is ignored as older than that report. refresh()
-// takes the rendered sequence as the baseline (Reporter.adopt) and shows the state the server rendered; renders after it are applied again.
+// takes the rendered sequence as the baseline (Reporter.adopt), and shows the state the server rendered when that render changed it (another page);
+// a render of the same state keeps what the user did. Renders after it are applied again.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
@@ -250,4 +251,49 @@ test('bound context menu: refresh() opens the menu the server rendered open, at 
   assert.equal(menu.popoverOpen, true);
   menu.hidePopover();
   element.remove();
+});
+
+// The same page again (an enhanced reload, a form post that renders what it rendered before): the render holds the state it held, so what
+// the user did stays. Only the attributes Blazor resets (the panel styles, the dialog) are set again from the element's own state.
+test('bound splitter: a render of the same sizes keeps the sizes the user moved to', async () => {
+  const element = new KlySplitterElement();
+  element.attributes.set('data-kly-seq', '0');
+  element.attributes.set('sizes', '40,60');
+  const left = h('div', { 'data-kly-panel': '' });
+  const handle = h('div', { role: 'separator' });
+  element.append(left, handle, h('div', { 'data-kly-panel': '' }));
+  mount(element);
+  element.attributeChangedCallback('sizes', null, '40,60');
+  handle.fire({ type: 'keydown', key: 'ArrowRight' });
+  assert.equal(handle.getAttribute('aria-valuenow'), '45');
+
+  left.style = {};
+  element.refresh();
+  assert.equal(handle.getAttribute('aria-valuenow'), '45');
+  assert.equal(left.style.flex, '45 1 0%');
+
+  // A later render that changes the sizes applies again.
+  merge(element, { sizes: '20,80' });
+  await settle();
+  assert.equal(handle.getAttribute('aria-valuenow'), '20');
+});
+
+test('bound modal: a render that still says closed keeps the dialog the user opened', () => {
+  const element = new KlyModalElement();
+  element.attributes.set('data-kly-seq', '0');
+  const trigger = h('button');
+  const dialog = h('dialog', {}, h('button', { 'data-kly-close': '' }));
+  element.append(h('span', { 'data-slot': 'trigger' }, trigger), dialog);
+  mount(element);
+  trigger.click();
+  element.refresh();
+  assert.equal(dialog.open, true);
+  dialog.close();
+});
+
+test('bound tabs: a render of the same value keeps the tab the user picked', () => {
+  const element = tabs({ 'data-kly-seq': '0', value: 'a' });
+  element.querySelectorAll('[role="tab"]')[2].click();
+  element.refresh();
+  assert.equal(selectedTab(element), 'c');
 });

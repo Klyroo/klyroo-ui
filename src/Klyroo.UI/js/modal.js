@@ -36,7 +36,8 @@ export class KlyModalElement extends HTMLElement {
     this.#dialog = null;
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'open') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else this.#apply();
@@ -49,10 +50,10 @@ export class KlyModalElement extends HTMLElement {
 
   /** After an enhanced navigation merged server HTML over this element: the open state it renders wins over what the user did before. */
   refresh() {
-    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
-    this.#reporter.adopt();
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    const changed = this.#reporter.adopt();
     this.#sync();
-    if (this.#reporter.bound) this.#apply();
+    if (changed) this.#apply();
   }
 
   get #trigger() {
