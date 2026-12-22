@@ -271,13 +271,29 @@ export class KlySidebarElement extends HTMLElement {
       const first = this.#tabbables(aside)[0];
       (first ?? aside).focus({ preventScroll: true });
     } else {
-      const opener = this.#opener;
-      this.#opener = null;
-      const active = document.activeElement;
-      const modal = [...document.querySelectorAll('dialog:modal')].find((dialog) => !aside.contains(dialog));
-      if (modal) this.#handOver(modal, opener);
-      else if (opener?.isConnected && (!active || active === document.body || aside.contains(active))) opener.focus({ preventScroll: true });
+      this.#afterClose(aside);
     }
+    this.syncControls();
+  };
+
+  #afterClose(aside) {
+    const opener = this.#opener;
+    this.#opener = null;
+    const active = document.activeElement;
+    const modal = [...document.querySelectorAll('dialog:modal')].find((dialog) => !aside.contains(dialog));
+    if (modal) this.#handOver(modal, opener);
+    else if (opener?.isConnected && (!active || active === document.body || aside.contains(active))) opener.focus({ preventScroll: true });
+  }
+
+  // While the panel is open: a modal dialog opened outside it closes it (showModal hides the popovers that are not its ancestors). Chromium and Firefox
+  // fire beforetoggle and toggle on the panel then; Safari closes it without either, which left the page, that dialog included, inert. The toggle of the
+  // dialog itself does come: when the panel is no longer open, finish closing it here.
+  #onDocumentToggle = (event) => {
+    const aside = this.#aside;
+    if (!aside || event.newState !== 'open' || event.target === aside || !(event.target instanceof HTMLDialogElement)) return;
+    if (aside.matches(':popover-open') || this.#inerted.length === 0) return;
+    this.#release();
+    this.#afterClose(aside);
     this.syncControls();
   };
 
@@ -330,6 +346,7 @@ export class KlySidebarElement extends HTMLElement {
       if (title?.id) panel.setAttribute('aria-labelledby', title.id);
     }
     window.navigation?.addEventListener('navigate', this.#onNavigate);
+    document.addEventListener('toggle', this.#onDocumentToggle, true);
     for (let node = aside; node.parentElement; node = node.parentElement) {
       for (const sibling of node.parentElement.children) {
         if (sibling === node || sibling.inert || sibling.localName === 'head') continue;
@@ -343,6 +360,7 @@ export class KlySidebarElement extends HTMLElement {
     for (const element of this.#inerted) element.inert = false;
     this.#inerted = [];
     window.navigation?.removeEventListener('navigate', this.#onNavigate);
+    document.removeEventListener('toggle', this.#onDocumentToggle, true);
     const panel = this.#aside?.querySelector(':scope > [data-slot="panel"]');
     if (panel?.getAttribute('role') === 'dialog') {
       panel.removeAttribute('role');
