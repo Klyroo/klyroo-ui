@@ -1202,7 +1202,7 @@ Before and after values per field, with unchanged fields hidden unless `KlyDiff.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Culture` | `CultureInfo?` | The culture that formats the values of the items built with `KlyDiffItem.Compare``. Defaults to the format culture of the locale in effect. |
+| `Culture` | `CultureInfo?` | The culture that formats the values of the items built with `KlyDiffItem.Compare`. Defaults to the format culture of the locale in effect. |
 | `Items` | `IReadOnlyList<KlyDiffItem>?` | The fields, as `KlyDiffItem`. |
 | `Loading` | `bool` | Shows a skeleton placeholder instead of the content. |
 | `ShowUnchanged` | `bool` | Shows the fields whose `KlyDiffItem.Changed` is `false` (`false` by default). |
@@ -3258,7 +3258,7 @@ Registers Klyroo.UI in an `IServiceCollection`.
 
 `Klyroo.UI` · service
 
-Builds the options of `KlySelect`, `KlySelectMenu`, `KlyInputMenu` and `KlyListbox` from an enum or from the rows of a list (the entities of a foreign key). None of it uses reflection beyond `Enum.GetValues``, so it is safe with trimming and native AOT.
+Builds the options of `KlySelect`, `KlySelectMenu`, `KlyInputMenu` and `KlyListbox` from an enum or from the rows of a list (the entities of a foreign key). None of it uses reflection beyond `Enum.GetValues`, so it is safe with trimming and native AOT.
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
@@ -3436,6 +3436,7 @@ A palette of 11 shades (50, 100, 200 … 900, 950) that a semantic color is mapp
 | `static TailwindPalettes` | `IReadOnlyList<KlyPalette>` | Every Tailwind CSS v4 default palette, in Tailwind's order. |
 | `static Taupe` | `KlyPalette` | Tailwind CSS v4 `taupe` palette. |
 | `static Teal` | `KlyPalette` | Tailwind CSS v4 `teal` palette. |
+| `this[int shade]` | `string` | One shade as given, for example `palette[500]`. |
 | `static Violet` | `KlyPalette` | Tailwind CSS v4 `violet` palette. |
 | `static Yellow` | `KlyPalette` | Tailwind CSS v4 `yellow` palette. |
 | `static Zinc` | `KlyPalette` | Tailwind CSS v4 `zinc` palette. |
@@ -3625,7 +3626,7 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | `Accordion` | `ComponentTheme` | Theme of `KlyAccordion`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Alert` | `ComponentTheme` | Theme of `KlyAlert`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `AllowUnsafeLinks` (get, set) | `bool` | Lets the link components (`KlyLink`, `KlyButton`, the items of breadcrumbs, menus, lists, trees and the like) draw any address. By default an address whose scheme is `javascript:`, `vbscript:` or `data:` is left out of `href` (read the way a browser reads it: case, tabs, line breaks, leading spaces and control characters ignored), because addresses often come from data and such a link runs script when clicked. Set it only when the app puts such addresses in its links itself and never from data. |
-| `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the `ComponentTheme` properties of this class, whichever file declares them, then those of each registered `KlyrooOptions.Extension``. Feeds the Tailwind build and the generated-assets tests. |
+| `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the `ComponentTheme` properties of this class, whichever file declares them, then those of each registered `KlyrooOptions.Extension`. Feeds the Tailwind build and the generated-assets tests. |
 | `App` | `ComponentTheme` | Theme of `KlyApp`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `AuthForm` | `ComponentTheme` | Theme of `KlyAuthForm`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Avatar` | `ComponentTheme` | Theme of `KlyAvatar`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
@@ -3848,7 +3849,7 @@ Cascaded by `KlyFormField` to the control inside it, which takes the field's inp
 | Property | Type | Description |
 | :--- | :--- | :--- |
 | `DescribedBy` (init) | `string?` | The ids of the description, hint and error elements, to add to `aria-describedby`. |
-| `InputId` (init) | `string` | The `id` the control inside the field must use. |
+| `InputId` (required init) | `string` | The `id` the control inside the field must use. |
 | `Invalid` (init) | `bool` | Whether the field shows an error. |
 | `LabelId` (init) | `string?` | The `id` of the label of the field, if it has one. |
 | `Required` (init) | `bool` | Whether the field is required. |
@@ -3864,6 +3865,7 @@ Classes to add to one or more slots, keyed by slot name. Read-only: a `Component
 | :--- | :--- | :--- |
 | `Count` | `int` | The number of slots that have classes. |
 | `Keys` | `IEnumerable<string>` | The names of the slots that have classes. |
+| `this[string key]` | `string` | The classes added to a slot. Throws when the slot has none. |
 | `Values` | `IEnumerable<string>` | The classes of each slot. |
 
 | Method | Returns | Description |
@@ -3877,6 +3879,10 @@ Classes to add to one or more slots, keyed by slot name. Read-only: a `Component
 `Klyroo.UI.Theming` · class
 
 The resolved classes of each slot of a component, returned by `ResolveSlots` of `KlyComponentBase`.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `this[string slot]` | `string` | The classes of a slot. Throws `KeyNotFoundException` when the theme has no such slot. |
 
 ### Records
 
@@ -6204,6 +6210,10 @@ A line of the feature list of a `KlyPricingPlan`. A string converts to one.
 | `Icon` (init) | `string?` | Name of a built-in icon (see `KlyIcon`) shown instead of the check mark. |
 | `Title` (init) | `string` | Text of the feature. |
 
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyPricingFeature(string title)` | `KlyPricingFeature` | Converts a text into a feature with that title. |
+
 #### `KlyPricingSection`
 
 `Klyroo.UI` · record
@@ -7569,6 +7579,10 @@ Semantic color of a component, rendered as `data-color`. Built-in colors map to 
 | `Value` | `string` | The name of the color, such as `primary`. |
 | `static Warning` | `KlyColor` | The color of warnings. |
 
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyColor(string value)` | `KlyColor` | Converts a color name, such as `"brand"`, into a color. |
+
 #### `KlyLinkTarget`
 
 `Klyroo.UI` · struct
@@ -7588,6 +7602,11 @@ The `target` of a link: where the address opens. `KlyLinkTarget.Self`, `KlyLinkT
 | :--- | :--- | :--- |
 | `static Named(string name)` | `KlyLinkTarget` | The frame or window with this name, created when it does not exist. |
 
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `operator ==(KlyLinkTarget left, KlyLinkTarget right)` | `bool` | Whether two targets have the same value. |
+| `operator !=(KlyLinkTarget left, KlyLinkTarget right)` | `bool` | Whether two targets have different values. |
+
 #### `KlyPricingTableValue`
 
 `Klyroo.UI` · struct
@@ -7603,6 +7622,16 @@ The cell of a feature for one tier of a `KlyPricingTable`: a check mark (`true`)
 | :--- | :--- | :--- |
 | `static Number(decimal number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect. |
 | `static Text(string? text)` | `KlyPricingTableValue` | A text such as `"10 GB"`. `null` is a minus sign. |
+
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyPricingTableValue(bool included)` | `KlyPricingTableValue` | A check mark for `true`, a minus sign for `false`. |
+| `implicit operator KlyPricingTableValue(string? text)` | `KlyPricingTableValue` | A text, or a minus sign for `null`. |
+| `implicit operator KlyPricingTableValue(int number)` | `KlyPricingTableValue` | A number. |
+| `implicit operator KlyPricingTableValue(long number)` | `KlyPricingTableValue` | A number. |
+| `implicit operator KlyPricingTableValue(decimal number)` | `KlyPricingTableValue` | A number. |
+| `implicit operator KlyPricingTableValue(double number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect like a `double` would be. |
+| `implicit operator KlyPricingTableValue(float number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect like a `float` would be. |
 
 #### `EditBinding`
 
@@ -7663,9 +7692,9 @@ Opens dialogs from code and awaits how they end. Needs an interactive render mod
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
-| `ConfirmAsync(string title, string? message = null, string? confirmLabel = null, string? cancelLabel = null, KlyColor? color = null, CancellationToken cancellationToken = null)` | `Task<bool>` | Asks a yes or no question in a dialog and returns true when the user confirms, false when they cancel or dismiss it. |
-| `ShowAsync<TComponent, TResult>(IReadOnlyDictionary<string, object?>? parameters = null, KlyOverlayOptions? options = null, CancellationToken cancellationToken = null)` | `Task<KlyOverlayResult<TResult>>` | Shows `TComponent` in a dialog and completes when the dialog ends: with the value the component passed to `KlyOverlayContext.Close`, or with a canceled result after Escape, a click on the backdrop, the close button, `KlyOverlayContext.Cancel` or `cancellationToken`. The component reads its context with `[CascadingParameter] KlyOverlayContext<TResult>`. A dialog with nothing to return uses `bool`. |
-| `ShowAsync<TResult>(RenderFragment content, KlyOverlayOptions? options = null, CancellationToken cancellationToken = null)` | `Task<KlyOverlayResult<TResult>>` | Shows `content` in a dialog and completes when the dialog ends, like `IKlyOverlayService.ShowAsync``. A component placed in the content ends the dialog through a `KlyOverlayContext<TResult>` cascading parameter. |
+| `ConfirmAsync(string title, string? message = null, string? confirmLabel = null, string? cancelLabel = null, KlyColor? color = null, CancellationToken cancellationToken = default)` | `Task<bool>` | Asks a yes or no question in a dialog and returns true when the user confirms, false when they cancel or dismiss it. |
+| `ShowAsync<TComponent, TResult>(IReadOnlyDictionary<string, object?>? parameters = null, KlyOverlayOptions? options = null, CancellationToken cancellationToken = default)` | `Task<KlyOverlayResult<TResult>>` | Shows `TComponent` in a dialog and completes when the dialog ends: with the value the component passed to `KlyOverlayContext.Close`, or with a canceled result after Escape, a click on the backdrop, the close button, `KlyOverlayContext.Cancel` or `cancellationToken`. The component reads its context with `[CascadingParameter] KlyOverlayContext<TResult>`. A dialog with nothing to return uses `bool`. |
+| `ShowAsync<TResult>(RenderFragment content, KlyOverlayOptions? options = null, CancellationToken cancellationToken = default)` | `Task<KlyOverlayResult<TResult>>` | Shows `content` in a dialog and completes when the dialog ends, like `IKlyOverlayService.ShowAsync`. A component placed in the content ends the dialog through a `KlyOverlayContext<TResult>` cascading parameter. |
 
 #### `IKlyRequestCookies`
 

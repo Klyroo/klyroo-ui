@@ -1486,7 +1486,7 @@
 `/components/form-engine`. Renders a form declared from a C# model with FormSchema.For<TModel>: fields, rules, conditions, repeatable rows and steps, with a header, a stepper and the footer actions. A schema is stateless and kept in a static field, because a new schema instance makes the component start a new controller and drop what was typed. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
 
 - `<KlyFormEngine>`
-  - Parameters: `Class`, `Form`, `Model`, `OnSave`, `Schema`, `Shell`, `ShowReset`, `SubmitLabel`
+  - Parameters: `CascadeEditContext`, `Class`, `EditContext`, `Enhance`, `Form`, `FormName`, `Model`, `OnSave`, `Schema`, `Shell`, `ShowReset`, `SubmitLabel`
   - Events: `OnCancel`, `OnSubmit`
   - Slots: `ChildContent`
 
@@ -1495,7 +1495,7 @@
 `/components/form-page`. Renders a form whose fields are declared in sections as a page: a sidebar lists each section with its status (complete, pending, invalid or optional) and each section is a card. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
 
 - `<KlyFormPage>`
-  - Parameters: `Class`, `Form`, `Model`, `OnSave`, `Schema`
+  - Parameters: `CascadeEditContext`, `Class`, `EditContext`, `Enhance`, `Form`, `FormName`, `Model`, `OnSave`, `Schema`
   - Events: `OnSubmit`
   - Slots: `ChildContent`
 
@@ -1531,7 +1531,7 @@
 `/components/dynamic-form`. Renders a form that is plain data, a DynamicFormSchema of DynamicFieldSchema, for the cases where the fields are not known when you compile, such as a form stored as JSON. Values are keyed by field name and the output is a dictionary. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
 
 - `<KlyDynamicFormEngine>`
-  - Parameters: `Class`, `FieldTemplates`, `Form`, `Input`, `OnSave`, `Schema`, `Shell`, `ShowReset`, `SubmitLabel`
+  - Parameters: `CascadeEditContext`, `Class`, `EditContext`, `Enhance`, `FieldTemplates`, `Form`, `FormName`, `Input`, `OnSave`, `Schema`, `Shell`, `ShowReset`, `SubmitLabel`
   - Events: `OnCancel`, `OnSubmit`
 
 ### DynamicFormPage
@@ -1539,7 +1539,7 @@
 `/components/dynamic-form-page`. The page layout of a runtime form (KlyDynamicFormPage), a sidebar with the status of each section and one card per section, and KlyDynamicFieldView, which draws one field of a DynamicFormController by key where you want it. Package Klyroo.Form, not part of Klyroo.UI: `dotnet add package Klyroo.Form --prerelease`.
 
 - `<KlyDynamicFormPage>`
-  - Parameters: `Class`, `FieldTemplates`, `Form`, `OnSave`
+  - Parameters: `CascadeEditContext`, `Class`, `EditContext`, `Enhance`, `FieldTemplates`, `Form`, `FormName`, `OnSave`
   - Events: `OnSubmit`
 - `<KlyDynamicFieldView>`
   - Parameters: `Class`, `Field`, `FieldTemplates`, `Form` (required), `Key`
@@ -1562,7 +1562,7 @@
 `/components/dashboard-engine-card`. The base of every block (KlyDashboardCard): a card with a title, an optional menu (View as table, Download CSV, Expand), a footer and a phase drawn from the state of its Source. Use it for a block of your own. Without a Source it shows its content, or its empty state, at once. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
 
 - `<KlyDashboardCard>`
-  - Parameters: `Card`, `Class`, `EmptyDescription`, `EmptyTitle`, `Expandable`, `Filters`, `Freshness`, `IsEmpty`, `Menu`, `Skeleton`, `Source`, `Span`, `Subtitle`, `Tabulate`, `Title`, `ViewAsTable`
+  - Parameters: `Card`, `Class`, `EmptyDescription`, `EmptyTitle`, `Expandable`, `Filters`, `Freshness`, `IsEmpty`, `Menu`, `RenderKey`, `Skeleton`, `Source`, `Span`, `Subtitle`, `Tabulate`, `Title`, `ViewAsTable`
   - Events: `OnCsvExported`
   - Slots: `Footer`, `HeaderRight`, `ChildContent`
 
@@ -1571,21 +1571,21 @@
 `/components/dashboard-engine-stats`. Blocks for numbers: one metric with a change and a goal (KlyDashboardStat), several metrics in a block (KlyDashboardStats) and a value inside a range (KlyDashboardGauge). Values are formatted with a DashboardFormatPreset. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
 
 - `<KlyDashboardStat>`
-  - Parameters: `Caption`, `Card`, `Class`, `Compare`, `CompareMode`, `Currency`, `Delta`, `DeltaFormat`, `Format`, `Formatter`, `Freshness`, `Goal`, `InvertDelta`, `Label`, `Menu`, `Source`, `Span`, `Status`, `TextValue`, `Trend`, `Value`
+  - Parameters: `Caption`, `Card`, `Class`, `Compare`, `CompareMode`, `Currency`, `Delta`, `DeltaFormat`, `Format`, `Formatter`, `Freshness`, `Goal`, `InvertDelta`, `Label`, `Menu`, `RenderKey`, `Source`, `Span`, `Status`, `TextValue`, `Trend`, `Value`
 - `<KlyDashboardStats>`
-  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
+  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Menu`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
 - `<KlyDashboardGauge>`
-  - Parameters: `Caption`, `Card`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Max`, `Menu`, `Min`, `Source`, `Span`, `Subtitle`, `Target`, `Title`, `Value`, `Variant`
+  - Parameters: `Caption`, `Card`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Max`, `Menu`, `Min`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Target`, `Title`, `Value`, `Variant`
 
 ### DashboardCharts
 
 `/components/dashboard-engine-charts`. A chart of series by category (KlyDashboardChart: bars, lines, areas or a donut) and a list of horizontal bars (KlyDashboardBars) with a funnel variant. The chart is drawn by KlyChart of Klyroo.UI as SVG, without a charting library. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
 
 - `<KlyDashboardChart>`
-  - Parameters: `Card`, `Categories`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Height`, `Horizontal`, `Menu`, `Series`, `ShowLabels`, `ShowLegend`, `Source`, `Span`, `Stacked`, `Subtitle`, `Title`, `Totals`, `Type`
+  - Parameters: `Card`, `Categories`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Height`, `Horizontal`, `MaxPoints`, `Menu`, `RenderKey`, `Series`, `ShowLabels`, `ShowLegend`, `Source`, `Span`, `Stacked`, `Subtitle`, `Title`, `Totals`, `Type`
   - Events: `OnSelect`
 - `<KlyDashboardBars>`
-  - Parameters: `Card`, `Class`, `Currency`, `Emphasis`, `Format`, `Formatter`, `Freshness`, `Items`, `Limit`, `Max`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
+  - Parameters: `Card`, `Class`, `Currency`, `Emphasis`, `Format`, `Formatter`, `Freshness`, `Items`, `Limit`, `Max`, `Menu`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
   - Events: `OnSelect`
 
 ### DashboardTable
@@ -1593,10 +1593,10 @@
 `/components/dashboard-engine-table`. A sortable table of rows of your own type (KlyDashboardTable<TRow>) and a ranked list (KlyDashboardList) with a value, a percentage and a change per row. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
 
 - `<KlyDashboardTable>`
-  - Parameters: `Card`, `Class`, `Columns`, `Freshness`, `Limit`, `Menu`, `Rows`, `Sort` (@bind), `Source`, `Span`, `Subtitle`, `Title`
+  - Parameters: `Card`, `Class`, `Columns`, `Freshness`, `Limit`, `Menu`, `Page` (@bind), `PageSize`, `RenderKey`, `Rows`, `Sort` (@bind), `Source`, `Span`, `Subtitle`, `Title`
   - Events: `OnRowClick`
 - `<KlyDashboardList>`
-  - Parameters: `Card`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Items`, `Limit`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`
+  - Parameters: `Card`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Items`, `Limit`, `Menu`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`
   - Events: `OnRowClick`
 
 ### DashboardAlerts
@@ -1604,12 +1604,12 @@
 `/components/dashboard-engine-alerts`. Blocks for what is happening: alerts ordered by severity (KlyDashboardAlerts), a timeline of events (KlyDashboardFeed) and a list of labeled values (KlyDashboardDetails). Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
 
 - `<KlyDashboardAlerts>`
-  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Limit`, `Menu`, `Order`, `Source`, `Span`, `Subtitle`, `Title`
+  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Limit`, `Menu`, `Order`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`
   - Events: `OnAction`
 - `<KlyDashboardFeed>`
-  - Parameters: `Card`, `Class`, `Freshness`, `GroupByDay`, `Items`, `Limit`, `Menu`, `Now`, `Source`, `Span`, `Subtitle`, `Title`
+  - Parameters: `Card`, `Class`, `Freshness`, `GroupByDay`, `Items`, `Limit`, `Menu`, `Now`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`
 - `<KlyDashboardDetails>`
-  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Menu`, `Source`, `Span`, `Subtitle`, `Title`
+  - Parameters: `Card`, `Class`, `Freshness`, `Items`, `Menu`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`
 
 ## Display
 
@@ -1632,7 +1632,7 @@
   - Parameters: `Class`, `Files`, `Max`, `Step`, `Title`, `Ui`
   - `Ui` (`FileListUi`): `Root`, `Title`, `List`, `Item`, `Main`, `Badge`, `BadgeIdle`, `BadgeTone`, `BadgeIcon`, `Body`, `Name`, `Description`, `Meta`, `More`, `MoreIcon`
 - `<KlyFilePreviewProvider>`
-  - Parameters: `Class`, `MarkdownRenderer`
+  - Parameters: `Class`, `MarkdownRenderer`, `SanitizeMarkdownHtml`
   - Slots: `ChildContent`
 
 ### MediaPlayers
@@ -1653,5 +1653,5 @@
 `/components/spreadsheet-import`. A wizard that imports a CSV, TSV, text, .xlsx or .xls file, or pasted rows, in five steps: file, columns, values, review and import (KlySpreadsheetImport). It renders a SpreadsheetImporter that you create from a typed schema, and it never touches your row class: it reads and edits cells as text. The importer holds the state, and OnSubmit of the schema receives the importable rows as typed values. Package Klyroo.Spreadsheet, not part of Klyroo.UI: `dotnet add package Klyroo.Spreadsheet --prerelease`.
 
 - `<KlySpreadsheetImport>`
-  - Parameters: `Class`, `Importer`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
+  - Parameters: `Class`, `Importer`, `KeyboardNavigation`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
   - Events: `OnDownload`, `OnMappingProfileChanged`
