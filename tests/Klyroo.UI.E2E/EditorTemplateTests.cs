@@ -55,6 +55,8 @@ public class EditorTemplateTests(BrowserFixture fixture)
             // First visit: prerendered, then a circuit makes it interactive (the Server renderer).
             await page.GotoAsync("");
             await Assertions.Expect(page.Locator("base")).ToHaveAttributeAsync("href", (pathBase ?? "").TrimEnd('/') + "/");
+            // The tour loads the page again: let this one start its circuit first, or the navigation closes it mid-handshake (an error Firefox logs).
+            await EditorChecks.WaitInteractive(page);
             await EditorChecks.Tour(page, fixture.Browser, baseUrl, pathBase);
             // The Server renderer carries large documents and many of them, the removals are announced and two tabs follow each other (each in a browser that never gets the WebAssembly runtime).
             await EditorChecks.AssertServerCircuitCarriesLargeDocuments(fixture.Browser, baseUrl, pathBase);
