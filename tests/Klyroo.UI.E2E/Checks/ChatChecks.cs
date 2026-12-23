@@ -126,16 +126,20 @@ internal static class ChatChecks
         var stop = page.GetByRole(AriaRole.Button, new() { Name = "Stop" });
         await Assertions.Expect(stop).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("[data-testid=message-assistant][data-streaming=true]")).ToHaveCountAsync(1);
+        // Stop as soon as the heading has streamed (WaitForFunction checks on every animation frame): the whole simulated answer takes a couple of
+        // seconds, and a fixed pause followed by a read of the text let a loaded machine press Stop after the answer had ended.
         var started = Stopwatch.StartNew();
-        await Task.Delay(500);
-        var atClick = (await page.GetByTestId("message-assistant").Last.InnerTextAsync()).Length;
+        var streamed = await page.WaitForFunctionAsync(
+            "() => { const m = document.querySelector('[data-testid=message-assistant][data-streaming=true]'); return !!m && m.innerText.includes('debouncer') && m.innerText.length; }",
+            null, new() { Timeout = 15_000 });
         await stop.ClickAsync();
         var clicked = started.ElapsedMilliseconds;
+        var atClick = await streamed.JsonValueAsync<int>();
         await WaitIdle(page);
         var answer = page.GetByTestId("message-assistant").Last;
         await Assertions.Expect(answer).ToContainTextAsync("debouncer");
         var text = await answer.InnerTextAsync();
-        Assert.True(!text.Contains("Dispose the last source"), $"the answer was not cut ({text.Length} characters; {atClick} when Stop was pressed, {clicked} ms after the delay): {text}");
+        Assert.True(!text.Contains("Dispose the last source"), $"the answer was not cut ({text.Length} characters; {atClick} just before Stop was pressed, {clicked} ms after streaming started): {text}");
     }
 
     /// <summary>A model that thinks first: the thinking is a block above the answer.</summary>
