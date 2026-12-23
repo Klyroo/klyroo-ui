@@ -1683,7 +1683,7 @@
 `/components/spreadsheet-import`. A wizard that imports a CSV, TSV, text, .xlsx or .xls file, or pasted rows, in five steps: file, columns, values, review and import (KlySpreadsheetImport). It renders a SpreadsheetImporter that you create from a typed schema, and it never touches your row class: it reads and edits cells as text. The importer holds the state, and OnSubmit of the schema receives the importable rows as typed values. Package Klyroo.Spreadsheet, not part of Klyroo.UI: `dotnet add package Klyroo.Spreadsheet --prerelease`.
 
 - `<KlySpreadsheetImport>`
-  - Parameters: `Class`, `Importer`, `KeyboardNavigation`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
+  - Parameters: `Class`, `FindAndReplace`, `Importer`, `KeyboardNavigation`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
   - Events: `OnDownload`, `OnMappingProfileChanged`
 
 ## Agent
