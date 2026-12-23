@@ -70,26 +70,73 @@ public sealed class BrowserFixture : IAsyncLifetime
         await context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"], origin is null ? null : new() { Origin = origin });
     }
 
-    // The first line of what Firefox and WebKit log when a navigation cuts short a fetch of the Blazor scripts or the WebAssembly runtime (the runtime
-    // reports a file it could not download with the status 0 of an aborted request, or as aborted in Firefox), the call of a Blazor Server circuit
-    // that Firefox cancels when the page closes its connection, and the ResizeObserver notice WebKit logs as an error where Chromium does not (the
-    // observations it names are delivered on the next frame).
-    private static readonly Regex AbortedLoad = new(
-        @"^(Unhandled Promise Rejection: )?TypeError: (NetworkError when attempting to fetch resource\.|Load failed)$"
-        + @"|^Fetch API cannot load \S+/_framework/\S+ due to access control checks\.$"
-        + @"|^(Error in mono_download_assets: |Unhandled Promise Rejection: )?Error: download '\S+/_framework/\S+' for \S+ failed 0 TypeError: (Load failed|NetworkError when attempting to fetch resource\.)$"
-        + @"|^(Error in mono_download_assets: |MONO_WASM: )?(AbortError: )?The operation was aborted\.$"
-        + @"|^Error: Invocation canceled due to the underlying connection being closed\.$"
+    /// <summary>
+    /// What <see cref="LeavingScript"/> puts before a console error or warning that a document logs once it is being left: such a message is about a
+    /// page nobody sees any more, and no test fails on it.
+    /// </summary>
+    public const string LeavingMarker = "[e2e: document being left]";
+
+    // Firefox and WebKit stop the network activity of a document as soon as a navigation away from it starts, before the next document arrives: its
+    // pending fetches fail and its WebSocket closes, and the framework of the page (Blazor, SignalR, the .NET runtime) logs that and throws, while the
+    // navigation is still under way (pagehide comes only when the next document commits). Chromium reports nothing of a document it is leaving.
+    // This script runs first in every document of a context made by NewContextAsync. It wraps console.error and console.warn from the start, because
+    // the frameworks keep a reference to them (the .NET runtime logs through its own copy of console.error). From beforeunload on (or pagehide, when
+    // there was none) the wrappers put the marker before the message, and uncaught errors and unhandled rejections are cancelled (preventDefault),
+    // which keeps the browser from reporting them as page errors. Before that the messages go through unchanged (the location Playwright reports for
+    // them is the wrapper's; the text is the page's). A navigation that leaves the document in place (a download, a 204, a cancelled one) gives it back
+    // on the next input of the user (a trusted pointerdown or keydown), or on a return from the back-forward cache.
+    private const string LeavingScript = $$"""
+        (() => {
+          const marker = '{{LeavingMarker}} ';
+          let leaving = false;
+          for (const level of ['error', 'warn']) {
+            const original = console[level];
+            console[level] = function (...args) {
+              if (leaving) {
+                if (typeof args[0] === 'string') args[0] = marker + args[0]; else args.unshift(marker.trim());
+              }
+              return Reflect.apply(original, console, args);
+            };
+          }
+          const leave = () => { leaving = true; };
+          const stay = (event) => { if (event.isTrusted) leaving = false; };
+          const cancel = (event) => { if (leaving) event.preventDefault(); };
+          addEventListener('beforeunload', leave, true);
+          addEventListener('pagehide', leave, true);
+          addEventListener('pageshow', (event) => { if (event.persisted) stay(event); }, true);
+          addEventListener('pointerdown', stay, true);
+          addEventListener('keydown', stay, true);
+          addEventListener('error', cancel, true);
+          addEventListener('unhandledrejection', cancel, true);
+        })();
+        """;
+
+    /// <summary>
+    /// A context of the browser whose documents mark what they log once they are being left (see <see cref="LeavingMarker"/>): the tests that
+    /// watch the console make their contexts here.
+    /// </summary>
+    public async Task<IBrowserContext> NewContextAsync(BrowserNewContextOptions? options = null)
+    {
+        var context = await Browser.NewContextAsync(options);
+        await context.AddInitScriptAsync(LeavingScript);
+        return context;
+    }
+
+    // What WebKit reports itself, so that no script of the page can mark it: the fetch of a file of the WebAssembly runtime that a navigation cut
+    // short (a page error, with the stack of the fetch), and the ResizeObserver notice it logs as an error where Chromium does not (the observations
+    // it names are delivered on the next frame).
+    private static readonly Regex BrowserNotice = new(
+        @"^Fetch API cannot load \S+/_framework/\S+ due to access control checks\.$"
         + @"|^:? ?ResizeObserver loop completed with undelivered notifications\.$",
         RegexOptions.CultureInvariant);
 
     /// <summary>
-    /// Whether a console error or page error is a load that a navigation cut short, or WebKit's ResizeObserver notice. Chromium logs neither;
-    /// Firefox and WebKit report the fetch of <c>blazor.web.js</c> or of the runtime as failed when the page goes away while it runs. Any other
-    /// error still fails a test.
+    /// Whether a console error or page error is one no test fails on: a message of a document being left (<see cref="LeavingMarker"/>), or one of
+    /// the notices of <see cref="BrowserNotice"/> (never in Chromium). Any other error still fails a test.
     /// </summary>
-    public bool IsAbortedLoad(string text) =>
-        Browser.BrowserType.Name != "chromium" && AbortedLoad.IsMatch(text.Split('\n', 2)[0].Trim());
+    public bool IsIgnoredError(string text) =>
+        text.StartsWith(LeavingMarker, StringComparison.Ordinal)
+        || (Browser.BrowserType.Name != "chromium" && BrowserNotice.IsMatch(text.Split('\n', 2)[0].Trim()));
 
     public async ValueTask DisposeAsync()
     {

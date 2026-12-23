@@ -38,7 +38,7 @@ public class ChatTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
             await fixture.GrantClipboardAsync(context);
             var failures = new List<string>();
             var wasm = new List<string>();
@@ -53,8 +53,8 @@ public class ChatTemplateTests(BrowserFixture fixture)
                 }
             };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsAbortedLoad(message.Text) && !message.Text.Contains("status of 4", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { if (!fixture.IsAbortedLoad(error)) lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text) && !message.Text.Contains("status of 4", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             // First visit: prerendered, then a circuit makes it interactive (the Server renderer: the reply comes from the provider in the host itself).
             await page.GotoAsync("");
@@ -154,7 +154,7 @@ public class ChatTemplateTests(BrowserFixture fixture)
             var answered = new List<bool>();
             for (var visitor = 0; visitor < 3; visitor++)
             {
-                await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = host + "/" });
+                await using var context = await fixture.NewContextAsync(new() { BaseURL = host + "/" });
                 var page = await context.NewPageAsync();
                 await page.GotoAsync("");
                 await ChatChecks.WaitInteractive(page);

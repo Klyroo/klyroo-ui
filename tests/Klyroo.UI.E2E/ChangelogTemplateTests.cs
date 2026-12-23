@@ -39,7 +39,7 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl });
             await fixture.GrantClipboardAsync(context, host);
             var failures = new List<string>();
             var runtime = new List<string>();
@@ -52,8 +52,8 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
             };
             context.Response += (_, response) => { if (response.Status >= 400) lock (failures) failures.Add($"{response.Status} {response.Url}"); };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsAbortedLoad(message.Text)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { if (!fixture.IsAbortedLoad(error)) lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
             page.WebSocket += (_, socket) => { lock (runtime) runtime.Add(socket.Url); };
 
             await page.GotoAsync("");
@@ -138,7 +138,7 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
                 }
             }
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = host + "/" });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = host + "/" });
             var page = await context.NewPageAsync();
             foreach (var path in new[] { "", "releases/v1.4.0", "?page=2" })
             {
@@ -189,7 +189,7 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
         try
         {
             await WaitUntilReady(process, host + "/", log);
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = host + "/" });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = host + "/" });
             var page = await context.NewPageAsync();
             foreach (var path in new[] { "", "releases/v1.4.0" })
             {

@@ -36,7 +36,7 @@ public class EditorTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
             var failures = new List<string>();
             var wasm = new List<string>();
             var consoleErrors = new List<string>();
@@ -49,14 +49,12 @@ public class EditorTemplateTests(BrowserFixture fixture)
                 }
             };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsAbortedLoad(message.Text) && !message.Text.Contains("status of 404", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { if (!fixture.IsAbortedLoad(error)) lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text) && !message.Text.Contains("status of 404", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             // First visit: prerendered, then a circuit makes it interactive (the Server renderer).
             await page.GotoAsync("");
             await Assertions.Expect(page.Locator("base")).ToHaveAttributeAsync("href", (pathBase ?? "").TrimEnd('/') + "/");
-            // The tour loads the page again: let this one start its circuit first, or the navigation closes it mid-handshake (an error Firefox logs).
-            await EditorChecks.WaitInteractive(page);
             await EditorChecks.Tour(page, fixture.Browser, baseUrl, pathBase);
             // The Server renderer carries large documents and many of them, the removals are announced and two tabs follow each other (each in a browser that never gets the WebAssembly runtime).
             await EditorChecks.AssertServerCircuitCarriesLargeDocuments(fixture.Browser, baseUrl, pathBase);

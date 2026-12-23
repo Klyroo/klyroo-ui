@@ -13,7 +13,7 @@ public class EnhancedNavigationTests(BrowserFixture fixture, HostApp app) : ICla
 
     public async ValueTask InitializeAsync()
     {
-        _context = await fixture.Browser.NewContextAsync(new() { BaseURL = app.BaseUrl });
+        _context = await fixture.NewContextAsync(new() { BaseURL = app.BaseUrl });
         _page = await _context.NewPageAsync();
         await _page.GotoAsync("enhanced/1");
         // The script of the library has defined its elements and the enhanced navigation of Blazor is running.

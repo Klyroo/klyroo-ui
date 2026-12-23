@@ -36,7 +36,7 @@ public class TemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl });
             var failures = new List<string>();
             var wasm = new List<string>();
             var consoleErrors = new List<string>();
@@ -49,8 +49,8 @@ public class TemplateTests(BrowserFixture fixture)
                 }
             };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsAbortedLoad(message.Text)) lock (consoleErrors) consoleErrors.Add(message.Text); };
-            page.PageError += (_, error) => { if (!fixture.IsAbortedLoad(error)) lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text)) lock (consoleErrors) consoleErrors.Add(message.Text); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             // First visit: the page is prerendered, then a Blazor Server circuit makes it interactive while the WebAssembly runtime downloads.
             await page.GotoAsync("");
