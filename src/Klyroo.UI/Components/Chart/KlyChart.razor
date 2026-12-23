@@ -339,6 +339,20 @@ else
     private List<ChartReferenceInput> _referenceInputs = [];
     private List<(string Label, KlyColor Color)> _referenceLooks = [];
     private string? _referenceText;
+
+    // The caption reads the name of the chart, then the sentence of its references: the name ends as a sentence first, with the full stop of
+    // the language of the messages (the one their reference sentence ends with), unless it already ends with one.
+    private string Caption
+    {
+        get
+        {
+            var name = AriaLabel ?? _kind;
+            if (_referenceText is null) return name;
+            var ideographic = _referenceText.EndsWith('。');
+            var ended = name.Length > 0 && ".!?…。！？".Contains(name[^1]);
+            return (ended ? name : name + (ideographic ? "。" : ".")) + (ideographic ? "" : " ") + _referenceText;
+        }
+    }
     private List<int> _tipRows = [];
     private string _kind = "";
     private string _label = "";
@@ -898,7 +912,7 @@ else
 
     private RenderFragment DataTable =>
         @<table class="@_slots["table"]">
-            <caption class="@_slots["caption"]">@(AriaLabel ?? _kind)@(_referenceText is null ? null : " " + _referenceText)</caption>
+            <caption class="@_slots["caption"]">@Caption</caption>
             <thead>
                 <tr class="@_slots["tr"]">
                     <th scope="col" class="@_slots["th"]">@(XLabel ?? Messages.ChartIndex)</th>

@@ -1,4 +1,6 @@
 using System.Globalization;
+
+using Microsoft.AspNetCore.Components;
 using Klyroo.UI.Internal;
 
 namespace Klyroo.UI.Tests;
@@ -76,11 +78,28 @@ public class ChartReferenceTests : KlyrooTestContext
         var plot = cut.Find("[data-slot=plot]");
         var described = plot.GetAttribute("aria-describedby")!.Split(' ');
         Assert.Contains(described, id => cut.Find("#" + id).TextContent == expected);
-        Assert.Equal("Line chart " + expected, cut.Find("caption").TextContent);
+        Assert.Equal("Line chart. " + expected, cut.Find("caption").TextContent);
 
         var still = Chart(p => p.Add(c => c.References, [new KlyChartReference(250, "Target")]).Add(c => c.Tooltip, false).Add(c => c.AriaLabel, "Sales"));
         var id = still.Find("svg[role=img]").GetAttribute("aria-describedby")!;
         Assert.Equal("Reference lines: Target at 250.", still.Find("#" + id).TextContent);
+    }
+
+    [Fact]
+    public void The_caption_ends_the_name_of_the_chart_before_its_references()
+    {
+        var named = Chart(p => p.Add(c => c.References, [new KlyChartReference(250, "Target")]).Add(c => c.AriaLabel, "Sales in 2026!"));
+        Assert.Equal("Sales in 2026! Reference lines: Target at 250.", named.Find("caption").TextContent);
+
+        var chinese = Render<CascadingValue<KlyLocale>>(p => p
+            .Add(x => x.Value, KlyLocales.ZhCn)
+            .AddChildContent<KlyChart<Sale, string>>(c => c
+                .Add(x => x.Data, Sales)
+                .Add(x => x.Index, s => s.Month)
+                .Add(x => x.Categories, new KlyChartCategory<Sale>[] { new("desktop", s => s.Desktop) { Label = "Desktop" } })
+                .Add(x => x.References, [new KlyChartReference(250, "目标")])
+                .Add(x => x.AriaLabel, "销售额")));
+        Assert.StartsWith("销售额。参考线：", chinese.Find("caption").TextContent);
     }
 
     [Fact]
