@@ -1,6 +1,6 @@
 # Chart
 
-A line, area, bar or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table.
+A line, area, bar, scatter or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table, on a category, time or number axis, with reference lines and bands.
 
 ## Examples
 
@@ -119,6 +119,80 @@ Type=Funnel draws one bar per row, sized by the first category relative to the l
     private sealed record Step(string Label, double Count);
 
     private static readonly Step[] _steps = [new("Visits", 1000), new("Signups", 240), new("Trials", 90), new("Paid", 36)];
+}
+```
+
+### Time axis and reference lines
+
+IndexScale=Time places each row at its DateTime, DateTimeOffset or DateOnly instead of an even slot, with ticks on whole minutes, hours, days, weeks, months or years labeled in the culture of the chart; Linear does the same with a numeric index. TimeGap breaks the line where two readings are farther apart than it. References draws a dashed line at a value or a band between two (KlyChartReference), and IndexReferences a line or a band on the index axis (KlyChartIndexReference): the axes stretch to include them, and the description read by a screen reader and the caption of the data table name them with their values.
+
+```razor demo="ChartTimeExample"
+@* The CPU of a server, read every 30 minutes, placed at its time (IndexScale Time): the readings missing between 11:00 and 12:30 leave a gap of their own width, and
+   TimeGap breaks the line there. The ticks fall on whole hours, labeled in the culture of the chart. References draws the alert threshold as a dashed line and
+   the normal range as a band, IndexReferences the deployment at 10:00; the chart names them for a screen reader after its description. *@
+<div class="w-full" data-testid="chart-time">
+    <KlyChart TItem="Reading" TIndex="DateTime" Data="_readings" Index="@(r => r.At)" Categories="_categories" Points
+              IndexScale="KlyChartIndexScale.Time" TimeGap="TimeSpan.FromHours(1)" Format="@(v => $"{v:0}%")"
+              References="_references" IndexReferences="_deployments" XLabel="Time" YLabel="CPU" Height="280" />
+</div>
+
+@code {
+    private sealed record Reading(DateTime At, double Cpu);
+
+    private static readonly DateTime Morning = new(2026, 3, 2, 8, 0, 0);
+
+    // Every 30 minutes from 8:00 to 15:00, except 11:30 to 12:00: the agent was down.
+    private static readonly Reading[] _readings =
+    [
+        .. Enumerable.Range(0, 15)
+            .Where(i => i is not (7 or 8))
+            .Select(i => new Reading(Morning.AddMinutes(30 * i), 35 + 20 * Math.Sin(i / 2.0) + (i == 4 ? 30 : 0))),
+    ];
+
+    private static readonly KlyChartCategory<Reading>[] _categories = [new("cpu", r => Math.Round(r.Cpu)) { Label = "CPU" }];
+
+    private static readonly KlyChartReference[] _references =
+    [
+        new(80, "Alert") { Color = KlyColor.Error },
+        new(20, 60, "Normal") { Color = KlyColor.Success },
+    ];
+
+    private static readonly KlyChartIndexReference<DateTime>[] _deployments = [new(Morning.AddHours(2), "Deploy")];
+}
+```
+
+### Scatter and bubbles
+
+Type=Scatter draws one mark per value, across at the index of its row (a number or a date) and up at its value, on a value axis that fits the values, with a grid both ways. Each series has a shape of its own as well as a color, and a null value leaves a row out of a series. Size on a category turns its marks into bubbles whose area grows with the size. The tooltip, the arrow keys, OnSelect and the data table (with a Size of column) work as on the other charts.
+
+```razor demo="ChartScatterExample"
+@* One mark per car (Type Scatter): across at its weight, the index of its row, up at its consumption. Each category is a series with a shape of its own as well as
+   a color, and a row leaves the other series empty (a null value). Size turns the marks into bubbles whose area grows with the horsepower. Hover a mark or focus the
+   chart and use the arrow keys: the tooltip names the axis and the size, and the data table has a Size of column. *@
+<div class="w-full" data-testid="chart-scatter">
+    <KlyChart TItem="Car" TIndex="double" Type="KlyChartType.Scatter" Data="_cars" Index="@(c => c.Weight)" Categories="_categories"
+              XLabel="Weight (t)" YLabel="Miles per gallon" Height="300" />
+</div>
+
+@code {
+    private sealed record Car(string Model, string Body, double Weight, double Mpg, double Horsepower);
+
+    private static readonly Car[] _cars =
+    [
+        new("City hatchback", "Sedan", 1.1, 44, 90),
+        new("Compact sedan", "Sedan", 1.3, 38, 120),
+        new("Family sedan", "Sedan", 1.5, 33, 160),
+        new("Executive sedan", "Sedan", 1.8, 27, 250),
+        new("Compact SUV", "SUV", 1.6, 30, 150),
+        new("Mid-size SUV", "SUV", 2.0, 24, 220),
+        new("Large SUV", "SUV", 2.5, 18, 340),
+    ];
+
+    private static readonly KlyChartCategory<Car>[] _categories =
+    [
+        new("sedan", c => c.Body == "Sedan" ? c.Mpg : null) { Label = "Sedans", Size = c => c.Horsepower },
+        new("suv", c => c.Body == "SUV" ? c.Mpg : null) { Label = "SUVs", Size = c => c.Horsepower },
+    ];
 }
 ```
 

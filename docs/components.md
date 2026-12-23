@@ -171,7 +171,7 @@
 - [Carousel](components/carousel.md)\
   Slides in a scroll-snap viewport with previous and next buttons, a slide picker and optional autoplay that can be paused.
 - [Chart](components/chart.md)\
-  A line, area, bar or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table.
+  A line, area, bar, scatter or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table, on a category, time or number axis, with reference lines and bands.
 
 ## Blocks
 
