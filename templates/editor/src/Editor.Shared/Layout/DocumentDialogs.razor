@@ -8,7 +8,7 @@
     <Body>
         <form id="rename-form" @onsubmit="RenameAsync" class="flex flex-col gap-2">
             <KlyFormField Label="Title">
-                <KlyInput @bind-Value="_title" Immediate Placeholder="Title" data-testid="rename-input" />
+                <KlyInput @bind-Value="_title" Immediate Placeholder="Title" autocomplete="off" data-testid="rename-input" />
             </KlyFormField>
         </form>
     </Body>
