@@ -326,7 +326,7 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
             };
         var placed = kind == ChartIndexKind.Category ? Enumerable.Range(0, data.Count).ToList()
             : Enumerable.Range(0, positions.Count).Where(i => positions[i] is not null).OrderBy(i => positions[i]!.Value).ThenBy(i => i).ToList();
-        Order = [.. placed, .. Enumerable.Range(0, data.Count).Except(placed)];
+        Order = (int[])[.. placed, .. Enumerable.Range(0, data.Count).Except(placed)];
         var sizes = Type == KlyChartType.Scatter ? used.Select(c => c.Size is { } size ? data.Select(item => Sanitize(size(item))).ToArray() : null).ToList() : new List<double?[]?>();
 
         _model = new ChartDataModel
