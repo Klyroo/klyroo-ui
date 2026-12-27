@@ -123,16 +123,17 @@ public class FlightTests
         var flights = new KlyFlights<int>();
         var runs = 0;
         var gate = new TaskCompletionSource();
-        Task<int> Run(string key) => flights.RunAsync(key, async _ => { Interlocked.Increment(ref runs); await gate.Task; return runs; }, CancellationToken.None);
+        Task<int> Run(string key) => flights.RunAsync(key, async _ => { var run = Interlocked.Increment(ref runs); await gate.Task; return run; }, CancellationToken.None);
 
+        // The runs are held by the gate until the three callers are in, so no delay is needed: the second caller of "a" always finds the run of the first.
         var a = Run("a");
         var b = Run("a");
         var c = Run("c");
-        await Task.Delay(100);
         gate.SetResult();
 
-        Assert.Equal(2, runs);
         Assert.Equal(await a, await b);
+        Assert.NotEqual(await a, await c);
+        Assert.Equal(2, runs);
     }
 
     [Fact]
