@@ -188,10 +188,10 @@ internal static class PortfolioChecks
         await form.GetByRole(AriaRole.Radio, new() { Name = "A talk or a workshop" }).CheckAsync();
         await page.GetByRole(AriaRole.Button, new() { Name = "Send the message" }).ClickAsync();
 
-        // A full document load (the post, then its redirect): awaited by the browser, since a page without script cannot be polled (Firefox
-        // runs no function in it, see PageUrlWaits).
-        await page.WaitForURLAsync(new Regex(@"/contact\?sent=1$"));
-        await Assertions.Expect(page.GetByTestId("contact-result")).ToContainTextAsync("nothing was sent and nothing was stored");
+        // A full document load (the post, then its redirect). The confirmation is awaited, not the address: WaitForURLAsync also waits for the load event, and
+        // misses the one of a page that loads between the click and the wait.
+        await Assertions.Expect(page.GetByTestId("contact-result")).ToContainTextAsync("nothing was sent and nothing was stored", new() { Timeout = 30_000 });
+        Assert.EndsWith("/contact?sent=1", page.Url, StringComparison.Ordinal);
     }
 
     /// <summary>The color mode button flips the class of the page.</summary>
