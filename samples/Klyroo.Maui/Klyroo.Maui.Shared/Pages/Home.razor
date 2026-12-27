@@ -49,10 +49,14 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Klyroo.Maui.Shared/host.js");
-        var agent = await module.InvokeAsync<string>("userAgent");
-        var chrome = System.Text.RegularExpressions.Regex.Match(agent, @"(Chrome|Safari|Edg)/[\d.]+");
-        _webView = chrome.Success ? chrome.Value : agent;
-        StateHasChanged();
+        try
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Klyroo.Maui.Shared/host.js");
+            var agent = await module.InvokeAsync<string>("userAgent");
+            var chrome = System.Text.RegularExpressions.Regex.Match(agent, @"(Chrome|Safari|Edg)/[\d.]+");
+            _webView = chrome.Success ? chrome.Value : agent;
+            StateHasChanged();
+        }
+        catch (JSDisconnectedException) { } // The web version of the sample: the visitor left before the answer came.
     }
 }

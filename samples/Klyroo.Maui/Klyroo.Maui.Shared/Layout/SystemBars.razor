@@ -11,9 +11,13 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Klyroo.Maui.Shared/host.js");
-        _self = DotNetObjectReference.Create(this);
-        _watch = await _module.InvokeAsync<IJSObjectReference>("watchDark", _self);
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Klyroo.Maui.Shared/host.js");
+            _self = DotNetObjectReference.Create(this);
+            _watch = await _module.InvokeAsync<IJSObjectReference>("watchDark", _self);
+        }
+        catch (JSDisconnectedException) { } // The web version of the sample: the visitor left before the module was loaded.
     }
 
     [JSInvokable]
