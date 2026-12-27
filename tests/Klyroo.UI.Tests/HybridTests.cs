@@ -1,4 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -72,6 +74,16 @@ public class HybridTests : KlyrooTestContext
         b.OpenComponent<KlyHead>(1);
         b.AddAttribute(2, nameof(KlyHead.Fonts), false);
         b.CloseComponent();
+    }
+
+    // The XAML of an app names HeadOutlet only as a type, so a trimmed app (Android and iOS in Release) lost its constructor and started on an error.
+    [Fact]
+    public void Head_keeps_the_HeadOutlet_of_the_app_when_the_app_is_trimmed()
+    {
+        var render = typeof(KlyHead).GetMethod("BuildRenderTree", BindingFlags.Instance | BindingFlags.NonPublic)!;
+
+        var kept = Assert.Single(render.GetCustomAttributes<DynamicDependencyAttribute>(), a => a.Type == typeof(HeadOutlet));
+        Assert.True(kept.MemberTypes.HasFlag(DynamicallyAccessedMemberTypes.PublicConstructors));
     }
 
     [Fact]
