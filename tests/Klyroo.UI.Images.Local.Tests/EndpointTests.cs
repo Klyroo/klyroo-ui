@@ -83,10 +83,11 @@ public sealed class EndpointFixture : IAsyncLifetime
         return ValueTask.CompletedTask;
     }
 
-    public async Task<(WebApplication App, HttpClient Client)> StartAsync(Action<KlyLocalImagesOptions>? configure = null, string? pathBase = null)
+    public async Task<(WebApplication App, HttpClient Client)> StartAsync(Action<KlyLocalImagesOptions>? configure = null, string? pathBase = null, Action<IServiceCollection>? services = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { WebRootPath = WebRoot, ContentRootPath = Directory, EnvironmentName = "Production" });
         builder.WebHost.UseTestServer();
+        services?.Invoke(builder.Services);
         builder.Services.AddKlyrooImagesLocal(o =>
         {
             o.CacheDirectory = Path.Combine(Cache, Guid.NewGuid().ToString("N"));
@@ -325,16 +326,23 @@ public class EndpointTests(EndpointFixture fixture) : IClassFixture<EndpointFixt
     public async Task Requests_beyond_the_processing_slots_give_up_with_503()
     {
         var gate = new TaskCompletionSource();
+        var processing = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var (app, client) = await fixture.StartAsync(o =>
         {
             o.MaxConcurrency = 1;
             o.QueueTimeout = TimeSpan.FromMilliseconds(100);
-            o.OnProcess = (request, _) => { if (request.Width == 16) gate.Task.Wait(TimeSpan.FromSeconds(5)); };
+            o.OnProcess = (request, _) =>
+            {
+                if (request.Width != 16) return;
+                processing.TrySetResult();
+                gate.Task.Wait(TimeSpan.FromSeconds(5));
+            };
         });
         await using var _ = app;
 
+        // The second request is sent once the first holds the only slot, not after a fixed delay that a loaded machine may not honour.
         var slow = client.GetAsync("/_klyroo/img?src=/img/photo.png&w=16&f=webp");
-        await Task.Delay(300);
+        await processing.Task.WaitAsync(TimeSpan.FromSeconds(30));
         var busy = await client.GetAsync("/_klyroo/img?src=/img/photo.png&w=32&f=webp");
         gate.SetResult();
         await slow;

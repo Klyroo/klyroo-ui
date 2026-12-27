@@ -10,7 +10,7 @@
     <nav aria-label="@(AriaLabel ?? Messages.ContentSurround)" class="@_previous["root"]" @attributes="AdditionalAttributes">
         @if (Previous is not null)
         {
-            <a href="@Previous.Href" rel="prev" class="@_previous["link"]">
+            <a href="@SafeHref(Previous.Href)" rel="prev" class="@_previous["link"]">
                 <span class="@_previous["caption"]">
                     @RenderIcon(Options.Icons.ArrowLeft, _previous["icon"])
                     @Messages.ContentPrevious
@@ -24,7 +24,7 @@
         }
         @if (Next is not null)
         {
-            <a href="@Next.Href" rel="next" class="@_next["link"]">
+            <a href="@SafeHref(Next.Href)" rel="next" class="@_next["link"]">
                 <span class="@_next["caption"]">
                     @RenderIcon(Options.Icons.ArrowRight, _next["icon"])
                     @Messages.ContentNext

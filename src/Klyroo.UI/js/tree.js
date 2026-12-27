@@ -13,7 +13,7 @@ const ITEM = '[role="treeitem"]';
  * </kly-tree>
  *
  * WAI-ARIA tree view with a roving tabindex: Up/Down move through visible items, Right expands or enters a node,
- * Left collapses or goes to the parent, Home/End jump, Enter selects (and follows a link, and toggles a node),
+ * Left collapses or goes to the parent (the other way round in a right-to-left page), Home/End jump, Enter selects (and follows a link, and toggles a node),
  * Space selects, "*" expands the siblings, letters jump by first letter.
  * The item is its own row and mirrors the state (data-selected, data-expanded); its group is a sibling inside the
  * same list item (so the item's name never has to cover its children) and is tied to it with aria-owns.
@@ -39,12 +39,15 @@ export class KlyTreeElement extends HTMLElement {
     this.#observer?.disconnect();
   }
 
-  /** Re-applies the roving tabindex, e.g. after enhanced navigation merged server HTML over it. */
+  /** Re-applies the rendered selection and the roving tabindex, e.g. after enhanced navigation merged server HTML over them. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    if (this.#reporter.adopt()) this.#apply();
     this.#syncTabIndex();
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'value') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else this.#apply();
@@ -141,7 +144,10 @@ export class KlyTreeElement extends HTMLElement {
     const hasChildren = !!this.#group(item);
     const expanded = item.getAttribute('aria-expanded') === 'true';
     let handled = true;
-    switch (event.key) {
+    // In a right-to-left page the tree opens towards the left: Left enters a node and Right goes back out (WAI-ARIA APG).
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const key = rtl && event.key === 'ArrowLeft' ? 'ArrowRight' : rtl && event.key === 'ArrowRight' ? 'ArrowLeft' : event.key;
+    switch (key) {
       case 'ArrowDown':
         this.#focus(visible[index + 1]);
         break;

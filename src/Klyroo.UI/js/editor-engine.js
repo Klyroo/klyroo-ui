@@ -191,9 +191,10 @@ export function createEngine({ element, html, editable, placeholder, attributes,
         return chain().setImage({ src, alt: altFor(src, editor.state.doc.textBetween(from, to, ' ')) }).run();
       }
       case 'link':
-        return arg
-          ? chain().extendMarkRange('link').setLink({ href: arg }).run()
-          : chain().extendMarkRange('link').unsetLink().run();
+        if (!arg) return chain().extendMarkRange('link').unsetLink().run();
+        // Ask first: a chain runs its focus() even when a later command refuses, and the editor would take the focus from the field that holds the refused address.
+        if (!editor.can().chain().extendMarkRange('link').setLink({ href: arg }).run()) return false;
+        return chain().extendMarkRange('link').setLink({ href: arg }).run();
       default: return false;
     }
   }

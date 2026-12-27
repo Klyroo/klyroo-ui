@@ -43,6 +43,8 @@ namespace Klyroo.UI.Build.Fonts
         internal static readonly string AssemblyVersion = typeof(FontBuilder).Assembly.ManifestModule.ModuleVersionId.ToString("N");
         private const string FallbacksComplete = "fallbacks=complete";
         private const string FallbacksSkipped = "fallbacks=skipped-no-brotli";
+        // The files a run writes besides its stylesheet, manifest and stamp: the only ones it removes when they are left over.
+        private static readonly HashSet<string> FontExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".woff2", ".woff", ".ttf", ".otf" };
 
         public const string DefaultSans = "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"";
         public const string DefaultMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
@@ -164,10 +166,11 @@ namespace Klyroo.UI.Build.Fonts
             foreach (var pair in written) WriteIfChanged(Path.Combine(options.OutputDir, pair.Key), pair.Value);
             WriteIfChanged(cssPath, Encoding.UTF8.GetBytes(css.ToString()));
             WriteIfChanged(manifestPath, Encoding.UTF8.GetBytes(result.ManifestJson));
+            // Only font files: the folder is set by the app (KlyrooFontsOutputDir) and may hold files that are not the build's.
             var keep = new HashSet<string>(written.Keys) { CssFileName, ManifestFileName, StampFileName };
             foreach (var file in Directory.EnumerateFiles(options.OutputDir))
             {
-                if (!keep.Contains(Path.GetFileName(file))) File.Delete(file);
+                if (!keep.Contains(Path.GetFileName(file)) && FontExtensions.Contains(Path.GetExtension(file))) File.Delete(file);
             }
             result.Files.AddRange(written.Keys.OrderBy(n => n, StringComparer.Ordinal));
             result.Files.Add(CssFileName);

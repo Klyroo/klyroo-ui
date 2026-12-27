@@ -416,13 +416,14 @@ public class OverlayServiceTests : KlyrooTestContext
         var cut = Render<KlyOverlayHost>();
         var tasks = await Task.Run(() => Enumerable.Range(0, 8)
             .Select(i => Overlays.ShowAsync<OverlayPicker, string>(Name("N" + i), cancellationToken: Xunit.TestContext.Current.CancellationToken)).ToArray(), Xunit.TestContext.Current.CancellationToken);
-        cut.WaitForAssertion(() => Assert.Equal(8, cut.FindAll("kly-modal").Count), TimeSpan.FromSeconds(3));
+        // The waits are budgets, not bounds: the test is about a consistent list, and a loaded machine can take seconds to run the timer.
+        cut.WaitForAssertion(() => Assert.Equal(8, cut.FindAll("kly-modal").Count), TimeSpan.FromSeconds(30));
 
         for (var i = 0; i < 8; i++) cut.Find($"#cancel-N{i}").Click();
         await Task.WhenAll(tasks);
 
         // The removals run on a timer thread and come back through the dispatcher of the host.
-        cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("kly-modal")), TimeSpan.FromSeconds(3));
+        cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("kly-modal")), TimeSpan.FromSeconds(30));
     }
 
     [Fact]

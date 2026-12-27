@@ -39,15 +39,8 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl });
-            try
-            {
-                await context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"], new() { Origin = host });
-            }
-            catch (PlaywrightException)
-            {
-                // Only Chromium has these permissions; the other browsers copy on a click without one.
-            }
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl });
+            await fixture.GrantClipboardAsync(context, host);
             var failures = new List<string>();
             var runtime = new List<string>();
             var consoleErrors = new List<string>();
@@ -59,13 +52,13 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
             };
             context.Response += (_, response) => { if (response.Status >= 400) lock (failures) failures.Add($"{response.Status} {response.Url}"); };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error") lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
             page.WebSocket += (_, socket) => { lock (runtime) runtime.Add(socket.Url); };
 
             await page.GotoAsync("");
             await Assertions.Expect(page.Locator("base")).ToHaveAttributeAsync("href", (pathBase ?? "").TrimEnd('/') + "/");
-            await ChangelogChecks.AssertBehaviour(page, baseUrl, checkClipboard: fixture.Browser.BrowserType.Name == "chromium");
+            await ChangelogChecks.AssertBehaviour(page, baseUrl, checkClipboard: fixture.CanReadClipboard);
             await page.GotoAsync("");
             await DocsChecks.AssertColorMode(page);
             await DocsChecks.AssertNoHorizontalScroll(page, "", "?page=2", "releases/v1.4.0", "releases/v1.3.0", "releases/v1.3.1");
@@ -145,7 +138,7 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
                 }
             }
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = host + "/" });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = host + "/" });
             var page = await context.NewPageAsync();
             foreach (var path in new[] { "", "releases/v1.4.0", "?page=2" })
             {
@@ -196,7 +189,7 @@ public class ChangelogTemplateTests(BrowserFixture fixture)
         try
         {
             await WaitUntilReady(process, host + "/", log);
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = host + "/" });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = host + "/" });
             var page = await context.NewPageAsync();
             foreach (var path in new[] { "", "releases/v1.4.0" })
             {

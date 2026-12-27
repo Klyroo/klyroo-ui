@@ -36,7 +36,7 @@ public class EditorTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
             var failures = new List<string>();
             var wasm = new List<string>();
             var consoleErrors = new List<string>();
@@ -49,8 +49,8 @@ public class EditorTemplateTests(BrowserFixture fixture)
                 }
             };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error" && !message.Text.Contains("status of 404", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text) && !message.Text.Contains("status of 404", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             // First visit: prerendered, then a circuit makes it interactive (the Server renderer).
             await page.GotoAsync("");
@@ -69,7 +69,9 @@ public class EditorTemplateTests(BrowserFixture fixture)
                 await Task.Delay(250, TestContext.Current.CancellationToken);
             }
             lock (failures) Assert.True(wasm.Count > 0, "No .wasm file was served.");
-            await Task.Delay(1500, TestContext.Current.CancellationToken);
+            // Once the whole runtime has loaded, blazor.web.js stores the hash of its resources and Auto picks WebAssembly on the next visit
+            // (see TemplateTests): a reload before that cuts the download short and comes back on the server.
+            await page.WaitForFunctionAsync("() => window.localStorage.getItem('blazor-resource-hash') !== null", null, new() { Timeout = 90_000 });
             await page.GotoAsync("");
             await Assertions.Expect(page.GetByTestId("renderer")).ToHaveTextAsync("WebAssembly", new() { Timeout = 60_000 });
             await Assertions.Expect(EditorChecks.Items(page).First).ToBeVisibleAsync();

@@ -14,6 +14,7 @@
     <Project Path="tests/Klyroo.UI.Server.Tests/Klyroo.UI.Server.Tests.csproj" />
     <Project Path="tests/Klyroo.Templates.Tests/Klyroo.Templates.Tests.csproj" />
     <Project Path="tests/Klyroo.UI.E2E/Klyroo.UI.E2E.csproj" />
+    <Project Path="tests/Klyroo.UI.E2E.Host/Klyroo.UI.E2E.Host.csproj" />
   </Folder>
   <Folder Name="/templates/">
     <Project Path="templates/starter/src/Starter.Shared/Starter.Shared.csproj" />

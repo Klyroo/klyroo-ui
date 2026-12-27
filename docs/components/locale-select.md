@@ -178,6 +178,12 @@ Every text the components render: accessible names, labels, placeholders, announ
 | `ChartLegend` | `string` | `"Legend"` | Accessible name of the legend. |
 | `ChartLine` | `string` | `"Line chart"` | Kind of chart, used in the generated description. |
 | `ChartRange` | `string` | `"{0} ({1} to {2})"` | One series in the description. {0} name, {1} lowest value, {2} highest value. |
+| `ChartReference` | `string` | `"Reference"` | The name of a reference line or band that has no label. |
+| `ChartReferenceBand` | `string` | `"{0} from {1} to {2}"` | One reference band in ChartReferences . {0} its label, {1} one end, {2} the other. |
+| `ChartReferenceLine` | `string` | `"{0} at {1}"` | One reference line in ChartReferences . {0} its label, {1} its value. |
+| `ChartReferences` | `string` | `"Reference lines: {0}."` | The reference lines and bands of a chart, read after its description and in the caption of its data table. {0} the references (each formatted with ChartReferenceLine or ChartReferenceBand ). |
+| `ChartScatter` | `string` | `"Scatter chart"` | Accessible name of a scatter chart ( KlyChart`2 ), read before its generated description. |
+| `ChartSizeOf` | `string` | `"Size of {0}"` | The size of a bubble of a scatter chart, in the tooltip and as the header of its column in the data table. {0} is the name of the series. |
 | `ChartSlice` | `string` | `"{0} {1} ({2})"` | One slice in the description. {0} name, {1} value, {2} share. |
 | `ChartSummary` | `string` | `"{0} with {1} data points from {2} to {3}. Series: {4}."` | Generated description of a line, area or bar chart. {0} kind, {1} number of points, {2} first, {3} last, {4} the series (each formatted with ChartRange ). |
 | `ChartSummaryDonut` | `string` | `"{0}. Slices: {1}."` | Generated description of a donut chart. {0} kind, {1} the slices (each formatted with ChartSlice ). |

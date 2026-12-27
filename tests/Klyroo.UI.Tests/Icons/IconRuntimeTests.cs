@@ -32,6 +32,18 @@ public class IconNameRenderingTests : KlyrooTestContext
     }
 
     [Fact]
+    public void The_markup_of_an_icon_for_script_encodes_its_view_box()
+    {
+        // The markup goes into a data-* attribute that script reads into innerHTML: a view box is data (a bundle built from a cache), never markup.
+        KlyrooIconBundle.Add("testset", "quote", "<path d=\"M0 0\"/>", "0 0 8 8\"><img src=x onerror=alert(1)><svg x=\"");
+
+        var svg = IconRender.Svg(null, "testset:quote", "size-4");
+
+        Assert.StartsWith("<svg viewBox=\"0 0 8 8&quot;&gt;&lt;img", svg);
+        Assert.DoesNotContain("<img", svg);
+    }
+
+    [Fact]
     public void An_unknown_name_renders_an_empty_icon_that_can_be_found_in_the_page()
     {
         var cut = Render<KlyIcon>(p => p.Add(i => i.Name, "ph:no-such-icon"));

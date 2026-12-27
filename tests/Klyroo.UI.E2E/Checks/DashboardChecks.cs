@@ -141,9 +141,9 @@ internal static class DashboardChecks
         await Assertions.Expect(page.Locator("html")).ToHaveClassAsync(dark ? new Regex("^((?!dark).)*$") : new Regex("dark"));
     }
 
-    private static async Task<List<string>> AxeViolations(IPage page)
+    private static async Task<List<string>> AxeViolations(IPage page, AxeRunOptions? options = null)
     {
-        var result = await page.RunAxe();
+        var result = await page.RunAxe(options);
         return result.Violations
             .SelectMany(v => v.Nodes.Select(n => $"{v.Id}: {n.Html} -> {string.Join("; ", n.Any.Select(c => c.Message))}"))
             .ToList();
@@ -166,12 +166,12 @@ internal static class DashboardChecks
 
         await Assertions.Expect(panel).ToBeVisibleAsync();
         await page.WaitForFunctionAsync("() => document.getAnimations().length === 0");
-        var light = await AxeViolations(page);
+        var light = await AxeViolations(page, AxePanelOptions.For(page));
         Assert.True(light.Count == 0, "Panel open:\n" + string.Join("\n", light));
         var dark = (await page.Locator("html").GetAttributeAsync("class") ?? "").Contains("dark");
         await page.EvaluateAsync("d => document.documentElement.classList.toggle('dark', !d)", dark);
         await page.WaitForFunctionAsync("() => document.getAnimations().length === 0");
-        var other = await AxeViolations(page);
+        var other = await AxeViolations(page, AxePanelOptions.For(page));
         Assert.True(other.Count == 0, "Panel open, other color mode:\n" + string.Join("\n", other));
         await page.EvaluateAsync("d => document.documentElement.classList.toggle('dark', d)", dark);
 

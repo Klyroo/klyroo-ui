@@ -62,7 +62,7 @@ internal static class ChatChecks
     /// A suggestion starts a conversation: the address names it, the answer streams as Markdown (heading, table, highlighted code with a working Copy button), the list
     /// shows it under Today, and the prompt has the focus again.
     /// </summary>
-    public static async Task AssertFirstConversation(IPage page, string? pathBase)
+    public static async Task AssertFirstConversation(IPage page, string? pathBase, bool checkClipboard = true)
     {
         await page.GetByTestId("suggestion").First.ClickAsync();
         await WaitForConversationUrl(page);
@@ -89,14 +89,17 @@ internal static class ChatChecks
         var block = answer.Locator(".code-block").First;
         await block.GetByRole(AriaRole.Button, new() { Name = "Copy" }).ClickAsync();
         await Assertions.Expect(block.GetByRole(AriaRole.Button)).ToHaveTextAsync("Copied");
-        var clipboard = await page.EvaluateAsync<string>("() => navigator.clipboard.readText()");
-        Assert.Contains("SemaphoreSlim(3)", clipboard);
-        Assert.DoesNotContain("Copied", clipboard);
+        if (checkClipboard)
+        {
+            var clipboard = await page.EvaluateAsync<string>("() => navigator.clipboard.readText()");
+            Assert.Contains("SemaphoreSlim(3)", clipboard);
+            Assert.DoesNotContain("Copied", clipboard);
+        }
 
         // The copy button of the answer copies the Markdown of it.
         await answer.GetByTestId("message-copy").ClickAsync();
         await Assertions.Expect(page.GetByText("The answer is on the clipboard.")).ToBeVisibleAsync();
-        Assert.Contains("## Mutex or semaphore", await page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+        if (checkClipboard) Assert.Contains("## Mutex or semaphore", await page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
 
         // The text of the conversation is in the storage of this browser, under keys scoped to the path base, and nowhere else.
         var keys = await page.EvaluateAsync<string[]>("() => Object.keys(localStorage)");
@@ -123,16 +126,20 @@ internal static class ChatChecks
         var stop = page.GetByRole(AriaRole.Button, new() { Name = "Stop" });
         await Assertions.Expect(stop).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("[data-testid=message-assistant][data-streaming=true]")).ToHaveCountAsync(1);
+        // Stop as soon as the heading has streamed (WaitForFunction checks on every animation frame): the whole simulated answer takes a couple of
+        // seconds, and a fixed pause followed by a read of the text let a loaded machine press Stop after the answer had ended.
         var started = Stopwatch.StartNew();
-        await Task.Delay(500);
-        var atClick = (await page.GetByTestId("message-assistant").Last.InnerTextAsync()).Length;
+        var streamed = await page.WaitForFunctionAsync(
+            "() => { const m = document.querySelector('[data-testid=message-assistant][data-streaming=true]'); return !!m && m.innerText.includes('debouncer') && m.innerText.length; }",
+            null, new() { Timeout = 15_000 });
         await stop.ClickAsync();
         var clicked = started.ElapsedMilliseconds;
+        var atClick = await streamed.JsonValueAsync<int>();
         await WaitIdle(page);
         var answer = page.GetByTestId("message-assistant").Last;
         await Assertions.Expect(answer).ToContainTextAsync("debouncer");
         var text = await answer.InnerTextAsync();
-        Assert.True(!text.Contains("Dispose the last source"), $"the answer was not cut ({text.Length} characters; {atClick} when Stop was pressed, {clicked} ms after the delay): {text}");
+        Assert.True(!text.Contains("Dispose the last source"), $"the answer was not cut ({text.Length} characters; {atClick} just before Stop was pressed, {clicked} ms after streaming started): {text}");
     }
 
     /// <summary>A model that thinks first: the thinking is a block above the answer.</summary>
@@ -285,7 +292,7 @@ internal static class ChatChecks
         await toggle.ClickAsync();
         await Assertions.Expect(panel).ToBeVisibleAsync();
         await page.WaitForFunctionAsync("() => document.getAnimations().length === 0");
-        var violations = await AxeViolations(page);
+        var violations = await AxeViolations(page, AxePanelOptions.For(page));
         Assert.True(violations.Count == 0, "Panel open:\n" + string.Join("\n", violations));
         await Items(page).First.ClickAsync();
         await WaitForConversationUrl(page);
@@ -304,9 +311,9 @@ internal static class ChatChecks
         await page.SetViewportSizeAsync(1280, 800);
     }
 
-    public static async Task<List<string>> AxeViolations(IPage page)
+    public static async Task<List<string>> AxeViolations(IPage page, AxeRunOptions? options = null)
     {
-        var result = await page.RunAxe();
+        var result = await page.RunAxe(options);
         return result.Violations
             .SelectMany(v => v.Nodes.Select(n => $"{v.Id}: {n.Html} -> {string.Join("; ", n.Any.Select(c => c.Message))}"))
             .ToList();

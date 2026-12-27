@@ -7,6 +7,7 @@ public class ShowcasePage : ContentPage
 {
     public ShowcasePage()
     {
+        Title = "Controls";
         this.SetAppThemeColor(BackgroundColorProperty, KlyTheme.Background.Light, KlyTheme.Background.Dark);
 
         var themeToggle = new KlyButton { Text = "Toggle theme", Variant = ButtonVariant.Outline, Color = KlyColor.Neutral, Size = KlySize.Sm };

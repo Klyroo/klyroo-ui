@@ -59,14 +59,19 @@ export class KlyContextMenuElement extends HTMLElement {
     this.#stopFloating = null;
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'open') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else if (name === 'open') this.#apply();
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the open state it renders wins. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    const changed = this.#reporter.adopt();
     this.#sync();
+    if (changed) this.#apply();
   }
 
   get #area() {

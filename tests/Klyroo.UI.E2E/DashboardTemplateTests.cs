@@ -37,14 +37,14 @@ public class DashboardTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
-            await context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
+            await fixture.GrantClipboardAsync(context);
             var failures = new List<string>();
             var consoleErrors = new List<string>();
             context.Response += (_, response) => { if (response.Status >= 400) lock (failures) failures.Add($"{response.Status} {response.Url}"); };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error") lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             await page.GotoAsync("");
             await Assertions.Expect(page.Locator("base")).ToHaveAttributeAsync("href", (pathBase ?? "").TrimEnd('/') + "/");

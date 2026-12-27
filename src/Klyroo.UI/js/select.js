@@ -33,10 +33,12 @@ export class KlySelectElement extends HTMLElement {
 
   disconnectedCallback() {
     this.#observer?.disconnect();
-    this.#stopFloating?.();
+    // A list open when the element leaves the document (removed, or moved by a keyed re-order) is hidden by the browser without a toggle event.
+    if (this.#stopFloating) this.#closed();
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'value') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#applyValue());
     else this.#applyValue();
@@ -49,8 +51,12 @@ export class KlySelectElement extends HTMLElement {
     this.#apply(option ?? null, false);
   }
 
+  /** After an enhanced navigation merged server HTML over this element: the wiring and the value it renders. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    const changed = this.#reporter.adopt();
     this.#wire();
+    if (changed) this.#applyValue();
   }
 
   get #trigger() {
@@ -154,12 +160,16 @@ export class KlySelectElement extends HTMLElement {
       this.#trigger.focus({ preventScroll: true });
       return;
     }
+    this.#closed();
+  };
+
+  #closed() {
     this.#trigger.setAttribute('aria-expanded', 'false');
-    this.dataset.state = content.dataset.state = 'closed';
+    this.dataset.state = this.#content.dataset.state = 'closed';
     this.#stopFloating?.();
     this.#stopFloating = null;
     this.#highlight(null);
-  };
+  }
 
   #onKeyDown = (event) => {
     const trigger = this.#trigger;

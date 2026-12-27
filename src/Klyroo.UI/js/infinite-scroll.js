@@ -35,6 +35,7 @@ export class KlyInfiniteScrollElement extends HTMLElement {
   #stalled = false;
   #warned = '';
   #children = null;
+  #windowWatch = null;
 
   connectedCallback() {
     this.addEventListener('click', this.#onClick);
@@ -123,6 +124,8 @@ export class KlyInfiniteScrollElement extends HTMLElement {
 
   /** Re-applies the state after an enhanced navigation merged server HTML over the element. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt): bound, the state it holds is shown; unbound, what changed was applied already.
+    this.#reporter.adopt();
     this.#fired = false;
     this.#stalled = false;
     this.#before = null;
@@ -202,6 +205,7 @@ export class KlyInfiniteScrollElement extends HTMLElement {
   }
 
   #stop() {
+    this.#stopWindowWatch();
     this.#scroller?.removeEventListener('scroll', this.#onVirtualScroll);
     this.#observer?.disconnect();
     this.#observer = null;
@@ -244,7 +248,42 @@ export class KlyInfiniteScrollElement extends HTMLElement {
 
   #maybeLoad() {
     if (!this.#visible || this.#fired || !this.#canLoad()) return;
+    if (this.#windowBehind()) {
+      this.#watchWindow();
+      return;
+    }
     this.#fire();
+  }
+
+  /**
+   * True when the sentinel sits after a Blazor 11 <Virtualize> (a virtualized table) whose rendered rows have not reached the end of
+   * what is loaded yet: its last spacer still reserves the height of rows after the window. The sentinel is then in view only because
+   * the box was scrolled past the rows Virtualize rendered (a drag to the bottom, a script, its own end-convergence): loading now appends
+   * while Virtualize is still pulling the box to its bottom, which keeps it there and loads the next page, then the next.
+   * Once the window has caught up, the load starts (see #watchWindow).
+   */
+  #windowBehind() {
+    const scroller = this.#scroller;
+    if (!scroller || !scroller.hasAttribute('data-virtualized')) return false;
+    const spacers = [...scroller.querySelectorAll('[data-blazor-virtualize-reserved-height]')].filter((s) => !this.contains(s));
+    const last = spacers.at(-1);
+    return !!last && last.getBoundingClientRect().height > 1;
+  }
+
+  /** Waits for Virtualize to render the end of the list (it writes the height of its spacers), then looks at the sentinel again. */
+  #watchWindow() {
+    if (this.#windowWatch || typeof MutationObserver !== 'function') return;
+    this.#windowWatch = new MutationObserver(() => {
+      if (this.#windowBehind()) return;
+      this.#stopWindowWatch();
+      this.#look();
+    });
+    this.#windowWatch.observe(this.#scroller, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-blazor-virtualize-reserved-height'] });
+  }
+
+  #stopWindowWatch() {
+    this.#windowWatch?.disconnect();
+    this.#windowWatch = null;
   }
 
   #onClick = (event) => {

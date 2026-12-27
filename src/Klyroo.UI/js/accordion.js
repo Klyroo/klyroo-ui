@@ -26,10 +26,17 @@ export class KlyAccordionElement extends HTMLElement {
     this.removeEventListener('beforematch', this.#onBeforeMatch, true);
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'value') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else this.#apply();
+  }
+
+  /** After an enhanced navigation merged server HTML over this element: the items it renders open are the open ones. */
+  refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    if (this.#reporter.adopt()) this.#apply();
   }
 
   #apply() {

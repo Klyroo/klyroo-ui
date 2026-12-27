@@ -1,4 +1,5 @@
 using System.Globalization;
+using Klyroo.UI.Internal;
 using Microsoft.Maui.Controls.Shapes;
 using MauiGrid = Microsoft.Maui.Controls.Grid;
 using MauiLabel = Microsoft.Maui.Controls.Label;
@@ -65,6 +66,14 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
     public static readonly BindableProperty CenterProperty = Prop<View?>(nameof(Center), null);
     /// <summary>Identifies <see cref="Culture"/>.</summary>
     public static readonly BindableProperty CultureProperty = Prop<CultureInfo?>(nameof(Culture), null);
+    /// <summary>Identifies <see cref="IndexScale"/>.</summary>
+    public static readonly BindableProperty IndexScaleProperty = Prop<KlyChartIndexScale?>(nameof(IndexScale), null);
+    /// <summary>Identifies <see cref="TimeGap"/>.</summary>
+    public static readonly BindableProperty TimeGapProperty = Prop<TimeSpan?>(nameof(TimeGap), null);
+    /// <summary>Identifies <see cref="References"/>.</summary>
+    public static readonly BindableProperty ReferencesProperty = Prop<IReadOnlyList<KlyChartReference>?>(nameof(References), null);
+    /// <summary>Identifies <see cref="IndexReferences"/>.</summary>
+    public static readonly BindableProperty IndexReferencesProperty = Prop<IReadOnlyList<KlyChartIndexReference<TIndex>>?>(nameof(IndexReferences), null);
 
     private readonly MauiGrid _plot = new();
     private readonly ChartDataCanvas _canvas = new();
@@ -172,6 +181,23 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
     /// <summary>The culture of the numbers and dates. Defaults to the current culture.</summary>
     public CultureInfo? Culture { get => (CultureInfo?)GetValue(CultureProperty); set => SetValue(CultureProperty, value); }
 
+    /// <summary>
+    /// Opt-in: how the rows are placed along the index axis. <see cref="KlyChartIndexScale.Time"/> places a line, area or bar chart whose index is a date at its date and
+    /// time, so a missing day leaves a wider gap, with ticks on whole minutes, hours, days, weeks, months or years labeled for <see cref="Culture"/>;
+    /// <see cref="KlyChartIndexScale.Linear"/> does the same with a number. Rows are joined and listed in the order of the axis, and a row with no index is left out of
+    /// the drawing. An index the scale cannot place keeps the category axis. <see langword="null"/>, the default, is one even slot per row (by value for a scatter chart).
+    /// </summary>
+    public KlyChartIndexScale? IndexScale { get => (KlyChartIndexScale?)GetValue(IndexScaleProperty); set => SetValue(IndexScaleProperty, value); }
+
+    /// <summary>On a time axis, the longest time between two neighboring rows that a line or an area still joins: farther apart, it breaks. Null joins every neighbor.</summary>
+    public TimeSpan? TimeGap { get => (TimeSpan?)GetValue(TimeGapProperty); set => SetValue(TimeGapProperty, value); }
+
+    /// <summary>Opt-in: lines and bands on the value axis (a target, a normal range). The value axis stretches to include them, and the description of the chart names them.</summary>
+    public IReadOnlyList<KlyChartReference>? References { get => (IReadOnlyList<KlyChartReference>?)GetValue(ReferencesProperty); set => SetValue(ReferencesProperty, value); }
+
+    /// <summary>Opt-in: lines and bands on the index axis (a release date, a weekend), at their value on an axis placed by value or at the matching row on a category axis.</summary>
+    public IReadOnlyList<KlyChartIndexReference<TIndex>>? IndexReferences { get => (IReadOnlyList<KlyChartIndexReference<TIndex>>?)GetValue(IndexReferencesProperty); set => SetValue(IndexReferencesProperty, value); }
+
     internal ChartDataModel Model => _model;
     internal ChartDataCanvas Canvas => _canvas;
     internal FlexLayout LegendHost => _legend;
@@ -181,6 +207,14 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
     internal ContentView CenterHost => _center;
     internal IReadOnlyList<(string Label, string Text, double Width, KlyColor Color)> FunnelSteps => _steps;
     internal string Summary { get; private set; } = string.Empty;
+
+    /// <summary>The sentence that names the reference lines and bands, or null without any.</summary>
+    internal string? ReferenceText { get; private set; }
+
+    /// <summary>The rows in the order of the index axis (those it cannot place last): the order of the table.</summary>
+    internal IReadOnlyList<int> Order { get; private set; } = [];
+    private ChartIndexKind _indexKind;
+    private string _dateFormat = "d";
     private CultureInfo Cult => Culture ?? CultureInfo.CurrentCulture;
 
     private static BindableProperty Prop<T>(string name, T? defaultValue) =>
@@ -192,8 +226,8 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
     internal string IndexText(TIndex index) => (object?)index switch
     {
         null => string.Empty,
-        DateTime date => date.ToString(IndexFormat ?? "d", Cult),
-        DateTimeOffset date => date.ToString(IndexFormat ?? "d", Cult),
+        DateTime date => date.ToString(IndexFormat ?? _dateFormat, Cult),
+        DateTimeOffset date => date.ToString(IndexFormat ?? _dateFormat, Cult),
         DateOnly date => date.ToString(IndexFormat ?? "d", Cult),
         IFormattable formattable => formattable.ToString(IndexFormat, Cult),
         _ => index?.ToString() ?? string.Empty,
@@ -252,6 +286,9 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
             return;
         }
 
+        var raw = index is null ? new List<object?>() : data.Select(item => (object?)index(item)).ToList();
+        _indexKind = IndexKind(raw);
+        _dateFormat = _indexKind == ChartIndexKind.Time && raw.Any(x => ChartIndexAxis.TimeOf(x) is { TimeOfDay.Ticks: > 0 }) ? "g" : "d";
         var indexes = index is null ? new List<string>() : data.Select(item => IndexText(index(item))).ToList();
         // A donut colors the slices, so it has one "series" per row; the others one per category.
         var used = _donut ? categories.Take(1).ToList() : categories;
@@ -268,8 +305,39 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
             for (var i = 0; i < used.Count; i++) series.Add(new ChartDataSeries(used[i].Name, ChartDataColors.Resolve(ColorOf(i, used[i].Color))));
         }
 
+        var offset = raw.OfType<DateTimeOffset>().Select(d => (TimeSpan?)d.Offset).FirstOrDefault();
+        var positions = raw.Select(x => ChartIndexAxis.PositionOf(x, _indexKind, offset)).ToList();
+        var (references, looks, text) = BuildReferences(raw, data, index, positions.Any(p => p is not null) && _indexKind != ChartIndexKind.Category, offset);
+        ReferenceText = text;
+        var extra = references.Where(r => r.OnIndex && _indexKind != ChartIndexKind.Category).SelectMany(r => new[] { r.From, r.To }).ToList();
+        var kind = _indexKind;
+        var scale = IndexFormat;
+        var gap = TimeGap;
+        var culture = Cult;
+        var horizontalBars = Type == KlyChartType.Bar && Horizontal;
+        Func<double, double, ChartIndexAxis?> axisFor = kind == ChartIndexKind.Category || _donut
+            ? (_, _) => null
+            : (width, height) =>
+            {
+                var target = (int)(horizontalBars ? height / 36 : width / 100);
+                return kind == ChartIndexKind.Time
+                    ? ChartIndexAxis.Time(positions, extra, target, culture, scale, gap)
+                    : ChartIndexAxis.Linear(positions, extra, target, v => v.ToString(scale ?? "#,0.##", culture), ChartDataLayout.NiceScale);
+            };
+        var placed = kind == ChartIndexKind.Category ? Enumerable.Range(0, data.Count).ToList()
+            : Enumerable.Range(0, positions.Count).Where(i => positions[i] is not null).OrderBy(i => positions[i]!.Value).ThenBy(i => i).ToList();
+        Order = (int[])[.. placed, .. Enumerable.Range(0, data.Count).Except(placed)];
+        var sizes = Type == KlyChartType.Scatter ? used.Select(c => c.Size is { } size ? data.Select(item => Sanitize(size(item))).ToArray() : null).ToList() : new List<double?[]?>();
+
         _model = new ChartDataModel
         {
+            IndexAxis = axisFor,
+            Sizes = sizes,
+            References = references,
+            ReferenceLooks = looks,
+            IndexName = Type == KlyChartType.Scatter ? XLabel : null,
+            FormatSize = size => (size == 0 ? 0 : size).ToString("#,0.##", culture),
+            SizeName = s => $"Size of {(s < series.Count ? series[s].Name : string.Empty)}",
             Type = Type,
             Horizontal = Horizontal,
             Stacked = Stacked,
@@ -292,11 +360,70 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
         _canvas.Model = _model;
 
         Summary = BuildSummary(data.Count == 0 || categories.Count == 0);
-        SemanticProperties.SetDescription(_canvas, AccessibleName ?? Summary);
+        SemanticProperties.SetDescription(_canvas, (AccessibleName ?? Summary) + (ReferenceText is null ? string.Empty : " " + ReferenceText));
         SemanticProperties.SetHint(_canvas, AccessibleDescription);
 
         BuildLegend();
         BuildTable();
+    }
+
+    // The scale asked for, when every index can be placed on it; a scatter chart places a date or a number by value unless asked otherwise.
+    private ChartIndexKind IndexKind(List<object?> indexes)
+    {
+        if (Type is KlyChartType.Donut or KlyChartType.Funnel) return ChartIndexKind.Category;
+        var present = indexes.Where(x => x is not null).ToList();
+        var wanted = IndexScale switch
+        {
+            KlyChartIndexScale.Linear => ChartIndexKind.Linear,
+            KlyChartIndexScale.Time => ChartIndexKind.Time,
+            KlyChartIndexScale.Category => ChartIndexKind.Category,
+            _ when Type == KlyChartType.Scatter && present.Count > 0 && present.All(x => ChartIndexAxis.Supports(x, ChartIndexKind.Time)) => ChartIndexKind.Time,
+            _ when Type == KlyChartType.Scatter => ChartIndexKind.Linear,
+            _ => ChartIndexKind.Category,
+        };
+        if (wanted == ChartIndexKind.Category) return wanted;
+        return present.Count > 0 && present.All(x => ChartIndexAxis.Supports(x, wanted)) ? wanted : ChartIndexKind.Category;
+    }
+
+    // The references as the layout places them, the label and colors of each, and the sentence that names them (in English, as the summary).
+    private (List<ChartDataReferenceInput> Inputs, List<(string Label, KlyColorSet Colors)> Looks, string? Text) BuildReferences(
+        List<object?> raw, IReadOnlyList<TItem> data, Func<TItem, TIndex>? index, bool byValue, TimeSpan? offset)
+    {
+        var inputs = new List<ChartDataReferenceInput>();
+        var looks = new List<(string Label, KlyColorSet Colors)>();
+        var parts = new List<string>();
+        if (_donut || Type == KlyChartType.Funnel) return (inputs, looks, null);
+        static string Describe(string? label, bool band, string from, string to) => band ? $"{label ?? "Reference"} from {from} to {to}" : $"{label ?? "Reference"} at {from}";
+        foreach (var reference in References ?? [])
+        {
+            if (!double.IsFinite(reference.From) || !double.IsFinite(reference.To)) continue;
+            inputs.Add(new ChartDataReferenceInput(looks.Count, false, reference.From, reference.To, reference.IsBand));
+            looks.Add((reference.Label ?? string.Empty, ChartDataColors.Resolve(reference.Color ?? KlyColor.Neutral)));
+            parts.Add(Describe(reference.Label, reference.IsBand, FormatValue(Math.Min(reference.From, reference.To)), FormatValue(Math.Max(reference.From, reference.To))));
+        }
+        var comparer = EqualityComparer<TIndex>.Default;
+        foreach (var reference in IndexReferences ?? [])
+        {
+            double from, to;
+            if (byValue)
+            {
+                if (ChartIndexAxis.PositionOf(reference.From, _indexKind, offset) is not { } a || ChartIndexAxis.PositionOf(reference.To, _indexKind, offset) is not { } b) continue;
+                (from, to) = (a, b);
+            }
+            else
+            {
+                if (index is null) continue;
+                var a = Enumerable.Range(0, data.Count).FirstOrDefault(i => comparer.Equals(index(data[i]), reference.From), -1);
+                var b = Enumerable.Range(0, data.Count).FirstOrDefault(i => comparer.Equals(index(data[i]), reference.To), -1);
+                if (a < 0 || b < 0) continue;
+                (from, to) = (a, b);
+            }
+            inputs.Add(new ChartDataReferenceInput(looks.Count, true, from, to, reference.IsBand));
+            looks.Add((reference.Label ?? string.Empty, ChartDataColors.Resolve(reference.Color ?? KlyColor.Neutral)));
+            var (first, last) = from <= to ? (reference.From, reference.To) : (reference.To, reference.From);
+            parts.Add(Describe(reference.Label, reference.IsBand, IndexText(first), IndexText(last)));
+        }
+        return (inputs, looks, parts.Count == 0 ? null : $"Reference lines: {string.Join(", ", parts)}.");
     }
 
     private string Kind => Type switch
@@ -305,6 +432,7 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
         KlyChartType.Area => "Area chart",
         KlyChartType.Bar => Horizontal ? "Horizontal bar chart" : "Bar chart",
         KlyChartType.Donut => "Donut chart",
+        KlyChartType.Scatter => "Scatter chart",
         _ => "Funnel chart",
     };
 
@@ -325,9 +453,10 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
             var present = v.Where(x => x is not null).Select(x => x!.Value).ToList();
             return present.Count == 0 ? _model.Series[s].Name : $"{_model.Series[s].Name} ({FormatValue(present.Min())} to {FormatValue(present.Max())})";
         });
+        var placed = Order.Where(i => _indexKind == ChartIndexKind.Category || i < index.Count).ToList();
         return index.Count == 0
             ? $"{Kind}. No data."
-            : $"{Kind} with {index.Count} data points from {index[0]} to {index[^1]}. {string.Join(", ", ranges)}.";
+            : $"{Kind} with {index.Count} data points from {index[placed[0]]} to {index[placed[^1]]}. {string.Join(", ", ranges)}.";
     }
 
     private void BuildLegend()
@@ -343,7 +472,14 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
             var series = _model.Series[i];
             var item = new HorizontalStackLayout { Spacing = 6, Margin = new Thickness(8, 3), VerticalOptions = LayoutOptions.Center };
             View swatch;
-            if (Type == KlyChartType.Line)
+            if (Type == KlyChartType.Scatter)
+            {
+                var dot = new Border { WidthRequest = 10, HeightRequest = 10, VerticalOptions = LayoutOptions.Center, StrokeThickness = 2, StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(5) } };
+                dot.SetStroke(series.Colors.Text);
+                dot.SetThemeColor(BackgroundColorProperty, series.Colors.Text.WithAlpha(0.35f));
+                swatch = dot;
+            }
+            else if (Type == KlyChartType.Line)
             {
                 var line = new BoxView { WidthRequest = 20, HeightRequest = 2, VerticalOptions = LayoutOptions.Center };
                 line.SetThemeColor(BoxView.ColorProperty, series.Colors.Text);
@@ -400,17 +536,26 @@ public class KlyChart<TItem, TIndex> : VerticalStackLayout
     private View BuildTableGrid()
     {
         var grid = new MauiGrid { ColumnSpacing = 0, RowSpacing = 0 };
-        var columns = _donut ? 2 : _model.Series.Count + 1;
-        for (var c = 0; c < columns; c++) grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        var names = _donut ? new List<string> { ValueHeader() } : _model.Series.Select(s => s.Name).ToList();
+        // One column per series, and one for the sizes of a series of bubbles; the rows in the order of the index axis.
+        var columns = _donut
+            ? new List<(string Name, Func<int, string> Cell)> { (ValueHeader(), r => _model.Values[0][r] is { } v ? FormatValue(v) : string.Empty) }
+            : _model.Series.SelectMany((s, i) =>
+            {
+                var own = new List<(string Name, Func<int, string> Cell)> { (s.Name, r => _model.Values[i][r] is { } v ? FormatValue(v) : string.Empty) };
+                if (i < _model.Sizes.Count && _model.Sizes[i] is not null) own.Add((_model.SizeName(i), r => _model.SizeAt(i, r) is { } z ? _model.FormatSize(z) : string.Empty));
+                return own;
+            }).ToList();
+        for (var c = 0; c <= columns.Count; c++) grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         AddCell(grid, 0, 0, XLabel ?? "Category", true, false);
-        for (var c = 0; c < names.Count; c++) AddCell(grid, 0, c + 1, names[c], true, true);
-        for (var r = 0; r < _model.Index.Count; r++)
+        for (var c = 0; c < columns.Count; c++) AddCell(grid, 0, c + 1, columns[c].Name, true, true);
+        var line = 0;
+        foreach (var r in Order.Where(r => r < _model.Index.Count))
         {
+            line++;
             grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            AddCell(grid, r + 1, 0, _model.Index[r], true, false);
-            for (var c = 0; c < names.Count; c++) AddCell(grid, r + 1, c + 1, _model.Values[_donut ? 0 : c][r] is { } v ? FormatValue(v) : string.Empty, false, true);
+            AddCell(grid, line, 0, _model.Index[r], true, false);
+            for (var c = 0; c < columns.Count; c++) AddCell(grid, line, c + 1, columns[c].Cell(r), false, true);
         }
         var border = new Border { StrokeThickness = 1, Margin = new Thickness(0, 8, 0, 0), Content = new ScrollView { Orientation = ScrollOrientation.Horizontal, Content = grid } };
         border.SetRadius(KlyTheme.RadiusOf(1));

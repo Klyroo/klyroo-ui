@@ -13,4 +13,10 @@ public enum KlyChartType
     Donut,
     /// <summary>One horizontal bar per row, sized by the first category relative to the largest one, with the share kept from the previous step: a conversion funnel. Rows are the steps in order.</summary>
     Funnel,
+    /// <summary>
+    /// One mark per value, at the index of its row across and at the value up: the relation between two measures. The index is placed by its number or its date
+    /// (<c>IndexScale</c> defaults to <see cref="KlyChartIndexScale.Linear"/> or <see cref="KlyChartIndexScale.Time"/> for it), the value axis fits the values without
+    /// starting at zero, and a category with a <see cref="KlyChartCategory{TItem}.Size"/> draws bubbles.
+    /// </summary>
+    Scatter,
 }

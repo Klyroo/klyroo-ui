@@ -10,7 +10,7 @@ internal static partial class Themes
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--klyroo-primary-text)";
 
     public static ComponentTheme Chart() =>
-        new ComponentTheme("chart", "root", "plot", "svg", "grid", "axisLine", "tick", "axisTitle", "line", "bar", "marker", "hit", "hitArea", "slice",
+        new ComponentTheme("chart", "root", "plot", "svg", "grid", "axisLine", "tick", "axisTitle", "line", "bar", "marker", "point", "reference", "referenceBand", "referenceLabel", "hit", "hitArea", "slice",
                 "patternBase", "patternMark", "tooltip", "tooltipTitle", "tooltipRow", "tooltipIndicator", "tooltipLabel", "tooltipValue",
                 "center", "status", "legend", "legendItem", "legendSwatch", "legendLabel", "legendValue",
                 "details", "summary", "tableWrapper", "table", "caption", "tr", "th", "td",
@@ -25,6 +25,10 @@ internal static partial class Themes
             .Slot("line", "fill-none stroke-(--kly-color-text) stroke-2")
             .Slot("bar", "stroke-(--kly-color-text) stroke-1")
             .Slot("marker", "pointer-events-none fill-(--klyroo-bg) stroke-(--kly-color-text) stroke-2 opacity-0 group-data-active/col:opacity-100 motion-safe:transition-opacity")
+            .Slot("point", "fill-(--kly-color-text)/35 stroke-(--kly-color-text) stroke-2")
+            .Slot("reference", "pointer-events-none fill-none stroke-(--kly-color-text) stroke-[1.5]")
+            .Slot("referenceBand", "pointer-events-none fill-(--kly-color)/15 stroke-none")
+            .Slot("referenceLabel", "pointer-events-none fill-(--kly-color-text) text-[11px] font-medium")
             .Slot("hit", "group/col")
             .Slot("hitArea", "fill-transparent group-data-active/col:fill-(--klyroo-text)/5")
             .Slot("slice", "stroke-(--klyroo-bg) stroke-2 data-active:opacity-70 motion-safe:transition-opacity")

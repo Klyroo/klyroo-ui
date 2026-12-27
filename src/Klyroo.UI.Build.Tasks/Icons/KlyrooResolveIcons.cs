@@ -47,6 +47,12 @@ namespace Klyroo.UI.Build
         /// <summary>How long a cached icon is trusted before it is asked again.</summary>
         public int CacheDays { get; set; } = 30;
 
+        /// <summary>
+        /// How long a host the network did not reach is not asked again (KlyrooNetworkRetryMinutes, 60): the build uses the cache instead of
+        /// waiting for the timeout of every request. 0 asks on every build.
+        /// </summary>
+        public int NetworkRetryMinutes { get; set; } = 60;
+
         /// <summary>False when no icon is bundled: the file is then removed, and the targets leave it out of the compilation.</summary>
         [Output] public bool HasIcons { get; set; }
 
@@ -123,7 +129,7 @@ namespace Klyroo.UI.Build
             IconBuildResult result;
             try
             {
-                result = IconBundleBuilder.Run(options, new HttpNetwork());
+                result = IconBundleBuilder.Run(options, UnreachableHosts.For(new HttpNetwork(), CacheDir, NetworkRetryMinutes, options.Info));
             }
             catch (Exception e) when (e is BuildToolException || e is IOException || e is UnauthorizedAccessException)
             {

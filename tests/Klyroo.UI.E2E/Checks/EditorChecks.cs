@@ -243,12 +243,28 @@ internal static class EditorChecks
         await NewDocument(page);
         await Surface(page).ClickAsync();
         // Pasting HTML takes what the editor knows (text, bold, a link) and nothing else.
-        await page.EvaluateAsync(@"() => {
-            const data = new DataTransfer();
-            data.setData('text/html', '<p>pasted <b>bold</b> <a href=""javascript:window.__xss=1"">bad</a> <a href=""https://example.com/ok"">ok</a></p><img src=x onerror=""window.__xss=2""><script>window.__xss=3</script><iframe src=""https://evil.example.test""></iframe>');
-            data.setData('text/plain', 'pasted bold bad ok');
-            document.querySelector('.ProseMirror').dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
-        }");
+        const string html = "<p>pasted <b>bold</b> <a href=\"javascript:window.__xss=1\">bad</a> <a href=\"https://example.com/ok\">ok</a></p>"
+            + "<img src=x onerror=\"window.__xss=2\"><script>window.__xss=3</script><iframe src=\"https://evil.example.test\"></iframe>";
+        const string text = "pasted bold bad ok";
+        if (page.Context.Browser?.BrowserType.Name == "firefox")
+        {
+            // Firefox empties the clipboardData of a paste event that a script makes: the HTML goes on the clipboard (BrowserFixture lets the page write
+            // it) and is pasted with the keyboard, as a user does.
+            await page.EvaluateAsync(@"([html, text]) => navigator.clipboard.write([new ClipboardItem({
+                'text/html': new Blob([html], { type: 'text/html' }),
+                'text/plain': new Blob([text], { type: 'text/plain' }),
+            })])", new[] { html, text });
+            await page.Keyboard.PressAsync("Control+V");
+        }
+        else
+        {
+            await page.EvaluateAsync(@"([html, text]) => {
+                const data = new DataTransfer();
+                data.setData('text/html', html);
+                data.setData('text/plain', text);
+                document.querySelector('.ProseMirror').dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+            }", new[] { html, text });
+        }
         await Assertions.Expect(Surface(page)).ToContainTextAsync("pasted bold bad ok");
         Assert.Equal(0, await Surface(page).Locator("script, iframe, img[onerror], a[href^=javascript], [onerror]").CountAsync());
         await Assertions.Expect(Surface(page).Locator("a[href='https://example.com/ok']")).ToHaveCountAsync(1);
@@ -379,9 +395,9 @@ internal static class EditorChecks
         Assert.Equal(url, page.Url);
     }
 
-    public static async Task<List<string>> AxeViolations(IPage page)
+    public static async Task<List<string>> AxeViolations(IPage page, AxeRunOptions? options = null)
     {
-        var result = await page.RunAxe();
+        var result = await page.RunAxe(options);
         return result.Violations
             .SelectMany(v => v.Nodes.Select(n => $"{v.Id}: {n.Html} -> {string.Join("; ", n.Any.Select(c => c.Message))}"))
             .ToList();
@@ -423,7 +439,7 @@ internal static class EditorChecks
         await toggle.ClickAsync();
         await Assertions.Expect(panel).ToBeVisibleAsync();
         await page.WaitForFunctionAsync("() => document.getAnimations().length === 0");
-        var violations = await AxeViolations(page);
+        var violations = await AxeViolations(page, AxePanelOptions.For(page));
         Assert.True(violations.Count == 0, "Panel open:\n" + string.Join("\n", violations));
         await Items(page).First.ClickAsync();
         await WaitForDocumentUrl(page);

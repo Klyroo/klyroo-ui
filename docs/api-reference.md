@@ -4,7 +4,7 @@
 
 ## Klyroo.UI
 
-Components (171) · Static classes and extensions (11) · Classes (24) · Records (201) · Structs (4) · Interfaces (8) · Enums (57) · Delegates (2)
+Components (171) · Static classes and extensions (11) · Classes (24) · Records (203) · Structs (4) · Interfaces (8) · Enums (58) · Delegates (2)
 
 ### Components
 
@@ -422,14 +422,18 @@ Line, area, bar or donut chart drawn as SVG on the server, with a generated text
 | `Height` | `int` | The height of the drawing in pixels, at `KlyChart.Width`. The chart scales down with its container. |
 | `Horizontal` | `bool` | Draws bars along the x axis, with the index on the y axis. Only applies to `KlyChartType.Bar`. |
 | `Index` | `Func<TItem, TIndex>` | The value of a row on the x axis (the label of a slice with a donut). Dates and numbers are formatted with the format culture of the locale in effect (the regional current culture when it has the same language). |
-| `IndexFormat` | `string?` | The format string of an index that is formattable (a date, a number). |
+| `IndexFormat` | `string?` | The format string of an index that is formattable (a date, a number). On an axis placed by value (`KlyChart.IndexScale`) it also writes the labels of the ticks. |
+| `IndexReferences` | `IReadOnlyList<KlyChartIndexReference<TIndex>>?` | Opt-in: lines and bands on the index axis, such as a release date or a weekend (`KlyChartIndexReference`). On an axis placed by value (`KlyChart.IndexScale`, or a scatter chart) each stands at its value and the axis stretches to include it; on a category axis it stands at the row whose index equals it, a band covering the rows from one end to the other, and one that matches no row is left out. They are described as `KlyChart.References` are. |
+| `IndexScale` | `KlyChartIndexScale?` | Opt-in: how the rows are placed along the index axis. `KlyChartIndexScale.Time` places a line, area or bar chart whose index is a `DateTime`, `DateTimeOffset` or `DateOnly` at its date and time, so a missing day or an hour without data leaves a wider gap, with ticks on whole minutes, hours, days, weeks (from the first day of the week of the culture), months or years labeled in the patterns of `KlyChart.Culture`; a tooltip names the time of day when a value has one. `KlyChartIndexScale.Linear` does the same with a numeric index on nice ticks. Rows are joined from the lowest index to the highest, bars are as wide as the two closest rows allow, a row with no index (a null) is left out of the drawing and stays in the table, and the table lists the rows in the order of the axis. An index the scale cannot place (a text with `Time`) keeps the category axis. `null`, the default, is `KlyChartIndexScale.Category`: one even slot per row in the order of the data, as before. |
 | `Legend` | `bool?` | Shows the legend. By default it shows when there is more than one series, or more than one slice with a donut. |
 | `OnSelect` | `EventCallback<KlyChartSelectEventArgs<TItem, TIndex>>` | Raised when a bar, point or donut slice is clicked, or chosen with Enter or Space on the row the arrow keys are on. The arguments carry the row, its index, the series that was picked, its value and the row item. Only a chart with a handler reacts: it gets a pointer cursor on its bars, points and slices, and its keyboard hint says Enter selects. A bar is the one under the pointer, a point on a line or area the series nearest the pointer; from the keyboard, with several series, no series is named (`SeriesIndex` -1, `SeriesKey` and `Value` null) and the handler chooses from the row item. It needs the tooltip (the keyboard row is the highlighted one) and an interactive render, since the pick is reported by the browser. |
 | `Points` | `bool` | Always shows a marker at each value of a line chart. Without it the marker shows on the value under the pointer or the keyboard. |
+| `References` | `IReadOnlyList<KlyChartReference>?` | Opt-in: lines and bands on the value axis, such as a target or a normal range (`KlyChartReference`). A band is drawn behind the series and a line, dashed, over them, each with its label at the end and in the neutral color unless it has its own. The value axis stretches to include them. They are not data: the chart names them, with their values, after its description for a screen reader and in the caption of its data table. A donut and a funnel ignore them. |
 | `Responsive` | `bool` | Draws the chart at the width it is given when that is less than `KlyChart.Width` (`true` by default), instead of shrinking a drawing made for `KlyChart.Width`: the labels and the lines keep their size, and the height follows the width down to 180 pixels, or `KlyChart.Height` when it is smaller. The browser reports the width, so without scripts (a page that is not interactive) the chart is drawn at `KlyChart.Width` and scales with its container. A donut is not concerned. |
 | `Stacked` | `bool` | Stacks the series instead of drawing them side by side or over one another. Only applies to area and bar. |
 | `Table` | `KlyChartTable` | Where the table with the chart's data goes. It is always rendered; by default it is visually hidden. |
 | `Thickness` | `int` | The width of the ring in pixels. Only applies to `KlyChartType.Donut`. |
+| `TimeGap` | `TimeSpan?` | On a time axis (`KlyChart.IndexScale`), the longest time between two neighboring rows that a line or an area still joins: farther apart, the line breaks, as it does at a missing value, so an outage reads as a hole and not as a straight line across it. `null`, the default, joins every neighbor. |
 | `Tooltip` | `bool` | Shows the value under the pointer, and under the focus when the chart is focused: the arrow keys move between points. It runs in the browser, so it works in static rendering too. |
 | `Type` | `KlyChartType` | Kind of chart to draw: line, area, bar or donut (`KlyChartType`). |
 | `Ui` | `ChartUi?` | Per-instance class overrides of the slots of the chart, see `ChartUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
@@ -1202,7 +1206,7 @@ Before and after values per field, with unchanged fields hidden unless `KlyDiff.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Culture` | `CultureInfo?` | The culture that formats the values of the items built with `KlyDiffItem.Compare``. Defaults to the format culture of the locale in effect. |
+| `Culture` | `CultureInfo?` | The culture that formats the values of the items built with `KlyDiffItem.Compare`. Defaults to the format culture of the locale in effect. |
 | `Items` | `IReadOnlyList<KlyDiffItem>?` | The fields, as `KlyDiffItem`. |
 | `Loading` | `bool` | Shows a skeleton placeholder instead of the content. |
 | `ShowUnchanged` | `bool` | Shows the fields whose `KlyDiffItem.Changed` is `false` (`false` by default). |
@@ -1848,7 +1852,7 @@ Anchor that marks itself active when its address matches the current page, with 
 | `ChildContent` | `RenderFragment?` | Content of the link. |
 | `Disabled` | `bool` | Renders the link without an `href`, so it cannot be followed or focused. |
 | `Exact` | `bool` | Requires the whole path to match to be active. Without it the link is also active on the pages below its path ("/docs" is active on "/docs/theming"), except a link to the root of the app, which is always exact. The query string and the fragment never take part in the comparison. |
-| `Href` | `string?` | Address the link points to. A link without it is not followable. |
+| `Href` | `string?` | Address the link points to. A link without it is not followable. A `javascript:`, `vbscript:` or `data:` address is left out unless `KlyrooOptions.AllowUnsafeLinks` is set. |
 | `InactiveClass` | `string?` | Classes added while the link is not active, merged after the theme. |
 | `Label` | `string?` | Text of the link. Use `ChildContent` for markup. |
 | `Raw` | `bool` | Drops the theme classes, keeping only `KlyComponentBase.Class`, `KlyLink.ActiveClass` and `KlyLink.InactiveClass`. |
@@ -3258,7 +3262,7 @@ Registers Klyroo.UI in an `IServiceCollection`.
 
 `Klyroo.UI` · service
 
-Builds the options of `KlySelect`, `KlySelectMenu`, `KlyInputMenu` and `KlyListbox` from an enum or from the rows of a list (the entities of a foreign key). None of it uses reflection beyond `Enum.GetValues``, so it is safe with trimming and native AOT.
+Builds the options of `KlySelect`, `KlySelectMenu`, `KlyInputMenu` and `KlyListbox` from an enum or from the rows of a list (the entities of a foreign key). None of it uses reflection beyond `Enum.GetValues`, so it is safe with trimming and native AOT.
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
@@ -3436,6 +3440,7 @@ A palette of 11 shades (50, 100, 200 … 900, 950) that a semantic color is mapp
 | `static TailwindPalettes` | `IReadOnlyList<KlyPalette>` | Every Tailwind CSS v4 default palette, in Tailwind's order. |
 | `static Taupe` | `KlyPalette` | Tailwind CSS v4 `taupe` palette. |
 | `static Teal` | `KlyPalette` | Tailwind CSS v4 `teal` palette. |
+| `this[int shade]` | `string` | One shade as given, for example `palette[500]`. |
 | `static Violet` | `KlyPalette` | Tailwind CSS v4 `violet` palette. |
 | `static Yellow` | `KlyPalette` | Tailwind CSS v4 `yellow` palette. |
 | `static Zinc` | `KlyPalette` | Tailwind CSS v4 `zinc` palette. |
@@ -3624,7 +3629,8 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | :--- | :--- | :--- |
 | `Accordion` | `ComponentTheme` | Theme of `KlyAccordion`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Alert` | `ComponentTheme` | Theme of `KlyAlert`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
-| `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the `ComponentTheme` properties of this class, whichever file declares them, then those of each registered `KlyrooOptions.Extension``. Feeds the Tailwind build and the generated-assets tests. |
+| `AllowUnsafeLinks` (get, set) | `bool` | Lets the link components (`KlyLink`, `KlyButton`, the items of breadcrumbs, menus, lists, trees and the like) draw any address. By default an address whose scheme is `javascript:`, `vbscript:` or `data:` is left out of `href` (read the way a browser reads it: case, tabs, line breaks, leading spaces and control characters ignored), because addresses often come from data and such a link runs script when clicked. Set it only when the app puts such addresses in its links itself and never from data. |
+| `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the `ComponentTheme` properties of this class, whichever file declares them, then those of each registered `KlyrooOptions.Extension`. Feeds the Tailwind build and the generated-assets tests. |
 | `App` | `ComponentTheme` | Theme of `KlyApp`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `AuthForm` | `ComponentTheme` | Theme of `KlyAuthForm`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Avatar` | `ComponentTheme` | Theme of `KlyAvatar`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
@@ -3847,7 +3853,7 @@ Cascaded by `KlyFormField` to the control inside it, which takes the field's inp
 | Property | Type | Description |
 | :--- | :--- | :--- |
 | `DescribedBy` (init) | `string?` | The ids of the description, hint and error elements, to add to `aria-describedby`. |
-| `InputId` (init) | `string` | The `id` the control inside the field must use. |
+| `InputId` (required init) | `string` | The `id` the control inside the field must use. |
 | `Invalid` (init) | `bool` | Whether the field shows an error. |
 | `LabelId` (init) | `string?` | The `id` of the label of the field, if it has one. |
 | `Required` (init) | `bool` | Whether the field is required. |
@@ -3863,6 +3869,7 @@ Classes to add to one or more slots, keyed by slot name. Read-only: a `Component
 | :--- | :--- | :--- |
 | `Count` | `int` | The number of slots that have classes. |
 | `Keys` | `IEnumerable<string>` | The names of the slots that have classes. |
+| `this[string key]` | `string` | The classes added to a slot. Throws when the slot has none. |
 | `Values` | `IEnumerable<string>` | The classes of each slot. |
 
 | Method | Returns | Description |
@@ -3876,6 +3883,10 @@ Classes to add to one or more slots, keyed by slot name. Read-only: a `Component
 `Klyroo.UI.Theming` · class
 
 The resolved classes of each slot of a component, returned by `ResolveSlots` of `KlyComponentBase`.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `this[string slot]` | `string` | The classes of a slot. Throws `KeyNotFoundException` when the theme has no such slot. |
 
 ### Records
 
@@ -4200,6 +4211,10 @@ Per-instance class overrides of `KlyChart` slots.
 | `Line` (init) | `string?` | Classes merged into the `line` slot of `KlyChart`, after the theme and the app configuration. |
 | `Marker` (init) | `string?` | Classes merged into the `marker` slot of `KlyChart`, after the theme and the app configuration. |
 | `Plot` (init) | `string?` | Classes merged into the `plot` slot of `KlyChart`, after the theme and the app configuration. |
+| `Point` (init) | `string?` | Classes merged into the `point` slot of `KlyChart` (a mark of a scatter chart), after the theme and the app configuration. |
+| `Reference` (init) | `string?` | Classes merged into the `reference` slot of `KlyChart` (a reference line), after the theme and the app configuration. |
+| `ReferenceBand` (init) | `string?` | Classes merged into the `referenceBand` slot of `KlyChart` (a reference band), after the theme and the app configuration. |
+| `ReferenceLabel` (init) | `string?` | Classes merged into the `referenceLabel` slot of `KlyChart` (the label of a reference line or band), after the theme and the app configuration. |
 | `Root` (init) | `string?` | Classes merged into the `root` slot of `KlyChart`, after the theme and the app configuration. |
 | `Slice` (init) | `string?` | Classes merged into the `slice` slot of `KlyChart`, after the theme and the app configuration. |
 | `Summary` (init) | `string?` | Classes merged into the `summary` slot of `KlyChart`, after the theme and the app configuration. |
@@ -5435,7 +5450,46 @@ One series of a chart: where its value comes from in a row, and how it is named 
 | `Color` (init) | `KlyColor?` | The color of the series, through the `--kly-color` tokens. Defaults to the chart's palette, in order. |
 | `Key` (init) | `string` | Identifies the series. Also its name when there is no `KlyChartCategory.Label`. |
 | `Label` (init) | `string?` | The name shown in the legend, the tooltip and the table. Defaults to `KlyChartCategory.Key`. |
+| `Size` (init) | `Func<TItem, double?>?` | Opt-in, for `KlyChartType.Scatter`: a third measure of the row that sets the area of its mark (a bubble chart). The largest size of the chart gets the largest bubble and the area grows with the size, so a size twice as large looks twice as large; a missing, zero or negative size gets the smallest mark. The tooltip and the table show it. Other chart types ignore it. |
 | `Value` (init) | `Func<TItem, double?>` | The value of the series in a row. `null` leaves a gap. |
+
+#### `KlyChartIndexReference<TIndex>`
+
+`Klyroo.UI` · record
+
+A reference line or band on the index axis of a `KlyChart` (`IndexReferences`): a release date, a weekend, an incident. On an axis placed by value (`IndexScale`, or a scatter chart) it stands at its value and the axis stretches to include it; on a category axis it stands at the row whose index equals it (a band covers the rows from one to the other), and one that matches no row is left out.
+
+| Constructor | Description |
+| :--- | :--- |
+| `KlyChartIndexReference<TIndex>(TIndex at, string? label = null)` | A line at an index. |
+| `KlyChartIndexReference<TIndex>(TIndex from, TIndex to, string? label = null)` | A band from one index to another. |
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `Color` (init) | `KlyColor?` | The color of the line or band, through the `--kly-color` tokens. Defaults to neutral. |
+| `From` (init) | `TIndex` | The index of a line, or one end of a band. |
+| `IsBand` (init) | `bool` | Whether it is a band from `KlyChartIndexReference.From` to `KlyChartIndexReference.To` rather than a line. |
+| `Label` (init) | `string?` | The text beside the line or in the band, and its name in the description of the chart. Without it, the chart calls it a reference. |
+| `To` (init) | `TIndex` | The index of a line, or the other end of a band. |
+
+#### `KlyChartReference`
+
+`Klyroo.UI` · record
+
+A reference line or band on the value axis of a `KlyChart` (`References`): a target, a threshold, a normal range. It is drawn across the plot behind the series (a band) or over them (a line, dashed), with its label at the end, the value axis stretches to include it, and the chart describes it to a screen reader and in the caption of its data table.
+
+| Constructor | Description |
+| :--- | :--- |
+| `KlyChartReference(double value, string? label = null)` | A line at a value. |
+| `KlyChartReference(double from, double to, string? label = null)` | A band from one value to another. |
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `Color` (init) | `KlyColor?` | The color of the line or band, through the `--kly-color` tokens. Defaults to neutral. |
+| `From` (init) | `double` | The value of a line, or one end of a band. |
+| `IsBand` (init) | `bool` | Whether it is a band from `KlyChartReference.From` to `KlyChartReference.To` rather than a line. |
+| `Label` (init) | `string?` | The text beside the line or in the band, and its name in the description of the chart. Without it, the chart calls it a reference. |
+| `To` (init) | `double` | The value of a line, or the other end of a band. |
 
 #### `KlyChartSelectEventArgs<TItem, TIndex>`
 
@@ -5863,6 +5917,12 @@ Every text the components render: accessible names, labels, placeholders, announ
 | `ChartLegend` (init) | `string` | Accessible name of the legend. |
 | `ChartLine` (init) | `string` | Kind of chart, used in the generated description. |
 | `ChartRange` (init) | `string` | One series in the description. {0} name, {1} lowest value, {2} highest value. |
+| `ChartReference` (init) | `string` | The name of a reference line or band that has no label. |
+| `ChartReferenceBand` (init) | `string` | One reference band in `KlyMessages.ChartReferences`. {0} its label, {1} one end, {2} the other. |
+| `ChartReferenceLine` (init) | `string` | One reference line in `KlyMessages.ChartReferences`. {0} its label, {1} its value. |
+| `ChartReferences` (init) | `string` | The reference lines and bands of a chart, read after its description and in the caption of its data table. {0} the references (each formatted with `KlyMessages.ChartReferenceLine` or `KlyMessages.ChartReferenceBand`). |
+| `ChartScatter` (init) | `string` | Accessible name of a scatter chart (`KlyChart`), read before its generated description. |
+| `ChartSizeOf` (init) | `string` | The size of a bubble of a scatter chart, in the tooltip and as the header of its column in the data table. {0} is the name of the series. |
 | `ChartSlice` (init) | `string` | One slice in the description. {0} name, {1} value, {2} share. |
 | `ChartSummary` (init) | `string` | Generated description of a line, area or bar chart. {0} kind, {1} number of points, {2} first, {3} last, {4} the series (each formatted with `KlyMessages.ChartRange`). |
 | `ChartSummaryDonut` (init) | `string` | Generated description of a donut chart. {0} kind, {1} the slices (each formatted with `KlyMessages.ChartSlice`). |
@@ -6202,6 +6262,10 @@ A line of the feature list of a `KlyPricingPlan`. A string converts to one.
 | :--- | :--- | :--- |
 | `Icon` (init) | `string?` | Name of a built-in icon (see `KlyIcon`) shown instead of the check mark. |
 | `Title` (init) | `string` | Text of the feature. |
+
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyPricingFeature(string title)` | `KlyPricingFeature` | Converts a text into a feature with that title. |
 
 #### `KlyPricingSection`
 
@@ -7568,6 +7632,10 @@ Semantic color of a component, rendered as `data-color`. Built-in colors map to 
 | `Value` | `string` | The name of the color, such as `primary`. |
 | `static Warning` | `KlyColor` | The color of warnings. |
 
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyColor(string value)` | `KlyColor` | Converts a color name, such as `"brand"`, into a color. |
+
 #### `KlyLinkTarget`
 
 `Klyroo.UI` · struct
@@ -7587,6 +7655,11 @@ The `target` of a link: where the address opens. `KlyLinkTarget.Self`, `KlyLinkT
 | :--- | :--- | :--- |
 | `static Named(string name)` | `KlyLinkTarget` | The frame or window with this name, created when it does not exist. |
 
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `operator ==(KlyLinkTarget left, KlyLinkTarget right)` | `bool` | Whether two targets have the same value. |
+| `operator !=(KlyLinkTarget left, KlyLinkTarget right)` | `bool` | Whether two targets have different values. |
+
 #### `KlyPricingTableValue`
 
 `Klyroo.UI` · struct
@@ -7602,6 +7675,16 @@ The cell of a feature for one tier of a `KlyPricingTable`: a check mark (`true`)
 | :--- | :--- | :--- |
 | `static Number(decimal number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect. |
 | `static Text(string? text)` | `KlyPricingTableValue` | A text such as `"10 GB"`. `null` is a minus sign. |
+
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyPricingTableValue(bool included)` | `KlyPricingTableValue` | A check mark for `true`, a minus sign for `false`. |
+| `implicit operator KlyPricingTableValue(string? text)` | `KlyPricingTableValue` | A text, or a minus sign for `null`. |
+| `implicit operator KlyPricingTableValue(int number)` | `KlyPricingTableValue` | A number. |
+| `implicit operator KlyPricingTableValue(long number)` | `KlyPricingTableValue` | A number. |
+| `implicit operator KlyPricingTableValue(decimal number)` | `KlyPricingTableValue` | A number. |
+| `implicit operator KlyPricingTableValue(double number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect like a `double` would be. |
+| `implicit operator KlyPricingTableValue(float number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect like a `float` would be. |
 
 #### `EditBinding`
 
@@ -7662,9 +7745,9 @@ Opens dialogs from code and awaits how they end. Needs an interactive render mod
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
-| `ConfirmAsync(string title, string? message = null, string? confirmLabel = null, string? cancelLabel = null, KlyColor? color = null, CancellationToken cancellationToken = null)` | `Task<bool>` | Asks a yes or no question in a dialog and returns true when the user confirms, false when they cancel or dismiss it. |
-| `ShowAsync<TComponent, TResult>(IReadOnlyDictionary<string, object?>? parameters = null, KlyOverlayOptions? options = null, CancellationToken cancellationToken = null)` | `Task<KlyOverlayResult<TResult>>` | Shows `TComponent` in a dialog and completes when the dialog ends: with the value the component passed to `KlyOverlayContext.Close`, or with a canceled result after Escape, a click on the backdrop, the close button, `KlyOverlayContext.Cancel` or `cancellationToken`. The component reads its context with `[CascadingParameter] KlyOverlayContext<TResult>`. A dialog with nothing to return uses `bool`. |
-| `ShowAsync<TResult>(RenderFragment content, KlyOverlayOptions? options = null, CancellationToken cancellationToken = null)` | `Task<KlyOverlayResult<TResult>>` | Shows `content` in a dialog and completes when the dialog ends, like `IKlyOverlayService.ShowAsync``. A component placed in the content ends the dialog through a `KlyOverlayContext<TResult>` cascading parameter. |
+| `ConfirmAsync(string title, string? message = null, string? confirmLabel = null, string? cancelLabel = null, KlyColor? color = null, CancellationToken cancellationToken = default)` | `Task<bool>` | Asks a yes or no question in a dialog and returns true when the user confirms, false when they cancel or dismiss it. |
+| `ShowAsync<TComponent, TResult>(IReadOnlyDictionary<string, object?>? parameters = null, KlyOverlayOptions? options = null, CancellationToken cancellationToken = default)` | `Task<KlyOverlayResult<TResult>>` | Shows `TComponent` in a dialog and completes when the dialog ends: with the value the component passed to `KlyOverlayContext.Close`, or with a canceled result after Escape, a click on the backdrop, the close button, `KlyOverlayContext.Cancel` or `cancellationToken`. The component reads its context with `[CascadingParameter] KlyOverlayContext<TResult>`. A dialog with nothing to return uses `bool`. |
+| `ShowAsync<TResult>(RenderFragment content, KlyOverlayOptions? options = null, CancellationToken cancellationToken = default)` | `Task<KlyOverlayResult<TResult>>` | Shows `content` in a dialog and completes when the dialog ends, like `IKlyOverlayService.ShowAsync`. A component placed in the content ends the dialog through a `KlyOverlayContext<TResult>` cascading parameter. |
 
 #### `IKlyRequestCookies`
 
@@ -8046,6 +8129,18 @@ The shape of the line between values of a line or area chart.
 | `Monotone` | A smooth curve that never overshoots the values. |
 | `Step` | The line holds each value until the next one, with right angles. |
 
+#### `KlyChartIndexScale`
+
+`Klyroo.UI` · enum
+
+How `KlyChart` places its rows along the index axis (`IndexScale`).
+
+| Value | Description |
+| :--- | :--- |
+| `Category` | One even slot per row, in the order of the data, each labeled with its index: the chart of a list of categories. |
+| `Linear` | Each row at its number (an index of a built-in numeric type) on a linear scale rounded out to nice ticks. Rows are joined from the lowest index to the highest, whatever their order in the data. |
+| `Time` | Each row at its date and time (an index of type `DateTime`, `DateTimeOffset` or `DateOnly`, nullable or not) on a time scale: a missing day leaves a wider gap, and the ticks fall on whole minutes, hours, days, weeks, months or years labeled for the culture of the chart. Rows are joined from the earliest to the latest, whatever their order in the data. |
+
 #### `KlyChartTable`
 
 `Klyroo.UI` · enum
@@ -8071,6 +8166,7 @@ The kind of chart `KlyChart` draws.
 | `Bar` | One bar per value, vertical or, with `Horizontal`, horizontal. |
 | `Donut` | One slice per row, sized by the first category. |
 | `Funnel` | One horizontal bar per row, sized by the first category relative to the largest one, with the share kept from the previous step: a conversion funnel. Rows are the steps in order. |
+| `Scatter` | One mark per value, at the index of its row across and at the value up: the relation between two measures. The index is placed by its number or its date (`IndexScale` defaults to `KlyChartIndexScale.Linear` or `KlyChartIndexScale.Time` for it), the value axis fits the values without starting at zero, and a category with a `KlyChartCategory.Size` draws bubbles. Every mark can be reached with the pointer and the arrow keys. |
 
 #### `KlyChipPosition`
 
@@ -8795,7 +8891,7 @@ Settings of the local image optimizer. Every limit has a safe default; the endpo
 | `RasterizeSvg` (get, set) | `bool` | Whether an SVG may be rasterized when the request names a raster format (`f=webp`). An SVG is otherwise served as it is (with a sandboxing `Content-Security-Policy`), and libvips never sees it. Rasterizing hands the file to an SVG renderer, so turn it on only for SVGs you trust. Default false. |
 | `RateLimitPermits` (get, set) | `int` | Computations (every request that is not answered from the cache, and every remote fetch) one client may start per `KlyLocalImagesOptions.RateLimitWindow`. Beyond it the endpoint answers 429 with `Retry-After`; cached variants are always served. Clients are told apart by their address (the /64 prefix for IPv6), so behind a reverse proxy call `UseForwardedHeaders` first, otherwise all visitors share one allowance. 0 turns the limit off. Default 600. |
 | `RateLimitWindow` (get, set) | `TimeSpan` | The window of `KlyLocalImagesOptions.RateLimitPermits`. Default 1 minute. |
-| `RemoteCacheTtl` (get, set) | `TimeSpan` | How long a cached variant of a remote image is reused before it is fetched again. Default 24 hours. |
+| `RemoteCacheTtl` (get, set) | `TimeSpan` | How long a cached variant of a remote image is reused before it is fetched again. Default 24 hours. The age is read from the `TimeProvider` registered in the app, if any, otherwise from the system clock. |
 | `RemoteHandlerFactory` (get, set) | `Func<HttpMessageHandler>?` | Replaces the handler that fetches remote images (tests, a proxy). The default refuses redirects and non-public addresses. |
 | `RemoteTimeout` (get, set) | `TimeSpan` | Time allowed to fetch a remote source. Default 10 seconds. |
 | `Version` (get, set) | `string?` | A token of yours (an application version, a deploy id) added as `v` to every URL. A request that carries it is answered with `Cache-Control: public, max-age=31536000, immutable`; change it when the source images change. Without it responses are cached for `KlyLocalImagesOptions.CacheMaxAge` and revalidated with the `ETag`. |

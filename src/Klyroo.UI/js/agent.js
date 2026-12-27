@@ -3,7 +3,8 @@
 
 const observers = new Set();
 const elementRefs = new WeakMap();
-const refToElement = new Map();
+// The refs handed out, never the elements: a component removed from the page must not stay in memory because an agent saw it once.
+const knownRefs = new Set();
 let refCounter = 0;
 
 /** Normalizes text for accent- and case-insensitive label/query matching. */
@@ -65,7 +66,7 @@ function assignRef(el) {
   if (!ref) {
     ref = `c${++refCounter}`;
     elementRefs.set(el, ref);
-    refToElement.set(ref, el);
+    knownRefs.add(ref);
   }
   return ref;
 }
@@ -229,7 +230,12 @@ function extractChoices(el) {
   }));
 }
 
-/** Creates the Klyroo Agent runtime (`snapshot`, `query`, `act`, `registerWebMcp`). */
+/**
+ * Creates the Klyroo Agent runtime (`snapshot`, `query`, `act`, `registerWebMcp`).
+ * `allow` (here, or per `act` call) decides about each step: returning `false` refuses it. A step on an element marked
+ * `data-agent-confirm` (or inside one) gets `step.confirm === true`, is refused when no `allow` is set, and runs only when a policy
+ * returns exactly `true`, as in the runtime of klyroo-agent.
+ */
 export function createAgent({ allow = null } = {}) {
   function snapshot({ within = null } = {}) {
     const root = within instanceof Element ? within : document;
@@ -304,7 +310,7 @@ export function createAgent({ allow = null } = {}) {
       if (matches.length === 0) {
         return { ok: false, steps: appliedSteps, values, error: `Step ${i + 1}: component "${step.ref}" not found.` };
       }
-      if (matches.length > 1 && !refToElement.has(step.ref)) {
+      if (matches.length > 1 && !knownRefs.has(step.ref)) {
         return {
           ok: false,
           steps: appliedSteps,
@@ -316,12 +322,18 @@ export function createAgent({ allow = null } = {}) {
       const el = matches[0];
       const ref = assignRef(el);
       const needsConfirm = el.hasAttribute('data-agent-confirm') || el.closest('[data-agent-confirm]') !== null;
+      // Safe by default, like the runtime of klyroo-agent: a confirmation step is refused unless a policy decides about it.
+      if (needsConfirm && !allow && !callAllow) {
+        return { ok: false, steps: appliedSteps, values, error: `Step ${i + 1}: action "${step.action}" on ${ref} needs confirmation and no allow policy is set.` };
+      }
       const stepWithMeta = { ...step, ref, confirm: needsConfirm };
+      // For a confirmation step only an explicit true approves: undefined, null or any other truthy value is a refusal.
+      const approves = (decision) => (needsConfirm ? decision === true : decision !== false);
 
-      if (allow && (await allow(stepWithMeta)) === false) {
+      if (allow && !approves(await allow(stepWithMeta))) {
         return { ok: false, steps: appliedSteps, values, error: `Step ${i + 1}: action "${step.action}" refused by agent policy.` };
       }
-      if (callAllow && (await callAllow(stepWithMeta)) === false) {
+      if (callAllow && !approves(await callAllow(stepWithMeta))) {
         return { ok: false, steps: appliedSteps, values, error: `Step ${i + 1}: action "${step.action}" refused by caller policy.` };
       }
 

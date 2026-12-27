@@ -38,8 +38,8 @@ public class ChatTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
-            await context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl, ViewportSize = new() { Width = 1280, Height = 800 } });
+            await fixture.GrantClipboardAsync(context);
             var failures = new List<string>();
             var wasm = new List<string>();
             var consoleErrors = new List<string>();
@@ -53,15 +53,15 @@ public class ChatTemplateTests(BrowserFixture fixture)
                 }
             };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error" && !message.Text.Contains("status of 4", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text) && !message.Text.Contains("status of 4", StringComparison.Ordinal)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             // First visit: prerendered, then a circuit makes it interactive (the Server renderer: the reply comes from the provider in the host itself).
             await page.GotoAsync("");
             await Assertions.Expect(page.Locator("base")).ToHaveAttributeAsync("href", (pathBase ?? "").TrimEnd('/') + "/");
             await ChatChecks.WaitInteractive(page);
             await ChatChecks.AssertNewConversation(page);
-            await ChatChecks.AssertFirstConversation(page, pathBase);
+            await ChatChecks.AssertFirstConversation(page, pathBase, checkClipboard: fixture.CanReadClipboard);
             await ChatChecks.AssertAnswersAreSanitised(page);
             await ChatChecks.AssertStop(page);
             await ChatChecks.AssertReasoning(page);
@@ -75,7 +75,9 @@ public class ChatTemplateTests(BrowserFixture fixture)
                 await Task.Delay(250, TestContext.Current.CancellationToken);
             }
             lock (failures) Assert.True(wasm.Count > 0, "No .wasm file was served.");
-            await Task.Delay(1500, TestContext.Current.CancellationToken);
+            // Once the whole runtime has loaded, blazor.web.js stores the hash of its resources and Auto picks WebAssembly on the next visit
+            // (see TemplateTests): a reload before that cuts the download short and comes back on the server.
+            await page.WaitForFunctionAsync("() => window.localStorage.getItem('blazor-resource-hash') !== null", null, new() { Timeout = 90_000 });
             await page.GotoAsync("");
             await Assertions.Expect(page.GetByTestId("renderer")).ToHaveTextAsync("WebAssembly", new() { Timeout = 60_000 });
             await Assertions.Expect(ChatChecks.Items(page)).ToHaveCountAsync(1);
@@ -152,7 +154,7 @@ public class ChatTemplateTests(BrowserFixture fixture)
             var answered = new List<bool>();
             for (var visitor = 0; visitor < 3; visitor++)
             {
-                await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = host + "/" });
+                await using var context = await fixture.NewContextAsync(new() { BaseURL = host + "/" });
                 var page = await context.NewPageAsync();
                 await page.GotoAsync("");
                 await ChatChecks.WaitInteractive(page);

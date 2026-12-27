@@ -87,7 +87,7 @@
                     }
                     else if (!string.IsNullOrEmpty(fact.Href))
                     {
-                        <a href="@fact.Href" class="@_slots["link"]">@fact.Value</a>
+                        <a href="@SafeHref(fact.Href)" class="@_slots["link"]">@fact.Value</a>
                     }
                     else
                     {

@@ -98,6 +98,13 @@ public class SvgSanitizerTests
         """<switch><foreignObject requiredExtensions="x"><div onmouseover="alert(1)"/></foreignObject><text>x</text></switch>""",
         """<feImage href="https://evil.example/x.png"/>""",
         """<filter id="f"><feImage xlink:href="javascript:alert(1)"/></filter>""",
+        // A CSS escape turns back into url( when the value is parsed as CSS (presentation attributes are), and image-set() fetches like url().
+        """<path d="M0 0" fill="\75 rl(https://evil.example/a)"/>""",
+        """<path d="M0 0" filter="\000075rl(https://evil.example/a)"/>""",
+        """<set attributeName="stroke" to="\75 rl(https://evil.example/a)"/>""",
+        """<path d="M0 0" mask="image-set('https://evil.example/p.png' 1x)"/>""",
+        """<path d="M0 0" mask="-webkit-image-set('https://evil.example/p.png' 1x)"/>""",
+        """<path d="M0 0" mask="cross-fade(url(#a), 'https://evil.example/p.png')"/>""",
     };
 
     [Theory]

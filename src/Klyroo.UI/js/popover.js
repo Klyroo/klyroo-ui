@@ -59,7 +59,8 @@ export class KlyPopoverElement extends HTMLElement {
     this.#content = null;
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'open') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else if (name === 'open') this.#apply();
@@ -70,9 +71,12 @@ export class KlyPopoverElement extends HTMLElement {
     this.hasAttribute('open') ? this.#show() : this.#hide();
   }
 
-  /** Re-applies the wiring, e.g. after enhanced navigation merged server HTML over attributes set here. */
+  /** Re-applies the wiring and the rendered open state, e.g. after enhanced navigation merged server HTML over attributes set here. */
   refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    const changed = this.#reporter.adopt();
     this.#sync();
+    if (changed) this.#apply();
   }
 
   get #isMenu() {
@@ -88,6 +92,8 @@ export class KlyPopoverElement extends HTMLElement {
   #sync() {
     const content = this.querySelector(':scope > [popover]');
     if (content !== this.#content) {
+      // The browser hides a removed popover without a toggle event: let go of the panel that was open, then show the new one if it should be.
+      if (this.#stopFloating) this.#closed();
       this.#content = content;
       if (content && this.hasAttribute('open')) this.#show();
     }
@@ -152,6 +158,15 @@ export class KlyPopoverElement extends HTMLElement {
       content.setAttribute('aria-labelledby', trigger.id);
       content.setAttribute('data-kly-labelledby', '');
     }
+  }
+
+  /** Forgets an open panel that went away: it no longer follows the trigger and nothing says it is open. */
+  #closed() {
+    this.#stopFloating();
+    this.#stopFloating = null;
+    clearTimeout(this.#hoverTimer);
+    this.dataset.state = 'closed';
+    this.#trigger?.setAttribute('aria-expanded', 'false');
   }
 
   #show() {

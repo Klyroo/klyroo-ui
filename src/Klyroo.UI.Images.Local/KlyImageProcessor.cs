@@ -36,6 +36,7 @@ internal sealed class KlyImageProcessor : IDisposable
     private static int s_svgUnblocked;
 
     private readonly KlyLocalImagesOptions _options;
+    private readonly TimeProvider _time;
     private readonly IWebHostEnvironment _environment;
     private readonly ILogger<KlyImageProcessor> _logger;
     private readonly SemaphoreSlim _slots;
@@ -65,8 +66,13 @@ internal sealed class KlyImageProcessor : IDisposable
         }
     }
 
-    public KlyImageProcessor(KlyLocalImagesOptions options, IWebHostEnvironment environment, ILogger<KlyImageProcessor> logger)
+    /// <param name="options">The options of the endpoint.</param>
+    /// <param name="environment">The host, whose web root holds the local images.</param>
+    /// <param name="logger">Where problems are logged.</param>
+    /// <param name="timeProvider">The clock that ages a remote source against <see cref="KlyLocalImagesOptions.RemoteCacheTtl"/>: the one of the app when it registers a <see cref="TimeProvider"/>, otherwise the system clock.</param>
+    public KlyImageProcessor(KlyLocalImagesOptions options, IWebHostEnvironment environment, ILogger<KlyImageProcessor> logger, TimeProvider? timeProvider = null)
     {
+        _time = timeProvider ?? TimeProvider.System;
         _options = options;
         _environment = environment;
         _logger = logger;
@@ -114,7 +120,7 @@ internal sealed class KlyImageProcessor : IDisposable
     {
         if (request.IsRemote)
         {
-            return _cache.ReadMeta(SourceDirectory(request)) is { } meta && DateTime.UtcNow - meta.FetchedUtc <= _options.RemoteCacheTtl ? (null, meta.Stamp) : (null, null);
+            return _cache.ReadMeta(SourceDirectory(request)) is { } meta && _time.GetUtcNow().UtcDateTime - meta.FetchedUtc <= _options.RemoteCacheTtl ? (null, meta.Stamp) : (null, null);
         }
         var provider = _options.FileProvider ?? _environment.WebRootFileProvider;
         var file = provider.GetFileInfo(request.Source);
@@ -184,7 +190,7 @@ internal sealed class KlyImageProcessor : IDisposable
         }
         // What identifies the remote content is the content: the validators of an origin are optional and not always honest.
         var stamp = KlyImageRequestParser.Hash(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)))[..16];
-        await _cache.WriteMetaAsync(directory, stamp, cancellation).ConfigureAwait(false);
+        await _cache.WriteMetaAsync(directory, stamp, _time.GetUtcNow().UtcDateTime, cancellation).ConfigureAwait(false);
         return new KlyRemoteSource(bytes, stamp);
     }
 

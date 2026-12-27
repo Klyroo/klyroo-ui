@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 [assembly: AssemblyFixture(typeof(Klyroo.UI.E2E.BrowserFixture))]
 
 namespace Klyroo.UI.E2E;
@@ -27,6 +28,17 @@ public sealed class BrowserFixture : IAsyncLifetime
             _ => _playwright.Chromium,
         };
         var options = new BrowserTypeLaunchOptions();
+        // Firefox has no clipboard permissions to grant: these preferences let a page read and write the clipboard without a prompt, as Chromium does once
+        // granted (see GrantClipboardAsync).
+        if (browserType == _playwright.Firefox)
+        {
+            options.FirefoxUserPrefs = new Dictionary<string, object>
+            {
+                ["dom.events.asyncClipboard.readText"] = true,
+                ["dom.events.testing.asyncClipboard"] = true,
+                ["dom.events.asyncClipboard.clipboardItem"] = true,
+            };
+        }
         if (Environment.GetEnvironmentVariable("KLYROO_BROWSER_EXECUTABLE") is { Length: > 0 } executable) options.ExecutablePath = executable;
         else if (Environment.GetEnvironmentVariable("KLYROO_BROWSER_CHANNEL") is { Length: > 0 } channel) options.Channel = channel;
         try
@@ -40,6 +52,91 @@ public sealed class BrowserFixture : IAsyncLifetime
                 + "or point the tests at a browser of the machine with KLYROO_BROWSER_EXECUTABLE=/usr/bin/google-chrome (or KLYROO_BROWSER_CHANNEL=chrome).", e);
         }
     }
+
+    /// <summary>
+    /// Whether a page of this browser can read what it copied (<c>navigator.clipboard.readText()</c>): Chromium once
+    /// <see cref="GrantClipboardAsync"/> granted it, Firefox through the preferences it is launched with. WebKit cannot, so the tests that
+    /// read the clipboard check only that the copy was announced there.
+    /// </summary>
+    public bool CanReadClipboard => Browser.BrowserType.Name is "chromium" or "firefox";
+
+    /// <summary>
+    /// Grants clipboard-read and clipboard-write where the browser has them (Chromium). Firefox and WebKit refuse these names, and WebKit only
+    /// when the first page opens, which would fail the test: they are not asked.
+    /// </summary>
+    public async Task GrantClipboardAsync(IBrowserContext context, string? origin = null)
+    {
+        if (Browser.BrowserType.Name != "chromium") return;
+        await context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"], origin is null ? null : new() { Origin = origin });
+    }
+
+    /// <summary>
+    /// What <see cref="LeavingScript"/> puts before a console error or warning that a document logs once it is being left: such a message is about a
+    /// page nobody sees any more, and no test fails on it.
+    /// </summary>
+    public const string LeavingMarker = "[e2e: document being left]";
+
+    // Firefox and WebKit stop the network activity of a document as soon as a navigation away from it starts, before the next document arrives: its
+    // pending fetches fail and its WebSocket closes, and the framework of the page (Blazor, SignalR, the .NET runtime) logs that and throws, while the
+    // navigation is still under way (pagehide comes only when the next document commits). Chromium reports nothing of a document it is leaving.
+    // This script runs first in every document of a context made by NewContextAsync. It wraps console.error and console.warn from the start, because
+    // the frameworks keep a reference to them (the .NET runtime logs through its own copy of console.error). From beforeunload on (or pagehide, when
+    // there was none) the wrappers put the marker before the message, and uncaught errors and unhandled rejections are cancelled (preventDefault),
+    // which keeps the browser from reporting them as page errors. Before that the messages go through unchanged (the location Playwright reports for
+    // them is the wrapper's; the text is the page's). A navigation that leaves the document in place (a download, a 204, a cancelled one) gives it back
+    // on the next input of the user (a trusted pointerdown or keydown), or on a return from the back-forward cache.
+    private const string LeavingScript = $$"""
+        (() => {
+          const marker = '{{LeavingMarker}} ';
+          let leaving = false;
+          for (const level of ['error', 'warn']) {
+            const original = console[level];
+            console[level] = function (...args) {
+              if (leaving) {
+                if (typeof args[0] === 'string') args[0] = marker + args[0]; else args.unshift(marker.trim());
+              }
+              return Reflect.apply(original, console, args);
+            };
+          }
+          const leave = () => { leaving = true; };
+          const stay = (event) => { if (event.isTrusted) leaving = false; };
+          const cancel = (event) => { if (leaving) event.preventDefault(); };
+          addEventListener('beforeunload', leave, true);
+          addEventListener('pagehide', leave, true);
+          addEventListener('pageshow', (event) => { if (event.persisted) stay(event); }, true);
+          addEventListener('pointerdown', stay, true);
+          addEventListener('keydown', stay, true);
+          addEventListener('error', cancel, true);
+          addEventListener('unhandledrejection', cancel, true);
+        })();
+        """;
+
+    /// <summary>
+    /// A context of the browser whose documents mark what they log once they are being left (see <see cref="LeavingMarker"/>): the tests that
+    /// watch the console make their contexts here.
+    /// </summary>
+    public async Task<IBrowserContext> NewContextAsync(BrowserNewContextOptions? options = null)
+    {
+        var context = await Browser.NewContextAsync(options);
+        await context.AddInitScriptAsync(LeavingScript);
+        return context;
+    }
+
+    // What WebKit reports itself, so that no script of the page can mark it: the fetch of a file of the WebAssembly runtime that a navigation cut
+    // short (a page error, with the stack of the fetch), and the ResizeObserver notice it logs as an error where Chromium does not (the observations
+    // it names are delivered on the next frame).
+    private static readonly Regex BrowserNotice = new(
+        @"^Fetch API cannot load \S+/_framework/\S+ due to access control checks\.$"
+        + @"|^:? ?ResizeObserver loop completed with undelivered notifications\.$",
+        RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// Whether a console error or page error is one no test fails on: a message of a document being left (<see cref="LeavingMarker"/>), or one of
+    /// the notices of <see cref="BrowserNotice"/> (never in Chromium). Any other error still fails a test.
+    /// </summary>
+    public bool IsIgnoredError(string text) =>
+        text.StartsWith(LeavingMarker, StringComparison.Ordinal)
+        || (Browser.BrowserType.Name != "chromium" && BrowserNotice.IsMatch(text.Split('\n', 2)[0].Trim()));
 
     public async ValueTask DisposeAsync()
     {

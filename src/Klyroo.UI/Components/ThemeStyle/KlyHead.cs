@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
@@ -25,7 +26,10 @@ public sealed class KlyHead : ComponentBase
     /// <summary>Renders the self-hosted fonts. Turn it off when the app declares none.</summary>
     [Parameter] public bool Fonts { get; set; } = true;
 
+    // The app names HeadOutlet only as a type in XAML (ComponentType="{x:Type web:HeadOutlet}"), which the trimmer does not follow: a
+    // trimmed app (every Android and iOS Release build) lost its constructor and failed at startup. KlyHead needs that outlet, so it keeps it.
     /// <inheritdoc />
+    [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(HeadOutlet))]
     protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
         if (!Always && !KlyrooHost.IsHybrid(RendererInfo))

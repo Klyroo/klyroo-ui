@@ -494,7 +494,9 @@ end-[calc(100%-var(--kly-hi))]
 end-[max(1rem,var(--kly-safe-right))]
 end-auto
 field-sizing-content
+fill-(--kly-color)/15
 fill-(--kly-color-text)
+fill-(--kly-color-text)/35
 fill-(--klyroo-bg)
 fill-(--klyroo-text-muted)
 fill-current
@@ -1196,6 +1198,8 @@ stroke-(--klyroo-border)
 stroke-(--klyroo-border-accented)
 stroke-1
 stroke-2
+stroke-[1.5]
+stroke-none
 tabular-nums
 text-(--kly-color)
 text-(--kly-color-contrast)

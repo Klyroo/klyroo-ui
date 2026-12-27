@@ -4,20 +4,21 @@
 @implements IDisposable
 @inject NavigationManager Navigation
 
-@* A disabled link has no href, so it cannot be followed or focused. *@
-<a href="@(Disabled ? null : Href)"
+@* A disabled link has no href, so it cannot be followed or focused. Whether it is the current page costs two address parses: once per render. *@
+@{ var active = IsActive; }
+<a href="@(Disabled ? null : SafeHref(Href))"
    target="@Target?.Value"
    role="@(Disabled ? "link" : null)"
    aria-disabled="@(Disabled ? "true" : null)"
-   aria-current="@(IsActive ? "page" : null)"
-   class="@ClassValue(IsActive)"
+   aria-current="@(active ? "page" : null)"
+   class="@ClassValue(active)"
    @attributes="AdditionalAttributes"
    rel="@LinkRel.For(Target, AdditionalAttributes)">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Label)))@if (!Disabled && Target is { IsBlank: true }) {<span class="sr-only"> @Messages.OpensInNewTab</span>}</a>
 
 @code {
     private bool _subscribed;
 
-    /// <summary>Address the link points to. A link without it is not followable.</summary>
+    /// <summary>Address the link points to. A link without it is not followable. A <c>javascript:</c>, <c>vbscript:</c> or <c>data:</c> address is left out unless <see cref="KlyrooOptions.AllowUnsafeLinks"/> is set.</summary>
     [Parameter] public string? Href { get; set; }
     /// <summary>Text of the link. Use <c>ChildContent</c> for markup.</summary>
     [Parameter] public string? Label { get; set; }

@@ -78,7 +78,10 @@ internal static class BlockRender
         builder.CloseElement();
     };
 
-    /// <summary>Copies a text to the clipboard. Nothing happens in a static render or when the browser refuses.</summary>
+    /// <summary>
+    /// Copies a text to the clipboard. Nothing happens in a static render, or when the browser refuses, does not answer in time, is gone or cannot be
+    /// called: it runs from an event handler, where an exception would end an Interactive Server circuit.
+    /// </summary>
     public static async Task CopyAsync(IJSRuntime js, bool interactive, string? text)
     {
         if (string.IsNullOrEmpty(text) || !interactive) return;
@@ -86,10 +89,7 @@ internal static class BlockRender
         {
             await js.InvokeVoidAsync("navigator.clipboard.writeText", text);
         }
-        catch (JSException)
-        {
-        }
-        catch (JSDisconnectedException)
+        catch (Exception e) when (e is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
         {
         }
     }

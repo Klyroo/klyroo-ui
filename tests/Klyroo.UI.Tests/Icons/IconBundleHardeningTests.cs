@@ -64,6 +64,21 @@ public sealed class IconBundleHardeningTests : IDisposable
     }
 
     [Fact]
+    public void A_cached_view_box_that_is_not_four_numbers_is_not_trusted()
+    {
+        // The view box ends up in an attribute of the page: a cache file someone else could write (a shared folder, a restored CI cache) is data.
+        Directory.CreateDirectory(Path.Combine(Cache, "ph"));
+        File.WriteAllText(Path.Combine(Cache, "ph", "box.json"), "{\"v\":2,\"body\":\"<path d=\\\"M0 0\\\"/>\",\"viewBox\":\"0 0 1 1\\\"><img src=x onerror=alert(1)>\"}");
+        var options = Options("", "ph:box");
+        options.Offline = true;
+
+        var result = IconBundleBuilder.Run(options, Net());
+
+        Assert.DoesNotContain("alert", result.Source);
+        Assert.Equal(0, result.IconCount);
+    }
+
+    [Fact]
     public void A_body_that_cannot_be_read_as_svg_is_left_out_and_reported()
     {
         var network = Net();

@@ -103,6 +103,14 @@ public sealed partial class KlyrooOptions
     /// <summary>Default <c>Color</c> and <c>Size</c> of the components, when a parameter is not set.</summary>
     public KlyDefaults Defaults { get; } = new();
 
+    /// <summary>
+    /// Lets the link components (<see cref="KlyLink"/>, <see cref="KlyButton"/>, the items of breadcrumbs, menus, lists, trees and the like) draw
+    /// any address. By default an address whose scheme is <c>javascript:</c>, <c>vbscript:</c> or <c>data:</c> is left out of <c>href</c> (read the
+    /// way a browser reads it: case, tabs, line breaks, leading spaces and control characters ignored), because addresses often come from data and
+    /// such a link runs script when clicked. Set it only when the app puts such addresses in its links itself and never from data.
+    /// </summary>
+    public bool AllowUnsafeLinks { get; set; }
+
     private int _persistedStateMaxBytes = 28 * 1024;
 
     /// <summary>

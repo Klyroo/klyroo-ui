@@ -1,4 +1,5 @@
 using System.Globalization;
+using Klyroo.UI.Internal;
 
 namespace Klyroo.UI.Maui;
 
@@ -33,6 +34,25 @@ internal sealed class ChartDataModel
     public Func<double, string> Format { get; init; } = value => value.ToString("#,0.##", CultureInfo.CurrentCulture);
     public Func<double, string> Percent { get; init; } = value => value.ToString("P0", CultureInfo.CurrentCulture);
 
+    /// <summary>The index axis placed by value for a drawing of a size (its ticks follow the width), or null for one even slot per row.</summary>
+    public Func<double, double, ChartIndexAxis?> IndexAxis { get; init; } = (_, _) => null;
+
+    /// <summary>The sizes of the marks of a scatter chart, per series: null for a series without one.</summary>
+    public IReadOnlyList<double?[]?> Sizes { get; init; } = [];
+
+    /// <summary>The reference lines and bands, and the label and colors of each.</summary>
+    public IReadOnlyList<ChartDataReferenceInput> References { get; init; } = [];
+    public IReadOnlyList<(string Label, KlyColorSet Colors)> ReferenceLooks { get; init; } = [];
+
+    /// <summary>What names the index in the title of a tooltip (the x axis title of a scatter chart), or null.</summary>
+    public string? IndexName { get; init; }
+
+    /// <summary>The text of a size, and the name of the size of a series.</summary>
+    public Func<double, string> FormatSize { get; init; } = value => value.ToString("#,0.##", CultureInfo.CurrentCulture);
+    public Func<int, string> SizeName { get; init; } = series => $"Size of {series}";
+
+    public double? SizeAt(int series, int row) => series < Sizes.Count && Sizes[series] is { } sizes && Values[series][row] is not null ? sizes[row] : null;
+
     public bool Donut => Type == KlyChartType.Donut;
 
     /// <summary>The tooltip of a row: a title and one line per value, with the color of its series.</summary>
@@ -51,9 +71,10 @@ internal sealed class ChartDataModel
             for (var s = 0; s < Series.Count; s++)
             {
                 if (Values[s][row] is { } value) lines.Add(new ChartDataTipLine(Series[s].Name, Format(value), Series[s].Colors));
+                if (SizeAt(s, row) is { } size) lines.Add(new ChartDataTipLine(SizeName(s), FormatSize(size), Series[s].Colors));
             }
         }
-        return (Index[row], lines);
+        return (IndexName is null ? Index[row] : $"{IndexName}: {Index[row]}", lines);
     }
 }
 

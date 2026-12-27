@@ -1,6 +1,6 @@
 # Chart
 
-A line, area, bar or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table.
+A line, area, bar, scatter or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table, on a category, time or number axis, with reference lines and bands.
 
 ## Examples
 
@@ -122,6 +122,80 @@ Type=Funnel draws one bar per row, sized by the first category relative to the l
 }
 ```
 
+### Time axis and reference lines
+
+IndexScale=Time places each row at its DateTime, DateTimeOffset or DateOnly instead of an even slot, with ticks on whole minutes, hours, days, weeks, months or years labeled in the culture of the chart; Linear does the same with a numeric index. TimeGap breaks the line where two readings are farther apart than it. References draws a dashed line at a value or a band between two (KlyChartReference), and IndexReferences a line or a band on the index axis (KlyChartIndexReference): the axes stretch to include them, and the description read by a screen reader and the caption of the data table name them with their values.
+
+```razor demo="ChartTimeExample"
+@* The CPU of a server, read every 30 minutes, placed at its time (IndexScale Time): the readings missing between 11:00 and 12:30 leave a gap of their own width, and
+   TimeGap breaks the line there. The ticks fall on whole hours, labeled in the culture of the chart. References draws the alert threshold as a dashed line and
+   the normal range as a band, IndexReferences the deployment at 10:00; the chart names them for a screen reader after its description. *@
+<div class="w-full" data-testid="chart-time">
+    <KlyChart TItem="Reading" TIndex="DateTime" Data="_readings" Index="@(r => r.At)" Categories="_categories" Points
+              IndexScale="KlyChartIndexScale.Time" TimeGap="TimeSpan.FromHours(1)" Format="@(v => $"{v:0}%")"
+              References="_references" IndexReferences="_deployments" XLabel="Time" YLabel="CPU" Height="280" />
+</div>
+
+@code {
+    private sealed record Reading(DateTime At, double Cpu);
+
+    private static readonly DateTime Morning = new(2026, 3, 2, 8, 0, 0);
+
+    // Every 30 minutes from 8:00 to 15:00, except 11:30 to 12:00: the agent was down.
+    private static readonly Reading[] _readings =
+    [
+        .. Enumerable.Range(0, 15)
+            .Where(i => i is not (7 or 8))
+            .Select(i => new Reading(Morning.AddMinutes(30 * i), 35 + 20 * Math.Sin(i / 2.0) + (i == 4 ? 30 : 0))),
+    ];
+
+    private static readonly KlyChartCategory<Reading>[] _categories = [new("cpu", r => Math.Round(r.Cpu)) { Label = "CPU" }];
+
+    private static readonly KlyChartReference[] _references =
+    [
+        new(80, "Alert") { Color = KlyColor.Error },
+        new(20, 60, "Normal") { Color = KlyColor.Success },
+    ];
+
+    private static readonly KlyChartIndexReference<DateTime>[] _deployments = [new(Morning.AddHours(2), "Deploy")];
+}
+```
+
+### Scatter and bubbles
+
+Type=Scatter draws one mark per value, across at the index of its row (a number or a date) and up at its value, on a value axis that fits the values, with a grid both ways. Each series has a shape of its own as well as a color, and a null value leaves a row out of a series. Size on a category turns its marks into bubbles whose area grows with the size. The tooltip, the arrow keys, OnSelect and the data table (with a Size of column) work as on the other charts.
+
+```razor demo="ChartScatterExample"
+@* One mark per car (Type Scatter): across at its weight, the index of its row, up at its consumption. Each category is a series with a shape of its own as well as
+   a color, and a row leaves the other series empty (a null value). Size turns the marks into bubbles whose area grows with the horsepower. Hover a mark or focus the
+   chart and use the arrow keys: the tooltip names the axis and the size, and the data table has a Size of column. *@
+<div class="w-full" data-testid="chart-scatter">
+    <KlyChart TItem="Car" TIndex="double" Type="KlyChartType.Scatter" Data="_cars" Index="@(c => c.Weight)" Categories="_categories"
+              XLabel="Weight (t)" YLabel="Miles per gallon" Height="300" />
+</div>
+
+@code {
+    private sealed record Car(string Model, string Body, double Weight, double Mpg, double Horsepower);
+
+    private static readonly Car[] _cars =
+    [
+        new("City hatchback", "Sedan", 1.1, 44, 90),
+        new("Compact sedan", "Sedan", 1.3, 38, 120),
+        new("Family sedan", "Sedan", 1.5, 33, 160),
+        new("Executive sedan", "Sedan", 1.8, 27, 250),
+        new("Compact SUV", "SUV", 1.6, 30, 150),
+        new("Mid-size SUV", "SUV", 2.0, 24, 220),
+        new("Large SUV", "SUV", 2.5, 18, 340),
+    ];
+
+    private static readonly KlyChartCategory<Car>[] _categories =
+    [
+        new("sedan", c => c.Body == "Sedan" ? c.Mpg : null) { Label = "Sedans", Size = c => c.Horsepower },
+        new("suv", c => c.Body == "SUV" ? c.Mpg : null) { Label = "SUVs", Size = c => c.Horsepower },
+    ];
+}
+```
+
 ### Selection
 
 OnSelect reports the row, its index, the series, the value and the row item when a bar, point or slice is clicked, or chosen with Enter or Space on the row the arrow keys are on. Only a chart with a handler is clickable: it gets a pointer cursor and a keyboard hint that says Enter selects.
@@ -188,15 +262,19 @@ Line, area, bar or donut chart drawn as SVG on the server, with a generated text
 | `Height` | `int` | `300` | The height of the drawing in pixels, at Width . The chart scales down with its container. |
 | `Horizontal` | `bool` | `false` | Draws bars along the x axis, with the index on the y axis. Only applies to Bar . |
 | `Index` (required) | `Func<TItem, TIndex>` |  | The value of a row on the x axis (the label of a slice with a donut). Dates and numbers are formatted with the format culture of the locale in effect (the regional current culture when it has the same language). |
-| `IndexFormat` | `string` |  | The format string of an index that is formattable (a date, a number). |
+| `IndexFormat` | `string` |  | The format string of an index that is formattable (a date, a number). On an axis placed by value ( IndexScale ) it also writes the labels of the ticks. |
+| `IndexReferences` | `IReadOnlyList<KlyChartIndexReference<TIndex>>` |  | Opt-in: lines and bands on the index axis, such as a release date or a weekend ( KlyChartIndexReference`1 ). On an axis placed by value ( IndexScale , or a scatter chart) each stands at its value and the axis stretches to include it; on a category axis it stands at the row whose index equals it, a band covering the rows from one end to the other, and one that matches no row is left out. They are described as References are. |
+| `IndexScale` | `KlyChartIndexScale?` |  | Opt-in: how the rows are placed along the index axis. Time places a line, area or bar chart whose index is a DateTime , DateTimeOffset or DateOnly at its date and time, so a missing day or an hour without data leaves a wider gap, with ticks on whole minutes, hours, days, weeks (from the first day of the week of the culture), months or years labeled in the patterns of Culture ; a tooltip names the time of day when a value has one. Linear does the same with a numeric index on nice ticks. Rows are joined from the lowest index to the highest, bars are as wide as the two closest rows allow, a row with no index (a null) is left out of the drawing and stays in the table, and the table lists the rows in the order of the axis. An index the scale cannot place (a text with Time ) keeps the category axis. null , the default, is Category : one even slot per row in the order of the data, as before. Values: `Category`, `Linear`, `Time`. |
 | `Legend` | `bool?` |  | Shows the legend. By default it shows when there is more than one series, or more than one slice with a donut. |
 | `Points` | `bool` | `false` | Always shows a marker at each value of a line chart. Without it the marker shows on the value under the pointer or the keyboard. |
+| `References` | `IReadOnlyList<KlyChartReference>` |  | Opt-in: lines and bands on the value axis, such as a target or a normal range ( KlyChartReference ). A band is drawn behind the series and a line, dashed, over them, each with its label at the end and in the neutral color unless it has its own. The value axis stretches to include them. They are not data: the chart names them, with their values, after its description for a screen reader and in the caption of its data table. A donut and a funnel ignore them. |
 | `Responsive` | `bool` | `true` | Draws the chart at the width it is given when that is less than Width ( true by default), instead of shrinking a drawing made for Width : the labels and the lines keep their size, and the height follows the width down to 180 pixels, or Height when it is smaller. The browser reports the width, so without scripts (a page that is not interactive) the chart is drawn at Width and scales with its container. A donut is not concerned. |
 | `Stacked` | `bool` | `false` | Stacks the series instead of drawing them side by side or over one another. Only applies to area and bar. |
 | `Table` | `KlyChartTable` | `KlyChartTable.Hidden` | Where the table with the chart's data goes. It is always rendered; by default it is visually hidden. Values: `Hidden`, `Visible`, `Toggle`. |
 | `Thickness` | `int` | `24` | The width of the ring in pixels. Only applies to Donut . |
+| `TimeGap` | `TimeSpan?` |  | On a time axis ( IndexScale ), the longest time between two neighboring rows that a line or an area still joins: farther apart, the line breaks, as it does at a missing value, so an outage reads as a hole and not as a straight line across it. null , the default, joins every neighbor. |
 | `Tooltip` | `bool` | `true` | Shows the value under the pointer, and under the focus when the chart is focused: the arrow keys move between points. It runs in the browser, so it works in static rendering too. |
-| `Type` | `KlyChartType` | `KlyChartType.Line` | Kind of chart to draw: line, area, bar or donut ( KlyChartType ). Values: `Line`, `Area`, `Bar`, `Donut`, `Funnel`. |
+| `Type` | `KlyChartType` | `KlyChartType.Line` | Kind of chart to draw: line, area, bar or donut ( KlyChartType ). Values: `Line`, `Area`, `Bar`, `Donut`, `Funnel`, `Scatter`. |
 | `Ui` | `ChartUi` |  | Per-instance class overrides of the slots of the chart, see ChartUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Width` | `int` | `640` | The width of the drawing in pixels, and the widest the chart gets. |
 | `XAxis` | `bool` | `true` | Shows the labels of the index axis (the x axis, or the y axis of horizontal bars). |
@@ -232,6 +310,10 @@ Line, area, bar or donut chart drawn as SVG on the server, with a generated text
 | `Line` | Classes merged into the line slot of KlyChart`2 , after the theme and the app configuration. |
 | `Bar` | Classes merged into the bar slot of KlyChart`2 , after the theme and the app configuration. |
 | `Marker` | Classes merged into the marker slot of KlyChart`2 , after the theme and the app configuration. |
+| `Reference` | Classes merged into the reference slot of KlyChart`2 (a reference line), after the theme and the app configuration. |
+| `ReferenceBand` | Classes merged into the referenceBand slot of KlyChart`2 (a reference band), after the theme and the app configuration. |
+| `ReferenceLabel` | Classes merged into the referenceLabel slot of KlyChart`2 (the label of a reference line or band), after the theme and the app configuration. |
+| `Point` | Classes merged into the point slot of KlyChart`2 (a mark of a scatter chart), after the theme and the app configuration. |
 | `Hit` | Classes merged into the hit slot of KlyChart`2 , after the theme and the app configuration. |
 | `HitArea` | Classes merged into the hitArea slot of KlyChart`2 , after the theme and the app configuration. |
 | `Slice` | Classes merged into the slice slot of KlyChart`2 , after the theme and the app configuration. |

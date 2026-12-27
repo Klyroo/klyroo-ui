@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Globalization;
+using System.Net;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
@@ -279,6 +280,7 @@ internal static class IconRender
     {
         if (!IconResolver.TryResolve(name, options, out var body)) return "";
         string? suffix = null;
-        return $"<svg viewBox=\"{body.ViewBox}\" fill=\"currentColor\" aria-hidden=\"true\" class=\"{@class}\">{IconIds.Uniquify(body.Body, ref suffix)}</svg>";
+        // The body is sanitized markup; the view box and the classes are attribute values and are encoded as such.
+        return $"<svg viewBox=\"{WebUtility.HtmlEncode(body.ViewBox)}\" fill=\"currentColor\" aria-hidden=\"true\" class=\"{WebUtility.HtmlEncode(@class)}\">{IconIds.Uniquify(body.Body, ref suffix)}</svg>";
     }
 }

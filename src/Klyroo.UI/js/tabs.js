@@ -27,10 +27,18 @@ export class KlyTabsElement extends HTMLElement {
 
   // A render older than the last report is ignored; once .NET has caught up (data-kly-seq), its value is applied,
   // which also covers a handler that rejected or changed the user's choice.
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'value') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else this.#apply();
+  }
+
+  /** After an enhanced navigation merged server HTML over this element: the tab it renders selected, and the roving tabindex. */
+  refresh() {
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    if (this.#reporter.adopt()) this.#apply();
+    this.#syncTabIndex();
   }
 
   #apply() {
@@ -73,7 +81,8 @@ export class KlyTabsElement extends HTMLElement {
     if (!tab || tab.closest('kly-tabs') !== this) return;
     const vertical = this.getAttribute('orientation') === 'vertical';
     if (event.key.length === 1) return; // no typeahead in tab lists
-    if (rovingKey(event, this.#tabs(), tab, { vertical })) this.#select(document.activeElement.dataset.value, true);
+    const rtl = !vertical && getComputedStyle(this).direction === 'rtl';
+    if (rovingKey(event, this.#tabs(), tab, { vertical, rtl })) this.#select(document.activeElement.dataset.value, true);
   };
 }
 

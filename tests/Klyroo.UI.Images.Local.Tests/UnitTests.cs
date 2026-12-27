@@ -123,8 +123,9 @@ public class FlightTests
         var flights = new KlyFlights<int>();
         var runs = 0;
         var gate = new TaskCompletionSource();
-        Task<int> Run(string key) => flights.RunAsync(key, async _ => { Interlocked.Increment(ref runs); await gate.Task; return runs; }, CancellationToken.None);
+        Task<int> Run(string key) => flights.RunAsync(key, async _ => { var run = Interlocked.Increment(ref runs); await gate.Task; return run; }, CancellationToken.None);
 
+        // The runs are held by the gate until the three callers are in, so no delay is needed: the second caller of "a" always finds the run of the first.
         var a = Run("a");
         var b = Run("a");
         var c = Run("c");
@@ -132,8 +133,9 @@ public class FlightTests
         await Task.WhenAll(a, b, c);
 
         // Counted once every caller is done: a fixed delay before the count failed on a busy runner, where the runs had not started yet.
-        Assert.Equal(2, runs);
         Assert.Equal(await a, await b);
+        Assert.NotEqual(await a, await c);
+        Assert.Equal(2, runs);
     }
 
     [Fact]
@@ -142,10 +144,12 @@ public class FlightTests
         var flights = new KlyFlights<int>();
         var started = 0;
         var tokens = new List<CancellationToken>();
+        var running = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         Task<int> Run(CancellationToken caller) => flights.RunAsync("k", async token =>
         {
             lock (tokens) tokens.Add(token);
             Interlocked.Increment(ref started);
+            running.TrySetResult();
             await Task.Delay(Timeout.Infinite, token);
             return 0;
         }, caller);
@@ -154,7 +158,8 @@ public class FlightTests
 
         var a = Run(first.Token);
         var b = Run(second.Token);
-        await Task.Delay(100);
+        // Wait for the work to start, not for a fixed time a loaded machine may not give it.
+        await running.Task.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
         first.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => a);
         Assert.False(tokens[0].IsCancellationRequested);

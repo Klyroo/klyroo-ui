@@ -93,14 +93,16 @@ public class MarketingTests : KlyrooTestContext
         cut.Find("input[type=email]").Change("a@" + new string('.', 50_000) + "@");
         cut.Find("kly-password input").Change("longenough1");
 
-        var watch = System.Diagnostics.Stopwatch.StartNew();
         cut.Find("form").Submit();
-        watch.Stop();
 
         Assert.Equal("Enter a valid email address.", cut.Find("p[data-slot=error]").TextContent.Trim());
-        // The guard is the 254-character cap before the regex (and the regex timeout behind it): without them this input
-        // backtracks for seconds. The bound covers the render of the form too, so it stays loose enough for a loaded machine.
-        Assert.True(watch.ElapsedMilliseconds < 1000, $"validation took {watch.ElapsedMilliseconds} ms");
+        // The guard is the 254-character cap before the regex, and the regex timeout behind it: without them this input backtracks for
+        // seconds. Both are checked as they are, not with a stopwatch, which a loaded machine makes fail.
+        var form = typeof(KlyAuthForm);
+        const System.Reflection.BindingFlags Private = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        Assert.Equal(254, (int)form.GetField("MaxEmailLength", Private)!.GetRawConstantValue()!);
+        var pattern = (System.Text.RegularExpressions.Regex)form.GetField("EmailPattern", Private)!.GetValue(null)!;
+        Assert.InRange(pattern.MatchTimeout, TimeSpan.FromMilliseconds(1), TimeSpan.FromSeconds(1));
     }
 
     [Fact]

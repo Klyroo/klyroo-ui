@@ -13,6 +13,9 @@ Each section solves one task. The code is complete for the task it shows. For th
 - [Validate a form in every render mode](#validate-a-form-in-every-render-mode)
 - [Bind inputs to the types of your model](#bind-inputs-to-the-types-of-your-model)
 - [React to a click on a chart](#react-to-a-click-on-a-chart)
+- [Plot values over time](#plot-values-over-time)
+- [Show the relation between two measures](#show-the-relation-between-two-measures)
+- [Mark a target, a range or a date on a chart](#mark-a-target-a-range-or-a-date-on-a-chart)
 - [Control the color mode](#control-the-color-mode)
 - [Open a dialog from code](#open-a-dialog-from-code)
 - [Test components with bUnit](#test-components-with-bunit)
@@ -217,6 +220,19 @@ Declaring the items in a Blazor WebAssembly project is an error (`KLYFONT010`), 
 `KlyFonts` reads the manifest of the entry assembly. A font that cannot be resolved is a warning in Debug and an error
 in Release (`KlyrooFontsFailOnError`). Answers are cached in `obj/klyroo/fonts-cache`; `KlyrooOffline` never touches the
 network. `KlyrooFonts=false` turns the feature off.
+
+### Build without network
+
+The fonts and the icons are downloaded once and kept in the cache (`KlyrooCacheDir`, `obj/klyroo/` by default; keep it
+between CI runs). A build that finds no network uses what the cache holds. When a provider does not answer at all (no
+connection, a timeout, a name that does not resolve), the build writes it down and does not ask it again for an hour, so
+the next builds take the cache at once instead of waiting 60 seconds per request. A provider that answers, even with an
+error, is asked as usual.
+
+| Property | Default | Meaning |
+| :--- | :--- | :--- |
+| `KlyrooOffline` | `false` | Never touches the network: everything must already be in the cache. |
+| `KlyrooNetworkRetryMinutes` | `60` | How long a provider that did not answer is not asked again. `0` asks on every build. The note is a file in the `unreachable` folder of the cache of the feature; delete it to ask again now. |
 
 ## Use and replace icons
 
@@ -534,6 +550,56 @@ Goal: drill down when the user picks a bar, a point or a slice.
 `KlyChart<TItem, TIndex>` has two type arguments: the row type and the type of the x value that `Index` returns (a `string`, a `DateOnly`, a number). Blazor infers both from `Data` and `Index`, so you can leave `TItem` and `TIndex` out when you have no handler. A handler written as a method group, as above, needs them spelled out because Blazor cannot infer through it; with inferred types write the handler as a lambda that names the argument type: `OnSelect="@((KlyChartSelectEventArgs<Sale, DateOnly> pick) => Pick(pick))"`.
 
 The arguments carry the position of the row (`Row`), its `Index` (the x value, typed as `TIndex`), the `SeriesKey` and `SeriesIndex` of the series that was picked, its `Value` (null for a gap) and the row `Item`. A click on a bar reports the bar under the pointer, a click on a line or area chart the series whose point is nearest the pointer, a slice the single category; from the keyboard, with several series, no series is named (`SeriesIndex` is -1, `SeriesKey` and `Value` are null) and your handler chooses from `Item`, while a chart with one series always names it. Enter and Space select the row the arrow keys are on, not the one the pointer hovers. The pick is reported by the browser, so it needs an interactive render, and it needs `Tooltip` (the default), since the row of the keyboard is the highlighted one.
+
+## Plot values over time
+
+Goal: draw readings at their date and time, so a missing day shows as a gap instead of being squeezed out.
+
+By default `KlyChart` gives every row an even slot, in the order of the data, whatever its index. `IndexScale="KlyChartIndexScale.Time"` places each row of a line, area or bar chart at its date and time instead: the index is a `DateTime`, `DateTimeOffset` or `DateOnly` (nullable or not).
+
+```razor
+<KlyChart Data="_readings" Index="@(r => r.At)" Categories="_categories" IndexScale="KlyChartIndexScale.Time" TimeGap="TimeSpan.FromHours(1)" />
+```
+
+- The ticks fall on whole seconds, minutes, hours, days, weeks (from the first day of the week of the culture), months or years, about one every 100 pixels, and are labeled in the patterns of the culture of the chart: `9:00 AM`, `Mar 2` (`2 mars` in French), `Oct 2025` then `Nov`. A tick at midnight on an axis of hours names the day. `IndexFormat` replaces those labels, and the tooltip and the table name the time of day when a value has one.
+- Rows are joined from the earliest to the latest, whatever their order in the data, and the table lists them in that order. A row whose index is null is left out of the drawing and stays in the table. A `DateTimeOffset` is placed at its instant, read in the offset of the first value.
+- `TimeGap` breaks a line or an area where two neighbors are farther apart than it, as a missing value does, so an outage reads as a hole. Without it every neighbor is joined.
+- Bars are as wide as the two closest rows allow, so the first and the last bar fit.
+- `KlyChartIndexScale.Linear` does the same with a number as the index, on nice ticks.
+
+An index that the scale cannot place (a `string` with `Time`) keeps the even slots.
+
+## Show the relation between two measures
+
+Goal: plot one measure against another, such as the consumption of cars against their weight, with a third as the size of the marks.
+
+`Type="KlyChartType.Scatter"` draws one mark per value: across at the index of its row, up at its value. The index is placed by its number, or by its date and time (the `IndexScale` it gets by default; any other index keeps even slots), the value axis fits the values without starting at zero, and the grid runs both ways. Each category is a series with marks of its own shape (circle, square, triangle, diamond) as well as its color. A `Size` on a category turns its marks into bubbles: the area grows with the size, from a third of the largest bubble for the smallest size to the largest one.
+
+```razor
+<KlyChart Type="KlyChartType.Scatter" Data="_cars" Index="@(c => c.Weight)" XLabel="Weight (t)" YLabel="Miles per gallon"
+          Categories="@([new KlyChartCategory<Car>("mpg", c => c.Mpg) { Label = "Consumption", Size = c => c.Horsepower }])" />
+```
+
+The tooltip names the axis (`Weight (t): 3.1`) and gives the value and the size, the data table has a column for the size (`Size of Consumption`), and the arrow keys go through the marks from left to right. `OnSelect` reports the mark that was clicked, its series and its value. A row may leave a series empty (a null value): give each series its own rows to plot series measured at different points.
+
+Every mark is an element of the page, with a hit area and a tip. The chart draws all of them, so for thousands of points sample the data first (keep every n-th row, or aggregate into bins): Largest-Triangle-Three-Buckets, which suits a line, does not apply to a cloud of points.
+
+## Mark a target, a range or a date on a chart
+
+Goal: draw a target line, a normal range or a release date over the data, as Recharts' `ReferenceLine` and `ReferenceArea` or the thresholds of a Grafana panel do.
+
+`References` takes lines and bands of the value axis, `IndexReferences` lines and bands of the index axis. A band is drawn behind the series and a line, dashed, over them, each with its label at the end, in the neutral color unless it has its own `Color`.
+
+```razor
+<KlyChart Data="_readings" Index="@(r => r.At)" Categories="_categories" IndexScale="KlyChartIndexScale.Time"
+          References="@([new KlyChartReference(250, "Target"), new KlyChartReference(90, 140, "Normal") { Color = KlyColor.Success }])"
+          IndexReferences="@([new KlyChartIndexReference<DateTime>(new DateTime(2026, 3, 9), "Release")])" />
+```
+
+- The value axis stretches to include every value reference, so a target above every value is still drawn. An index reference on an axis placed by value (`IndexScale`, or a scatter chart) stretches that axis too; on a category axis it stands at the row whose index equals it (a band covers the rows from one end to the other), and one that matches no row is left out.
+- On horizontal bars the value axis lies across, so a value line stands up and an index line lies across.
+- They are not data, so they are not in the tooltip or in the rows of the table. The chart names them with their values (`Reference lines: Target at 250, Normal from 90 to 140.`) in its description for a screen reader and in the caption of its data table. A reference without a label is called `Reference` there and has no text on the plot.
+- A donut and a funnel ignore them.
 
 ## Show read-only information
 

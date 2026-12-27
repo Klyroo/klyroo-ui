@@ -15,7 +15,8 @@
  * Only a chart that has the data-selectable attribute (the server renders it when OnSelect has a handler) reports a pick to .NET:
  * a click on a hit area or a donut slice, and Enter or Space on the row the keyboard is on, raise kly-pick with the row (the
  * data-index) and the series the pick landed on (-1 when it cannot be told: always for the keyboard on a chart with several series).
- * A bar is found by the pointer position among the bars of the row, a point by the nearest marker, a slice is the only series.
+ * A bar is found by the pointer position among the bars of the row, a point by the nearest marker (or the nearest mark of a scatter chart, whose
+ * hit area holds a disc per mark with its data-series), a slice is the only series.
  *
  * The tooltip is filled by cloning the tip into an element the server renders empty, and the active row is only marked
  * with an attribute the server does not render (data-active), so a render never fights it.
@@ -142,7 +143,8 @@ export class KlyChartElement extends HTMLElement {
         let bestDistance = Infinity;
         for (const marker of markers) {
           const box = marker.getBoundingClientRect();
-          const distance = Math.abs(box.top + box.height / 2 - pointer.clientY);
+          // The markers of a line share the x of their row, so this is their vertical distance; the marks of a scatter chart are anywhere in the row.
+          const distance = Math.hypot(box.left + box.width / 2 - pointer.clientX, box.top + box.height / 2 - pointer.clientY);
           if (distance < bestDistance) {
             best = marker;
             bestDistance = distance;

@@ -32,6 +32,8 @@
     <ProjectReference Include="..\..\templates\changelog\src\Changelog.Web\Changelog.Web.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\templates\chat\src\Chat.Web\Chat.Web.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\templates\editor\src\Editor.Web\Editor.Web.csproj" ReferenceOutputAssembly="false" />
+    <!-- Pages made for the tests that no template covers (HostApp). -->
+    <ProjectReference Include="..\Klyroo.UI.E2E.Host\Klyroo.UI.E2E.Host.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <ItemGroup>

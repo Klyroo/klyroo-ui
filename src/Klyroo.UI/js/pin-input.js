@@ -35,6 +35,10 @@ export class KlyPinInputElement extends HTMLElement {
     this.#sync();
   }
 
+  #rtl() {
+    return getComputedStyle(this).direction === 'rtl';
+  }
+
   #cells() {
     return [...this.querySelectorAll('[data-slot="cell"]')];
   }
@@ -119,8 +123,9 @@ export class KlyPinInputElement extends HTMLElement {
           this.#report();
         }
         break;
-      case 'ArrowLeft': event.preventDefault(); cells[index - 1]?.focus(); break;
-      case 'ArrowRight': event.preventDefault(); cells[index + 1]?.focus(); break;
+      // The boxes follow the direction of the page: in a right-to-left page the next box is on the left.
+      case 'ArrowLeft': event.preventDefault(); cells[index + (this.#rtl() ? 1 : -1)]?.focus(); break;
+      case 'ArrowRight': event.preventDefault(); cells[index + (this.#rtl() ? -1 : 1)]?.focus(); break;
       case 'Home': event.preventDefault(); cells[0].focus(); break;
       case 'End': event.preventDefault(); cells.at(-1).focus(); break;
     }

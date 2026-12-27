@@ -37,6 +37,7 @@ export class Reporter {
   #host;
   #sequence = 0;
   #taken = new Map();
+  #missed = false;
 
   constructor(host) {
     this.#host = host;
@@ -81,12 +82,26 @@ export class Reporter {
   }
 
   /**
+   * Called by attributeChangedCallback for the attribute that holds the state (open, value, sizes): a render older than
+   * the last report that changes it is ignored now, and remembered for adopt().
+   */
+  noteRender(oldValue, newValue) {
+    if (oldValue !== newValue && this.isStale()) this.#missed = true;
+  }
+
+  /**
    * After an enhanced navigation or form post the server has rendered the page again. A static page has no .NET
    * runtime to receive reports, so the sequence the server rendered (always the initial one) becomes the baseline:
    * without this, every later server render would look older than the element's own reports and be ignored.
+   * Returns true when the render just merged changed the state while it looked older than a report (see noteRender):
+   * the page the navigation brought renders another state, which the refresh() of the element then shows. A render
+   * that left the state as it was (the same page again) keeps what the user did.
    */
   adopt() {
     this.#sequence = Number(this.#host.getAttribute('data-kly-seq') ?? 0);
+    const missed = this.#missed;
+    this.#missed = false;
+    return missed;
   }
 }
 
@@ -123,15 +138,18 @@ export function shortcutState(element) {
   return consume ? 'consume' : 'run';
 }
 
-/** Moves focus within items with arrow keys, Home, End and first-letter typeahead. Returns true when handled. */
-export function rovingKey(event, items, current, { vertical = true } = {}) {
+/**
+ * Moves focus within items with arrow keys, Home, End and first-letter typeahead. Returns true when handled.
+ * A horizontal list in a right-to-left page (rtl) goes forward with ArrowLeft, as the WAI-ARIA Authoring Practices ask.
+ */
+export function rovingKey(event, items, current, { vertical = true, rtl = false } = {}) {
   if (items.length === 0) return false;
   const index = items.indexOf(current);
-  const next = vertical ? 'ArrowDown' : 'ArrowRight';
-  const previous = vertical ? 'ArrowUp' : 'ArrowLeft';
+  const next = vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
+  const previous = vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
   let target = null;
   if (event.key === next) target = items[(index + 1) % items.length];
-  else if (event.key === previous) target = items[(index - 1 + items.length) % items.length];
+  else if (event.key === previous) target = items[index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length];
   else if (event.key === 'Home') target = items[0];
   else if (event.key === 'End') target = items[items.length - 1];
   else if (event.key.length === 1 && /\S/.test(event.key)) {

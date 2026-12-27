@@ -72,7 +72,7 @@
                     <div class="@_slots["body"]">
                         @if (!string.IsNullOrEmpty(item.Href))
                         {
-                            <a href="@item.Href" class="@_slots["link"]">@item.Text</a>
+                            <a href="@SafeHref(item.Href)" class="@_slots["link"]">@item.Text</a>
                         }
                         else
                         {

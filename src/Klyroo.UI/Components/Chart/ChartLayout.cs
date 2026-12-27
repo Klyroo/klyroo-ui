@@ -9,13 +9,32 @@ internal readonly record struct ChartLabel(double Position, string Text);
 
 internal readonly record struct ChartLine(double X1, double Y1, double X2, double Y2, bool Zero);
 
-internal readonly record struct ChartPoint(int Row, double X, double Y);
+/// <summary>A value as drawn: its row, its center and, on a scatter chart, the radius of its mark.</summary>
+internal readonly record struct ChartPoint(int Row, double X, double Y, double R = 4);
 
 internal readonly record struct ChartBar(int Row, double X, double Y, double Width, double Height);
 
 internal readonly record struct ChartHit(int Row, double X, double Y, double Width, double Height);
 
 internal readonly record struct ChartSlice(int Row, string Path, double Value, double Fraction);
+
+/// <summary>A reference line or band to draw, as asked.</summary>
+/// <param name="Source">The position of the reference in the list it came from.</param>
+/// <param name="OnIndex">On the index axis rather than the value axis.</param>
+/// <param name="From">One end: a value, a position on an index axis placed by value, or on a category axis a row number.</param>
+/// <param name="To">The other end; the same as <paramref name="From"/> for a line.</param>
+/// <param name="Band">A band rather than a line.</param>
+internal readonly record struct ChartReferenceInput(int Source, bool OnIndex, double From, double To, bool Band);
+
+/// <summary>A reference as drawn: a rectangle of the plot, of no width or no height for a line.</summary>
+/// <param name="Source">The position of the reference among those of the chart.</param>
+/// <param name="Band">A band rather than a line.</param>
+/// <param name="Across">It spans the plot from left to right (a line or band of the vertical axis); otherwise from top to bottom.</param>
+/// <param name="X">The left of the rectangle.</param>
+/// <param name="Y">The top of the rectangle.</param>
+/// <param name="Width">The width of the rectangle.</param>
+/// <param name="Height">The height of the rectangle.</param>
+internal readonly record struct ChartReferenceShape(int Source, bool Band, bool Across, double X, double Y, double Width, double Height);
 
 internal sealed class ChartSeriesShape
 {
@@ -49,6 +68,9 @@ internal sealed class ChartLayout
     public List<ChartSeriesShape> Series { get; } = [];
     public List<ChartHit> Hits { get; } = [];
     public List<ChartSlice> Slices { get; } = [];
+
+    /// <summary>The reference lines and bands, in the order they were given; one outside the plot is left out.</summary>
+    public List<ChartReferenceShape> References { get; } = [];
     public double CenterX { get; private set; }
     public double CenterY { get; private set; }
     public double Radius { get; private set; }
@@ -91,7 +113,10 @@ internal sealed class ChartLayout
         bool hasXTitle,
         bool hasYTitle,
         double thickness,
-        Func<double, string> format)
+        Func<double, string> format,
+        ChartIndexAxis? indexAxis = null,
+        IReadOnlyList<IReadOnlyList<double?>?>? sizes = null,
+        IReadOnlyList<ChartReferenceInput>? references = null)
     {
         var layout = new ChartLayout
         {
@@ -105,7 +130,16 @@ internal sealed class ChartLayout
         }
         else
         {
-            layout.BuildCartesian(type, stacked && type != KlyChartType.Line, curve, index, values, xAxis, yAxis, hasXTitle, hasYTitle, format);
+            var axis = indexAxis is { Kind: not ChartIndexKind.Category } && indexAxis.Positions.Count == index.Count ? indexAxis : null;
+            var referenced = references ?? [];
+            if (type == KlyChartType.Scatter)
+            {
+                layout.BuildScatter(index, values, sizes, xAxis, yAxis, hasXTitle, hasYTitle, format, axis, referenced);
+            }
+            else
+            {
+                layout.BuildCartesian(type, stacked && type != KlyChartType.Line, curve, index, values, xAxis, yAxis, hasXTitle, hasYTitle, format, axis, referenced);
+            }
         }
         return layout;
     }
@@ -173,7 +207,7 @@ internal sealed class ChartLayout
 
     private void BuildCartesian(
         KlyChartType type, bool stacked, KlyChartCurve curve, IReadOnlyList<string> index, IReadOnlyList<IReadOnlyList<double?>> values,
-        bool xAxis, bool yAxis, bool hasXTitle, bool hasYTitle, Func<double, string> format)
+        bool xAxis, bool yAxis, bool hasXTitle, bool hasYTitle, Func<double, string> format, ChartIndexAxis? axis, IReadOnlyList<ChartReferenceInput> references)
     {
         var n = index.Count;
         var k = values.Count;
@@ -195,7 +229,8 @@ internal sealed class ChartLayout
             for (var i = 0; i < n; i++)
             {
                 var v = values[s][i] ?? (stacked ? 0 : double.NaN);
-                if (double.IsNaN(v) || double.IsInfinity(v))
+                // A row the index axis cannot place is not drawn, so it does not stretch the value axis either.
+                if (double.IsNaN(v) || double.IsInfinity(v) || axis is not null && axis.Positions[i] is null)
                 {
                     lo[s, i] = hi[s, i] = edge[s, i] = double.NaN;
                     continue;
@@ -225,6 +260,15 @@ internal sealed class ChartLayout
                 max = Math.Max(max, hi[s, i]);
             }
         }
+        // A reference line of the value axis stretches it, so a target above every value is still drawn.
+        foreach (var reference in references.Where(r => !r.OnIndex))
+        {
+            foreach (var v in new[] { reference.From, reference.To }.Where(double.IsFinite))
+            {
+                min = Math.Min(min, v);
+                max = Math.Max(max, v);
+            }
+        }
         if (double.IsInfinity(min))
         {
             min = 0;
@@ -241,7 +285,8 @@ internal sealed class ChartLayout
 
         var tickLabels = scale.Ticks.Select(format).ToList();
         var valueLabelWidth = tickLabels.Max(t => t.Length) * LabelChar + 10;
-        var indexLabelWidth = n == 0 ? 0 : Math.Min(160, index.Max(t => t.Length) * LabelChar + 10);
+        var indexTexts = axis is null ? index : axis.Ticks.Select(t => t.Label).ToList();
+        var indexLabelWidth = indexTexts.Count == 0 ? 0 : Math.Min(160, indexTexts.Max(t => t.Length) * LabelChar + 10);
 
         const double titleSpace = 18;
         if (Horizontal)
@@ -267,14 +312,210 @@ internal sealed class ChartLayout
 
         if (n == 0)
         {
+            AddReferences(references, null, [], []);
             return;
         }
 
-        // Position of each row along the index axis, and the band each row owns.
+        // Position of each row along the index axis, the band each row owns (where the pointer finds it) and the room of a group of bars.
         var span = Horizontal ? Bottom - Top : Right - Left;
         var start = Horizontal ? Top : Left;
         var centers = new double[n];
         var bands = new (double From, double To)[n];
+        var bars = new (double From, double To)[n];
+        IReadOnlyList<int> rows;
+        if (axis is not null)
+        {
+            rows = PlaceByValue(type, axis, start, span, centers, bands, bars, indexTexts);
+        }
+        else
+        {
+            rows = Enumerable.Range(0, n).ToList();
+            PlaceCategories(type, index, start, span, centers, bands);
+            bars = bands;
+        }
+
+        foreach (var i in rows)
+        {
+            var (from, to) = bands[i];
+            Hits.Add(Horizontal ? new ChartHit(i, Left, from, Right - Left, to - from) : new ChartHit(i, from, Top, to - from, Bottom - Top));
+        }
+        AddReferences(references, axis is null ? null : _place, centers, bands);
+
+        if (type == KlyChartType.Bar)
+        {
+            BuildBars(stacked, lo, hi, values, bars, rows);
+            return;
+        }
+
+        // On a time axis, two neighbors farther apart than the gap are not joined.
+        Func<int, int, bool>? breaks = axis?.Gap is { } gap ? (a, b) => axis.Positions[b]!.Value - axis.Positions[a]!.Value > gap : null;
+        for (var s = 0; s < k; s++)
+        {
+            BuildLine(type == KlyChartType.Area, curve, Series[s], s, rows, centers, lo, hi, edge, stacked, breaks);
+        }
+    }
+
+    // ---- Scatter
+
+    /// <summary>The smallest and the largest radius of a mark of a scatter chart. Without sizes every mark has the smallest.</summary>
+    internal const double MinRadius = 4;
+    private const double MaxRadius = 28;
+
+    private void BuildScatter(
+        IReadOnlyList<string> index, IReadOnlyList<IReadOnlyList<double?>> values, IReadOnlyList<IReadOnlyList<double?>?>? sizes,
+        bool xAxis, bool yAxis, bool hasXTitle, bool hasYTitle, Func<double, string> format, ChartIndexAxis? axis, IReadOnlyList<ChartReferenceInput> references)
+    {
+        var n = index.Count;
+        var k = values.Count;
+        for (var s = 0; s < k; s++)
+        {
+            Series.Add(new ChartSeriesShape());
+        }
+        bool Placed(int i) => axis is null || axis.Positions[i] is not null;
+
+        // The value axis fits the values: a scatter chart shows a relation, not an amount, so it need not start at zero.
+        var present = new List<double>();
+        for (var s = 0; s < k; s++)
+        {
+            for (var i = 0; i < n; i++)
+            {
+                if (values[s][i] is { } v && double.IsFinite(v) && Placed(i)) present.Add(v);
+            }
+        }
+        present.AddRange(references.Where(r => !r.OnIndex).SelectMany(r => new[] { r.From, r.To }).Where(double.IsFinite));
+        var scale = present.Count == 0 ? NiceScale(0, 1) : NiceScale(present.Min(), present.Max());
+        DomainMin = scale.Min;
+        DomainMax = scale.Max;
+
+        var valueLabelWidth = scale.Ticks.Select(format).Max(t => t.Length) * LabelChar + 10;
+        Left = (yAxis ? valueLabelWidth : 0) + 8 + (hasYTitle ? 18 : 0);
+        Bottom = Height - ((xAxis ? 22 : 6) + (hasXTitle ? 18 : 0));
+        Top = 10;
+        Right = Width - 14;
+        foreach (var tick in scale.Ticks)
+        {
+            var position = ValuePosition(tick);
+            ValueTicks.Add(new ChartTick(tick, position, format(tick)));
+            GridLines.Add(new ChartLine(Left, position, Right, position, tick == 0 && scale.Min < 0));
+        }
+        if (n == 0)
+        {
+            AddReferences(references, null, [], []);
+            return;
+        }
+
+        var span = Right - Left;
+        var centers = new double[n];
+        var bands = new (double From, double To)[n];
+        IReadOnlyList<int> rows;
+        if (axis is not null)
+        {
+            rows = PlaceByValue(KlyChartType.Scatter, axis, Left, span, centers, bands, new (double From, double To)[n], axis.Ticks.Select(t => t.Label).ToList());
+            // A grid across as well as up: the position of a mark is read on both axes.
+            foreach (var label in IndexLabels)
+            {
+                GridLines.Add(new ChartLine(label.Position, Top, label.Position, Bottom, false));
+            }
+        }
+        else
+        {
+            rows = Enumerable.Range(0, n).ToList();
+            PlaceCategories(KlyChartType.Scatter, index, Left, span, centers, bands);
+        }
+        AddReferences(references, axis is null ? null : _place, centers, bands);
+
+        // The area of a bubble follows its size: the radius grows with the square root, from the smallest mark to one that still leaves the plot readable.
+        var largest = Math.Clamp(Math.Min(Right - Left, Bottom - Top) / 10, MinRadius * 2, MaxRadius);
+        var known = sizes?.Where(z => z is not null).SelectMany(z => z!).Where(z => z is > 0 && double.IsFinite(z.Value)).Select(z => Math.Sqrt(z!.Value)).ToList() ?? [];
+        var (low, high) = known.Count == 0 ? (0.0, 0.0) : (known.Min(), known.Max());
+        double Radius(int s, int i)
+        {
+            if (sizes is null || s >= sizes.Count || sizes[s] is not { } own || i >= own.Count || own[i] is not { } size || !(size > 0) || !double.IsFinite(size)) return MinRadius;
+            var root = Math.Sqrt(size);
+            // Equal sizes all get the middle radius; otherwise the smallest size gets a third of the largest bubble.
+            var t = high > low ? (root - low) / (high - low) : 0.5;
+            return largest / 3 + t * (largest - largest / 3);
+        }
+
+        var hits = new List<(ChartHit Hit, double Y)>();
+        foreach (var i in rows)
+        {
+            double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
+            for (var s = 0; s < k; s++)
+            {
+                if (values[s][i] is not { } v || !double.IsFinite(v)) continue;
+                var y = ValuePosition(v);
+                var r = Radius(s, i);
+                Series[s].Points.Add(new ChartPoint(i, centers[i], y, r));
+                x0 = Math.Min(x0, centers[i] - r);
+                x1 = Math.Max(x1, centers[i] + r);
+                y0 = Math.Min(y0, y - r);
+                y1 = Math.Max(y1, y + r);
+            }
+            if (x0 <= x1) hits.Add((new ChartHit(i, x0, y0, x1 - x0, y1 - y0), (y0 + y1) / 2));
+        }
+        // The arrow keys go through the marks from left to right, and from top to bottom where they share a position.
+        Hits.AddRange(hits.OrderBy(h => h.Hit.X + h.Hit.Width / 2).ThenBy(h => h.Y).Select(h => h.Hit));
+    }
+
+    // ---- Reference lines and bands
+
+    // The position of a value of an index axis placed by value, once the rows are placed.
+    private Func<double, double>? _place;
+
+    /// <summary>
+    /// Places the references on the plot: a value at its position on the value axis, an index at its position on an axis placed by value (<paramref name="place"/>) or,
+    /// on a category axis, at the middle of its row (a line) or over the slots of its rows (a band). What falls outside the plot is clipped, a line outside it left out.
+    /// </summary>
+    private void AddReferences(IReadOnlyList<ChartReferenceInput> references, Func<double, double>? place, double[] centers, (double From, double To)[] bands)
+    {
+        foreach (var r in references)
+        {
+            double a, b;
+            if (!r.OnIndex)
+            {
+                if (!double.IsFinite(r.From) || !double.IsFinite(r.To)) continue;
+                a = ValuePosition(r.From);
+                b = ValuePosition(r.To);
+            }
+            else if (place is not null)
+            {
+                a = place(r.From);
+                b = place(r.To);
+            }
+            else
+            {
+                var from = (int)r.From;
+                var to = (int)r.To;
+                if (from < 0 || to < 0 || from >= centers.Length || to >= centers.Length) continue;
+                if (!r.Band)
+                {
+                    a = b = centers[from];
+                }
+                else
+                {
+                    a = bands[Math.Min(from, to)].From;
+                    b = bands[Math.Max(from, to)].To;
+                }
+            }
+            if (!double.IsFinite(a) || !double.IsFinite(b)) continue;
+            var (lo, hi) = (Math.Min(a, b), Math.Max(a, b));
+            // A value of the index runs across the chart, unless the bars lie down; a value of the value axis the other way round.
+            var alongX = r.OnIndex != Horizontal;
+            var (min, max) = alongX ? (Left, Right) : (Top, Bottom);
+            if (hi < min - 0.5 || lo > max + 0.5) continue;
+            lo = Math.Clamp(lo, min, max);
+            hi = Math.Clamp(hi, min, max);
+            References.Add(alongX
+                ? new ChartReferenceShape(r.Source, r.Band, false, lo, Top, hi - lo, Bottom - Top)
+                : new ChartReferenceShape(r.Source, r.Band, true, Left, lo, Right - Left, hi - lo));
+        }
+    }
+
+    // One even slot per row, in the order of the data; the labels are the rows, thinned so they do not overlap.
+    private void PlaceCategories(KlyChartType type, IReadOnlyList<string> index, double start, double span, double[] centers, (double From, double To)[] bands)
+    {
+        var n = index.Count;
         double spacing;
         if (type == KlyChartType.Bar)
         {
@@ -308,29 +549,68 @@ internal sealed class ChartLayout
         {
             IndexLabels.Add(new ChartLabel(centers[i], index[i]));
         }
-
-        for (var i = 0; i < n; i++)
-        {
-            var (from, to) = bands[i];
-            Hits.Add(Horizontal ? new ChartHit(i, Left, from, Right - Left, to - from) : new ChartHit(i, from, Top, to - from, Bottom - Top));
-        }
-
-        if (type == KlyChartType.Bar)
-        {
-            BuildBars(stacked, lo, hi, values, bands);
-            return;
-        }
-
-        for (var s = 0; s < k; s++)
-        {
-            BuildLine(type == KlyChartType.Area, curve, Series[s], s, n, centers, lo, hi, edge, stacked);
-        }
     }
 
-    private void BuildBars(bool stacked, double[,] lo, double[,] hi, IReadOnlyList<IReadOnlyList<double?>> values, (double From, double To)[] bands)
+    /// <summary>The scale of an index axis placed by value: from the lowest to the highest value of the axis, inside a padding that leaves room for the end bars.</summary>
+    private Func<double, double> IndexScale(ChartIndexAxis axis, double start, double span, double pad) =>
+        value => start + pad + (axis.Max > axis.Min ? (value - axis.Min) / (axis.Max - axis.Min) : 0.5) * (span - 2 * pad);
+
+    // Each row at its value: neighbors far apart stay far apart. The labels are the ticks of the axis. Returns the rows that have a position, in order.
+    private List<int> PlaceByValue(
+        KlyChartType type, ChartIndexAxis axis, double start, double span, double[] centers, (double From, double To)[] bands, (double From, double To)[] bars,
+        IReadOnlyList<string> tickTexts)
+    {
+        var rows = axis.Order.Where(i => i < centers.Length).ToList();
+        var range = axis.Max - axis.Min;
+        double pad;
+        double width = 0;
+        if (type == KlyChartType.Bar)
+        {
+            // The bars of a row are as wide as the closest two rows allow, and the ends keep half of that so the first and last bars fit.
+            var gap = 1.0;
+            for (var j = 1; j < rows.Count; j++)
+            {
+                var d = range > 0 ? (axis.Positions[rows[j]]!.Value - axis.Positions[rows[j - 1]]!.Value) / range : 0;
+                if (d > 0) gap = Math.Min(gap, d);
+            }
+            pad = span * gap / (2 * (1 + gap));
+            width = (span - 2 * pad) * gap;
+        }
+        else
+        {
+            pad = Math.Min(24, span / 8);
+        }
+        var place = IndexScale(axis, start, span, pad);
+        _place = place;
+        for (var i = 0; i < centers.Length; i++)
+        {
+            centers[i] = axis.Positions[i] is { } p ? place(p) : double.NaN;
+        }
+        for (var j = 0; j < rows.Count; j++)
+        {
+            var i = rows[j];
+            var from = j == 0 ? start : (centers[rows[j - 1]] + centers[i]) / 2;
+            var to = j == rows.Count - 1 ? start + span : (centers[i] + centers[rows[j + 1]]) / 2;
+            bands[i] = (from, to);
+            bars[i] = (centers[i] - width / 2, centers[i] + width / 2);
+        }
+
+        // The ticks inside the axis, thinned when their labels would overlap.
+        var ticks = axis.Ticks.Select(t => (Position: place(t.Value), t.Label)).Where(t => t.Position >= start - 0.5 && t.Position <= start + span + 0.5).ToList();
+        var spacing = ticks.Count > 1 ? Math.Abs(ticks[1].Position - ticks[0].Position) : span;
+        var needed = Horizontal ? 16 : Math.Min(tickTexts.Count == 0 ? 0 : tickTexts.Max(t => t.Length), 24) * LabelChar + 8;
+        var every = Math.Max(1, (int)Math.Ceiling(needed / Math.Max(spacing, 1)));
+        for (var j = 0; j < ticks.Count; j += every)
+        {
+            IndexLabels.Add(new ChartLabel(ticks[j].Position, ticks[j].Label));
+        }
+        return rows;
+    }
+
+    private void BuildBars(bool stacked, double[,] lo, double[,] hi, IReadOnlyList<IReadOnlyList<double?>> values, (double From, double To)[] bands, IReadOnlyList<int> rows)
     {
         var k = values.Count;
-        for (var i = 0; i < bands.Length; i++)
+        foreach (var i in rows)
         {
             var (from, to) = bands[i];
             var group = (to - from) * 0.7;
@@ -355,7 +635,9 @@ internal sealed class ChartLayout
         }
     }
 
-    private void BuildLine(bool area, KlyChartCurve curve, ChartSeriesShape shape, int s, int n, double[] centers, double[,] lo, double[,] hi, double[,] edge, bool stacked)
+    private void BuildLine(
+        bool area, KlyChartCurve curve, ChartSeriesShape shape, int s, IReadOnlyList<int> rows, double[] centers, double[,] lo, double[,] hi, double[,] edge, bool stacked,
+        Func<int, int, bool>? breaks)
     {
         var upper = new List<(double X, double Y)>();
         var lower = new List<(double X, double Y)>();
@@ -377,13 +659,20 @@ internal sealed class ChartLayout
             lower.Clear();
         }
 
-        for (var i = 0; i < n; i++)
+        var previous = -1;
+        foreach (var i in rows)
         {
             if (double.IsNaN(edge[s, i]))
             {
                 Flush();
+                previous = -1;
                 continue;
             }
+            if (previous >= 0 && breaks is not null && breaks(previous, i))
+            {
+                Flush();
+            }
+            previous = i;
             var y = ValuePosition(edge[s, i]);
             upper.Add((centers[i], y));
             // Stacked: the other end of the segment, where the running total stood before this value.

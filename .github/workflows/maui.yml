@@ -88,6 +88,36 @@ jobs:
         run: dotnet build -f net11.0-android -c Release --nologo
       - name: Build the Android sample
         run: dotnet build ../../samples/Klyroo.Maui.Native -f net11.0-android -c Release --nologo
+      - name: Build the Blazor Hybrid sample for Android
+        run: dotnet build ../../samples/Klyroo.Maui/Klyroo.Maui -f net11.0-android -c Release --nologo
+      # The samples on a real Android system: they must install, start and still run after their first pages are drawn, with no fatal exception
+      # in the log. An exception in the web view does not stop the app: Blazor writes its stack trace to the console, which lands in the log.
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start the samples on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          working-directory: klyroo-ui/samples/Klyroo.Maui.Native
+          script: |
+            adb install -r "$(ls bin/Release/net11.0-android/*-Signed.apk | head -n 1)"
+            adb logcat -c
+            adb shell monkey -p dev.klyroo.maui.controls -c android.intent.category.LAUNCHER 1
+            sleep 30
+            adb shell pidof dev.klyroo.maui.controls
+            if adb logcat -d | grep -E 'FATAL EXCEPTION|AndroidRuntime: Process: dev\.klyroo'; then exit 1; fi
+            adb install -r "$(ls ../Klyroo.Maui/Klyroo.Maui/bin/Release/net11.0-android/*-Signed.apk | head -n 1)"
+            adb logcat -c
+            adb shell monkey -p dev.klyroo.maui -c android.intent.category.LAUNCHER 1
+            sleep 30
+            adb shell pidof dev.klyroo.maui
+            if adb logcat -d | grep -E 'FATAL EXCEPTION|AndroidRuntime: Process: dev\.klyroo|chromium: .*   at [A-Z][A-Za-z]+\.'; then exit 1; fi
       - name: Test
         run: dotnet run --project ../../tests/Klyroo.UI.Maui.Tests -c Release
 

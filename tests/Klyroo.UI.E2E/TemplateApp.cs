@@ -123,10 +123,10 @@ internal static class TemplateApp
         return output;
     }
 
-    private static string Configuration() =>
+    internal static string Configuration() =>
         Metadata("BuildConfiguration") ?? "Debug";
 
-    private static string RepositoryRoot() =>
+    internal static string RepositoryRoot() =>
         Metadata("RepositoryRoot") ?? throw new InvalidOperationException("The test assembly does not know the root of the repository.");
 
     private static string? Metadata(string key) =>

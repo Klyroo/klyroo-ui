@@ -39,8 +39,9 @@ export class KlyCollapsibleElement extends HTMLElement {
 
   /** After an enhanced navigation or form post merged server HTML over this element. */
   refresh() {
-    // A bound collapsible takes its state from the renders of its component, which no merge replaces.
-    if (this.#reporter.bound) return;
+    // The render just merged is the baseline again (see Reporter.adopt). A render that changed the open state is shown (a stale one,
+    // bound, was not applied, so #rendered still holds the one before); otherwise what the user did is set again over what the merge reset.
+    this.#reporter.adopt();
     const rendered = this.hasAttribute('open');
     if (rendered !== this.#rendered) this.#apply();
     else this.#set(this.#open);

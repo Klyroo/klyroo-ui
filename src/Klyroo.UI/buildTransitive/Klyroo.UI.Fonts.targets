@@ -72,6 +72,7 @@
                       FailOnError="$(KlyrooFontsFailOnError)"
                       Offline="$(KlyrooOffline)"
                       CacheDays="$(KlyrooFontsCacheDays)"
+                      NetworkRetryMinutes="$(KlyrooNetworkRetryMinutes)"
                       ManifestSourceFile="$(KlyrooFontsManifestFile)">
       <Output TaskParameter="GeneratedFiles" ItemName="_KlyrooFontFile" />
     </KlyrooResolveFonts>
@@ -80,6 +81,8 @@
       <Compile Include="$(KlyrooFontsManifestFile)" />
       <FileWrites Include="@(_KlyrooFontFile)" />
       <FileWrites Include="$(KlyrooFontsManifestFile)" />
+      <!-- Written next to the fonts and not served: the manifest the task reads back, and the stamp that lets the next build skip the work. -->
+      <FileWrites Include="$(KlyrooFontsOutputDir)klyroo.fonts.json;$(KlyrooFontsOutputDir).stamp" />
     </ItemGroup>
   </Target>
 

@@ -18,6 +18,32 @@ public class ThemeResolverTests
             .Default("block", "false");
 
     [Fact]
+    public void The_cache_of_the_resolver_does_not_keep_a_theme_alive()
+    {
+        // The resolver is a singleton: a theme a third-party component builds per instance (instead of keeping it on its options) must not stay in
+        // memory for the life of the process with the classes resolved for it.
+        var resolver = new ThemeResolver(new TailwindClassMerger());
+        var theme = ResolveThrowawayTheme(resolver);
+
+        for (var i = 0; i < 5 && theme.IsAlive; i++)
+        {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+
+        Assert.False(theme.IsAlive);
+        GC.KeepAlive(resolver);
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static WeakReference ResolveThrowawayTheme(ThemeResolver resolver)
+    {
+        var theme = Theme();
+        Assert.Equal("px-2 text-sm", resolver.Resolve(theme, new Dictionary<string, string?>())["base"]);
+        return new WeakReference(theme);
+    }
+
+    [Fact]
     public void Defaults_apply_when_no_value_is_selected()
     {
         var slots = Resolver.Resolve(Theme(), new Dictionary<string, string?>());

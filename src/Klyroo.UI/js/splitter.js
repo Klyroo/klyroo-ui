@@ -37,12 +37,15 @@ export class KlySplitterElement extends HTMLElement {
     this.#observer?.disconnect();
   }
 
-  /** Re-applies the layout, e.g. after enhanced navigation merged server HTML over the panel styles. */
+  /** Re-applies the rendered sizes and the layout, e.g. after enhanced navigation merged server HTML over the panel styles. */
   refresh() {
-    this.#layout();
+    // The render just merged is the baseline again (see Reporter.adopt); when it changed the state while that looked stale, it is shown.
+    if (this.#reporter.adopt() && !this.#drag) this.#apply();
+    else this.#layout();
   }
 
-  attributeChangedCallback(name) {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'sizes') this.#reporter.noteRender(oldValue, newValue);
     // data-kly-seq is written before the other attributes of the same render: re-apply once they are all in place.
     if (name === 'data-kly-seq') queueMicrotask(() => this.#apply());
     else this.#apply();

@@ -36,7 +36,7 @@ public class TemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl });
             var failures = new List<string>();
             var wasm = new List<string>();
             var consoleErrors = new List<string>();
@@ -49,8 +49,8 @@ public class TemplateTests(BrowserFixture fixture)
                 }
             };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error") lock (consoleErrors) consoleErrors.Add(message.Text); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text)) lock (consoleErrors) consoleErrors.Add(message.Text); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
 
             // First visit: the page is prerendered, then a Blazor Server circuit makes it interactive while the WebAssembly runtime downloads.
             await page.GotoAsync("");
@@ -74,7 +74,9 @@ public class TemplateTests(BrowserFixture fixture)
                 await Task.Delay(250, TestContext.Current.CancellationToken);
             }
             lock (failures) Assert.True(wasm.Count > 0, "No .wasm file was served.");
-            await Task.Delay(1500, TestContext.Current.CancellationToken);
+            // Auto picks WebAssembly on a later visit only once the whole runtime has loaded: blazor.web.js then stores the hash of its resources
+            // (blazor-resource-hash). Waiting for it, not for a fixed delay, keeps the test right in a browser or on a machine that downloads slowly.
+            await page.WaitForFunctionAsync("() => window.localStorage.getItem('blazor-resource-hash') !== null", null, new() { Timeout = 90_000 });
 
             // Second visit: the runtime is cached, so Auto picks WebAssembly.
             await page.GotoAsync("");

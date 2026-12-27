@@ -180,11 +180,12 @@ internal sealed class KlyImageCache
         return null;
     }
 
-    public async Task WriteMetaAsync(string directory, string stamp, CancellationToken cancellation)
+    /// <summary>Records the stamp of a remote source and when it was fetched (<paramref name="fetchedUtc"/>, from the clock of the processor).</summary>
+    public async Task WriteMetaAsync(string directory, string stamp, DateTime fetchedUtc, CancellationToken cancellation)
     {
         var path = Path.Combine(directory, MetaName);
         var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        var content = System.Text.Encoding.UTF8.GetBytes(stamp + "\n" + DateTime.UtcNow.Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\n");
+        var content = System.Text.Encoding.UTF8.GetBytes(stamp + "\n" + fetchedUtc.Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\n");
         _activeDirectories.AddOrUpdate(directory, 1, (_, n) => n + 1);
         _activeTemporaries[temporary] = 0;
         try

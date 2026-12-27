@@ -92,6 +92,9 @@ namespace Klyroo.UI.Build
     {
         private const int MaxUrlLength = 500;
 
+        private static readonly System.Text.RegularExpressions.Regex ViewBoxPattern = new System.Text.RegularExpressions.Regex(
+            @"^\s*-?[0-9.]+(?:[ ,]+-?[0-9.]+){3}\s*$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
         /// <summary>
         /// Format of the files of the cache. They hold what the API answered for an icon (resolved, never sanitized: that happens when the
         /// bundle is generated), so a fix of the sanitizer reaches cached icons at once. A file of an older format is asked again when the
@@ -408,7 +411,8 @@ namespace Klyroo.UI.Build
                 if (map.TryGetValue("missing", out var m) && m is bool b && b) return CacheState.Missing;
                 var text = Fonts.MiniJson.Str(map, "body");
                 var viewBox = Fonts.MiniJson.Str(map, "viewBox");
-                if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(viewBox)) return CacheState.None;
+                // The view box is written into an attribute of the page: four numbers, or the entry is not trusted.
+                if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(viewBox) || !ViewBoxPattern.IsMatch(viewBox!)) return CacheState.None;
                 body = new IconBody(text!, viewBox!);
                 return CacheState.Icon;
             }

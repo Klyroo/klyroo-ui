@@ -12,5 +12,11 @@ public sealed record KlyChartCategory<TItem>(string Key, Func<TItem, double?> Va
     /// <summary>The color of the series. Defaults to the palette of the chart, in order.</summary>
     public KlyColor? Color { get; init; }
 
+    /// <summary>
+    /// Opt-in, for <see cref="KlyChartType.Scatter"/>: a third measure of the row that sets the area of its mark (a bubble chart). The largest size of the chart gets the
+    /// largest bubble and the area grows with the size; a missing, zero or negative size gets the smallest mark. The tooltip and the table show it.
+    /// </summary>
+    public Func<TItem, double?>? Size { get; init; }
+
     internal string Name => Label ?? Key;
 }

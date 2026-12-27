@@ -34,7 +34,7 @@ public class SaasTemplateTests(BrowserFixture fixture)
             var baseUrl = host + (pathBase ?? "").TrimEnd('/') + "/";
             await WaitUntilReady(process, baseUrl, log);
 
-            await using var context = await fixture.Browser.NewContextAsync(new() { BaseURL = baseUrl });
+            await using var context = await fixture.NewContextAsync(new() { BaseURL = baseUrl });
             var failures = new List<string>();
             var runtime = new List<string>();
             var consoleErrors = new List<string>();
@@ -44,8 +44,8 @@ public class SaasTemplateTests(BrowserFixture fixture)
             };
             context.Response += (_, response) => { if (response.Status >= 400) lock (failures) failures.Add($"{response.Status} {response.Url}"); };
             var page = await context.NewPageAsync();
-            page.Console += (_, message) => { if (message.Type == "error") lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
-            page.PageError += (_, error) => { lock (consoleErrors) consoleErrors.Add(error); };
+            page.Console += (_, message) => { if (message.Type == "error" && !fixture.IsIgnoredError(message.Text)) lock (consoleErrors) consoleErrors.Add($"{message.Text} @ {message.Location}"); };
+            page.PageError += (_, error) => { if (!fixture.IsIgnoredError(error)) lock (consoleErrors) consoleErrors.Add(error); };
             page.WebSocket += (_, socket) => { lock (runtime) runtime.Add(socket.Url); };
 
             await page.GotoAsync("");
