@@ -130,7 +130,9 @@ public class FlightTests
         var b = Run("a");
         var c = Run("c");
         gate.SetResult();
+        await Task.WhenAll(a, b, c);
 
+        // Counted once every caller is done: a fixed delay before the count failed on a busy runner, where the runs had not started yet.
         Assert.Equal(await a, await b);
         Assert.NotEqual(await a, await c);
         Assert.Equal(2, runs);
