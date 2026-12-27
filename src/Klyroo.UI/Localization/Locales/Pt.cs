@@ -153,7 +153,7 @@ public static partial class KlyLocales
             AuthFormSeparator = "ou",
             AuthFormRequired = "{0} é obrigatório.",
             AuthFormInvalidEmail = "Introduza um endereço de email válido.",
-            AuthFormIncompleteCode = "Introduza os {0} carateres.",
+            AuthFormIncompleteCode = "Introduza os {0} caracteres.",
             PricingIncluded = "Incluído",
             PricingNotIncluded = "Não incluído",
             PricingFeatures = "Funcionalidades",

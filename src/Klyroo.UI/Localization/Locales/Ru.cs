@@ -171,7 +171,7 @@ public static partial class KlyLocales
             SearchCommands = "Поиск команд",
             NoCommandResults = "Ничего не найдено",
             CommandResults = "Доступно результатов: {0}",
-            CommandPaletteClose = "Esc, закрыть",
+            CommandPaletteClose = "Esc, чтобы закрыть",
             ContextMenu = "Контекстное меню",
             ToggleColorMode = "Переключить тёмный режим",
             ColorMode = "Цветовой режим",
