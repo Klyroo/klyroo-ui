@@ -113,31 +113,33 @@ public class ConcurrencyTests(EndpointFixture fixture) : IClassFixture<EndpointF
         Assert.True(await seen.Task.WaitAsync(TimeSpan.FromSeconds(10)));
     }
 
+    // On the coalescing itself, not over HTTP: RunAsync has counted its caller when it returns, whereas nothing tells a test when the second of two
+    // requests has joined the first one, and a request that joins after the only waiter left rightly starts a new run.
     [Fact]
     public async Task One_client_leaving_does_not_cancel_work_another_still_waits_for()
     {
-        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var flights = new KlyFlights<int>();
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var runs = 0;
         var canceled = false;
-        var (app, client) = await fixture.StartAsync(o =>
+        async Task<int> Work(CancellationToken token)
         {
-            o.OnProcess = (_, token) =>
-            {
-                entered.TrySetResult();
-                Thread.Sleep(400);
-                canceled = token.IsCancellationRequested;
-            };
-        });
-        await using var _ = app;
+            Interlocked.Increment(ref runs);
+            await release.Task;
+            canceled = token.IsCancellationRequested;
+            return 42;
+        }
         using var source = new CancellationTokenSource();
 
-        var leaving = client.GetAsync($"{Url}/img/photo.png&w=256&f=webp", source.Token);
-        var staying = client.GetAsync($"{Url}/img/photo.png&w=256&f=webp");
-        await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var leaving = flights.RunAsync("key", Work, source.Token);
+        var staying = flights.RunAsync("key", Work, CancellationToken.None);
         source.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => leaving);
+        release.SetResult();
 
-        Assert.Equal(HttpStatusCode.OK, (await staying).StatusCode);
+        Assert.Equal(42, await staying.WaitAsync(TimeSpan.FromSeconds(10)));
         Assert.False(canceled);
+        Assert.Equal(1, runs);
     }
 
     [Fact]
