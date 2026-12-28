@@ -11,8 +11,10 @@
     <SingleProject>false</SingleProject>
     <RootNamespace>Klyroo.UI.Maui</RootNamespace>
     <PackageId>Klyroo.UI.Maui</PackageId>
-    <Description>Native .NET MAUI controls (no WebView) that follow the Klyroo.UI design tokens: buttons, badges, cards, alerts, avatars, separators and form fields, with light and dark colors that follow the app theme.</Description>
-    <PackageTags>maui;dotnet-maui;android;ios;controls;design-system;dark-mode</PackageTags>
+    <Description>157 native .NET MAUI controls (no WebView) aligned with the Klyroo.UI design tokens: buttons, inputs, forms, overlays, navigation, app/dashboard shell, charts, tables, Markdown editor, and 90 built-in Lucide icons with live light and dark theming.</Description>
+    <PackageTags>klyroo;maui;dotnet-maui;android;ios;controls;ui;design-system;dark-mode;charts;overlays</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
@@ -24,6 +26,11 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="..\Klyroo.UI\assets\icon.png" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <ItemGroup>

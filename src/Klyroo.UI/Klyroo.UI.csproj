@@ -6,9 +6,9 @@
     <RootNamespace>Klyroo.UI</RootNamespace>
     <PackageId>Klyroo.UI</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Accessible, themable Blazor components styled with Tailwind CSS v4.</Description>
+    <Description>Accessible, themable Blazor &amp; .NET MAUI Blazor Hybrid UI components styled with Tailwind CSS v4 (zero Node.js, SSR-first native overlays, runtime WCAG contrast checks, 12 locales incl. RTL).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageTags>klyroo;blazor;components;ui;tailwind;maui</PackageTags>
+    <PackageTags>klyroo;blazor;blazor-components;components;ui;tailwindcss;tailwind;design-system;accessibility;wcag;ssr;maui;blazor-hybrid</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- BL0007: Color and Size have a getter that falls back to KlyrooOptions.Defaults, which an auto property cannot do. -->
     <NoWarn>$(NoWarn);BL0007</NoWarn>
