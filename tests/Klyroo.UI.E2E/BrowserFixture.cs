@@ -111,6 +111,11 @@ public sealed class BrowserFixture : IAsyncLifetime
         })();
         """;
 
+    // WebKit now and then never fires "load" when a preloaded font is revalidated (a 304) and used by the page: navigations then time out. A page with
+    // no Klyroo code does the same. The templates run in Development here, where ASP.NET Core serves the static files with "no-cache"; a published app
+    // serves its fonts as immutable and is not concerned. A route turns the HTTP cache of the context off, so no font is revalidated.
+    private static readonly Regex FontFile = new(@"\.woff2(\?|$)");
+
     /// <summary>
     /// A context of the browser whose documents mark what they log once they are being left (see <see cref="LeavingMarker"/>): the tests that
     /// watch the console make their contexts here.
@@ -119,6 +124,7 @@ public sealed class BrowserFixture : IAsyncLifetime
     {
         var context = await Browser.NewContextAsync(options);
         await context.AddInitScriptAsync(LeavingScript);
+        if (Browser.BrowserType.Name == "webkit") await context.RouteAsync(FontFile, route => route.ContinueAsync());
         return context;
     }
 
