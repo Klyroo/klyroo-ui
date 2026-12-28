@@ -2,7 +2,7 @@
 //
 //     dotnet run rename.cs MyApp
 //
-// It is a .NET 10 file-based app: no project, nothing to install. MyApp is one name made of letters and digits, starting with a letter. It becomes the
+// It is a .NET file-based app: no project, nothing to install. MyApp is one name made of letters and digits, starting with a letter. It becomes the
 // name of the solution, the projects and the namespaces,
 // and replaces every other occurrence of the template name, in file contents and in file and folder names. The case you type is kept in the names
 // and namespaces (MyApp, myApp), the lowercase spelling uses lowercase.
