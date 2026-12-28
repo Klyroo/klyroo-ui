@@ -72,3 +72,53 @@ test('A panel replaced while the popover is meant to stay open opens in its plac
   element.remove();
   assert.equal(floating.active, 0);
 });
+
+// A menu with one item that opens a submenu; `opened` counts the clicks the element makes for the pointer.
+function openMenu() {
+  const item = h('button', { role: 'menuitem', 'aria-haspopup': 'menu', id: 'share-item' });
+  const content = h('div', { popover: 'auto', 'data-slot': 'content', role: 'menu' }, item);
+  const submenu = h('div', { popover: 'auto', 'data-slot': 'submenu', role: 'menu', 'aria-labelledby': 'share-item' });
+  const element = new KlyPopoverElement();
+  element.append(h('span', { 'data-slot': 'trigger' }, h('button')), content, submenu);
+  root.append(element);
+  content.showPopover();
+  const menu = { element, content, item, opened: 0 };
+  item.click = () => { menu.opened++; };
+  item.fire({ type: 'pointerover', pointerType: 'mouse', bubbles: true });
+  return menu;
+}
+
+test('The pointer resting on an item opens its submenu', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const menu = openMenu();
+
+  t.mock.timers.tick(99);
+  assert.equal(menu.opened, 0);
+  t.mock.timers.tick(1);
+
+  assert.equal(menu.opened, 1);
+  menu.element.remove();
+});
+
+test('A submenu does not open when its menu closes first, even before the toggle event', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const menu = openMenu();
+
+  // A light dismiss: "beforetoggle" is fired at once, "toggle" in a later task that a busy page can run after the timer.
+  menu.content.fire({ type: 'beforetoggle', newState: 'closed', bubbles: false });
+  t.mock.timers.tick(500);
+
+  assert.equal(menu.opened, 0);
+  menu.element.remove();
+});
+
+test('A submenu does not open when the pointer leaves the menu before it rested on the item', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const menu = openMenu();
+
+  menu.element.fire({ type: 'pointerleave', pointerType: 'mouse', bubbles: false });
+  t.mock.timers.tick(500);
+
+  assert.equal(menu.opened, 0);
+  menu.element.remove();
+});

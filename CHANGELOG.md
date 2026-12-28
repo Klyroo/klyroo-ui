@@ -75,6 +75,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
+- `KlyDropdownMenu`: a submenu no longer opens when the pointer only passes over its item and leaves the menu, and no longer comes back alone when the menu closes on a busy page just after the pointer reached the item.
 - `KlyEditor`: a link address the editor refuses keeps the keyboard in the field, to correct it. The editor took the focus back just after the refusal, so the correction was typed in the document and Escape did not close the form.
 - Chat and Editor templates: Escape closes the rename dialog at the first press in Firefox. The browser showed the titles typed before as suggestions, and its list took the key: the field has `autocomplete="off"`.
 - A MAUI Blazor Hybrid app that adds `HeadOutlet` as a root component in XAML, as the templates and the documentation show, failed at startup in a trimmed build (every Android and iOS app in Release): "An unhandled error has occurred", without the theme variables and the fonts. The trimmer does not follow a type named in XAML and removed the constructor of `HeadOutlet`; `KlyHead` now keeps it, so an app has nothing to change.

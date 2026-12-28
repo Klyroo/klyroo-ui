@@ -33,6 +33,8 @@ export class KlyPopoverElement extends HTMLElement {
   #focusSub = null;
   #hovering = false;
   #hoverTimer = 0;
+  // Whether the timer above is about to open a submenu (and not to close one).
+  #hoverOpens = false;
 
   connectedCallback() {
     // "toggle" does not bubble: listen in the capture phase so a replaced panel needs no re-binding.
@@ -41,6 +43,7 @@ export class KlyPopoverElement extends HTMLElement {
     this.addEventListener('keydown', this.#onKeyDown);
     this.addEventListener('click', this.#onClick);
     this.addEventListener('pointerover', this.#onPointerOver);
+    this.addEventListener('pointerleave', this.#cancelHoverOpen);
     this.#observer = observeChildren(this, () => this.#sync());
   }
 
@@ -50,6 +53,7 @@ export class KlyPopoverElement extends HTMLElement {
     this.removeEventListener('keydown', this.#onKeyDown);
     this.removeEventListener('click', this.#onClick);
     this.removeEventListener('pointerover', this.#onPointerOver);
+    this.removeEventListener('pointerleave', this.#cancelHoverOpen);
     this.#observer?.disconnect();
     clearTimeout(this.#hoverTimer);
     this.#stopFloating?.();
@@ -239,15 +243,21 @@ export class KlyPopoverElement extends HTMLElement {
   #onPointerOver = (event) => {
     if (event.pointerType !== 'mouse' || !this.#isMenu) return;
     const menu = event.target.closest?.('[role="menu"]');
-    if (!menu || (menu !== this.#content && !this.#submenus().includes(menu))) return;
+    if (!menu || (menu !== this.#content && !this.#submenus().includes(menu))) {
+      this.#cancelHoverOpen();
+      return;
+    }
     clearTimeout(this.#hoverTimer);
+    this.#hoverOpens = false;
     const item = event.target.closest('[role="menuitem"]');
     if (!item || item.getAttribute('aria-disabled') === 'true' || item.closest('[role="menu"]') !== menu) return;
     if (item !== document.activeElement) item.focus({ preventScroll: true });
     const target = item.hasAttribute('aria-haspopup') ? item.popoverTargetElement : null;
     const others = this.#openSubmenus(menu).filter((sub) => sub !== target);
     if (target && !target.matches(':popover-open')) {
+      this.#hoverOpens = true;
       this.#hoverTimer = setTimeout(() => {
+        this.#hoverOpens = false;
         for (const sub of others) sub.hidePopover();
         if (item.isConnected) this.#openSubmenu(item, true);
       }, HOVER_OPEN_MS);
@@ -256,6 +266,13 @@ export class KlyPopoverElement extends HTMLElement {
         for (const sub of others) if (sub.matches(':popover-open')) sub.hidePopover();
       }, HOVER_CLOSE_MS);
     }
+  };
+
+  // The pointer went away before it had rested on the item: the submenu does not open. One that is about to close still does.
+  #cancelHoverOpen = () => {
+    if (!this.#hoverOpens) return;
+    clearTimeout(this.#hoverTimer);
+    this.#hoverOpens = false;
   };
 
   #onSubmenuToggle(sub, open) {
@@ -298,7 +315,10 @@ export class KlyPopoverElement extends HTMLElement {
   // The native state changes now (Escape, light dismiss, the trigger) and "toggle" follows in a later task: a render made before the change, that lands in between,
   // must not put the old state back, so the change counts from here.
   #onBeforeToggle = (event) => {
-    if (event.target === this.#content) this.#reporter.reserve();
+    if (event.target !== this.#content) return;
+    this.#reporter.reserve();
+    // The pointer may have rested on an item just before: its submenu must not open once the menu is closed, and "toggle" can come after the timer.
+    if (event.newState === 'closed') this.#cancelHoverOpen();
   };
 
   #onToggle = (event) => {
