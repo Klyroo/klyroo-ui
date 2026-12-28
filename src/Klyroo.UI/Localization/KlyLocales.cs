@@ -20,7 +20,7 @@ public static partial class KlyLocales
     /// The codes whose texts were reviewed by a native speaker. The other locales hold drafts, at least the messages that a comment in their file marks as
     /// "Draft translations" (the messages added since the first review: the <c>RemoteOptions</c> ones), until a native speaker reviews them.
     /// </summary>
-    public static IReadOnlyList<string> ReviewedCodes { get; } = ["en", "fr"];
+    public static IReadOnlyList<string> ReviewedCodes { get; } = ["en", "fr", "de"];
 
     /// <summary>
     /// Derives a locale from another one: everything you do not override is kept.

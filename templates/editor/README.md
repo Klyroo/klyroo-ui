@@ -13,12 +13,12 @@ This repository is a GitHub template. After you create your repository from it, 
 dotnet run rename.cs MyApp
 ```
 
-`rename.cs` is a .NET 10 file-based app. It renames the solution, the projects and their folders, the namespaces, the MAUI application title and id, and every other occurrence of the template name, then deletes itself. The new name is one identifier: letters and digits, starting with a letter. What Klyroo.UI names with "Editor" (`KlyEditor`, `EditorAction`, `kly-editor`) is not the template name and is left alone.
+`rename.cs` is a .NET file-based app. It renames the solution, the projects and their folders, the namespaces, the MAUI application title and id, and every other occurrence of the template name, then deletes itself. The new name is one identifier: letters and digits, starting with a letter. What Klyroo.UI names with "Editor" (`KlyEditor`, `EditorAction`, `kly-editor`) is not the template name and is left alone.
 
 <!-- rename:end -->
 ## Run
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ```bash
 dotnet run --project src/Editor.Web
@@ -95,7 +95,7 @@ The MAUI project needs the MAUI workload of the platform you build for:
 
 ```bash
 dotnet workload install maui-android      # or maui-ios, maui-maccatalyst, maui-windows
-dotnet build src/Editor.Maui -f net10.0-android
+dotnet build src/Editor.Maui -f net11.0-android
 ```
 
 Because `Editor.slnx` includes the MAUI project, building the solution needs a workload too. To build only the web app, build `src/Editor.Web`, as above. The app targets phones and desktops; Android TV is not set up. The documents are kept in the local storage of the web view, on the device.

@@ -245,7 +245,7 @@ Klyroo is a family of independent .NET libraries that compose. Each one has its 
 Klyroo.UI is built in the open, and a contribution of any size helps, from a clearer sentence in a guide to a new component. A few places to start:
 
 - **Pick a [good first issue](https://github.com/Klyroo/klyroo-ui/issues?q=is%3Aopen+label%3A%22good+first+issue%22).** Each one names the files to touch and how to check the result, and you can ask questions on the issue itself.
-- **Review a translation.** Only the English and French texts have been reviewed by a native speaker (`KlyLocales.ReviewedCodes`). If you read Arabic, Chinese, Dutch, German, Italian, Japanese, Portuguese, Russian or Spanish, a review of one file in `src/Klyroo.UI/Localization/Locales` is a complete pull request.
+- **Review a translation.** Only the English, French and German texts have been reviewed by a native speaker (`KlyLocales.ReviewedCodes`). If you read Arabic, Chinese, Dutch, Italian, Japanese, Portuguese, Russian or Spanish, a review of one file in `src/Klyroo.UI/Localization/Locales` is a complete pull request.
 - **Try a native control on a device.** Every component that makes sense on a device has a native control in `src/Klyroo.UI.Maui`, but most of them were only checked by unit tests and an Android build, and none has run on iOS, Mac Catalyst or Windows. A report of what looks or behaves wrong on your device is a useful issue.
 - **Improve the documentation, or ask.** Every page of [ui.klyroo.xyz](https://ui.klyroo.xyz/) has an "Edit this page" link to its Markdown file in `docs/`, and a question in [Discussions](https://github.com/Klyroo/klyroo-ui/discussions) shows us where the docs fall short.
 

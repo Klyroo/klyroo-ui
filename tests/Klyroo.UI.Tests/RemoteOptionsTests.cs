@@ -566,9 +566,9 @@ public class RemoteOptionsTests
     }
 
     [Fact]
-    public void The_remote_options_messages_are_drafts_in_every_locale_but_en_and_fr()
+    public void The_remote_options_messages_are_drafts_in_every_unreviewed_locale()
     {
-        Assert.Equal(["en", "fr"], KlyLocales.ReviewedCodes);
+        Assert.Equal(["en", "fr", "de"], KlyLocales.ReviewedCodes);
         var root = AppContext.BaseDirectory;
         while (root is not null && !File.Exists(Path.Combine(root, "Klyroo.UI.slnx"))) root = Path.GetDirectoryName(root);
         Assert.NotNull(root);

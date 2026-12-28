@@ -163,7 +163,7 @@ current System WebView (Chrome 114 or later).
 
 ## Known limitations
 
-- Only English and French have been reviewed by native speakers (`KlyLocales.ReviewedCodes`). The other ten locales are drafts.
+- Only English, French and German have been reviewed by native speakers (`KlyLocales.ReviewedCodes`). The other nine locales are drafts.
 - `Klyroo.UI.Images.Local` is for ASP.NET Core servers. It is not available in a MAUI web view or in WebAssembly, where
   only its URL builder (`AddLocal`, in `Klyroo.UI.Images`) is.
 - The first Release build of a project that bundles icons, fonts or the Tailwind binary needs the network, or a cache

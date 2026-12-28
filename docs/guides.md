@@ -366,7 +366,7 @@ The endpoint is meant to face the internet, so every request is bounded. The opt
 Goal: show the app in the language of the user, change a few texts, and add a language.
 
 Twelve locales are built in: English, French, German, Spanish, Italian, Portuguese, Brazilian Portuguese, Dutch,
-Japanese, Simplified Chinese, Arabic and Russian. Only English and French have been reviewed by native speakers
+Japanese, Simplified Chinese, Arabic and Russian. Only English, French and German have been reviewed by native speakers
 (`KlyLocales.ReviewedCodes`); the others are drafts. A component picks its locale from `CultureInfo.CurrentUICulture`:
 the exact code, then its parent cultures, then English. On the server, request localization sets the culture of every
 request, so no component code is needed:
