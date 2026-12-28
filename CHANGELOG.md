@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0-preview.3]
+
+### Security
+
+- `Klyroo.UI` requires `Microsoft.AspNetCore.Components.Web` 10.0.16 or later on .NET 10 and 11.0.1 or later on .NET 11. On .NET 10 the previous package accepted 10.0.0, which can bring a version of `Microsoft.Extensions.Validation` with a high severity advisory ([GHSA-rqwp-67g9-2w53](https://github.com/advisories/GHSA-rqwp-67g9-2w53), fixed in 10.0.16) and an NU1903 warning at restore.
+
 ### Added
 
 - `Klyroo.UI.Maui`: the native `KlyChart` draws scatter and bubble charts (`KlyChartType.Scatter`, `KlyChartCategory.Size`), places its rows on a time or number axis (`IndexScale`, `TimeGap`, with the same ticks and culture labels as the web chart, whose axis code it shares) and draws reference lines and bands (`References`, `IndexReferences`, with the same `KlyChartReference` and `KlyChartIndexReference<TIndex>` shapes). The description read by a screen reader names the references, the data table follows the order of the axis and lists the sizes, and the tooltip of a scatter point names its index. Its texts stay in English like the rest of the native chart.
@@ -121,5 +127,7 @@ All notable changes to this project are documented in this file. The format is b
 - Twelve locales with right-to-left support, culture-aware formatting, a locale select and a way to extend or add a locale.
 - .NET MAUI Blazor Hybrid support with a sample project, and `Klyroo.UI.Server` for components that read cookies in static rendering and prerendering.
 
-[Unreleased]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.1...HEAD
+[Unreleased]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.3...HEAD
+[0.1.0-preview.3]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.2...v0.1.0-preview.3
+[0.1.0-preview.2]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.1...v0.1.0-preview.2
 [0.1.0-preview.1]: https://github.com/klyroo/klyroo-ui/releases/tag/v0.1.0-preview.1
