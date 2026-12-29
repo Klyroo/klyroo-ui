@@ -261,8 +261,13 @@ internal static class DashboardChecks
         await form.GetByTestId("new-create").ClickAsync();
         await Assertions.Expect(form.GetByText("Pick a country.")).ToBeVisibleAsync();
         await form.GetByTestId("new-country").ClickAsync();
-        await page.GetByRole(AriaRole.Searchbox).Last.FillAsync("Fin");
-        await page.GetByRole(AriaRole.Option, new() { Name = "Finland" }).ClickAsync();
+        // Chosen with Enter, not with a click: the panel is placed again when the search leaves one option, and a click on its way there lands beside it and
+        // closes the list with nothing chosen.
+        var search = page.GetByRole(AriaRole.Searchbox).Last;
+        await search.FillAsync("Fin");
+        await Assertions.Expect(page.GetByRole(AriaRole.Option, new() { Name = "Finland" })).ToHaveAttributeAsync("data-highlighted", "");
+        await search.PressAsync("Enter");
+        await Assertions.Expect(form.GetByTestId("new-country").Locator("[data-slot=label]")).ToHaveAttributeAsync("data-label", "Finland");
         await form.GetByTestId("new-create").ClickAsync();
         await Assertions.Expect(form).Not.ToBeVisibleAsync();
         await page.GetByRole(AriaRole.Searchbox).FillAsync("Zora Quentin");
