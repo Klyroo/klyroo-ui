@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - A component used without `AddKlyrooUi()` throws an error that names the call (the one of the Klyroo library the component comes from, such as `AddKlyrooForm()`) and the `.Client` project, instead of the name of an internal service.
 - The getting started guide works on .NET 10 (`<BasePath />` is a .NET 11 component), keeps the error banner of the Blazor template, and gives the render mode of its toast page.
+- The editor uses Tiptap 3.35.3, the overlays Floating UI 1.8.1, and the built-in `link` icon follows the new drawing of Lucide. The icon scan knows 15 more Iconify collections. The templates use Markdig 1.8.0.
 - The German message table (`KlyLocales.De`) has been reviewed and `"de"` is now listed in `KlyLocales.ReviewedCodes`.
 - `KlyChart` renders faster with the same markup: coordinates are written without a text per number, and the text of each value is formatted once instead of three times. A chart of 365 points takes about a quarter less time and allocates about 10% less.
 
