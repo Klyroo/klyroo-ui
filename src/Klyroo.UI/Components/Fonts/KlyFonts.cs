@@ -70,6 +70,12 @@ public sealed class KlyFonts : ComponentBase
     /// </summary>
     [Parameter] public string? ManifestJson { get; set; }
 
+    /// <summary>
+    /// Preloads the main face of every font that asks for it. Set it to <c>false</c> in development if pages now and then never finish loading in
+    /// WebKit: it can miss the end of a load when a preloaded font is revalidated, which the <c>no-cache</c> of the development server causes.
+    /// </summary>
+    [Parameter] public bool Preload { get; set; } = true;
+
     // A web view has no fingerprinted asset map (Assets is empty), so the route is used as it is.
     private bool Hybrid => KlyrooHost.IsHybrid(RendererInfo);
 
@@ -83,7 +89,7 @@ public sealed class KlyFonts : ComponentBase
         }
 
         // Sequence numbers follow the position in the code, not the iteration.
-        foreach (var href in manifest.Preload)
+        foreach (var href in Preload ? manifest.Preload : [])
         {
             builder.OpenElement(0, "link");
             builder.AddAttribute(1, "rel", "preload");

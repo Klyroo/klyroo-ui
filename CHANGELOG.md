@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- `KlyFonts.Preload` (`true` by default): `false` leaves the font preload links out. WebKit can now and then never finish loading a page when a preloaded font is revalidated, which the `no-cache` of the development server causes; the guides show how to turn the preload off in development only.
+
 ### Changed
 
 - The German message table (`KlyLocales.De`) has been reviewed and `"de"` is now listed in `KlyLocales.ReviewedCodes`.

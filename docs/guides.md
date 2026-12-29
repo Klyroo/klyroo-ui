@@ -216,6 +216,16 @@ A font with `Role="sans"` or `Role="mono"` becomes the font of the page through 
 selects the `local` provider) and `Category` (`sans`, `serif` or `mono`, for the fallback face). Without `Provider`, the
 providers of `KlyrooFontsProviderPriority` (`google;bunny;fontsource`) are tried in order.
 
+WebKit, the engine of Safari, can now and then never finish loading a page when a preloaded font is revalidated. The
+development server causes that (it serves static files with `no-cache`); a published app, whose fonts are immutable, does
+not. If you meet it, turn the preload off in development in `App.razor`:
+
+```razor
+@inject IHostEnvironment Environment
+
+<KlyFonts Preload="@(!Environment.IsDevelopment())" />
+```
+
 Declaring the items in a Blazor WebAssembly project is an error (`KLYFONT010`), because the server renders the head and
 `KlyFonts` reads the manifest of the entry assembly. A font that cannot be resolved is a warning in Debug and an error
 in Release (`KlyrooFontsFailOnError`). Answers are cached in `obj/klyroo/fonts-cache`; `KlyrooOffline` never touches the
