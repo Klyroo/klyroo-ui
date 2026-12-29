@@ -1474,6 +1474,7 @@ Place in `<head>`, before your own stylesheet. Links the stylesheet generated at
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `ManifestJson` | `string?` | A manifest to render instead of the one generated at build, for tests and previews. Same shape as the generated `klyroo.fonts.json`. |
+| `Preload` | `bool` | Preloads the main face of every font that asks for it. Set it to `false` in development if pages now and then never finish loading in WebKit: it can miss the end of a load when a preloaded font is revalidated, which the `no-cache` of the development server causes. |
 
 #### `KlyFooter`
 

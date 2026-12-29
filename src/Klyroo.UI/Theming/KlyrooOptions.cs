@@ -1,3 +1,4 @@
+using Klyroo.UI.Internal;
 using Klyroo.UI.Theming;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -326,6 +327,7 @@ public static class KlyrooServiceCollectionExtensions
 
         services.TryAddSingleton<IClassMerger, TailwindClassMerger>();
         services.TryAddSingleton<ThemeResolver>();
+        services.TryAddSingleton<MisuseWarnings>(MisuseWarnings.Create);
         services.TryAddScoped<IToastService, ToastService>();
         services.TryAddScoped<IKlyOverlayService, OverlayService>();
         services.TryAddScoped<IKlyCultureStore, KlyLocalStorageCultureStore>();

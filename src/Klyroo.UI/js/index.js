@@ -38,6 +38,7 @@ import './spatial-nav.js';
 import './switch-hit.js';
 import { refreshInputCommits } from './input-commit.js';
 import { syncIndeterminate } from './indeterminate.js';
+import { checkStylesheet } from './stylesheet-check.js';
 import { markHost, isHybrid } from './host.js';
 import { toast } from './toaster.js';
 import { serverCulture, getStoredCulture, setStoredCulture } from './culture.js';
@@ -148,6 +149,7 @@ function refreshElements() {
 // Blazor Web App.
 export function afterWebStarted(blazor) {
   registerEvents(blazor);
+  checkStylesheet();
   blazor.addEventListener('enhancedload', () => {
     applyColorMode();
     hideBrokenAvatars();
@@ -171,6 +173,7 @@ export function beforeStart() {
 // Standalone WebAssembly or Server hosting, and Blazor Hybrid.
 export function afterStarted(blazor) {
   registerEvents(blazor);
+  checkStylesheet();
   markHost();
   if (isHybrid()) {
     // A web view never merges server HTML over the page (there is no enhanced navigation), but the first render may

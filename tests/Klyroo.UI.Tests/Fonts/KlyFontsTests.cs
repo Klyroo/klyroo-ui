@@ -36,6 +36,13 @@ public class KlyFontsTests : KlyrooTestContext
     }
 
     [Fact]
+    public void Preload_off_leaves_only_the_stylesheet()
+    {
+        var cut = Render<KlyFonts>(p => p.Add(c => c.ManifestJson, Manifest).Add(c => c.Preload, false));
+        Assert.Equal("stylesheet", Assert.Single(cut.FindAll("link")).GetAttribute("rel"));
+    }
+
+    [Fact]
     public void Renders_nothing_when_no_font_is_declared()
     {
         // The test assembly has no generated manifest, which is what an app without KlyrooFont items looks like.

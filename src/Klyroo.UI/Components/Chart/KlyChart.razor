@@ -228,12 +228,12 @@ else
                             {
                                 @for (var s = 0; s < _series.Count; s++)
                                 {
-                                    if (_values[s][row] is { } value)
+                                    if (_values[s][row] is not null)
                                     {
                                         <p class="@_slots["tooltipRow"]" data-color="@_series[s].Color.Value">
                                             <span class="@_slots["tooltipIndicator"]" aria-hidden="true"></span>
                                             <span class="@_slots["tooltipLabel"]">@_series[s].Name</span>
-                                            <span class="@_slots["tooltipValue"]">@FormatValue(value)</span>
+                                            <span class="@_slots["tooltipValue"]">@ValueText(s, row)</span>
                                         </p>
                                         @if (SizeAt(s, row) is { } size)
                                         {
@@ -327,6 +327,8 @@ else
     private List<SeriesInfo> _series = [];
     private List<string> _index = [];
     private List<double?[]> _values = [];
+    // The text of each value, written once per layout: the tooltip, what a screen reader hears and the data table all show it.
+    private string?[][] _texts = [];
     // The sizes of the marks of a scatter chart, per series: null for a series without Size.
     private List<double?[]?> _sizes = [];
     private Dictionary<int, ChartPoint>[] _points = [];
@@ -565,6 +567,9 @@ else
     private string FormatValue(double value) =>
         Format is not null ? Format(value) : (value == 0 ? 0 : value).ToString("#,0.##", Cult);
 
+    // The text of the value of a series at a row, which has one.
+    private string ValueText(int series, int row) => _texts[series][row] ??= FormatValue(_values[series][row]!.Value);
+
     private string IndexText(TIndex index) => (object?)index switch
     {
         null => "",
@@ -623,6 +628,7 @@ else
         _sizes = Type == KlyChartType.Scatter ? categories.Select(c => c.Size is { } size ? Data.Select(item => Sanitize(size(item))).ToArray() : null).ToList() : [];
         // A donut without a category has slices of no size, not a missing column.
         if (donut && _values.Count == 0) _values.Add(new double?[Data.Count]);
+        _texts = [.. _values.Select(v => new string?[v.Length])];
         _series = [];
         if (donut)
         {
@@ -848,9 +854,17 @@ else
             var slice = _layout.Slices.First(s => s.Row == row);
             return $"{_index[row]}: {FormatValue(slice.Value)} ({slice.Fraction.ToString("P0", Cult)})";
         }
-        var parts = _series.Select((s, i) => (s.Name, Value: _values[i][row], Size: SizeAt(i, row), Series: i)).Where(p => p.Value is not null)
-            .Select(p => $"{p.Name} {FormatValue(p.Value!.Value)}" + (p.Size is { } size ? $", {SizeName(p.Series)} {FormatSize(size)}" : ""));
-        return $"{TipTitle(row)}: {string.Join(", ", parts)}";
+        var text = new System.Text.StringBuilder(TipTitle(row)).Append(": ");
+        var first = true;
+        for (var s = 0; s < _series.Count; s++)
+        {
+            if (_values[s][row] is null) continue;
+            if (!first) text.Append(", ");
+            first = false;
+            text.Append(_series[s].Name).Append(' ').Append(ValueText(s, row));
+            if (SizeAt(s, row) is { } size) text.Append(", ").Append(SizeName(s)).Append(' ').Append(FormatSize(size));
+        }
+        return text.ToString();
     }
 
     // A reference line or band with its label: across the plot at the end of a line of the vertical axis, along the top of a line of the horizontal one.
@@ -883,14 +897,17 @@ else
     // Distinguishes series without color: the marker shape cycles circle, square, triangle, diamond.
     private static string MarkerPath(int series, double x, double y, double r = ChartLayout.MinRadius)
     {
+        Span<char> buffer = stackalloc char[160];
         return (series % 4) switch
         {
-            0 => $"M{Num(x - r)} {Num(y)}a{Num(r)} {Num(r)} 0 1 0 {Num(2 * r)} 0a{Num(r)} {Num(r)} 0 1 0 {Num(-2 * r)} 0Z",
-            1 => $"M{Num(x - r)} {Num(y - r)}h{Num(2 * r)}v{Num(2 * r)}h{Num(-2 * r)}Z",
-            2 => $"M{Num(x)} {Num(y - r - 1)}L{Num(x + r + 1)} {Num(y + r)}L{Num(x - r - 1)} {Num(y + r)}Z",
-            _ => $"M{Num(x)} {Num(y - r - 1)}L{Num(x + r + 1)} {Num(y)}L{Num(x)} {Num(y + r + 1)}L{Num(x - r - 1)} {Num(y)}Z",
+            0 => string.Create(null, buffer, $"M{At(x - r)} {At(y)}a{At(r)} {At(r)} 0 1 0 {At(2 * r)} 0a{At(r)} {At(r)} 0 1 0 {At(-2 * r)} 0Z"),
+            1 => string.Create(null, buffer, $"M{At(x - r)} {At(y - r)}h{At(2 * r)}v{At(2 * r)}h{At(-2 * r)}Z"),
+            2 => string.Create(null, buffer, $"M{At(x)} {At(y - r - 1)}L{At(x + r + 1)} {At(y + r)}L{At(x - r - 1)} {At(y + r)}Z"),
+            _ => string.Create(null, buffer, $"M{At(x)} {At(y - r - 1)}L{At(x + r + 1)} {At(y)}L{At(x)} {At(y + r + 1)}L{At(x - r - 1)} {At(y)}Z"),
         };
     }
+
+    private static ChartLayout.Coordinate At(double value) => new(value);
 
     // Fills that differ without color: plain, diagonal hatch, dots, the other diagonal. Areas stay light so lines read over them.
     private RenderFragment Pattern(int k) =>
@@ -941,14 +958,14 @@ else
                         <th scope="row" class="@_slots["th"]">@_index[r]</th>
                         @if (Type == KlyChartType.Donut)
                         {
-                            <td class="@_slots["td"]">@(_values.Count > 0 && _values[0][r] is { } v ? FormatValue(v) : "")</td>
+                            <td class="@_slots["td"]">@(_values.Count > 0 && _values[0][r] is not null ? ValueText(0, r) : "")</td>
                         }
                         else
                         {
                             @for (var s = 0; s < _series.Count; s++)
                             {
                                 var column = s;
-                                <td class="@_slots["td"]">@(_values[column][r] is { } v ? FormatValue(v) : "")</td>
+                                <td class="@_slots["td"]">@(_values[column][r] is not null ? ValueText(column, r) : "")</td>
                                 @if (HasSizes(column))
                                 {
                                     <td class="@_slots["td"]">@(SizeAt(column, r) is { } z ? FormatSize(z) : "")</td>

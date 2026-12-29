@@ -103,6 +103,8 @@ public partial class KlyButton
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
+        // Prerendering ends with an interactive page; without a render mode the button would stay disabled and nothing would say why.
+        if (IsInert && AssignedRenderMode is null) Misuse?.StaticHandler(GetType(), nameof(OnClick), Label);
         _slots = ResolveSlots(Options.Button, new Dictionary<string, string?>
         {
             ["variant"] = Variant switch

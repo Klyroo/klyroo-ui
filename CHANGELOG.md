@@ -6,9 +6,17 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- `KlyFonts.Preload` (`true` by default): `false` leaves the font preload links out. WebKit can now and then never finish loading a page when a preloaded font is revalidated, which the `no-cache` of the development server causes; the guides show how to turn the preload off in development only.
+- In Development, Klyroo.UI writes to the log, once each, the mistakes that render without an error: a `KlyButton` with `OnClick` on a page without a render mode, which stays disabled for good, and an attribute that looks like a misspelled parameter (`KlyButton has no parameter Icon ... Did you mean LeadingIcon or TrailingIcon?`). A page with components and no Klyroo stylesheet says so in the console of the browser. The getting started guide lists them.
+
 ### Changed
 
+- A component used without `AddKlyrooUi()` throws an error that names the call (the one of the Klyroo library the component comes from, such as `AddKlyrooForm()`) and the `.Client` project, instead of the name of an internal service.
+- The getting started guide works on .NET 10 (`<BasePath />` is a .NET 11 component), keeps the error banner of the Blazor template, and gives the render mode of its toast page.
 - The German message table (`KlyLocales.De`) has been reviewed and `"de"` is now listed in `KlyLocales.ReviewedCodes`.
+- `KlyChart` renders faster with the same markup: coordinates are written without a text per number, and the text of each value is formatted once instead of three times. A chart of 365 points takes about a quarter less time and allocates about 10% less.
 
 ### Fixed
 

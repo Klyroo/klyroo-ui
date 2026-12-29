@@ -1,3 +1,4 @@
+using Klyroo.UI.Internal;
 using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI.Theming;
@@ -15,9 +16,23 @@ public interface ISlotOverrides
 /// </summary>
 public abstract class KlyComponentBase : ComponentBase
 {
-    [Inject] internal ThemeResolver Resolver { get; set; } = default!;
+    // Read from the provider rather than injected one by one, so that a missing AddKlyrooUi() is an error that says so.
+    [Inject] private IServiceProvider? Provider { get; set; }
+    private KlyrooOptions? _options;
+    private ThemeResolver? _resolver;
+
+    internal ThemeResolver Resolver => _resolver ??= KlyrooServices.Require<ThemeResolver>(Provider!, GetType());
+
     /// <summary>The global options registered with <c>AddKlyrooUi</c>.</summary>
-    [Inject] protected KlyrooOptions Options { get; set; } = default!;
+    protected KlyrooOptions Options
+    {
+        // Null before the services are injected, see DefaultColor.
+        get => _options ??= Provider is null ? null! : KlyrooServices.Require<KlyrooOptions>(Provider, GetType());
+        set => _options = value;
+    }
+
+    /// <summary>What to tell the developer about a mistake that renders without an error; null when Klyroo.UI is not registered.</summary>
+    private protected MisuseWarnings? Misuse => Provider?.GetService(typeof(MisuseWarnings)) as MisuseWarnings;
 
     /// <summary>Classes added to the root element, merged last so they win over the theme.</summary>
     [Parameter] public string? Class { get; set; }
@@ -57,7 +72,15 @@ public abstract class KlyComponentBase : ComponentBase
 
     /// <summary>Unmatched attributes, forwarded to the main element of the component.</summary>
     [Parameter(CaptureUnmatchedValues = true)]
-    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes
+    {
+        get;
+        set
+        {
+            field = value;
+            if (value is { Count: > 0 }) Misuse?.Attributes(GetType(), value);
+        }
+    }
 
     /// <summary>
     /// Resolves the classes of every slot of <paramref name="theme"/> for the variant values in <paramref name="selection"/>, in the documented order:
