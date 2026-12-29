@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0-preview.4]
+
 ### Added
 
 - `KlyFonts.Preload` (`true` by default): `false` leaves the font preload links out. WebKit can now and then never finish loading a page when a preloaded font is revalidated, which the `no-cache` of the development server causes; the guides show how to turn the preload off in development only.
@@ -145,7 +147,8 @@ All notable changes to this project are documented in this file. The format is b
 - Twelve locales with right-to-left support, culture-aware formatting, a locale select and a way to extend or add a locale.
 - .NET MAUI Blazor Hybrid support with a sample project, and `Klyroo.UI.Server` for components that read cookies in static rendering and prerendering.
 
-[Unreleased]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.3...HEAD
+[Unreleased]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.4...HEAD
+[0.1.0-preview.4]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.3...v0.1.0-preview.4
 [0.1.0-preview.3]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.2...v0.1.0-preview.3
 [0.1.0-preview.2]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.1...v0.1.0-preview.2
 [0.1.0-preview.1]: https://github.com/klyroo/klyroo-ui/releases/tag/v0.1.0-preview.1
