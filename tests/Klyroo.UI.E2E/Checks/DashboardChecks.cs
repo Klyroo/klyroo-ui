@@ -452,7 +452,8 @@ internal static class DashboardChecks
         async Task Submit()
         {
             var answer = page.WaitForResponseAsync(r => r.Request.Method == "POST");
-            await page.GetByTestId("new-create").DispatchEventAsync("click");
+            // The native click(), not DispatchEventAsync: with JavaScript off, Playwright 1.66 never sees that call end in Firefox 162, although the form is posted.
+            await page.GetByTestId("new-create").EvaluateAsync("e => { e.click(); }");
             await answer;
             await page.WaitForLoadStateAsync(LoadState.Load);
         }
