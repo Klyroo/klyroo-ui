@@ -4,12 +4,44 @@ name: MAUI
 # so it is built here, per platform. Every command runs from the project folder, where the project's own global.json (the .NET SDK
 # 11.0.100, rolling forward within the 11.0 feature bands only) and Directory.Build.props apply instead of the ones at the root of the repository.
 on:
-  # Not for a change to the documentation alone: it cannot break these builds, and a macOS machine can take a quarter of an hour to come.
+  # Not for a change that cannot reach these builds: a macOS machine can take a quarter of an hour to come. The last pattern that matches
+  # a file decides, so a new folder starts the builds until somebody excludes it. From src/Klyroo.UI, the native project takes only the two
+  # files named below: add a file here when Klyroo.UI.Maui.csproj links another one. The Blazor Hybrid sample is in maui-hybrid.yml.
   push:
     branches: [main]
-    paths-ignore: ['**/*.md', 'docs/**']
+    paths: &native
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!skills/**'
+      - '!templates/**'
+      - '!src/Klyroo.UI/**'
+      - 'src/Klyroo.UI/Components/Chart/ChartIndexAxis.cs'
+      - 'src/Klyroo.UI/assets/icon.png'
+      - '!src/Klyroo.UI.Build.Tasks/**'
+      - '!src/Klyroo.UI.Blazor/**'
+      - '!src/Klyroo.UI.Images/**'
+      - '!src/Klyroo.UI.Images.Local/**'
+      - '!src/Klyroo.UI.Server/**'
+      - '!samples/Klyroo.Maui/**'
+      - '!tests/**'
+      - 'tests/Klyroo.UI.Maui.Tests/**'
+      - '!build/*.mjs'
+      - '!build/*.json'
+      - '!build/Klyroo.UI.ClassExtractor/**'
+      - '!build/test-assets/**'
+      - '!package.json'
+      - '!package-lock.json'
+      - '!*.slnx'
+      - '!.github/ISSUE_TEMPLATE/**'
+      - '!.github/assets/**'
+      - '!.github/dependabot.yml'
+      - '!.github/workflows/ci.yml'
+      - '!.github/workflows/docs.yml'
+      - '!.github/workflows/release.yml'
+      - '!.github/workflows/maui-hybrid.yml'
   pull_request:
-    paths-ignore: ['**/*.md', 'docs/**']
+    paths: *native
   workflow_dispatch:
 
 permissions:
@@ -91,16 +123,13 @@ jobs:
         run: dotnet build -f net11.0-android -c Release --nologo
       - name: Build the Android sample
         run: dotnet build ../../samples/Klyroo.Maui.Native -f net11.0-android -c Release --nologo
-      - name: Build the Blazor Hybrid sample for Android
-        run: dotnet build ../../samples/Klyroo.Maui/Klyroo.Maui -f net11.0-android -c Release --nologo
-      # The samples on a real Android system: they must install, start and still run after their first pages are drawn, with no fatal exception
-      # in the log. An exception in the web view does not stop the app: Blazor writes its stack trace to the console, which lands in the log.
+      # The sample on a real Android system: it must install, start and still run after its first page is drawn, with no fatal exception in the log.
       - name: Let the emulator use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Start the samples on an Android emulator
+      - name: Start the sample on an Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -115,12 +144,6 @@ jobs:
             sleep 30
             adb shell pidof dev.klyroo.maui.controls
             if adb logcat -d | grep -E 'FATAL EXCEPTION|AndroidRuntime: Process: dev\.klyroo'; then exit 1; fi
-            adb install -r "$(ls ../Klyroo.Maui/Klyroo.Maui/bin/Release/net11.0-android/*-Signed.apk | head -n 1)"
-            adb logcat -c
-            adb shell monkey -p dev.klyroo.maui -c android.intent.category.LAUNCHER 1
-            sleep 30
-            adb shell pidof dev.klyroo.maui
-            if adb logcat -d | grep -E 'FATAL EXCEPTION|AndroidRuntime: Process: dev\.klyroo|chromium: .*   at [A-Z][A-Za-z]+\.'; then exit 1; fi
       - name: Test
         run: dotnet run --project ../../tests/Klyroo.UI.Maui.Tests -c Release
 

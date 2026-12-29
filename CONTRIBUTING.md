@@ -216,7 +216,7 @@ with other state on step 2: after the user changed each of them on step 1, an en
 
 ## Native .NET MAUI controls
 
-`src/Klyroo.UI.Maui` is built apart from the Blazor libraries: its `Directory.Build.props` stops the repository's own props (central package versions) from leaking in, it imports `build/Version.props` for the shared version, and it is not in `Klyroo.UI.slnx`. It needs the MAUI workload. The `MAUI` workflow (`.github/workflows/maui.yml`) builds it for Android with its tests and the native sample, for iOS and Mac Catalyst, and for Windows (on iOS and Windows, it packs the package and builds an app that consumes it).
+`src/Klyroo.UI.Maui` is built apart from the Blazor libraries: its `Directory.Build.props` stops the repository's own props (central package versions) from leaking in, it imports `build/Version.props` for the shared version, and it is not in `Klyroo.UI.slnx`. It needs the MAUI workload. The `MAUI` workflow (`.github/workflows/maui.yml`) builds it for Android with its tests and the native sample, for iOS and Mac Catalyst, and for Windows (on iOS and Windows, it packs the package and builds an app that consumes it). It starts only for a change that can reach these builds: a new file linked from `src/Klyroo.UI` must be added to its `paths`. The Blazor Hybrid sample (`samples/Klyroo.Maui`) has its own workflow, `.github/workflows/maui-hybrid.yml`, which follows the web components.
 
 ```bash
 dotnet workload install maui-android
