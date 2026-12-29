@@ -90,10 +90,14 @@ export class KlyInfiniteScrollElement extends HTMLElement {
       this.#settling = false;
       if (!this.isConnected) return;
       const scroller = this.#scroller;
-      if (beforeScroll && scroller && scroller.hasAttribute('data-virtualized') && scroller.scrollHeight > beforeScroll.height && scroller.scrollTop > beforeScroll.top + 4) {
+      if (beforeScroll && scroller && scroller.hasAttribute('data-virtualized') && scroller.scrollHeight > beforeScroll.height) {
         // Blazor 11's <Virtualize> end-convergence can pull scrollTop to the new bottom when rows append;
-        // keep the user anchored where the load started so the sentinel does not chain-load every remaining page.
-        scroller.scrollTop = Math.min(beforeScroll.top, Math.max(0, scroller.scrollHeight - scroller.clientHeight - 4));
+        // keep the user where they were before the rows arrived so the sentinel does not chain-load every remaining page.
+        // Anywhere else than the new bottom, it is the user who scrolled on: the box must not jump back under them.
+        const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+        if (scroller.scrollTop > beforeScroll.top + 4 && scroller.scrollTop >= maxTop - 4) {
+          scroller.scrollTop = Math.min(beforeScroll.top, Math.max(0, maxTop - 4));
+        }
       }
       if (before !== null && this.#measure() === before) {
         this.#stalled = true;
@@ -225,6 +229,8 @@ export class KlyInfiniteScrollElement extends HTMLElement {
     if (maxTop > 4 && scroller.scrollTop >= maxTop - 1) {
       scroller.scrollTop = maxTop - 2;
     }
+    // A load takes as long as the source does, and the user scrolls on meanwhile: until its rows arrive, the place to keep is where the user is now.
+    if (this.#beforeScroll && scroller.scrollHeight <= this.#beforeScroll.height) this.#beforeScroll.top = scroller.scrollTop;
   };
 
   /** Observes the sentinel again: the observer then reports where it is now, even when nothing changed. */
