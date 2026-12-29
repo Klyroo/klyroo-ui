@@ -207,6 +207,9 @@ The project is in `Klyroo.UI.slnx`, but a plain `dotnet test Klyroo.UI.slnx` wou
 (`--filter-not-namespace Klyroo.UI.E2E`) and runs it in a job of its own, on every push to `main` and by hand (Actions, Run workflow); a pull request does not wait for it.
 The checks of a template are compiled by klyroo-stack too (`tests/Klyroo.Stack.E2E`), which runs them against the live demo of the template behind the docs host.
 
+The job runs `node build/run-browser-tests.mjs`, which runs a failed test a second time: failing twice fails the job, passing the second time lists the test as
+unstable, with its first failure, in the summary of the run. Do not ignore that list: an unstable test is a race in the test or a rare defect of a component.
+
 `EnhancedNavigationTests` drives `tests/Klyroo.UI.E2E.Host`, a static server app (no circuit) whose page `/enhanced/{step}` renders bound elements
 with other state on step 2: after the user changed each of them on step 1, an enhanced navigation to step 2 must show what step 2 renders
 (see `noteRender` and `adopt` above; the same page again keeps what the user did, which `NavTests` of klyroo-stack checks for the splitter). It runs on its own with `-- --filter-class Klyroo.UI.E2E.EnhancedNavigationTests`.
