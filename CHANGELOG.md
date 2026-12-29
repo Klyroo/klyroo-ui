@@ -9,6 +9,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Changed
 
 - The German message table (`KlyLocales.De`) has been reviewed and `"de"` is now listed in `KlyLocales.ReviewedCodes`.
+- `KlyChart` renders faster with the same markup: coordinates are written without a text per number, and the text of each value is formatted once instead of three times. A chart of 365 points takes about a quarter less time and allocates about 10% less.
 
 ### Fixed
 

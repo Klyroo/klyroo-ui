@@ -684,7 +684,49 @@ internal sealed class ChartLayout
 
     // ---- Paths
 
-    internal static string N(double value) => Math.Round(value, 2).ToString("0.##", CultureInfo.InvariantCulture);
+    internal static string N(double value)
+    {
+        Span<char> text = stackalloc char[24];
+        return TryWrite(value, text, out var written) ? new string(text[..written]) : Slow(value);
+    }
+
+    /// <summary>A coordinate inside an interpolated string, written in place: a path has several, for each point of each series.</summary>
+    internal readonly struct Coordinate(double value) : ISpanFormattable
+    {
+        public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        {
+            if (TryWrite(value, destination, out charsWritten)) return true;
+            var text = Slow(value);
+            if (!text.TryCopyTo(destination)) return false;
+            charsWritten = text.Length;
+            return true;
+        }
+
+        public string ToString(string? format, IFormatProvider? formatProvider) => N(value);
+
+        public override string ToString() => N(value);
+    }
+
+    private static string Slow(double value) => Math.Round(value, 2).ToString("0.##", CultureInfo.InvariantCulture);
+
+    // The text of Slow for the size of a drawing, from the whole number of hundredths: a chart writes thousands of coordinates, and reading a custom format costs more than the digits.
+    private static bool TryWrite(double value, Span<char> text, out int written)
+    {
+        written = 0;
+        if (!(Math.Abs(value) < 1e9) || text.Length < 16) return false;
+        // The value is rounded first, as Slow does: rounding value * 100 instead gives the other neighbor for some halves.
+        var hundredths = (long)Math.Round(Math.Round(value, 2) * 100);
+        if (double.IsNegative(value)) text[written++] = '-';
+        hundredths = Math.Abs(hundredths);
+        var (whole, rest) = Math.DivRem(hundredths, 100);
+        whole.TryFormat(text[written..], out var digits, default, CultureInfo.InvariantCulture);
+        written += digits;
+        if (rest == 0) return true;
+        text[written++] = '.';
+        text[written++] = (char)('0' + rest / 10);
+        if (rest % 10 != 0) text[written++] = (char)('0' + rest % 10);
+        return true;
+    }
 
     /// <summary>An SVG path through the points: straight, stepped or a smooth monotone curve.</summary>
     public static string CurvePath(IReadOnlyList<(double X, double Y)> points, KlyChartCurve curve)
