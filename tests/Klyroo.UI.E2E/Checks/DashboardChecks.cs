@@ -263,7 +263,9 @@ internal static class DashboardChecks
         await form.GetByTestId("new-country").ClickAsync();
         // Chosen with Enter, not with a click: the panel is placed again when the search leaves one option, and a click on its way there lands beside it and
         // closes the list with nothing chosen.
-        var search = page.GetByRole(AriaRole.Searchbox).Last;
+        // The search field of this list, once it has the focus: until the list is open, the only search field in sight is the one of the page behind the form.
+        var search = form.Locator("kly-select-menu", new() { Has = page.GetByTestId("new-country") }).Locator("[data-slot=search]");
+        await Assertions.Expect(search).ToBeFocusedAsync();
         await search.FillAsync("Fin");
         await Assertions.Expect(page.GetByRole(AriaRole.Option, new() { Name = "Finland" })).ToHaveAttributeAsync("data-highlighted", "");
         await search.PressAsync("Enter");
