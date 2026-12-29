@@ -52,7 +52,7 @@ function setup({ virtualized = true, after = 0 } = {}) {
   root.append(scroller);
   const observer = intersectionObservers.at(-1);
   const windowWatch = () => mutationObservers.findLast((o) => o.live && o.options?.attributeFilter?.includes('data-blazor-virtualize-reserved-height'));
-  return { element, last, observer, reports, windowWatch };
+  return { element, last, scroller, observer, reports, windowWatch };
 }
 
 test('a sentinel in view after the rendered rows of a virtualized table asks for more only once the rows reached the end', () => {
@@ -95,4 +95,43 @@ test('the watch of the window stops with the element', () => {
   const watch = windowWatch();
   element.remove();
   assert.equal(watch.live, false);
+});
+
+const frame = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+/** A load asked for at 1300 of a box that ends at 1600 (300px ahead of the end, like the margin of a table). */
+function loading() {
+  const all = setup({ after: 0 });
+  all.scroller.scrollTop = 1300;
+  all.observer.report(true);
+  assert.equal(all.reports.length, 1);
+  all.scrollTo = (top) => { all.scroller.scrollTop = top; all.scroller.dispatchEvent(new Event('scroll')); };
+  all.rowsArrive = () => { all.scroller.scrollHeight = 3000; };
+  all.loadOver = () => { all.element.setAttribute('data-loads', '1'); return frame(); };
+  return all;
+}
+
+test('a user who scrolls on while a page loads stays there when its rows arrive', async () => {
+  const { scroller, scrollTo, rowsArrive, loadOver } = loading();
+  scrollTo(1500);
+  rowsArrive();
+  await loadOver();
+  assert.equal(scroller.scrollTop, 1500);
+});
+
+test('a user who scrolls on into the new rows before the load is over stays there', async () => {
+  const { scroller, scrollTo, rowsArrive, loadOver } = loading();
+  rowsArrive();
+  scrollTo(1900);
+  await loadOver();
+  assert.equal(scroller.scrollTop, 1900);
+});
+
+test('a pull of Virtualize to the new bottom is undone, back to where the user had scrolled meanwhile', async () => {
+  const { scroller, scrollTo, rowsArrive, loadOver } = loading();
+  scrollTo(1500);
+  rowsArrive();
+  scrollTo(2600);
+  await loadOver();
+  assert.equal(scroller.scrollTop, 1500);
 });

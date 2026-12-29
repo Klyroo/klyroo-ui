@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file. The format is b
 
 - The German message table (`KlyLocales.De`) has been reviewed and `"de"` is now listed in `KlyLocales.ReviewedCodes`.
 
+### Fixed
+
+- `KlyInfiniteScroll` after a virtualized table: the box no longer jumps back to where the load started when its rows arrive while the user is still scrolling (visible as soon as a page takes some 100 ms to come).
+
 ## [0.1.0-preview.3]
 
 ### Security
