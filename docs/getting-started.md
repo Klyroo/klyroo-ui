@@ -3,7 +3,7 @@
 This tutorial adds Klyroo.UI to a Blazor Web App and builds a small newsletter sign-up form with it. The form works in
 static server rendering, so it also works when the page has no interactivity at all. It takes about ten minutes.
 
-Check the [prerequisites](../README.md#prerequisites) first: the .NET 11 SDK, and for the components a Blazor app with Klyroo.UI set up.
+Check the [prerequisites](../README.md#prerequisites) first: the .NET 10 or .NET 11 SDK. The tutorial creates the Blazor app.
 
 ## 1. Create the app
 
@@ -54,8 +54,8 @@ In `Components/_Imports.razor`:
 
 The Blazor template links Bootstrap in `Components/App.razor`. Remove that link and the Bootstrap files of
 `wwwroot/lib`: CSS outside a cascade layer overrides the layered CSS that Tailwind v4 generates, and the two
-stylesheets would fight. The template's own `app.css` and `Acme.Web.styles.css` style its sample layout, which you
-replace in the next step, so remove their links too.
+stylesheets would fight. The template's own `app.css` styles its sample pages, so remove its link too. Keep
+`Acme.Web.styles.css`: it holds the scoped CSS of the error banner and of the reconnection dialog.
 
 Put the Klyroo head components and the two stylesheets in `<head>`, before your own stylesheet:
 
@@ -69,10 +69,13 @@ Put the Klyroo head components and the two stylesheets in `<head>`, before your 
     <ResourcePreloader />
     <link rel="stylesheet" href="@Assets["_content/Klyroo.UI/klyroo.preflight.css"]" />
     <link rel="stylesheet" href="@Assets["_content/Klyroo.UI/klyroo.css"]" />
+    <link rel="stylesheet" href="@Assets["Acme.Web.styles.css"]" />
     <ImportMap />
     <HeadOutlet />
 </head>
 ```
+
+On .NET 10, write `<base href="/" />` instead of `<BasePath />`, a component that .NET 11 added.
 
 `KlyColorModeScript` applies the stored color mode before the first paint, so a dark page never flashes light.
 `KlyThemeStyle` renders nothing until you configure palettes, and then renders the variables that deliver them.
@@ -86,7 +89,7 @@ If your app compiles Tailwind CSS v4 itself, load your own stylesheet instead of
 `KlyApp` goes once in the layout, around the body. It renders the toaster, resolves the locale, writes `lang` and
 `dir`, and cascades global class overrides.
 
-In `Components/Layout/MainLayout.razor`:
+In `Components/Layout/MainLayout.razor` (keep the error banner of the template, which Blazor shows when a component fails):
 
 ```razor
 @inherits LayoutComponentBase
@@ -96,6 +99,12 @@ In `Components/Layout/MainLayout.razor`:
         @Body
     </KlyMain>
 </KlyApp>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
 ```
 
 ## 7. Build the form
@@ -174,9 +183,11 @@ Three things in that page matter in every render mode:
 ## 8. Show a toast (interactive pages only)
 
 `IToastService` shows a toast in the `KlyToaster` that `KlyApp` renders. It calls into the browser, so it needs an
-interactive render mode.
+interactive render mode. Create `Components/Pages/Settings.razor`:
 
 ```razor
+@page "/settings"
+@rendermode InteractiveServer
 @inject IToastService Toasts
 
 <KlyButton Label="Save" OnClick="SaveAsync" />
@@ -186,6 +197,20 @@ interactive render mode.
         await Toasts.Add(new KlyToast { Title = "Saved", Description = "Your changes are stored.", Color = KlyColor.Success });
 }
 ```
+
+Without `@rendermode` the page is static and the button stays disabled, because no click can reach .NET.
+
+## When something does not work
+
+In Development, Klyroo.UI writes the usual mistakes to the log of the app, once each:
+
+| You see | The cause |
+| :--- | :--- |
+| `Klyroo.UI is not registered` | `AddKlyrooUi()` is missing from `Program.cs`, or from the one of the `.Client` project. |
+| A button that stays gray, and `has OnClick but stays disabled` in the log | The page has no `@rendermode`. |
+| `has no parameter Icon` in the log | A parameter name that does not exist: the warning suggests the closest ones. |
+| A page without styles, and a warning in the console of the browser | The stylesheets of step 5 are missing. |
+| Warning `RZ10012` at build | `@using Klyroo.UI` is missing from `_Imports.razor`. |
 
 ## Next steps
 

@@ -136,6 +136,9 @@ load your own compiled sheet instead:
 </PropertyGroup>
 ```
 
+Create `Styles/app.css`, delete the `wwwroot/app.css` of the Blazor template (the compiled sheet takes its address) and link
+`app.css`:
+
 ```css
 @import "tailwindcss";
 @import "../obj/klyroo/klyroo.theme.css";

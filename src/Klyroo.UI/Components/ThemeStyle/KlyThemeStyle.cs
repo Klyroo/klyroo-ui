@@ -20,7 +20,10 @@ namespace Klyroo.UI;
 /// </remarks>
 public sealed partial class KlyThemeStyle : ComponentBase
 {
-    [Inject] private KlyrooOptions Options { get; set; } = default!;
+    [Inject] private IServiceProvider Services { get; set; } = default!;
+
+    // Often the first component of the page: a missing AddKlyrooUi() is an error that says so.
+    private KlyrooOptions Options => field ??= Internal.KlyrooServices.Require<KlyrooOptions>(Services, typeof(KlyThemeStyle));
 
     /// <summary>Nonce for a Content-Security-Policy that forbids inline styles without one.</summary>
     [Parameter] public string? Nonce { get; set; }
