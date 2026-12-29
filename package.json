@@ -14,8 +14,8 @@
   },
   "devDependencies": {
     "@floating-ui/dom": "1.8.1",
-    "@iconify-json/lucide": "1.2.168",
-    "@iconify/collections": "1.0.780",
+    "@iconify-json/lucide": "1.2.169",
+    "@iconify/collections": "1.0.781",
     "@tailwindcss/cli": "4.3.5",
     "@tiptap/core": "3.35.3",
     "@tiptap/extension-image": "3.35.3",
