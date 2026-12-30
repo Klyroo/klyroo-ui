@@ -36,7 +36,7 @@
                     @foreach (var mail in _items)
                     {
                         <li>
-                            <a href="@($"inbox/{mail.Id}")" aria-current="@(mail.Id == Id ? "page" : null)" data-testid="@($"mail-{mail.Id}")" data-unread="@(mail.Unread ? "true" : null)"
+                            <a href="@Address(mail.Id)" aria-current="@(mail.Id == Id ? "page" : null)" data-testid="@($"mail-{mail.Id}")" data-unread="@(mail.Unread ? "true" : null)"
                                class="@($"flex flex-col gap-1 border-b border-(--klyroo-border) px-4 py-3 text-sm transition-colors hover:bg-(--klyroo-bg-elevated) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--klyroo-primary-text) sm:px-6 {(mail.Id == Id ? "bg-(--klyroo-bg-elevated)" : "")}")">
                                 <span class="flex items-center justify-between gap-3">
                                     <span class="flex min-w-0 items-center gap-2">
@@ -64,7 +64,7 @@
     <Header>
         <KlyDashboardNavbar As="DashboardNavbarElement.Div">
             <Leading>
-                <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Href="inbox" aria-label="Back to the inbox" Class="lg:hidden" data-testid="mail-back">
+                <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Href="@Address()" aria-label="Back to the inbox" Class="lg:hidden" data-testid="mail-back">
                     <LeadingIcon>@KlyIcons.Named("arrow-left")</LeadingIcon>
                 </KlyButton>
             </Leading>
@@ -156,13 +156,16 @@
         StateHasChanged();
     });
 
+    // The list, or a message of it, with the filter that is on: opening a message and going back keep it.
+    private string Address(int? id = null) => (id is null ? "inbox" : $"inbox/{id}") + (_unreadOnly ? "?filter=unread" : "");
+
     private static string When(DateTimeOffset date) => date.Date == DemoClock.Today.ToDateTime(TimeOnly.MinValue) ? date.ToString("HH:mm") : date.ToString("MMM d");
 
     private void Archive()
     {
         if (_selected is null) return;
         Mails.Archive(_selected.Id);
-        Navigation.NavigateTo(_unreadOnly ? "inbox?filter=unread" : "inbox");
+        Navigation.NavigateTo(Address());
     }
 
     private async Task Reply()

@@ -11,7 +11,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="font-semibold text-(--klyroo-text-highlighted)">Team members</h2>
-                    <p class="text-sm text-(--klyroo-text-muted)" data-testid="member-count">@Members.Items.Count people</p>
+                    <p class="text-sm text-(--klyroo-text-muted)" data-testid="member-count">@(Members.Items.Count == 1 ? "1 person" : $"{Members.Items.Count} people")</p>
                 </div>
                 <KlyButton Label="Invite people" Size="KlySize.Sm" OnClick="@(() => _inviteOpen = true)" data-testid="invite-button">
                     <LeadingIcon>@KlyIcons.Named("plus")</LeadingIcon>

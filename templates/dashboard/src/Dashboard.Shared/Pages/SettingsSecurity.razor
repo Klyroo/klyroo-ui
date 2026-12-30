@@ -42,7 +42,7 @@
     <KlyCard>
         <Header>
             <h2 class="font-semibold text-(--klyroo-text-highlighted)">Signed-in devices</h2>
-            <p class="text-sm text-(--klyroo-text-muted)" data-testid="session-count">@_sessions.Count devices.</p>
+            <p class="text-sm text-(--klyroo-text-muted)" data-testid="session-count">@(_sessions.Count == 1 ? "1 device." : $"{_sessions.Count} devices.")</p>
         </Header>
         <ChildContent>
             <ul class="flex flex-col divide-y divide-(--klyroo-border)" aria-label="Signed-in devices">

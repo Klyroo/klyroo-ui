@@ -353,7 +353,7 @@ internal static class DashboardChecks
 
         // The confirmation counts the pruned selection, and the deletion reaches only those rows.
         await page.Locator("[data-slot=selection-bar] [data-action=delete]").ClickAsync();
-        await Assertions.Expect(page.Locator("[data-slot=action-dialog]")).ToContainTextAsync($"{expected} customers will be removed");
+        await Assertions.Expect(page.Locator("[data-slot=action-dialog]")).ToContainTextAsync(expected == 1 ? "1 customer will be removed" : $"{expected} customers will be removed");
         await page.Locator("[data-slot=action-dialog] [data-slot=action-confirm]").ClickAsync();
         await Assertions.Expect(live).ToHaveTextAsync("");
         await page.GetByRole(AriaRole.Searchbox).FillAsync("");
@@ -399,7 +399,7 @@ internal static class DashboardChecks
         await delete.FocusAsync();
         await page.Keyboard.PressAsync("Enter");
         var dialog = page.Locator("[data-slot=action-dialog]");
-        await Assertions.Expect(dialog).ToContainTextAsync($"{matches} customers will be removed");
+        await Assertions.Expect(dialog).ToContainTextAsync(matches == 1 ? "1 customer will be removed" : $"{matches} customers will be removed");
         await dialog.GetByRole(AriaRole.Button, new() { Name = "Delete" }).ClickAsync();
 
         await Assertions.Expect(page.Locator("[data-slot=selection-bar]")).ToHaveCountAsync(0, new() { Timeout = 15_000 });
@@ -493,6 +493,13 @@ internal static class DashboardChecks
 
         // Unread filter, then archive: the message leaves the list and the address goes back to it.
         await page.GetByTestId("filter-unread").ClickAsync();
+        await Assertions.Expect(page.GetByTestId("mail-list").GetByRole(AriaRole.Listitem)).ToHaveCountAsync(2);
+        // A message opened from the filtered list keeps the filter, and stays in the list although it is read now.
+        await page.GetByTestId("mail-list").GetByRole(AriaRole.Link).First.ClickAsync();
+        await page.WaitForUrlMatchingAsync(@"inbox/\d+\?filter=unread$");
+        await Assertions.Expect(page.GetByTestId("mail-article")).ToBeVisibleAsync();
+        await Assertions.Expect(page.GetByTestId("filter-unread")).ToHaveAttributeAsync("aria-current", "true");
+        await Assertions.Expect(page.GetByTestId("unread-count")).ToHaveTextAsync("1 unread");
         await Assertions.Expect(page.GetByTestId("mail-list").GetByRole(AriaRole.Listitem)).ToHaveCountAsync(2);
         await page.GetByTestId("filter-all").ClickAsync();
         await page.GetByTestId("mail-5").ClickAsync();

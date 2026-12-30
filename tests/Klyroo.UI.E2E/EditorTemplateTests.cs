@@ -59,6 +59,7 @@ public class EditorTemplateTests(BrowserFixture fixture)
             // The Server renderer carries large documents and many of them, the removals are announced and two tabs follow each other (each in a browser that never gets the WebAssembly runtime).
             await EditorChecks.AssertServerCircuitCarriesLargeDocuments(fixture.Browser, baseUrl, pathBase);
             await EditorChecks.AssertRemovalsAreAnnounced(fixture.Browser, baseUrl, pathBase);
+            await EditorChecks.AssertFullStorageIsTold(fixture.Browser, baseUrl, pathBase);
             await EditorChecks.AssertTwoTabs(fixture.Browser, baseUrl, pathBase);
 
             // The WebAssembly runtime downloads in the background. Once it has, the page comes back as WebAssembly and the documents are still there.

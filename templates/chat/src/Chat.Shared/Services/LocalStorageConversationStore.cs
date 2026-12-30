@@ -5,10 +5,14 @@ using Microsoft.JSInterop;
 
 namespace Chat.Shared.Services;
 
+// BL0016 asks for a try/catch around every call to the browser. The caller has it: ConversationState must know that a read or a write failed.
+#pragma warning disable BL0016
+
 /// <summary>
 /// Keeps the conversations in the local storage of the browser (the web view of the MAUI app), one key per conversation. Local storage belongs to one user of one
 /// browser and is shared by every app of the same site, so the keys start with a prefix that carries the path base of the app (<see cref="KlyPathScope.CookieName"/>):
 /// two apps below one host never read each other's conversations. The server never sees them, which is why visitors of a public demo cannot see each other's.
+/// Every method lets the error of the browser through (storage full or blocked, page gone): <see cref="ConversationState"/> catches it, tells the user and keeps the rest for the visit.
 /// </summary>
 public sealed class LocalStorageConversationStore(IJSRuntime js, NavigationManager navigation) : IConversationStore
 {
@@ -19,17 +23,9 @@ public sealed class LocalStorageConversationStore(IJSRuntime js, NavigationManag
 
     public async Task<StoredData> LoadAsync()
     {
-        string json;
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            // One call, and a JSON text read by hand: no reflection over a type, so it survives trimming.
-            json = await module.InvokeAsync<string>("loadAll", Prefix);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
-        {
-            return new StoredData([], null, 0);
-        }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        // One call, and a JSON text read by hand: no reflection over a type, so it survives trimming.
+        var json = await module.InvokeAsync<string>("loadAll", Prefix);
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var conversations = root.GetProperty("conversations").EnumerateArray()
@@ -42,31 +38,19 @@ public sealed class LocalStorageConversationStore(IJSRuntime js, NavigationManag
 
     public async Task SaveAsync(string id, string json)
     {
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            await module.InvokeVoidAsync("store", $"{Prefix}:c:{id}", json);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        await module.InvokeVoidAsync("store", $"{Prefix}:c:{id}", json);
     }
 
     public async Task DeleteAsync(string id)
     {
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            await module.InvokeVoidAsync("remove", $"{Prefix}:c:{id}");
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        await module.InvokeVoidAsync("remove", $"{Prefix}:c:{id}");
     }
 
     public async Task SaveModelAsync(string model)
     {
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            await module.InvokeVoidAsync("store", $"{Prefix}:model", model);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        await module.InvokeVoidAsync("store", $"{Prefix}:model", model);
     }
 }
