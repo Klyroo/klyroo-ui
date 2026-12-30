@@ -1,7 +1,7 @@
-using Klyroo.UI;
-using Klyroo.Query;
 using Dashboard.Shared.Data;
 using Dashboard.Shared.Services;
+using Klyroo.Query;
+using Klyroo.UI;
 
 namespace Klyroo.Templates.Tests;
 

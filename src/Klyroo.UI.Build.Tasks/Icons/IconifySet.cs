@@ -132,20 +132,20 @@ namespace Klyroo.UI.Build
             switch (((rotate % 4) + 4) % 4)
             {
                 case 1:
-                {
-                    var t = height / 2 + top;
-                    transform.Insert(0, "rotate(90 " + Num(t) + " " + Num(t) + ")");
-                    break;
-                }
+                    {
+                        var t = height / 2 + top;
+                        transform.Insert(0, "rotate(90 " + Num(t) + " " + Num(t) + ")");
+                        break;
+                    }
                 case 2:
                     transform.Insert(0, "rotate(180 " + Num(width / 2 + left) + " " + Num(height / 2 + top) + ")");
                     break;
                 case 3:
-                {
-                    var t = width / 2 + left;
-                    transform.Insert(0, "rotate(-90 " + Num(t) + " " + Num(t) + ")");
-                    break;
-                }
+                    {
+                        var t = width / 2 + left;
+                        transform.Insert(0, "rotate(-90 " + Num(t) + " " + Num(t) + ")");
+                        break;
+                    }
             }
             if ((((rotate % 4) + 4) % 4) % 2 == 1)
             {

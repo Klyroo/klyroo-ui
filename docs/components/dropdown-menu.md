@@ -6,6 +6,8 @@ A menu of actions and links, navigable with the keyboard.
 
 ### Dropdown menu
 
+An item is an action or a link. KlyMenuItem.Heading titles a group and KlyMenuItem.Separator draws a line; the Kind of an item (KlyMenuItemKind) tells them apart.
+
 ```razor demo="DropdownMenuExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDropdownMenu Items="Items" OnSelect="item => _last = item.Label">

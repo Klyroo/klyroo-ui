@@ -10,6 +10,7 @@ namespace Klyroo.UI;
 /// Not meant to be used by hand.
 /// </summary>
 [AttributeUsage(AttributeTargets.Assembly)]
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public sealed class KlyrooFontsManifestAttribute(string json) : Attribute
 {
     /// <summary>The manifest, as JSON: the route of the generated stylesheet and the faces to preload.</summary>

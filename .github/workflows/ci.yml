@@ -90,9 +90,6 @@ jobs:
           npm ci
           npm run test:js
       - name: Formatting report
-        # Reported, not blocking yet: the code predates .editorconfig. Remove continue-on-error after a one-time
-        # `dotnet format` commit.
-        continue-on-error: true
         run: dotnet format Klyroo.UI.slnx --verify-no-changes --no-restore --include src/ tests/ build/ samples/
       - name: Pack
         run: dotnet pack Klyroo.UI.slnx -c Release --no-build -o ./artifacts/nupkgs --nologo

@@ -362,6 +362,7 @@ A maintainer reviews every pull request. Expect questions about the public API, 
 Versions follow [Semantic Versioning](https://semver.org). While below 1.0 a minor version (0.2.0) may contain breaking
 changes and a patch (0.1.1) only fixes; prereleases carry a suffix (`0.2.0-beta.1`). The version lives in one place,
 `VersionPrefix` and `VersionSuffix` in `build/Version.props`, which `Directory.Build.props` imports for every project (an empty suffix is a stable release). A project must not import `build/Version.props` itself: a second import raises MSB4011.
+[Versioning and migration](https://github.com/Klyroo/klyroo-stack/blob/main/docs/versioning.md) has the full policy: what the promise covers and how an API is removed. Packing compares the public API with the last release (`Directory.Build.targets`) and fails on a break: after a release, set `PackageValidationBaselineVersion` to it.
 
 Maintainers cut a release this way:
 

@@ -38,7 +38,7 @@ A data table with sortable columns.
 
 ### Footer, alignment and Show more
 
-A column takes a Footer (or a FooterTemplate), Align, Numeric and Mono; Max with Step cuts the rows behind a Show more button.
+Every kind of column (KlyColumnBase) takes a Footer (or a FooterTemplate), Align, Numeric and Mono; Max with Step cuts the rows behind a Show more button.
 
 ```razor demo="TableFooterExample"
 <div class="w-full">

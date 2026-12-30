@@ -6,7 +6,7 @@ A documentation search: a command palette in a modal over a list of pages and th
 
 ### Pages and headings
 
-Ctrl+K (Cmd+K on a Mac) opens the search of this site, over the whole catalog. This example has its own Name and shortcut. Filtering and the shortcut run in the browser.
+Ctrl+K (Cmd+K on a Mac) opens the search of this site, over the whole catalog. A page is a KlyContentSearchPage, and each of its Headings a KlyContentSearchHeading, listed under the page. This example has its own Name and shortcut. Filtering and the shortcut run in the browser.
 
 ```razor demo="ContentSearchExample"
 @* The search of this site (Ctrl+K, or the button in the header) is a ContentSearch over the catalog. This one has its own

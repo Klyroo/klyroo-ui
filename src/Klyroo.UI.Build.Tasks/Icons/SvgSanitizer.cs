@@ -102,7 +102,9 @@ namespace Klyroo.UI.Internal
         private static readonly Regex FunctionName = new Regex(@"([A-Za-z-]+)\s*\(", RegexOptions.Compiled);
         // CSS functions other than url() that fetch an image, with their prefixed forms (on a value without white space, lower-cased).
         private static readonly Regex ImageFunction = new Regex(@"(?<![a-z0-9_-])(?:-[a-z]+-)?(?:image-set|image|cross-fade|element|src)\(", RegexOptions.Compiled);
-        private static readonly Regex Hidden = new Regex(@"[\u0000- \u007f-\u009f­​-‏  ﻿]", RegexOptions.Compiled);
+        private static readonly Regex Hidden = new Regex(@"[\u0000- \u007f-\u009f­​-‏
+
+﻿]", RegexOptions.Compiled);
 
         private static Dictionary<string, string> Build(params string[][] lists)
         {

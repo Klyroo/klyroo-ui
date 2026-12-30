@@ -5,6 +5,7 @@ Each section solves one task. The code is complete for the task it shows. For th
 
 - [Change the palette and the design tokens](#change-the-palette-and-the-design-tokens)
 - [Restyle components](#restyle-components)
+- [Write a component that follows the theme](#write-a-component-that-follows-the-theme)
 - [Compile Tailwind in your app](#compile-tailwind-in-your-app)
 - [Self-host fonts](#self-host-fonts)
 - [Use and replace icons](#use-and-replace-icons)
@@ -12,12 +13,16 @@ Each section solves one task. The code is complete for the task it shows. For th
 - [Localize the app](#localize-the-app)
 - [Validate a form in every render mode](#validate-a-form-in-every-render-mode)
 - [Bind inputs to the types of your model](#bind-inputs-to-the-types-of-your-model)
+- [Load options from a server](#load-options-from-a-server)
+- [Put a control of your own in a form field](#put-a-control-of-your-own-in-a-form-field)
 - [React to a click on a chart](#react-to-a-click-on-a-chart)
 - [Plot values over time](#plot-values-over-time)
 - [Show the relation between two measures](#show-the-relation-between-two-measures)
 - [Mark a target, a range or a date on a chart](#mark-a-target-a-range-or-a-date-on-a-chart)
+- [Show read-only information](#show-read-only-information)
 - [Control the color mode](#control-the-color-mode)
 - [Open a dialog from code](#open-a-dialog-from-code)
+- [Read cookies in a static render](#read-cookies-in-a-static-render)
 - [Test components with bUnit](#test-components-with-bunit)
 
 ## Change the palette and the design tokens
@@ -45,7 +50,7 @@ builder.Services.AddKlyrooUi(o =>
 <KlyButton Label="Publish" Color="@("tertiary")" />
 ```
 
-`Neutral` also drives the text, background and border tokens. `o.Defaults` applies to the components whose `Color`
+`Neutral` also drives the text, background and border tokens. `o.Defaults` (a `KlyDefaults`) applies to the components whose `Color`
 or `Size` is not set; an explicit parameter always wins. A palette that cannot meet the contrast rules throws an
 `InvalidOperationException` that names the color and the rule, unless you set `o.Colors.AllowLowContrast`. For a palette
 of your own, use `KlyPalette.Custom("brand", shades)` with all eleven shades from 50 to 950.
@@ -121,6 +126,66 @@ boundary: put one inside each interactive island, or use `AddKlyrooUi` for what 
 
 Utilities you write in `Class` and `Ui` need Tailwind compiled by your app, or a class that already exists in
 `klyroo.css`, because the precompiled stylesheet only contains the classes the library itself uses.
+
+## Write a component that follows the theme
+
+Goal: give a component of your own, or of a package you publish, the same four levels of styling as the built-in ones.
+
+Declare its theme as a `ComponentTheme`: the slots, the classes of each variant, and the classes for a combination of variants (`Compound`). A theme can be read back too, for a page that documents it: `Variants` gives the `SlotClasses` of each value, and `CompoundVariants` the combinations as `CompoundVariant` values. Put it in an options class:
+
+```csharp
+using Klyroo.UI;
+using Klyroo.UI.Theming;
+using Microsoft.Extensions.DependencyInjection;
+
+public sealed class AcmeOptions
+{
+    public ComponentTheme Ribbon { get; } = new ComponentTheme("ribbon", "root", "label")
+        .Slot("root", "inline-flex items-center rounded-full px-3 py-1")
+        .Slot("label", "text-sm font-medium")
+        .Variant("tone", "calm", "root", "bg-(--klyroo-bg-elevated)")
+        .Variant("tone", "loud", "root", "bg-(--klyroo-primary) text-(--klyroo-primary-contrast)")
+        .Variant("wide", "true", "root", "w-full")
+        .Compound(new() { ["tone"] = "loud", ["wide"] = "true" }, "root", "justify-center")
+        .Default("tone", "calm");
+}
+
+public static class AcmeServices
+{
+    public static IServiceCollection AddAcme(this IServiceCollection services, Action<AcmeOptions>? configure = null) =>
+        services.AddKlyrooUi(o => configure?.Invoke(o.Extension<AcmeOptions>()));
+}
+```
+
+The component inherits `KlyComponentBase`, which has the `Class` and `AdditionalAttributes` parameters and resolves the theme. `ResolveSlots` returns a `SlotSet`, the final classes of each slot:
+
+```razor
+@* Ribbon.razor *@
+@using Klyroo.UI.Theming
+@inherits KlyComponentBase
+
+<span class="@_slots["root"]" @attributes="AdditionalAttributes">
+    <span class="@_slots["label"]">@ChildContent</span>
+</span>
+
+@code {
+    private SlotSet _slots = default!;
+
+    [Parameter] public bool Loud { get; set; }
+    [Parameter] public bool Wide { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    protected override void OnParametersSet() => _slots = ResolveSlots(
+        Options.Extension<AcmeOptions>().Ribbon,
+        new Dictionary<string, string?> { ["tone"] = Loud ? "loud" : null, ["wide"] = Wide ? "true" : null },
+        ui: null,
+        rootSlot: "root");
+}
+```
+
+A variant whose value is `null` keeps the default of the theme. An app now restyles the component as it does a built-in one, with `services.AddAcme(a => a.Ribbon.Slot("root", "shadow-sm"))` or a `Class`. To offer a `Ui` parameter too, implement `ISlotOverrides` and pass it as `ui`. The base class also gives `CurrentLocale`, `Messages` and `FormatCulture`, so your texts and dates follow the same locale as the components around them.
+
+The classes must be in a stylesheet: compile Tailwind in your app, as below, with your component files among its sources.
 
 ## Compile Tailwind in your app
 
@@ -322,9 +387,44 @@ a custom `IKlyImageProvider` reads it from `KlyImageModifiers.Extra` and writes 
 `Placeholder` takes a `KlyImagePlaceholder`: `KlyImagePlaceholder.Url("/img/team-tiny.jpg")` for a small image you already have, or
 `KlyImagePlaceholder.Auto` to ask the provider for a tiny, blurred version of the image itself.
 
-`Klyroo.UI.Images` holds Cloudinary, imgix, ImageKit, Cloudflare Images, Netlify, Vercel, Bunny and a URL template
-provider. `Alt` is required: pass an empty string for a decorative image. A remote `src` goes only to the providers
+`Klyroo.UI.Images` holds these providers. Each has a method on `o.Images`, and `makeDefault: true` makes it the one every image uses:
+
+| Service | Registration | Provider |
+| :--- | :--- | :--- |
+| Cloudinary | `AddCloudinary("my-cloud")` | `CloudinaryImageProvider` |
+| imgix | `AddImgix("acme.imgix.net")` | `ImgixImageProvider` |
+| ImageKit | `AddImageKit("https://ik.imagekit.io/acme")` | `ImageKitImageProvider` |
+| Cloudflare Images | `AddCloudflareImages()` | `CloudflareImagesProvider` |
+| Netlify | `AddNetlify()` | `NetlifyImageProvider` |
+| Vercel | `AddVercel(sizes: [640, 1080, 1920])` | `VercelImageProvider` |
+| Bunny | `AddBunny("https://acme.b-cdn.net")` | `BunnyImageProvider` |
+| Your own server | `AddLocal()`, see below | `KlyLocalImageProvider` |
+| Any other service | `AddTemplate("cdn", "https://cdn.example.com/{width}{src}")` | `TemplateImageProvider` |
+
+ `Alt` is required: pass an empty string for a decorative image. A remote `src` goes only to the providers
 that fetch remote images (Cloudflare, Netlify, Vercel and the local one) when its host is in `o.Images.Domains`.
+
+`o.Images` is a `KlyImageSettings`. Its `Resolve` method returns the addresses `KlyImage` would use, as a `KlyResolvedImage`, for markup of your own such as a `picture` with two crops:
+
+```razor
+@inject KlyrooOptions Klyroo
+
+<picture>
+    <source media="(min-width: 768px)" srcset="@_wide.SrcSet" />
+    <img src="@_narrow.Src" srcset="@_narrow.SrcSet" alt="The team on stage" />
+</picture>
+
+@code {
+    private KlyResolvedImage _wide = default!;
+    private KlyResolvedImage _narrow = default!;
+
+    protected override void OnInitialized()
+    {
+        _wide = Klyroo.Images.Resolve("/img/team-wide.jpg", width: 1200, height: 400);
+        _narrow = Klyroo.Images.Resolve("/img/team.jpg", width: 400, height: 400);
+    }
+}
+```
 
 To resize on your own server, add `Klyroo.UI.Images.Local` to the server project. It maps an endpoint that resizes and
 converts with libvips:
@@ -391,8 +491,18 @@ app.UseRequestLocalization(new RequestLocalizationOptions()
     .AddSupportedUICultures(uiCultures));
 ```
 
-Render `KlyCultureMeta` in `<head>` and, in a WebAssembly client, give the runtime the culture the server used before
-it starts. Without this the client starts from the language of the browser, which can differ.
+Render `KlyCultureMeta` in the `<head>` of `App.razor`:
+
+```razor
+<head>
+    <meta charset="utf-8" />
+    <KlyCultureMeta />
+    <HeadOutlet />
+</head>
+```
+
+In a WebAssembly client, give the runtime the culture the server used before it starts. Without this the client starts
+from the language of the browser, which can differ.
 
 ```csharp
 using Klyroo.UI;
@@ -418,6 +528,24 @@ the whole app, and `KlyApp` takes a `Locale` parameter for a subtree. `Locale` a
 first component resolves a locale. An Arabic locale is right to left: `KlyApp` writes `lang` and `dir`, and the
 components use logical utilities and mirror their arrows. Dates and numbers use the regional culture of the user when
 it speaks the language of the locale, so an `en-GB` user with the English locale keeps `20/11/2026`.
+
+To write a date in your own markup the way the components next to it do, use `KlyDates`:
+
+```razor
+<time datetime="@KlyDates.Iso(_published)">@KlyDates.Format(_published)</time>
+
+@code {
+    private readonly DateTimeOffset _published = new(2026, 11, 20, 9, 0, 0, TimeSpan.Zero);
+}
+```
+
+`KlyDates.Format` knows the built-in locales. When the app sets `o.Locale` or cascades a locale, use `KlyDates.FormatFor(date, locale)` with the locale in effect.
+
+In a Blazor Hybrid app there is no request and no cookie. `KlyApp` applies the culture the user chose, kept by an `IKlyCultureStore`. Startup code that needs it earlier applies it itself:
+
+```csharp
+var culture = await services.ApplyStoredCultureAsync(KlyLocales.All.Select(locale => locale.Code));   // null when none was chosen
+```
 
 ## Validate a form in every render mode
 
@@ -542,6 +670,108 @@ Two things the compiler cannot infer for a generic component:
 
 - A `ValueChanged` that is a method group or a lambda with an untyped parameter (`ValueChanged="OnPick"`, `ValueChanged="@(v => _x = v)"`) cannot be typed before `TValue` is known. Use `@bind-Value`, or give the type: `<KlySelect TValue="string" Items="_items" Value="@_x" ValueChanged="OnPick" />`. Write `string`, not `string?`: the generated code rejects the annotation, and the control still accepts a null value.
 - A component with no `Value` and no `Items` of a typed list (a remote menu with only `OptionsProvider`) has nothing to infer from either: give `TValue`.
+
+## Load options from a server
+
+Goal: let the user pick from thousands of customers without sending them all to the page.
+
+`KlySelectMenu` and `KlyInputMenu` take an `OptionsProvider`: a method that receives a `KlyOptionsRequest` and returns one page of options:
+
+```razor
+<KlySelectMenu TValue="string" @bind-Value="_customers" OptionsProvider="FindAsync" PageSize="20" Placeholder="Choose a customer" />
+
+@code {
+    private IReadOnlyList<string>? _customers;
+
+    private async ValueTask<KlyOptionsResult> FindAsync(KlyOptionsRequest request, CancellationToken cancellationToken)
+    {
+        var page = await CustomerApi.SearchAsync(request.Search, request.Skip, request.Take + 1, cancellationToken);
+        var items = page.Take(request.Take).Select(c => new KlySelectItem(c.Id, c.Name)).ToList();
+        return new KlyOptionsResult(items, HasMore: page.Count > request.Take);
+    }
+}
+```
+
+- `Search` is empty until the user types: return the first options, unfiltered.
+- Page by position with `Skip` and `Take`, or by token: return a `NextCursor` and read it from `request.Cursor` for the next page.
+- The token is cancelled when a newer search replaces the request. A late answer is ignored.
+- An exception shows a translated error with a retry button. The component does not log it, so log it in the provider.
+
+For a list of your own, `KlyRemoteOptions` is the engine behind both controls: the pages loaded so far, the search and the errors, without any markup.
+
+```razor
+@implements IDisposable
+
+<input type="search" aria-label="Search a customer" @oninput="e => _options.SearchAsync(e.Value?.ToString())" />
+<ul>
+    @foreach (var item in _options.Items)
+    {
+        <li>@item.Label</li>
+    }
+</ul>
+@switch (_options.Status)
+{
+    case KlyRemoteStatus.Loading or KlyRemoteStatus.LoadingMore:
+        <p role="status">Loading…</p>
+        break;
+    case KlyRemoteStatus.Error:
+        <button type="button" @onclick="_options.RetryAsync">Try again</button>
+        break;
+    case KlyRemoteStatus.Loaded when _options.HasMore:
+        <button type="button" @onclick="_options.LoadMoreAsync">Show more</button>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public KlyOptionsProvider Provider { get; set; } = default!;
+
+    private KlyRemoteOptions _options = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _options = new KlyRemoteOptions(Provider, () => InvokeAsync(StateHasChanged));
+        await _options.SearchAsync("");
+    }
+
+    public void Dispose() => _options.Dispose();
+}
+```
+
+## Put a control of your own in a form field
+
+Goal: give an input the library does not have the label, the help and the error of `KlyFormField`.
+
+`KlyFormField` cascades a `FormFieldContext` to what it contains. Put its `InputId` on your control so the label points at it, and its `DescribedBy` so a screen reader reads the help and the error:
+
+```razor
+@* VolumeInput.razor *@
+@using Klyroo.UI.Theming
+
+<input type="range" min="0" max="11" value="@Value" @oninput="Changed"
+       id="@Field?.InputId" aria-describedby="@Field?.DescribedBy"
+       aria-invalid="@(Field?.Invalid == true ? "true" : null)" />
+
+@code {
+    [CascadingParameter] private FormFieldContext? Field { get; set; }
+
+    [Parameter] public int Value { get; set; }
+    [Parameter] public EventCallback<int> ValueChanged { get; set; }
+
+    private Task Changed(ChangeEventArgs e) => ValueChanged.InvokeAsync(int.Parse((string)e.Value!));
+}
+```
+
+```razor
+<KlyFormField Label="Volume" Help="From 0 to 11.">
+    <VolumeInput @bind-Value="_volume" />
+</KlyFormField>
+
+@code {
+    private int _volume = 5;
+}
+```
+
+For a group of inputs, set `role="group"` on its root and `aria-labelledby="@Field?.LabelId"`. The built-in controls read the same context: their common parameters (`Value`, `Name`, `Id`, `Disabled`, `Required`, `Color` and `Size`) come from `KlyFieldBase<TValue>`, and from `KlyListFieldBase<TValue>` for a control whose value is a list.
 
 ## React to a click on a chart
 
@@ -846,7 +1076,7 @@ if (result.TryGetValue(out var name)) file.Name = name;
 ```
 
 The parameters are a dictionary by name because Blazor creates the component and sets its parameters by name; that is the one untyped
-argument of the service. `result.Value` is the string (or `default` when the dialog was canceled), and `result.Canceled` says which
+argument of the service. The result is a `KlyOverlayResult<string>`: `result.Value` is the string (or `default` when the dialog was canceled), and `result.Canceled` says which
 way it ended. A dialog with nothing to return can use `bool` and call `Close(true)`.
 
 The `TResult` you pass must be the one the component declares: `ShowAsync<RenamePrompt, bool>` throws an `ArgumentException` that names both
@@ -876,10 +1106,32 @@ first load the page initializes before the host exists, and during prerendering 
 In those cases the call throws an `InvalidOperationException` that says so, instead of hanging the request: it throws from the call itself, not when the returned task is awaited. It is safe to
 call from another thread (a timer, a background task): the dialog is added where the host renders.
 
-If you set `KlyApp.Overlays` to `false`, place a `<KlyOverlayHost />` yourself. An `@rendermode` island that has no `KlyApp`
-of its own needs one too. Several hosts can live in one circuit (one per island): the newest one that is still alive draws
+If you set `KlyApp.Overlays` to `false`, place a `KlyOverlayHost` yourself. An `@rendermode` island that has no `KlyApp`
+of its own needs one too:
+
+```razor
+@rendermode InteractiveServer
+
+<KlyOverlayHost />
+<KlyButton Label="Delete" OnClick="Delete" />
+```
+ Several hosts can live in one circuit (one per island): the newest one that is still alive draws
 the dialogs, and when it goes away the previous one takes over without canceling anything. The dialogs are canceled only
 when no host remains.
+
+## Read cookies in a static render
+
+Goal: render a page in the time zone and with the saved columns of the user from the first byte, before the browser is interactive.
+
+A component can only read a cookie while a request is there. `Klyroo.UI.Server`, in the server project, gives it the request:
+
+```csharp
+using Klyroo.UI.Server;
+
+builder.Services.AddKlyrooServer(o => o.SetCacheHeaders = true);
+```
+
+A response that read a cookie is different for each user. With `SetCacheHeaders`, the default of `KlyrooServerOptions`, it is marked `Cache-Control: private` and gets `Vary: Cookie`, so a shared cache does not serve it to someone else. Turn it off only when your own middleware sets the caching headers. Without the package the components keep their defaults until the page is interactive, and nothing fails.
 
 ## Test components with bUnit
 
@@ -897,7 +1149,7 @@ components written in Razor. These are the versions the tests of this repository
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.4" />
-    <PackageReference Include="bunit" Version="2.15.2" />
+    <PackageReference Include="bunit" Version="2.16.3" />
     <PackageReference Include="Klyroo.UI" Version="0.1.0-preview.4" />
   </ItemGroup>
 </Project>

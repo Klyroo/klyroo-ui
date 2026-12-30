@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI;
@@ -36,6 +37,7 @@ public sealed class KlySearchEventArgs : EventArgs
 }
 
 /// <summary>Payload of the <c>kly-pick</c> browser event raised by <see cref="KlyChart{TItem, TIndex}"/> when a bar, point or slice is clicked or chosen with Enter or Space.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public sealed class KlyPickEventArgs : EventArgs
 {
     /// <summary>The position of the row in the data of the chart.</summary>
@@ -46,6 +48,7 @@ public sealed class KlyPickEventArgs : EventArgs
 }
 
 /// <summary>Payload of the <c>kly-resize</c> browser event raised by <see cref="KlyChart{TItem, TIndex}"/> with the width it is given, so the chart draws itself at that width.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public sealed class KlyResizeEventArgs : EventArgs
 {
     /// <summary>The width of the chart in CSS pixels.</summary>
@@ -72,4 +75,5 @@ public sealed class KlyLimitEventArgs : EventArgs
 [EventHandler("onklypick", typeof(KlyPickEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onklyresize", typeof(KlyResizeEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onklylimit", typeof(KlyLimitEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class EventHandlers;

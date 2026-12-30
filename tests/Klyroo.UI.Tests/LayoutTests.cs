@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.Components.Rendering;
 using System.Globalization;
 using Klyroo.UI.Theming;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Klyroo.UI.Tests;
 

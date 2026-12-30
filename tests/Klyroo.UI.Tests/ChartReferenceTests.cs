@@ -1,7 +1,6 @@
 using System.Globalization;
-
-using Microsoft.AspNetCore.Components;
 using Klyroo.UI.Internal;
+using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI.Tests;
 
