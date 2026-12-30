@@ -211,6 +211,20 @@ public class HybridTests : KlyrooTestContext
         Assert.Contains("data-kly-tv", css);
     }
 
+    [Theory]
+    [InlineData("samples/Klyroo.Maui/Klyroo.Maui")]
+    [InlineData("templates/chat/src/Chat.Maui")]
+    [InlineData("templates/dashboard/src/Dashboard.Maui")]
+    [InlineData("templates/editor/src/Editor.Maui")]
+    [InlineData("templates/starter/src/Starter.Maui")]
+    public void A_hybrid_app_keeps_its_page_above_the_keyboard(string app)
+    {
+        // One without the other leaves the fields at the bottom behind the keyboard of Android, and no build says so.
+        var folder = Path.Combine(LibraryRoot(), "..", "..", app);
+        Assert.Contains("SafeAreaEdges=\"All\"", File.ReadAllText(Path.Combine(folder, "MainPage.xaml")));
+        Assert.Contains("UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize)", File.ReadAllText(Path.Combine(folder, "App.xaml.cs")));
+    }
+
     [Fact]
     public void The_bundle_exports_the_initializers_of_every_host()
     {
