@@ -7,61 +7,61 @@ public sealed partial class KlyrooOptions
     /// <summary>
     /// Theme of <see cref="KlyPage"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Page { get; } = Themes.Page();
+    public ComponentTheme Page => field ??= Themes.Page();
     /// <summary>
     /// Theme of <see cref="KlyPageHeader"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageHeader { get; } = Themes.PageHeader();
+    public ComponentTheme PageHeader => field ??= Themes.PageHeader();
     /// <summary>
     /// Theme of <see cref="KlyPageHero"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageHero { get; } = Themes.PageHero();
+    public ComponentTheme PageHero => field ??= Themes.PageHero();
     /// <summary>
     /// Theme of <see cref="KlyPageSection"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageSection { get; } = Themes.PageSection();
+    public ComponentTheme PageSection => field ??= Themes.PageSection();
     /// <summary>
     /// Theme of <see cref="KlyPageFeature"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageFeature { get; } = Themes.PageFeature();
+    public ComponentTheme PageFeature => field ??= Themes.PageFeature();
     /// <summary>
     /// Theme of <see cref="KlyPageGrid"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageGrid { get; } = Themes.PageGrid();
+    public ComponentTheme PageGrid => field ??= Themes.PageGrid();
     /// <summary>
     /// Theme of <see cref="KlyPageColumns"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageColumns { get; } = Themes.PageColumns();
+    public ComponentTheme PageColumns => field ??= Themes.PageColumns();
     /// <summary>
     /// Theme of <see cref="KlyPageCard"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageCard { get; } = Themes.PageCard();
+    public ComponentTheme PageCard => field ??= Themes.PageCard();
     /// <summary>
     /// Theme of <see cref="KlyPageCta"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageCta { get; } = Themes.PageCta();
+    public ComponentTheme PageCta => field ??= Themes.PageCta();
     /// <summary>
     /// Theme of <see cref="KlyPageLinks"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageLinks { get; } = Themes.PageLinks();
+    public ComponentTheme PageLinks => field ??= Themes.PageLinks();
     /// <summary>
     /// Theme of <see cref="KlyPageList"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageList { get; } = Themes.PageList();
+    public ComponentTheme PageList => field ??= Themes.PageList();
     /// <summary>
     /// Theme of <see cref="KlyPageLogos"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageLogos { get; } = Themes.PageLogos();
+    public ComponentTheme PageLogos => field ??= Themes.PageLogos();
     /// <summary>
     /// Theme of <see cref="KlyPageAnchors"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageAnchors { get; } = Themes.PageAnchors();
+    public ComponentTheme PageAnchors => field ??= Themes.PageAnchors();
     /// <summary>
     /// Theme of <see cref="KlyPageAside"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageAside { get; } = Themes.PageAside();
+    public ComponentTheme PageAside => field ??= Themes.PageAside();
     /// <summary>
     /// Theme of <see cref="KlyPageBody"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme PageBody { get; } = Themes.PageBody();
+    public ComponentTheme PageBody => field ??= Themes.PageBody();
 }

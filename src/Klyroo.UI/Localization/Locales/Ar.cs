@@ -3,7 +3,7 @@ namespace Klyroo.UI;
 public static partial class KlyLocales
 {
     /// <summary>العربية (ar).</summary>
-    public static KlyLocale Ar { get; } = new("ar", "العربية", KlyDirection.Rtl,
+    public static KlyLocale Ar => field ??= new("ar", "العربية", KlyDirection.Rtl,
         new KlyMessages
         {
             ChartLine = "مخطط خطي",

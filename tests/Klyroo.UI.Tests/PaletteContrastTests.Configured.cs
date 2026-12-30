@@ -250,7 +250,7 @@ public partial class PaletteContrastTests
     [Fact]
     public void The_soft_tint_the_tokens_are_computed_for_is_the_one_the_themes_use()
     {
-        Assert.Equal(SoftAlpha, KlyThemeTokens.SoftAlpha);
+        Assert.Equal(KlyThemeTokens.SoftAlpha, SoftAlpha);
     }
 
     [Fact]
