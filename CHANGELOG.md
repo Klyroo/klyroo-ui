@@ -11,13 +11,17 @@ All notable changes to this project are documented in this file. The format is b
 - A versioning policy, [Versioning and migration](https://github.com/Klyroo/klyroo-stack/blob/main/docs/versioning.md): what the version number promises from `1.0.0`, how an API is removed, and what to change when you upgrade.
 - Guides for the types that had none: write a component that follows the theme, load the options of a select from a server, put a control of your own in a form field, read the Klyroo cookies in a static render, and show read-only information. Every public type now has a place in a guide or a component page.
 - Packing compares the public API with the last release on NuGet and fails when a member is gone or changed.
+- The native MAUI sample also targets iOS and Mac Catalyst, and the `MAUI on Apple` workflow starts both MAUI samples there and keeps a picture of each page.
 
 ### Changed
 
 - `EventHandlers`, `KlyPickEventArgs`, `KlyResizeEventArgs` and `KlyrooFontsManifestAttribute` no longer appear in editor completion or in the API reference: they are public only because Razor needs them. They still work.
+- `Klyroo.UI.Maui`: the fields of a size have at least the height of the button of that size (28, 32, 40, 44 and 48), so a form is even and a field lines up with a button. A `HeightRequest` or a `MinimumHeightRequest` you set wins.
 
 ### Fixed
 
+- `Klyroo.UI.Maui` on iOS and Mac Catalyst: text fields, pickers and number fields no longer draw the border of the native control inside their own, and the text of a `KlyTextarea` lines up with that of the other fields.
+- `Klyroo.UI.Maui`: the backdrop of a modal covers the screen up to its edges instead of stopping above the home indicator of an iPhone.
 - Editor and Chat templates: when the browser refuses to store a document or a conversation (storage full or blocked), the app says so again. In every preview so far it showed "Saved" while the text was lost, and could remove older documents to make room for one that was never written. An app made from one of these templates needs the same change in `LocalStorageDocumentStore.cs` or `LocalStorageConversationStore.cs`: remove the `try`/`catch` blocks around the calls to the browser.
 - Dashboard template: adding a customer after deleting them all no longer ends in an error.
 - Dashboard template: opening a message from the "Unread" list of the inbox, and going back, keep the filter. The texts that count customers, members and devices have a singular, as has the counter of the Starter template.

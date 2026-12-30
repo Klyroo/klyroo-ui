@@ -53,6 +53,14 @@ dotnet test --project tests/Klyroo.UI.Maui.Tests
 dotnet build samples/Klyroo.Maui.Native/Klyroo.Maui.Native.csproj -t:Run -f net11.0-android   # an emulator or a device must be running; on a Mac, also net11.0-ios and net11.0-maccatalyst
 ```
 
+On a Mac, an app needs the exact version of Xcode that the .NET workload asks for (27.3 with .NET 11.0.1), and a Mac Catalyst app needs `SupportedOSPlatformVersion` 17.0 or later, which is what the sample sets.
+
+Without a Mac, start the `MAUI on Apple` workflow on GitHub (Actions, MAUI on Apple, Run workflow, choose your branch). It starts the native sample and the Blazor Hybrid sample in the iPhone simulator and as Mac Catalyst apps, and keeps a picture of each page, light and dark, in the artifacts `pictures-ios` and `pictures-maccatalyst`.
+
 ## Status
 
-Checked on an Android emulator: the basic controls (light and dark, typing, toggles, focus ring), and tabs, accordion, progress, stat, number input, slider, charts, a modal and a toast. The other controls are covered by unit tests of their state and styling and compile for Android, but were not looked at on a device. Not run on iOS, Mac Catalyst or Windows.
+- **Android emulator**: used by hand. The basic controls (light and dark, typing, toggles, focus ring), and tabs, accordion, progress, stat, number input, slider, charts, a modal and a toast.
+- **iPhone simulator and Mac Catalyst**: the same controls, looked at in pictures taken by the `MAUI on Apple` workflow (light and dark, a focused field, an open modal). Nobody has tapped, typed or used VoiceOver there, and nothing has run on a real iPhone.
+- **Windows**: compiled only, never run.
+
+The other controls are covered by unit tests of their state and styling and compile for every platform, but were not looked at on a device.
