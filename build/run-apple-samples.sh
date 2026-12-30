@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Starts the two MAUI samples on a Mac, on each page, in light and dark, and takes a picture of each: a way to see the controls on iOS and Mac Catalyst
-# without owning a Mac (Actions, "MAUI on Apple", Run workflow). Fails when a sample stops or logs an unhandled exception; the pictures are for a person to look at.
+# without owning a Mac (Actions, "MAUI on Apple", Run workflow). Fails when a sample stops, logs an unhandled exception or does not draw
+# its page; how the page looks is for a person to judge.
 #   build/run-apple-samples.sh ios|maccatalyst <output folder>
 set -euo pipefail
 
@@ -47,17 +48,23 @@ SWIFT
   swiftc -o "$tools/window" "$tools/window.swift"
 fi
 
-shot() { # application id, picture name, seconds to wait, page, screen, theme
-  local log="$out/$2.log" pid ok=1 window
+shot() { # application id, picture name, page, screen, theme
+  local log="$out/$2.log" pid ok=1 window tries=0
   if [ "$platform" = ios ]; then
-    SIMCTL_CHILD_KLYROO_SAMPLE_PAGE=$4 SIMCTL_CHILD_KLYROO_SAMPLE_SCREEN=$5 SIMCTL_CHILD_KLYROO_SAMPLE_THEME=$6 \
+    SIMCTL_CHILD_KLYROO_SAMPLE_PAGE=$3 SIMCTL_CHILD_KLYROO_SAMPLE_SCREEN=$4 SIMCTL_CHILD_KLYROO_SAMPLE_THEME=$5 \
       xcrun simctl launch --console --terminate-running-process "$device" "$1" > "$log" 2>&1 &
   else
-    KLYROO_SAMPLE_PAGE=$4 KLYROO_SAMPLE_SCREEN=$5 KLYROO_SAMPLE_THEME=$6 \
+    KLYROO_SAMPLE_PAGE=$3 KLYROO_SAMPLE_SCREEN=$4 KLYROO_SAMPLE_THEME=$5 \
       "$app/Contents/MacOS/$(defaults read "$PWD/$app/Contents/Info" CFBundleExecutable)" > "$log" 2>&1 &
   fi
   pid=$!
-  sleep "$3"
+  # The app writes this line once its page is there. The two seconds after it are for what moves: the opening of the modal, the keyboard.
+  until grep -q 'KLYROO_SAMPLE drawn' "$log"; do
+    tries=$((tries + 1))
+    if [ $tries -gt 80 ] || ! kill -0 "$pid" 2>/dev/null; then echo "The page was not drawn" >> "$log"; ok=0; break; fi
+    sleep 0.5
+  done
+  sleep 2
   # The command ends with the app: it is still there when the app is.
   kill -0 "$pid" 2>/dev/null || ok=0
   if [ "$platform" = ios ]; then
@@ -82,21 +89,28 @@ shot() { # application id, picture name, seconds to wait, page, screen, theme
 native=Klyroo.Maui.Native
 build $native
 if [ "$platform" = ios ]; then xcrun simctl install "$device" "$app"; fi
-# The first start is slower than the others: it is not a picture of the list.
-shot dev.klyroo.maui.controls native-first-start 20 controls 0 light
-for theme in light dark; do
-  for screen in 0 1 2 3; do shot dev.klyroo.maui.controls "native-controls-$screen-$theme" 5 controls $screen $theme; done
-  for screen in 0 1 2; do shot dev.klyroo.maui.controls "native-more-$screen-$theme" 5 more $screen $theme; done
-  shot dev.klyroo.maui.controls "native-modal-$theme" 5 modal 0 $theme
-done
+# When the first page does not come, the others would not either.
+shot dev.klyroo.maui.controls native-first-start controls 0 light
+if [ $failed = 0 ]; then
+  for theme in light dark; do
+    for screen in 0 1 2 3; do shot dev.klyroo.maui.controls "native-controls-$screen-$theme" controls $screen $theme; done
+    shot dev.klyroo.maui.controls "native-field-$theme" field 0 $theme
+    for screen in 0 1 2; do shot dev.klyroo.maui.controls "native-more-$screen-$theme" more $screen $theme; done
+    shot dev.klyroo.maui.controls "native-modal-$theme" modal 0 $theme
+  done
+fi
 
 build Klyroo.Maui/Klyroo.Maui
 if [ "$platform" = ios ]; then xcrun simctl install "$device" "$app"; fi
-shot dev.klyroo.maui hybrid-first-start 25 / 0 light
-for theme in light dark; do
-  for page in / /forms /overlays /dashboard; do
-    name=${page#/}
-    shot dev.klyroo.maui "hybrid-${name:-home}-$theme" 8 $page 0 $theme
+native_failed=$failed
+failed=0
+shot dev.klyroo.maui hybrid-first-start / 0 light
+if [ $failed = 0 ]; then
+  for theme in light dark; do
+    for page in / /forms /overlays /dashboard; do
+      name=${page#/}
+      shot dev.klyroo.maui "hybrid-${name:-home}-$theme" $page 0 $theme
+    done
   done
-done
-exit $failed
+fi
+exit $((failed || native_failed))
