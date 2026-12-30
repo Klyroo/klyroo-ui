@@ -6,7 +6,7 @@ A feature comparison across tiers: sticky header, check and minus icons with hid
 
 ### Three tiers
 
-Cells are a boolean (check or minus), or text. Below the md breakpoint each tier becomes a card and every row names its tier.
+Each row is a KlyPricingTableFeature. A cell is a KlyPricingTableValue, which a boolean (check or minus), a text or a number converts to. Below the md breakpoint each tier becomes a card and every row names its tier.
 
 ```razor demo="PricingTableExample"
 <div class="w-full">

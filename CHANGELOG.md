@@ -6,6 +6,16 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- A versioning policy, [Versioning and migration](https://github.com/Klyroo/klyroo-stack/blob/main/docs/versioning.md): what the version number promises from `1.0.0`, how an API is removed, and what to change when you upgrade.
+- Guides for the types that had none: write a component that follows the theme, load the options of a select from a server, put a control of your own in a form field, read the Klyroo cookies in a static render, and show read-only information. Every public type now has a place in a guide or a component page.
+- Packing compares the public API with the last release on NuGet and fails when a member is gone or changed.
+
+### Changed
+
+- `EventHandlers`, `KlyPickEventArgs`, `KlyResizeEventArgs` and `KlyrooFontsManifestAttribute` no longer appear in editor completion or in the API reference: they are public only because Razor needs them. They still work.
+
 ## [0.1.0-preview.4]
 
 ### Added

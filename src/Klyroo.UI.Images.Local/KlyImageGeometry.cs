@@ -45,45 +45,45 @@ internal static class KlyImageGeometry
                 return new KlyGeometryPlan(KlyPlanKind.Scale, w, h);
 
             case KlyImageFit.Inside:
-            {
-                var scale = Math.Min(Math.Min(ratioW, ratioH), 1d);
-                return new KlyGeometryPlan(KlyPlanKind.Scale, Clamp(sw * scale, maxWidth), Clamp(sh * scale, maxHeight));
-            }
+                {
+                    var scale = Math.Min(Math.Min(ratioW, ratioH), 1d);
+                    return new KlyGeometryPlan(KlyPlanKind.Scale, Clamp(sw * scale, maxWidth), Clamp(sh * scale, maxHeight));
+                }
 
             case KlyImageFit.Outside:
-            {
-                // The smallest size that covers the box; for ratios that cannot be covered within the maximum, the largest that fits.
-                var scale = Math.Min(Math.Max(ratioW, ratioH), limit);
-                return new KlyGeometryPlan(KlyPlanKind.Scale, Clamp(Math.Ceiling(sw * scale), maxWidth), Clamp(Math.Ceiling(sh * scale), maxHeight));
-            }
+                {
+                    // The smallest size that covers the box; for ratios that cannot be covered within the maximum, the largest that fits.
+                    var scale = Math.Min(Math.Max(ratioW, ratioH), limit);
+                    return new KlyGeometryPlan(KlyPlanKind.Scale, Clamp(Math.Ceiling(sw * scale), maxWidth), Clamp(Math.Ceiling(sh * scale), maxHeight));
+                }
 
             case KlyImageFit.Contain:
-            {
-                var scale = Math.Min(ratioW, ratioH);
-                int innerWidth = Math.Min(w, Clamp(sw * scale, maxWidth)), innerHeight = Math.Min(h, Clamp(sh * scale, maxHeight));
-                return innerWidth == w && innerHeight == h
-                    ? new KlyGeometryPlan(KlyPlanKind.Scale, w, h)
-                    : new KlyGeometryPlan(KlyPlanKind.Letterbox, w, h, innerWidth, innerHeight);
-            }
+                {
+                    var scale = Math.Min(ratioW, ratioH);
+                    int innerWidth = Math.Min(w, Clamp(sw * scale, maxWidth)), innerHeight = Math.Min(h, Clamp(sh * scale, maxHeight));
+                    return innerWidth == w && innerHeight == h
+                        ? new KlyGeometryPlan(KlyPlanKind.Scale, w, h)
+                        : new KlyGeometryPlan(KlyPlanKind.Letterbox, w, h, innerWidth, innerHeight);
+                }
 
             default:
-            {
-                var scale = Math.Max(ratioW, ratioH);
-                if (Math.Ceiling(sw * scale) <= maxWidth && Math.Ceiling(sh * scale) <= maxHeight) return new KlyGeometryPlan(KlyPlanKind.Crop, w, h);
+                {
+                    var scale = Math.Max(ratioW, ratioH);
+                    if (Math.Ceiling(sw * scale) <= maxWidth && Math.Ceiling(sh * scale) <= maxHeight) return new KlyGeometryPlan(KlyPlanKind.Crop, w, h);
 
-                int cropWidth, cropHeight;
-                if (sw * h >= sh * w)
-                {
-                    cropHeight = (int)sh;
-                    cropWidth = Math.Clamp((int)Math.Round(sh * w / h), 1, (int)sw);
+                    int cropWidth, cropHeight;
+                    if (sw * h >= sh * w)
+                    {
+                        cropHeight = (int)sh;
+                        cropWidth = Math.Clamp((int)Math.Round(sh * w / h), 1, (int)sw);
+                    }
+                    else
+                    {
+                        cropWidth = (int)sw;
+                        cropHeight = Math.Clamp((int)Math.Round(sw * h / w), 1, (int)sh);
+                    }
+                    return new KlyGeometryPlan(KlyPlanKind.CropFromSource, w, h, CropX: ((int)sw - cropWidth) / 2, CropY: ((int)sh - cropHeight) / 2, CropWidth: cropWidth, CropHeight: cropHeight);
                 }
-                else
-                {
-                    cropWidth = (int)sw;
-                    cropHeight = Math.Clamp((int)Math.Round(sw * h / w), 1, (int)sh);
-                }
-                return new KlyGeometryPlan(KlyPlanKind.CropFromSource, w, h, CropX: ((int)sw - cropWidth) / 2, CropY: ((int)sh - cropHeight) / 2, CropWidth: cropWidth, CropHeight: cropHeight);
-            }
         }
     }
 

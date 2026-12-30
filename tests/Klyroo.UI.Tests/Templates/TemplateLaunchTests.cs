@@ -70,12 +70,25 @@ public class TemplateLaunchTests
     {
         var host = new Dictionary<string, string?>
         {
-            ["PATH"] = "/usr/bin", ["HOME"] = "/home/x", ["LANG"] = "fr_FR.UTF-8", ["LC_ALL"] = "C", ["TZ"] = "UTC", ["TMPDIR"] = "/tmp",
-            ["DOTNET_ROOT"] = "/usr/share/dotnet", ["DOTNET_gcServer"] = "0",
-            ["Kestrel__Endpoints__Https__Url"] = "https://*:443", ["ASPNETCORE_Kestrel__Certificates__Default__Password"] = "hunter2",
-            ["ASPNETCORE_URLS"] = "http://*:80", ["Klyroo__Templates__PublishRoot"] = "/srv", ["Klyroo__Ai__Key"] = "secret",
-            ["ConnectionStrings__Main"] = "Server=db", ["GITHUB_TOKEN"] = "ghp_x", ["PathBase"] = "/sub",
-            ["DOTNET_URLS"] = "http://*:81", ["DOTNET_ENVIRONMENT"] = "Staging", ["DOTNET_STARTUP_HOOKS"] = "/evil.dll",
+            ["PATH"] = "/usr/bin",
+            ["HOME"] = "/home/x",
+            ["LANG"] = "fr_FR.UTF-8",
+            ["LC_ALL"] = "C",
+            ["TZ"] = "UTC",
+            ["TMPDIR"] = "/tmp",
+            ["DOTNET_ROOT"] = "/usr/share/dotnet",
+            ["DOTNET_gcServer"] = "0",
+            ["Kestrel__Endpoints__Https__Url"] = "https://*:443",
+            ["ASPNETCORE_Kestrel__Certificates__Default__Password"] = "hunter2",
+            ["ASPNETCORE_URLS"] = "http://*:80",
+            ["Klyroo__Templates__PublishRoot"] = "/srv",
+            ["Klyroo__Ai__Key"] = "secret",
+            ["ConnectionStrings__Main"] = "Server=db",
+            ["GITHUB_TOKEN"] = "ghp_x",
+            ["PathBase"] = "/sub",
+            ["DOTNET_URLS"] = "http://*:81",
+            ["DOTNET_ENVIRONMENT"] = "Staging",
+            ["DOTNET_STARTUP_HOOKS"] = "/evil.dll",
         };
 
         var env = Env(host);
@@ -136,7 +149,10 @@ public class TemplateLaunchTests
     {
         var settings = new Dictionary<string, string>
         {
-            ["Changelog:GitHubToken"] = "ghp_secret", ["ASPNETCORE_ENVIRONMENT"] = "Staging", ["DOTNET_STARTUP_HOOKS"] = "/evil.dll", ["DOTNET_GCHeapHardLimit"] = "1",
+            ["Changelog:GitHubToken"] = "ghp_secret",
+            ["ASPNETCORE_ENVIRONMENT"] = "Staging",
+            ["DOTNET_STARTUP_HOOKS"] = "/evil.dll",
+            ["DOTNET_GCHeapHardLimit"] = "1",
         };
         var host = new KeyValuePair<string, string?>[] { new("PATH", "/usr/bin") };
 

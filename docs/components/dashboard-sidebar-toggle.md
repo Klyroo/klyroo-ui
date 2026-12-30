@@ -44,6 +44,41 @@ The navbar shows it by default. Narrow the window below the lg breakpoint to see
 }
 ```
 
+### In a header of your own
+
+Without a navbar, place the button yourself. It opens the sidebar of its group, or the one you name with For.
+
+```razor demo="DashboardSidebarToggleExample"
+@* A page without KlyDashboardNavbar places the toggle itself. It opens the sidebar of its group; below the lg breakpoint
+   the sidebar is hidden until then. *@
+<div class="h-56 w-full overflow-hidden rounded-xl border border-(--klyroo-border)" data-testid="dashboard-toggle-frame">
+    <KlyDashboardGroup StorageKey="playground-dashboard-toggle">
+        <KlyDashboardSidebar As="KlyElement.Div" Width="200" MobileTitle="Projects">
+            <KlyNavigationMenu Items="_items" Orientation="KlyOrientation.Vertical" AriaLabel="Projects" />
+        </KlyDashboardSidebar>
+        <KlyDashboardPanel>
+            <Header>
+                <div class="flex h-14 items-center gap-2 px-4">
+                    <KlyDashboardSidebarToggle Label="Open the projects" data-testid="dashboard-toggle" />
+                    <span class="font-semibold text-(--klyroo-text-highlighted)">Projects</span>
+                </div>
+            </Header>
+            <Body>
+                <p class="text-sm text-(--klyroo-text-muted)">On a small screen, the button before the title opens the list of projects.</p>
+            </Body>
+        </KlyDashboardPanel>
+    </KlyDashboardGroup>
+</div>
+
+@code {
+    private static readonly KlyNavigationItem[] _items =
+    [
+        new("Website") { Href = "/components/dashboard-sidebar" },
+        new("Mobile app") { Href = "/components/dashboard-panel" },
+    ];
+}
+```
+
 ## API
 
 ### `KlyDashboardSidebarToggle`

@@ -104,7 +104,7 @@ public static partial class KlyLocales
 
     private static IEnumerable<string> UnknownChain(string code)
     {
-        for (var name = code; name.Length > 0; )
+        for (var name = code; name.Length > 0;)
         {
             yield return name;
             var dash = name.LastIndexOf('-');

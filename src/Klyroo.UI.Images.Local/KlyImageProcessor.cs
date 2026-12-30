@@ -389,21 +389,21 @@ internal sealed class KlyImageProcessor : IDisposable
         switch (plan.Kind)
         {
             case KlyPlanKind.Letterbox:
-            {
-                using var inner = Image.ThumbnailBuffer(bytes, plan.InnerWidth, height: plan.InnerHeight, size: Enums.Size.Force);
-                return Pad(inner, plan.Width, plan.Height, format);
-            }
+                {
+                    using var inner = Image.ThumbnailBuffer(bytes, plan.InnerWidth, height: plan.InnerHeight, size: Enums.Size.Force);
+                    return Pad(inner, plan.Width, plan.Height, format);
+                }
             case KlyPlanKind.Crop:
                 return Image.ThumbnailBuffer(bytes, plan.Width, height: plan.Height, size: Enums.Size.Both, crop: Enums.Interesting.Centre);
             case KlyPlanKind.CropFromSource:
-            {
-                // The covering size would be enormous: cut the region with the ratio of the box out of the source first. Random access, because
-                // autorot and cropping need it; this only happens for extreme ratios.
-                using var full = Image.NewFromBuffer(bytes, access: Enums.Access.Random);
-                using var upright = full.Autorot();
-                using var region = upright.ExtractArea(plan.CropX, plan.CropY, Math.Min(plan.CropWidth, upright.Width - plan.CropX), Math.Min(plan.CropHeight, upright.Height - plan.CropY));
-                return region.ThumbnailImage(plan.Width, height: plan.Height, size: Enums.Size.Force);
-            }
+                {
+                    // The covering size would be enormous: cut the region with the ratio of the box out of the source first. Random access, because
+                    // autorot and cropping need it; this only happens for extreme ratios.
+                    using var full = Image.NewFromBuffer(bytes, access: Enums.Access.Random);
+                    using var upright = full.Autorot();
+                    using var region = upright.ExtractArea(plan.CropX, plan.CropY, Math.Min(plan.CropWidth, upright.Width - plan.CropX), Math.Min(plan.CropHeight, upright.Height - plan.CropY));
+                    return region.ThumbnailImage(plan.Width, height: plan.Height, size: Enums.Size.Force);
+                }
             default:
                 return Image.ThumbnailBuffer(bytes, plan.Width, height: plan.Height, size: Enums.Size.Force);
         }
@@ -459,11 +459,11 @@ internal sealed class KlyImageProcessor : IDisposable
             case "gif":
                 return (image.WriteToBuffer(".gif[strip]"), "image/gif");
             default:
-            {
-                // JPEG has no alpha channel: flatten onto white instead of letting transparent pixels turn black.
-                using var flat = image.HasAlpha() ? image.Flatten(background: [255.0]) : null;
-                return ((flat ?? image).WriteToBuffer($".jpg[Q={quality},strip,optimize_coding]"), "image/jpeg");
-            }
+                {
+                    // JPEG has no alpha channel: flatten onto white instead of letting transparent pixels turn black.
+                    using var flat = image.HasAlpha() ? image.Flatten(background: [255.0]) : null;
+                    return ((flat ?? image).WriteToBuffer($".jpg[Q={quality},strip,optimize_coding]"), "image/jpeg");
+                }
         }
     }
 

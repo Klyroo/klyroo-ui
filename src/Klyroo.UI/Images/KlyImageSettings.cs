@@ -29,7 +29,11 @@ public sealed class KlyImageSettings
         _providers[NoneProvider.ProviderName] = NoneProvider.Instance;
         Screens = new GuardedDictionary<string, int>(this, StringComparer.Ordinal)
         {
-            ["sm"] = 640, ["md"] = 768, ["lg"] = 1024, ["xl"] = 1280, ["2xl"] = 1536,
+            ["sm"] = 640,
+            ["md"] = 768,
+            ["lg"] = 1024,
+            ["xl"] = 1280,
+            ["2xl"] = 1536,
         };
         Presets = new GuardedDictionary<string, KlyImageOptions>(this, StringComparer.Ordinal);
         Domains = new GuardedSet(this);

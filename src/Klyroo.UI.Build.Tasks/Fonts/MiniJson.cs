@@ -41,50 +41,50 @@ namespace Klyroo.UI.Build.Fonts
             switch (s[p])
             {
                 case '{':
-                {
-                    p++;
-                    var map = new Dictionary<string, object?>();
-                    SkipSpace(s, ref p);
-                    if (s[p] == '}') { p++; return map; }
-                    while (true)
                     {
+                        p++;
+                        var map = new Dictionary<string, object?>();
                         SkipSpace(s, ref p);
-                        var key = ReadString(s, ref p);
-                        SkipSpace(s, ref p);
-                        Expect(s, ref p, ':');
-                        map[key] = ReadValue(s, ref p, depth + 1);
-                        SkipSpace(s, ref p);
-                        if (s[p] == ',') { p++; continue; }
-                        Expect(s, ref p, '}');
-                        return map;
+                        if (s[p] == '}') { p++; return map; }
+                        while (true)
+                        {
+                            SkipSpace(s, ref p);
+                            var key = ReadString(s, ref p);
+                            SkipSpace(s, ref p);
+                            Expect(s, ref p, ':');
+                            map[key] = ReadValue(s, ref p, depth + 1);
+                            SkipSpace(s, ref p);
+                            if (s[p] == ',') { p++; continue; }
+                            Expect(s, ref p, '}');
+                            return map;
+                        }
                     }
-                }
                 case '[':
-                {
-                    p++;
-                    var list = new List<object?>();
-                    SkipSpace(s, ref p);
-                    if (s[p] == ']') { p++; return list; }
-                    while (true)
                     {
-                        list.Add(ReadValue(s, ref p, depth + 1));
+                        p++;
+                        var list = new List<object?>();
                         SkipSpace(s, ref p);
-                        if (s[p] == ',') { p++; continue; }
-                        Expect(s, ref p, ']');
-                        return list;
+                        if (s[p] == ']') { p++; return list; }
+                        while (true)
+                        {
+                            list.Add(ReadValue(s, ref p, depth + 1));
+                            SkipSpace(s, ref p);
+                            if (s[p] == ',') { p++; continue; }
+                            Expect(s, ref p, ']');
+                            return list;
+                        }
                     }
-                }
                 case '"':
                     return ReadString(s, ref p);
                 case 't': Literal(s, ref p, "true"); return true;
                 case 'f': Literal(s, ref p, "false"); return false;
                 case 'n': Literal(s, ref p, "null"); return null;
                 default:
-                {
-                    var start = p;
-                    while (p < s.Length && "+-0123456789.eE".IndexOf(s[p]) >= 0) p++;
-                    return double.Parse(s.Substring(start, p - start), CultureInfo.InvariantCulture);
-                }
+                    {
+                        var start = p;
+                        while (p < s.Length && "+-0123456789.eE".IndexOf(s[p]) >= 0) p++;
+                        return double.Parse(s.Substring(start, p - start), CultureInfo.InvariantCulture);
+                    }
             }
         }
 

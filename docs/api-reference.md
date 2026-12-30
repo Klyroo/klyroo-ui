@@ -4,7 +4,7 @@
 
 ## Klyroo.UI
 
-Components (171) · Static classes and extensions (11) · Classes (24) · Records (203) · Structs (4) · Interfaces (8) · Enums (58) · Delegates (2)
+Components (163) · Static classes and extensions (9) · Classes (20) · Records (203) · Structs (3) · Interfaces (8) · Enums (58) · Delegates (2)
 
 ### Components
 
@@ -2989,101 +2989,6 @@ Avatar with a name and a description, optionally linked.
 
 Also accepts the parameters of `KlyComponentBase`.
 
-#### `DayTitleElement`
-
-`Klyroo.UI.Internal` · component · inherits `ComponentBase`
-
-The title of a day in the schedule layout of `KlyTimeline`: a heading of the given level, or a paragraph without one.
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment?` | Content of the title. |
-| `Class` | `string?` | Classes of the element. |
-| `Level` | `int?` | Heading level, 1 to 6, or null for a paragraph. |
-| `Slot` | `string?` | The `data-slot` of the element. |
-
-#### `Defer`
-
-`Klyroo.UI.Internal` · component · inherits `ComponentBase`
-
-Renders its content after its earlier siblings, so child components can register first (table columns).
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment?` | The content to render. |
-
-#### `EditBridge`
-
-`Klyroo.UI.Internal` · component · inherits `InputBase<string>`
-
-Infrastructure of Klyroo form controls; not meant to be used directly. Lets a control with custom markup take part in an `EditForm` like a built-in input: `InputBase` computes the posted field name and re-renders on validation changes; the control renders its own markup.
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment<EditBinding>` | The content, given the binding of the field. |
-
-Also accepts the parameters of `InputBase<string>`.
-
-#### `FieldBridge<TValue>`
-
-`Klyroo.UI.Internal` · component · inherits `InputBase<TValue>`
-
-Infrastructure of Klyroo form controls; not meant to be used directly. Same as `EditBridge` for controls whose bound value is not a string (dates, times).
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment<EditBinding>` | The content, given the binding of the field. |
-
-Also accepts the parameters of `InputBase<TValue>`.
-
-#### `Heading`
-
-`Klyroo.UI.Internal` · component · inherits `ComponentBase`
-
-Renders h1…h6 from a number.
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment?` | Content of the heading. |
-| `Class` | `string?` | Classes of the heading element. |
-| `Level` | `int` | Heading level, 1 to 6. Defaults to 2. |
-
-#### `MessageSummary`
-
-`Klyroo.UI.Internal` · component · inherits `ComponentBase`
-
-Infrastructure of `KlyForm`; not meant to be used directly. Lists every validation message of an edit context and re-renders when validation changes.
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `Class` | `string?` | Classes of the list. |
-| `For` | `EditContext` | The edit context whose validation messages are listed. |
-
-#### `SectionHeading`
-
-`Klyroo.UI.Internal` · component · inherits `ComponentBase`
-
-Internal building block, not part of the supported API. A heading of a given level (1 to 6) that can carry an id, so a region can be named by it.
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment?` | Content of the heading. |
-| `Class` | `string?` | Classes of the heading element. |
-| `Id` | `string?` | The `id` of the heading element. |
-| `Level` | `int` | Heading level, 1 to 6. Defaults to 2. |
-
-#### `ValueBridge<TValue>`
-
-`Klyroo.UI.Internal` · component · inherits `InputBase<TValue>`
-
-Infrastructure of Klyroo form controls; not meant to be used directly. `EditBridge` for values that are not strings (lists, numbers, booleans).
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `ChildContent` | `RenderFragment<EditBinding>` | The content, given the binding of the field. |
-
-Also accepts the parameters of `InputBase<TValue>`.
-
 #### `KlyComponentBase`
 
 `Klyroo.UI.Theming` · component · inherits `ComponentBase`
@@ -3132,12 +3037,6 @@ Base of form controls whose value is a list kept by a custom element: the elemen
 Also accepts the parameters of `KlyFieldBase<IReadOnlyList<TValue>>`.
 
 ### Static classes and extensions
-
-#### `EventHandlers`
-
-`Klyroo.UI` · service
-
-Custom events, registered on the browser side by `Klyroo.UI.lib.module.js`.
 
 #### `KlyCultureStoreExtensions`
 
@@ -3238,16 +3137,6 @@ Where the components run. A Blazor Hybrid app (`BlazorWebView` in .NET MAUI, WPF
 | Method | Returns | Description |
 | :--- | :--- | :--- |
 | `static IsHybrid(RendererInfo renderer)` | `bool` | True when `renderer` is a Blazor Hybrid web view. In a component, read `RendererInfo`. |
-
-#### `KlyrooIconBundle`
-
-`Klyroo.UI` · service
-
-The icons an app bundles at build time. The code the Klyroo.UI build targets generate calls `KlyrooIconBundle.Add` from a module initializer; apps do not use it directly (see `KlyrooOptions.Icons.Register` to add an icon in code).
-
-| Method | Returns | Description |
-| :--- | :--- | :--- |
-| `static Add(string prefix, string name, string body, string viewBox)` | `void` | Adds an icon: `body` is the markup inside the `<svg>` element, `viewBox` its drawing area. |
 
 #### `KlyrooServiceCollectionExtensions`
 
@@ -3472,17 +3361,6 @@ The share of persistent component state that the Klyroo libraries of one page ma
 | `static SentBytes(string key, string text)` | `long` | What a value persisted as text under `key` weighs in the message that starts a Server circuit. Blazor writes the text as a JSON string, which escapes quotes, `+`, `<` and non-ASCII characters, keeps it as bytes in a dictionary that is serialized with base64, then protects and base64-encodes the whole state again: about the escaped length plus the key, times 16/9. |
 | `TryReserve(long bytes)` | `bool` | Takes `bytes` from the budget when they fit, and returns whether they did. Nothing is taken when they do not. |
 
-#### `KlyPickEventArgs`
-
-`Klyroo.UI` · class · inherits `EventArgs`
-
-Payload of the `kly-pick` browser event raised by `KlyChart` when a bar, point or slice is clicked or chosen with Enter or Space.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Row` (get, set) | `int` | The position of the row in the data of the chart. |
-| `Series` (get, set) | `int` | The position of the series the pick landed on, or -1 when the browser could not tell (the chart then takes the first series that has a value in the row). |
-
 #### `KlyRemoteOptions`
 
 `Klyroo.UI` · class
@@ -3514,30 +3392,6 @@ Loads options from a `KlyOptionsProvider` one page at a time: the pages listed s
 | `LoadMoreAsync()` | `Task` | Loads the next page. Nothing happens while a request runs, after an error (use `KlyRemoteOptions.RetryAsync`) or at the end. |
 | `RetryAsync()` | `Task` | Repeats the request that failed. |
 | `SearchAsync(string? raw)` | `Task` | Searches for a term (what the field reports). The same term again changes nothing, except after an error, where it asks again. |
-
-#### `KlyResizeEventArgs`
-
-`Klyroo.UI` · class · inherits `EventArgs`
-
-Payload of the `kly-resize` browser event raised by `KlyChart` with the width it is given, so the chart draws itself at that width.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Width` (get, set) | `int` | The width of the chart in CSS pixels. |
-
-#### `KlyrooFontsManifestAttribute`
-
-`Klyroo.UI` · class · inherits `Attribute`
-
-Written into the app's assembly at build time by the `KlyrooFont` targets: the manifest `KlyFonts` reads. Not meant to be used by hand.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyrooFontsManifestAttribute(string json)` | Written into the app's assembly at build time by the `KlyrooFont` targets: the manifest `KlyFonts` reads. Not meant to be used by hand. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Json` | `string` | The manifest, as JSON: the route of the generated stylesheet and the faces to preload. |
 
 #### `KlyrooIconOptions`
 
@@ -3601,20 +3455,6 @@ The icons components draw: every property is an icon name (`i-lucide-x`, `ph:x`,
 | :--- | :--- | :--- |
 | `Register(string name, string body, double width = 24, double height = 24)` | `void` | Registers an icon under a name, to use it like any other: `o.Icons.Register("custom:logo", "<path d=\"...\" />", 24, 24)`. `body` is the markup inside the `<svg>` element (what Iconify calls an icon's body): give the paths their own `fill` or `stroke` (`currentColor` follows the text color). A bare name replaces a built-in Lucide icon. It is markup written by the app, rendered as it is, so never register content from end users (`KlyrooIconOptions.RegisterSvg` sanitizes its input, this method does not). |
 | `RegisterSvg(string name, string svg)` | `void` | Registers an icon from the text of an SVG file: its content becomes the body and its `viewBox` the drawing area. The file is sanitized like the icons the build bundles (scripts, handlers, images, external references and styles are removed), but it is still markup your app owns: never register content from end users. |
-
-#### `KlyrooIconRegistrarAttribute`
-
-`Klyroo.UI` · class · inherits `Attribute`
-
-Written into an assembly by the Klyroo.UI build when the project bundles icons: `KlyrooIconRegistrarAttribute.Registrar` is the generated class whose module initializer registers them. `KlyrooIconBundle` uses it to register the icons of every assembly of the app before the first icon is drawn, so an icon declared in a client (WebAssembly) project is there when the server renders a component of that project.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyrooIconRegistrarAttribute(Type registrar)` | Declares the generated class that registers the icons of the assembly. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Registrar` | `Type` | The generated class whose module initializer registers the icons of the assembly. |
 
 #### `KlyrooOptions`
 
@@ -7687,26 +7527,6 @@ The cell of a feature for one tier of a `KlyPricingTable`: a check mark (`true`)
 | `implicit operator KlyPricingTableValue(double number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect like a `double` would be. |
 | `implicit operator KlyPricingTableValue(float number)` | `KlyPricingTableValue` | A number, shown with the format culture of the locale in effect like a `float` would be. |
 
-#### `EditBinding`
-
-`Klyroo.UI.Internal` · struct
-
-Infrastructure of Klyroo form controls; not meant to be used directly. What a custom control needs from an `EditForm` field: its form name and its validation state.
-
-| Constructor | Description |
-| :--- | :--- |
-| `EditBinding(string? Name, bool Invalid, string? CssClass = null)` | Infrastructure of Klyroo form controls; not meant to be used directly. What a custom control needs from an `EditForm` field: its form name and its validation state. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `CssClass` (init) | `string?` | Classes from the `FieldCssClassProvider` of the edit context, or null. |
-| `Invalid` (init) | `bool` | Whether the field is invalid and should be marked as such. |
-| `Name` (init) | `string?` | Name under which the field is posted, or null. |
-
-| Method | Returns | Description |
-| :--- | :--- | :--- |
-| `WithFieldClass(string? classes)` | `string?` | `classes` followed by the classes of the field's `FieldCssClassProvider` (valid, modified, invalid, or the app's own), as `InputText` adds them to its input. |
-
 ### Interfaces
 
 #### `IKlyCultureStore`
@@ -8584,11 +8404,19 @@ Look of a `KlyToggle` and of the buttons of a `KlyToggleGroup`.
 
 Loads the options of a `KlySelectMenu` or `KlyInputMenu` from a remote source, one page at a time. The token is cancelled when a newer search replaces the request (the component also ignores a late answer that the provider did not stop). An exception shows the translated error with a retry button; it is not logged by the component.
 
+```csharp
+delegate ValueTask<KlyOptionsResult> KlyOptionsProvider(KlyOptionsRequest request, CancellationToken cancellationToken);
+```
+
 #### `KlySelectedOptionsResolver`
 
 `Klyroo.UI` · delegate
 
 Returns the options of values the component has not listed (the value was restored from the address or a saved form, and its page was never loaded), so the field can show their labels. Values it cannot find may be left out: the component then shows their raw value. The values come as text, whatever the type the control is bound to: strings as they are, numbers, dates and `Guid`s in the invariant culture, enums by name. Each item returned is matched by the text of its value.
+
+```csharp
+delegate ValueTask<IReadOnlyList<KlySelectItem>> KlySelectedOptionsResolver(IReadOnlyList<string> values, CancellationToken cancellationToken);
+```
 
 ## Klyroo.UI.Server
 

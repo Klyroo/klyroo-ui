@@ -6,7 +6,7 @@ A slash menu that inserts blocks and formats. Items come from .NET; filtering an
 
 ### Custom commands
 
-Up and down move, Enter or Tab insert, Escape closes. The text field announces the list as a combobox while it is open.
+Up and down move, Enter or Tab insert, Escape closes. The text field announces the list as a combobox while it is open. The suggestion, mention and emoji menus share the parameters of KlyEditorMenuBase: the trigger character (Char), the number of options shown (Limit), the Label and the Size.
 
 ```razor demo="EditorSuggestionMenuExample"
 <div class="flex w-full max-w-2xl flex-col gap-3">

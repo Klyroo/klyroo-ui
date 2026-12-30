@@ -41,12 +41,12 @@ public class TailwindAssetTests
     public void Every_asset_that_can_be_picked_has_an_embedded_checksum()
     {
         foreach (var os in new[] { "linux", "macos", "windows" })
-        foreach (var arch in new[] { "x64", "arm64" })
-        foreach (var musl in os == "linux" ? new[] { false, true } : new[] { false })
-        {
-            var asset = TailwindAssets.SelectAsset(new TailwindPlatform(os, arch, musl));
-            Assert.NotNull(TailwindAssets.ExpectedSha256(TailwindAssets.DefaultVersion, asset));
-        }
+            foreach (var arch in new[] { "x64", "arm64" })
+                foreach (var musl in os == "linux" ? new[] { false, true } : new[] { false })
+                {
+                    var asset = TailwindAssets.SelectAsset(new TailwindPlatform(os, arch, musl));
+                    Assert.NotNull(TailwindAssets.ExpectedSha256(TailwindAssets.DefaultVersion, asset));
+                }
     }
 
     [Fact]
