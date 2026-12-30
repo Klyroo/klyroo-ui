@@ -538,6 +538,9 @@ document.addEventListener('kly-change', (event) => {
   const secure = location.protocol === 'https:' ? '; secure' : '';
   try {
     document.cookie = `${name}=${encodeURIComponent(`c=${culture}|uic=${culture}`)}; path=${path}; max-age=31536000; samesite=lax${secure}`;
+    // Some versions of Chromium store the cookie in another process without waiting for it: on a busy machine the request of a reload that follows at once can
+    // leave without it, and the page comes back in the old language. Reading the cookies waits until the write is done.
+    void document.cookie;
   } catch {
     // Cookies blocked: nothing to remember.
   }
