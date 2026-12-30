@@ -136,12 +136,18 @@ public sealed class BrowserFixture : IAsyncLifetime
         + @"|^:? ?ResizeObserver loop completed with undelivered notifications\.$",
         RegexOptions.CultureInvariant);
 
+    // What blazor.web.js throws, outside of any script of the page, when a call from .NET to the browser ends after its circuit was freed: the page is
+    // being left, or WebAssembly took over. Its beginInvokeJSFromDotNet answers the freed circuit, and answers it again from its own catch. Nobody waits
+    // for that answer any more. The leaving script misses it when WebAssembly takes over, or when Firefox reports the rejection after the document is gone.
+    private const string FreedCircuit = "The circuit associated with this dispatcher is no longer available.";
+
     /// <summary>
-    /// Whether a console error or page error is one no test fails on: a message of a document being left (<see cref="LeavingMarker"/>), or one of
-    /// the notices of <see cref="BrowserNotice"/> (never in Chromium). Any other error still fails a test.
+    /// Whether a console error or page error is one no test fails on: a message of a document being left (<see cref="LeavingMarker"/>), the
+    /// late answer of <see cref="FreedCircuit"/>, or one of the notices of <see cref="BrowserNotice"/> (never in Chromium). Any other error still fails a test.
     /// </summary>
     public bool IsIgnoredError(string text) =>
         text.StartsWith(LeavingMarker, StringComparison.Ordinal)
+        || text.Contains(FreedCircuit, StringComparison.Ordinal)
         || (Browser.BrowserType.Name != "chromium" && BrowserNotice.IsMatch(text.Split('\n', 2)[0].Trim()));
 
     public async ValueTask DisposeAsync()
