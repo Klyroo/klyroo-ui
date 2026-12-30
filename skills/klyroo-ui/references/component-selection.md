@@ -23,7 +23,7 @@ Start with `search-components` (it understands alternate names: dialog finds Mod
 | A message that stays in the page | `KlyAlert` (collapsible `Details`, `ActionItems`, `StatusIcon`, `Live` for a live region) |
 | A site-wide announcement the user can close | `KlyBanner` (dismissal is remembered per `Id`, also in static pages) |
 | Nothing to show yet | `KlyEmpty` (buttons from data with `ActionItems`) |
-| Content is loading | `KlySkeleton` inside a region marked `aria-busy`, or `KlyProgress` for a measurable task |
+| Content is loading | `KlySkeleton` inside a region marked `aria-busy`, `KlySpinner` for a short wait when the shape of the content is unknown, or `KlyProgress` for a measurable task. The action of a button: `Loading` on `KlyButton` |
 | A status, a count, a category | `KlyBadge`; a dot or count on a corner of another element is `KlyChip` |
 
 ## Read-only information

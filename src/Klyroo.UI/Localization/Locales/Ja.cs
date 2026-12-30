@@ -109,6 +109,7 @@ public static partial class KlyLocales
             Progress = "進行状況",
             MoreAvatars = "ほか{0}人",
             LoadMore = "さらに読み込む",
+            Loading = "読み込み中",
             LoadingMore = "読み込み中...",
             NoMoreItems = "これ以上の項目はありません",
             SelectMenuSearch = "検索",

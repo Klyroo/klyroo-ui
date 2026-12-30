@@ -5,6 +5,9 @@ public sealed partial record KlyMessages
     /// <summary>Accessible name of a progress bar that has no <c>AriaLabel</c>.</summary>
     public string Progress { get; init; } = "Progress";
 
+    /// <summary>What a screen reader says for a <c>KlySpinner</c> that has no <c>Label</c>.</summary>
+    public string Loading { get; init; } = "Loading";
+
     /// <summary>Name of the "+N" avatar of an avatar group; <c>{0}</c> is the number of hidden avatars.</summary>
     public string MoreAvatars { get; init; } = "{0} more";
 

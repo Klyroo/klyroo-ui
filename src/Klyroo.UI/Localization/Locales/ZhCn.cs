@@ -109,6 +109,7 @@ public static partial class KlyLocales
             Progress = "进度",
             MoreAvatars = "另外 {0} 位",
             LoadMore = "加载更多",
+            Loading = "正在加载",
             LoadingMore = "正在加载...",
             NoMoreItems = "没有更多内容",
             SelectMenuSearch = "搜索",

@@ -1,6 +1,6 @@
 # Components
 
-149 pages in 11 families, each with the live examples above their code, then the parameters, events and slots of its components. The [API reference](api-reference.md) lists every public type.
+150 pages in 11 families, each with the live examples above their code, then the parameters, events and slots of its components. The [API reference](api-reference.md) lists every public type.
 
 ## Elements
 
@@ -20,6 +20,8 @@
   A line between sections, optionally with a label or an icon, horizontal or vertical.
 - [Skeleton](components/skeleton.md)\
   A pulsing placeholder for content that is loading.
+- [Spinner](components/spinner.md)\
+  A spinning icon for a short wait of unknown length, with an optional text.
 - [InfiniteScroll](components/infinite-scroll.md)\
   A sentinel that asks for the next items when it comes into view, with a button and a link for keyboards, screen readers and pages without .NET.
 - [Chip](components/chip.md)\

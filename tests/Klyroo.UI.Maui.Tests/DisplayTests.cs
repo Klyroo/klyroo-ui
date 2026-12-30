@@ -514,6 +514,41 @@ public class DisplayTests
         Assert.True(KlyLinkTarget.Blank != KlyLinkTarget.Self);
     }
 
+    // --- KlySpinner ------------------------------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Spinner_says_loading_until_it_has_a_text_and_does_not_run_off_screen()
+    {
+        var spinner = new KlySpinner();
+        var indicator = Assert.IsType<ActivityIndicator>(spinner.Children[0]);
+        var label = Assert.IsType<Label>(spinner.Children[1]);
+
+        Assert.False(indicator.IsRunning);
+        Assert.False(label.IsVisible);
+        Assert.Equal("Loading", SemanticProperties.GetDescription(spinner));
+
+        spinner.Label = "Loading the orders";
+        Assert.True(label.IsVisible);
+        Assert.Equal("Loading the orders", SemanticProperties.GetDescription(spinner));
+
+        spinner.AccessibleName = "Orders";
+        Assert.Equal("Orders", SemanticProperties.GetDescription(spinner));
+    }
+
+    [Theory]
+    [InlineData(KlySize.Xs, 16)]
+    [InlineData(KlySize.Sm, 20)]
+    [InlineData(KlySize.Md, 24)]
+    [InlineData(KlySize.Lg, 32)]
+    [InlineData(KlySize.Xl, 40)]
+    public void Spinner_has_the_size_of_the_web_one(KlySize size, double side)
+    {
+        var indicator = (ActivityIndicator)new KlySpinner { Size = size }.Children[0];
+
+        Assert.Equal(side, indicator.WidthRequest);
+        Assert.Equal(side, indicator.HeightRequest);
+    }
+
     // --- KlyProgress -----------------------------------------------------------------------------------------------------------------------
 
     private static Border Track(KlyProgress progress) => (Border)progress.Children[1];

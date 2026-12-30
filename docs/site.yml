@@ -53,6 +53,7 @@ nav:
       - components/kbd
       - components/separator
       - components/skeleton
+      - components/spinner
       - components/infinite-scroll
       - components/chip
       - components/link

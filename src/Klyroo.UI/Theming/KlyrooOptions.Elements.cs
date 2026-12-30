@@ -17,6 +17,10 @@ public sealed partial class KlyrooOptions
     /// </summary>
     public ComponentTheme Skeleton => field ??= Themes.Skeleton();
     /// <summary>
+    /// Theme of <see cref="KlySpinner"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
+    /// </summary>
+    public ComponentTheme Spinner => field ??= Themes.Spinner();
+    /// <summary>
     /// Theme of <see cref="KlyInfiniteScroll"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
     public ComponentTheme InfiniteScroll => field ??= Themes.InfiniteScroll();
