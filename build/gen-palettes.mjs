@@ -22,9 +22,9 @@ for (const name of names) {
     return m[1].trim();
   });
   out += `    /// <summary>Tailwind CSS v4 <c>${name}</c> palette.</summary>\n`;
-  out += `    public static KlyPalette ${pascal(name)} { get; } = Tailwind("${name}", ${values.map(v => `"${v}"`).join(', ')});\n\n`;
+  out += `    public static KlyPalette ${pascal(name)} => field ??= Tailwind("${name}", ${values.map(v => `"${v}"`).join(', ')});\n\n`;
   all.push(pascal(name));
 }
-out += `    /// <summary>Every Tailwind CSS v4 default palette, in Tailwind's order.</summary>\n    public static IReadOnlyList<KlyPalette> TailwindPalettes { get; } = [${all.join(', ')}];\n}\n`;
+out += `    /// <summary>Every Tailwind CSS v4 default palette, in Tailwind's order.</summary>\n    public static IReadOnlyList<KlyPalette> TailwindPalettes => field ??= [${all.join(', ')}];\n}\n`;
 writeFileSync('src/Klyroo.UI/Theming/KlyPalette.Tailwind.cs', out);
 console.log(names.length + ' palettes');

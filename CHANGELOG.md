@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- An app starts sooner, above all in WebAssembly: the theme of a component and the texts of a language are created when they are first used, instead of all of them (more than a hundred themes, twelve languages) before the first page, and the default colors no longer compute a stylesheet.
 - `EventHandlers`, `KlyPickEventArgs`, `KlyResizeEventArgs` and `KlyrooFontsManifestAttribute` no longer appear in editor completion or in the API reference: they are public only because Razor needs them. They still work.
 - `Klyroo.UI.Maui`: the fields of a size have at least the height of the button of that size (28, 32, 40, 44 and 48), so a form is even and a field lines up with a button. A `HeightRequest` or a `MinimumHeightRequest` you set wins.
 - `Klyroo.UI.Maui` declares Mac Catalyst 17 as its minimum instead of 15: the current .NET tools refuse to build an app for an older one. iOS stays at 15.

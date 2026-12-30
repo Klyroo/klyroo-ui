@@ -3,7 +3,7 @@ namespace Klyroo.UI;
 public static partial class KlyLocales
 {
     /// <summary>简体中文, code zh-Hans: zh-CN, zh-SG and zh-Hans-* reach it through their parent culture, like on the server.</summary>
-    public static KlyLocale ZhCn { get; } = new("zh-Hans", "简体中文", KlyDirection.Ltr,
+    public static KlyLocale ZhCn => field ??= new("zh-Hans", "简体中文", KlyDirection.Ltr,
         new KlyMessages
         {
             ChartLine = "折线图",

@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace Klyroo.UI.Theming;
 
@@ -8,11 +7,8 @@ namespace Klyroo.UI.Theming;
 /// The color tokens (<c>--klyroo-*</c>, light and dark) of a <see cref="KlyColorOptions"/>: the hand-tuned defaults of
 /// <c>klyroo.base.css</c>, with every configured palette turned into tokens that keep the contrast rules of the library.
 /// </summary>
-internal sealed partial class KlyThemeTokens
+internal sealed class KlyThemeTokens
 {
-    [GeneratedRegex(@"(?:^|:)bg-\(--kly-color\)/(?<alpha>\d+)$", RegexOptions.CultureInvariant)]
-    private static partial Regex TintAlphaRegex();
-
     private const string White = "#ffffff";
     private const double TextRatio = 4.5;
     private const double IndicatorRatio = 3.0;
@@ -54,16 +50,8 @@ internal sealed partial class KlyThemeTokens
     }
 
     /// <summary>The tint that soft and subtle variants put under colored text: the highest <c>bg-(--kly-color)/N</c> (N up to 50) of any theme.</summary>
-    public static double SoftAlpha { get; } = HighestTintAlpha();
-
-    private static double HighestTintAlpha() =>
-        new KlyrooOptions().AllThemes
-            .SelectMany(t => t.AllClassTokens())
-            .Select(token => TintAlphaRegex().Match(token))
-            .Where(m => m.Success && int.Parse(m.Groups["alpha"].Value, CultureInfo.InvariantCulture) <= 50)
-            .Select(m => int.Parse(m.Groups["alpha"].Value, CultureInfo.InvariantCulture) / 100.0)
-            .DefaultIfEmpty(0.10)
-            .Max();
+    /// <remarks>Written here instead of read from the themes: that would build every theme of the library to compute the first stylesheet. A test compares it with the themes.</remarks>
+    public const double SoftAlpha = 0.20;
 
     // Lazy: the default dictionaries below are static fields declared after this member.
     private static readonly Lazy<KlyThemeTokens> DefaultTokens = new(() => Compute(new KlyColorOptions()));

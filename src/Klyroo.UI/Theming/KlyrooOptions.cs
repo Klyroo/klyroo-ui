@@ -20,83 +20,83 @@ public sealed partial class KlyrooOptions
     /// <summary>
     /// Theme of <see cref="KlyButton"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Button { get; } = Themes.Button();
+    public ComponentTheme Button => field ??= Themes.Button();
     /// <summary>
     /// Theme of <see cref="KlyBadge"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Badge { get; } = Themes.Badge();
+    public ComponentTheme Badge => field ??= Themes.Badge();
     /// <summary>
     /// Theme of <see cref="KlyAvatar"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Avatar { get; } = Themes.Avatar();
+    public ComponentTheme Avatar => field ??= Themes.Avatar();
     /// <summary>
     /// Theme of <see cref="KlyCard"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Card { get; } = Themes.Card();
+    public ComponentTheme Card => field ??= Themes.Card();
     /// <summary>
     /// Theme of <see cref="KlyAlert"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Alert { get; } = Themes.Alert();
+    public ComponentTheme Alert => field ??= Themes.Alert();
     /// <summary>
     /// Theme of <see cref="KlyInput"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Input { get; } = Themes.Input();
+    public ComponentTheme Input => field ??= Themes.Input();
     /// <summary>
     /// Theme of <see cref="KlyTextarea"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Textarea { get; } = Themes.Textarea();
+    public ComponentTheme Textarea => field ??= Themes.Textarea();
     /// <summary>
     /// Theme of <see cref="KlyCheckbox"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Checkbox { get; } = Themes.Checkbox();
+    public ComponentTheme Checkbox => field ??= Themes.Checkbox();
     /// <summary>
     /// Theme of <see cref="KlySwitch"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Switch { get; } = Themes.Switch();
+    public ComponentTheme Switch => field ??= Themes.Switch();
     /// <summary>
     /// Theme of <see cref="KlyRadioGroup{TValue}"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme RadioGroup { get; } = Themes.RadioGroup();
+    public ComponentTheme RadioGroup => field ??= Themes.RadioGroup();
     /// <summary>
     /// Theme of <see cref="KlySelect{TValue}"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Select { get; } = Themes.Select();
+    public ComponentTheme Select => field ??= Themes.Select();
     /// <summary>
     /// Theme of <see cref="KlyFormField"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme FormField { get; } = Themes.FormField();
+    public ComponentTheme FormField => field ??= Themes.FormField();
     /// <summary>
     /// Theme of <see cref="KlyPopover"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Popover { get; } = Themes.Popover();
+    public ComponentTheme Popover => field ??= Themes.Popover();
     /// <summary>
     /// Theme of <see cref="KlyModal"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Modal { get; } = Themes.Modal();
+    public ComponentTheme Modal => field ??= Themes.Modal();
     /// <summary>
     /// Theme of <see cref="KlyTooltip"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Tooltip { get; } = Themes.Tooltip();
+    public ComponentTheme Tooltip => field ??= Themes.Tooltip();
     /// <summary>
     /// Theme of <see cref="KlyDropdownMenu"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme DropdownMenu { get; } = Themes.DropdownMenu();
+    public ComponentTheme DropdownMenu => field ??= Themes.DropdownMenu();
     /// <summary>
     /// Theme of <see cref="KlyToaster"/> and of the toasts it shows: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Toast { get; } = Themes.Toaster();
+    public ComponentTheme Toast => field ??= Themes.Toaster();
     /// <summary>
     /// Theme of <see cref="KlyTabs"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Tabs { get; } = Themes.Tabs();
+    public ComponentTheme Tabs => field ??= Themes.Tabs();
     /// <summary>
     /// Theme of <see cref="KlyAccordion"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Accordion { get; } = Themes.Accordion();
+    public ComponentTheme Accordion => field ??= Themes.Accordion();
     /// <summary>
     /// Theme of <see cref="KlyTable{TItem}"/>: the default classes of its slots, its variants and its defaults. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme Table { get; } = Themes.Table();
+    public ComponentTheme Table => field ??= Themes.Table();
 
     /// <summary>Palettes of the semantic colors (<c>Primary</c>, <c>Neutral</c>…) and extra semantic colors. Render <see cref="KlyThemeStyle"/> in <c>&lt;head&gt;</c> to deliver them.</summary>
     public KlyColorOptions Colors { get; } = new();
@@ -140,7 +140,8 @@ public sealed partial class KlyrooOptions
         _themeCss = new Lazy<string?>(() =>
         {
             Colors.Freeze();
-            return KlyThemeTokens.Compute(Colors).ToCss(Colors);
+            // The defaults are in the stylesheet of the library: nothing to compute.
+            return Colors.IsDefault ? null : KlyThemeTokens.Compute(Colors).ToCss(Colors);
         }, LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
@@ -151,7 +152,8 @@ public sealed partial class KlyrooOptions
     /// </summary>
     internal string? ThemeCss => _themeCss.Value;
 
-    private IReadOnlyList<KlyLocale> _locales = KlyLocales.All;
+    // Null until the application sets the list: the built-in locales are then resolved without creating the ones nobody asked for.
+    private IReadOnlyList<KlyLocale>? _locales;
     private KlyLocale? _locale;
     private volatile bool _localesFrozen;
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, KlyLocale> _resolved = new(StringComparer.OrdinalIgnoreCase);
@@ -190,7 +192,7 @@ public sealed partial class KlyrooOptions
     /// </summary>
     public IReadOnlyList<KlyLocale> Locales
     {
-        get => _locales;
+        get => _locales ?? KlyLocales.All;
         set
         {
             ArgumentNullException.ThrowIfNull(value);
@@ -234,7 +236,7 @@ public sealed partial class KlyrooOptions
     /// <code>
     /// public sealed class AcmeOptions
     /// {
-    ///     public ComponentTheme Gauge { get; } = new ComponentTheme("gauge", "root").Slot("root", "relative inline-flex");
+    ///     public ComponentTheme Gauge => field ??= new ComponentTheme("gauge", "root").Slot("root", "relative inline-flex");
     /// }
     ///
     /// public static class AcmeServiceCollectionExtensions

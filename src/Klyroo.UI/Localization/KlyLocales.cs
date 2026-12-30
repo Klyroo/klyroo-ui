@@ -8,13 +8,19 @@ namespace Klyroo.UI;
 /// </summary>
 public static partial class KlyLocales
 {
-    private static IReadOnlyList<KlyLocale>? _all;
+    // Each locale is some 300 texts and an app shows one or two: a locale is created when it is first read. The codes are written here so that
+    // choosing one creates no other (a test compares them with the locales).
+    private static readonly (string Code, Func<KlyLocale> Get)[] BuiltIn =
+    [
+        ("en", () => En), ("fr", () => Fr), ("de", () => De), ("es", () => Es), ("it", () => It), ("pt", () => Pt),
+        ("pt-BR", () => PtBr), ("nl", () => Nl), ("ja", () => Ja), ("zh-Hans", () => ZhCn), ("ar", () => Ar), ("ru", () => Ru),
+    ];
 
     /// <summary>
     /// Every built-in locale: English, French, German, Spanish, Italian, Portuguese, Brazilian Portuguese, Dutch, Japanese,
     /// Simplified Chinese, Arabic (right to left) and Russian. It is the default of <see cref="KlyrooOptions.Locales"/>.
     /// </summary>
-    public static IReadOnlyList<KlyLocale> All => _all ??= [En, Fr, De, Es, It, Pt, PtBr, Nl, Ja, ZhCn, Ar, Ru];
+    public static IReadOnlyList<KlyLocale> All => field ??= [.. BuiltIn.Select(l => l.Get())];
 
     /// <summary>
     /// The codes whose texts were reviewed by a native speaker. The other locales hold drafts, at least the messages that a comment in their file marks as
@@ -55,8 +61,8 @@ public static partial class KlyLocales
     /// <remarks>Use it in <c>App.razor</c> to write <c>lang</c> and <c>dir</c> on the <c>html</c> element.</remarks>
     public static KlyLocale Resolve(CultureInfo? culture = null, IReadOnlyList<KlyLocale>? locales = null)
     {
-        locales ??= All;
         culture ??= CultureInfo.CurrentUICulture;
+        if (locales is null) return BuiltIn[IndexOfCode(culture, BuiltIn.Select(l => l.Code))].Get();
 
         var index = IndexOfCode(culture, locales.Select(l => l.Code));
         return index >= 0 ? locales[index] : En;
