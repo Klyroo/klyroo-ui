@@ -114,6 +114,30 @@ builder.Services.AddKlyrooUi(o => o.Colors.Primary = KlyPalette.Blue);
 </KlyApp>
 ```
 
+5. Keep the page clear of the system bars and of the keyboard. On Android a web view covers the whole screen by default, and the
+   keyboard covers the fields at the bottom. Set the safe area in `MainPage.xaml`:
+
+```xml
+<ContentPage ... SafeAreaEdges="All">
+```
+
+   and let the keyboard make the page smaller in `App.xaml.cs`. A `WindowSoftInputMode` on `MainActivity` has no effect,
+   because MAUI replaces it:
+
+```csharp
+using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
+using AndroidPlatform = Microsoft.Maui.Controls.PlatformConfiguration.Android;
+
+public partial class App : Microsoft.Maui.Controls.Application
+{
+    public App()
+    {
+        InitializeComponent();
+        On<AndroidPlatform>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
+    }
+}
+```
+
 Platform minimums, from the sample project: Klyroo.UI needs the native popover API in the web view, which means
 iOS 17 and Mac Catalyst 17 and, on Android, a current System WebView (Chrome 114 or later; the app itself runs from
 Android 7.0, API 24). The Windows target is set to 10.0.17763.0.
