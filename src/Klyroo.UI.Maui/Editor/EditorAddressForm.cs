@@ -17,6 +17,7 @@ internal sealed class EditorAddressForm : VerticalStackLayout
         SemanticProperties.SetDescription(this, inputLabel);
 
         Input = new Entry { Placeholder = "https://", Keyboard = Keyboard.Url, ReturnType = ReturnType.Done, FontSize = 14, BackgroundColor = Colors.Transparent, VerticalOptions = LayoutOptions.Center };
+        Input.HandlerChanged += (_, _) => PlatformTweaks.RemoveNativeFieldChrome(Input);
         SemanticProperties.SetDescription(Input, inputLabel);
         Input.Completed += (_, _) => Submitted?.Invoke(this, Input.Text?.Trim() ?? "");
         // Typing a new address takes back the explanation of the last one.

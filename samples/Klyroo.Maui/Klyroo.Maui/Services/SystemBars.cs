@@ -12,8 +12,8 @@ namespace Klyroo.Maui.Services;
 public sealed class SystemBars : ISystemBars
 {
     // --klyroo-bg of Klyroo: the page background in dark and light mode.
-    private static readonly Color Dark = Color.FromArgb("#0a0b0c");
-    private static readonly Color Light = Color.FromArgb("#f5f5f2");
+    private static readonly Color Dark = Color.FromArgb("#0b0f14");
+    private static readonly Color Light = Color.FromArgb("#ffffff");
 
     public void Apply(bool dark) => MainThread.BeginInvokeOnMainThread(() =>
     {

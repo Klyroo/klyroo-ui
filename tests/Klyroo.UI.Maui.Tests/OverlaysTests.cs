@@ -271,6 +271,22 @@ public class OverlaysTests
     }
 
     [Fact]
+    public void Backdrop_covers_the_edges_of_the_screen_the_content_stays_out_of()
+    {
+        var (host, _) = Hosted();
+        Arrange(host, 0, 0, 400, 800);
+        var layer = host.Show(new Label(), new KlyOverlayLayerOptions { Modal = true });
+
+        // A phone held sideways, then upright: the host insets its layers by the notch and by the home indicator.
+        Arrange(layer.Container, 59, 0, 282, 779);
+        Assert.Equal(new Thickness(-59, 0, -59, -21), layer.Backdrop!.Margin);
+        Arrange(layer.Container, 0, 0, 400, 766);
+        Assert.Equal(new Thickness(0, 0, 0, -34), layer.Backdrop.Margin);
+        Arrange(layer.Container, 0, 0, 400, 800);
+        Assert.Equal(new Thickness(0), layer.Backdrop.Margin);
+    }
+
+    [Fact]
     public void A_layer_is_told_the_size_of_the_host_when_it_is_shown_and_when_the_host_resizes()
     {
         var (host, _) = Hosted();

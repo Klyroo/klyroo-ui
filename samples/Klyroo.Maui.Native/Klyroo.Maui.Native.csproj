@@ -1,11 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    A native .NET MAUI app (no WebView, no Blazor) built with Klyroo.UI.Maui. Android only: the other platforms need their own Platforms folder.
-    dotnet build -t:Run -f net11.0-android   (an emulator or a device must be running)
+    A native .NET MAUI app (no WebView, no Blazor) built with Klyroo.UI.Maui, for Android on every host, and for iOS and Mac Catalyst on a Mac.
+    dotnet build -t:Run -f net11.0-android       (an emulator or a device must be running)
+    dotnet build -t:Run -f net11.0-ios           (the iPhone simulator)
+    dotnet build -t:Run -f net11.0-maccatalyst
   -->
   <PropertyGroup>
-    <TargetFramework>$(KlyrooSampleTfm)-android</TargetFramework>
+    <TargetFrameworks>$(KlyrooSampleTfm)-android</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);$(KlyrooSampleTfm)-ios;$(KlyrooSampleTfm)-maccatalyst</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>Klyroo.Maui.Native</RootNamespace>
     <UseMaui>true</UseMaui>
@@ -15,7 +18,9 @@
     <ApplicationId>dev.klyroo.maui.controls</ApplicationId>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
-    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">17.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <ItemGroup>

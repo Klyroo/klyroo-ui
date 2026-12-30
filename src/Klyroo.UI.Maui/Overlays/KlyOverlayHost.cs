@@ -89,6 +89,7 @@ public class KlyOverlayHost : Grid
             backdrop.GestureRecognizers.Add(tap);
             layer.Backdrop = backdrop;
             container.Add(backdrop);
+            container.SizeChanged += (_, _) => CoverHost(layer);
         }
         else
         {
@@ -329,8 +330,18 @@ public class KlyOverlayHost : Grid
         foreach (var layer in _layers.ToArray())
         {
             layer.RaiseHostSizeChanged(size);
+            CoverHost(layer);
             Reposition(layer);
         }
+    }
+
+    // The host keeps its children out of the notch and of the home indicator. The backdrop alone goes over them: it must dim the screen up to its edges.
+    private void CoverHost(KlyOverlayLayer layer)
+    {
+        var safe = layer.Container.Frame;
+        if (layer.Backdrop is not { } backdrop || Width <= 0 || safe.Width <= 0 || safe.Height <= 0) return;
+        backdrop.Margin = new Thickness(
+            -Math.Max(0, safe.Left), -Math.Max(0, safe.Top), -Math.Max(0, Width - safe.Right), -Math.Max(0, Height - safe.Bottom));
     }
 
     private void Reposition(KlyOverlayLayer layer)

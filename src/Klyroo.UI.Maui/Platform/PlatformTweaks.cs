@@ -13,6 +13,10 @@ internal static class PlatformTweaks
             editText.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
             editText.SetPadding(0, 0, 0, 0);
         }
+#elif IOS || MACCATALYST
+        // An Entry, a Picker, a DatePicker and a TimePicker are text fields with a rounded border of their own; an Editor starts its text 5 points further in.
+        if (control.Handler?.PlatformView is UIKit.UITextField textField) textField.BorderStyle = UIKit.UITextBorderStyle.None;
+        else if (control.Handler?.PlatformView is UIKit.UITextView textView) textView.TextContainer.LineFragmentPadding = 0;
 #endif
     }
 }

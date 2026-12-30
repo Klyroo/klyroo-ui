@@ -14,7 +14,7 @@ You do not need to write C# to make a difference here, and none of these needs p
 | Review a translation | `src/Klyroo.UI/Localization/Locales` | Only `en`, `fr` and `de` are listed in `KlyLocales.ReviewedCodes`. The other nine files hold drafts, and the messages added since the first review are marked "Draft translations" in a comment. A native speaker's review of one file, and adding its code to that list, is a complete pull request. |
 | Improve the docs | `README.md`, `docs/guides.md`, `docs/getting-started.md`, `docs/concepts.md`, `docs/platforms.md`, `docs/faq.md` | Every page of [ui.klyroo.xyz](https://ui.klyroo.xyz/) links to its source with "Edit this page". `docs/components.md`, `docs/components/*.md` and `docs/api-reference.md` are generated: fix their text at the source (see [AI tooling](#ai-tooling)). |
 | Add a test | `tests/Klyroo.UI.Tests` (bUnit) and `tests/js` (`node --test`) | A test that pins down a behavior the docs promise but no test checks is always welcome. Many browser modules in `src/Klyroo.UI/js` have no `node --test` file yet. |
-| Try the native MAUI controls on a device | `src/Klyroo.UI.Maui` and `samples/Klyroo.Maui.Native` | Most native controls were only checked by unit tests and an Android build, and none has run on iOS, Mac Catalyst or Windows (see the Status section of `src/Klyroo.UI.Maui/README.md`). A report of what looks or behaves wrong on your device is a good issue. |
+| Try the native MAUI controls on a device | `src/Klyroo.UI.Maui` and `samples/Klyroo.Maui.Native` | Most native controls were only checked by unit tests and a build, the common ones were only seen in pictures on iOS and Mac Catalyst, and none has run on Windows (see the Status section of `src/Klyroo.UI.Maui/README.md`). A report of what looks or behaves wrong on your device is a good issue. |
 | Help someone else | [Discussions](https://github.com/Klyroo/klyroo-ui/discussions) and open issues | Reproducing a reported bug, or answering a question you know the answer to, saves a maintainer time. |
 
 For anything larger than a bug fix (a new component, a new parameter, a change of behavior), open an issue or a discussion first so the design is agreed before you write code. That conversation avoids a pull request that cannot be merged as written.
@@ -218,10 +218,12 @@ with other state on step 2: after the user changed each of them on step 1, an en
 
 `src/Klyroo.UI.Maui` is built apart from the Blazor libraries: its `Directory.Build.props` stops the repository's own props (central package versions) from leaking in, it imports `build/Version.props` for the shared version, and it is not in `Klyroo.UI.slnx`. It needs the MAUI workload. The `MAUI` workflow (`.github/workflows/maui.yml`) builds it for Android with its tests and the native sample, for iOS and Mac Catalyst, and for Windows (on iOS and Windows, it packs the package and builds an app that consumes it). It starts only for a change that can reach these builds: a new file linked from `src/Klyroo.UI` must be added to its `paths`. The Blazor Hybrid sample (`samples/Klyroo.Maui`) has its own workflow, `.github/workflows/maui-hybrid.yml`, which follows the web components.
 
+These workflows only compile for iOS and Mac Catalyst. To see a change there, start `MAUI on Apple` (`.github/workflows/maui-apple-run.yml`) by hand on your branch: Actions, MAUI on Apple, Run workflow. It runs `build/run-apple-samples.sh`, which starts both samples in the iPhone simulator and as Mac Catalyst apps, fails when a page does not draw, and keeps the pictures in the artifacts `pictures-ios` and `pictures-maccatalyst`. Look at them: the job cannot tell whether a page is right. An app, unlike a library, needs the exact Xcode of the .NET workload, so update the image of the job (`xcode-27`) with the SDK when it asks for another one.
+
 ```bash
 dotnet workload install maui-android
 dotnet test --project tests/Klyroo.UI.Maui.Tests
-dotnet build samples/Klyroo.Maui.Native -t:Run   # an emulator or a device must be running
+dotnet build samples/Klyroo.Maui.Native/Klyroo.Maui.Native.csproj -t:Run -f net11.0-android   # an emulator or a device must be running; on a Mac, also net11.0-ios and net11.0-maccatalyst
 node build/maui-coverage.mjs                      # every Blazor component of the family has a native control, or a reason in build/maui-coverage.json
 ```
 

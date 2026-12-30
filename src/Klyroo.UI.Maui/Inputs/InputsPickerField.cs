@@ -19,7 +19,7 @@ internal sealed class InputsPickerField : KlyFieldBase
         _label = label;
         _trailing = new KlyIcon { Name = trailingIcon, VerticalOptions = LayoutOptions.Center, IconColor = KlyTheme.TextDimmed };
         Content = null;
-        var grid = new Grid { ColumnSpacing = 6, MinimumHeightRequest = 28 };
+        var grid = new Grid { ColumnSpacing = 6 };
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
