@@ -50,7 +50,7 @@ This project is not part of `Klyroo.UI.slnx`: it needs the MAUI workload. It tar
 ```bash
 dotnet workload install maui-android
 dotnet test --project tests/Klyroo.UI.Maui.Tests
-dotnet build samples/Klyroo.Maui.Native -t:Run -f net11.0-android   # an emulator or a device must be running; on a Mac, also net11.0-ios and net11.0-maccatalyst
+dotnet build samples/Klyroo.Maui.Native/Klyroo.Maui.Native.csproj -t:Run -f net11.0-android   # an emulator or a device must be running; on a Mac, also net11.0-ios and net11.0-maccatalyst
 ```
 
 ## Status

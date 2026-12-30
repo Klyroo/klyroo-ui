@@ -221,7 +221,7 @@ with other state on step 2: after the user changed each of them on step 1, an en
 ```bash
 dotnet workload install maui-android
 dotnet test --project tests/Klyroo.UI.Maui.Tests
-dotnet build samples/Klyroo.Maui.Native -t:Run -f net11.0-android   # an emulator or a device must be running; on a Mac, also net11.0-ios and net11.0-maccatalyst
+dotnet build samples/Klyroo.Maui.Native/Klyroo.Maui.Native.csproj -t:Run -f net11.0-android   # an emulator or a device must be running; on a Mac, also net11.0-ios and net11.0-maccatalyst
 node build/maui-coverage.mjs                      # every Blazor component of the family has a native control, or a reason in build/maui-coverage.json
 ```
 

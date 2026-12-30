@@ -16,8 +16,8 @@ case $platform in
 esac
 failed=0
 
-build() { # project folder
-  dotnet build "$1" -f "net11.0-$platform" -c Release "-p:RuntimeIdentifier=$rid" --nologo
+build() { # project folder, which holds a solution of the same name
+  dotnet build "$1/$(basename "$1").csproj" -f "net11.0-$platform" -c Release "-p:RuntimeIdentifier=$rid" --nologo
   app=$(ls -d "$1/bin/Release/net11.0-$platform/$rid/"*.app | head -n 1)
 }
 
