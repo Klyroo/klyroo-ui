@@ -27,7 +27,8 @@ jobs:
       fail-fast: false
       matrix:
         platform: [ios, maccatalyst]
-    runs-on: macos-latest
+    # Building an app, unlike a library, needs the exact Xcode of the .NET workload. macos-latest has Xcode 26; this image has the versions of Xcode 27.
+    runs-on: xcode-27
     timeout-minutes: 60
     defaults:
       run:
@@ -40,6 +41,12 @@ jobs:
           dotnet-version: 11.0.x
       - name: Install the MAUI workloads required by multi-target restore
         run: dotnet workload install maui-android maui-ios maui-maccatalyst
+      - name: Use the Xcode the workload asks for
+        run: |
+          version=$(ls "$DOTNET_ROOT/packs" | sed -n 's/^Microsoft\.iOS\.Sdk\.net11\.0_//p' | sort -V | tail -n 1)
+          echo "The workload asks for Xcode $version"
+          sudo xcode-select -s "/Applications/Xcode_$version.app"
+          xcodebuild -version
       - name: Start the samples and take the pictures
         run: bash ../build/run-apple-samples.sh ${{ matrix.platform }} "$RUNNER_TEMP/pictures"
       - name: Keep the pictures

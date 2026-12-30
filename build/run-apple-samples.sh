@@ -22,14 +22,15 @@ build() { # project folder, which holds a solution of the same name
 }
 
 if [ "$platform" = ios ]; then
-  # An iPhone of the newest iOS installed with this Xcode.
+  # A usual iPhone (not a Pro, a foldable or an iPad) of the newest iOS installed.
   device=$(xcrun simctl list devices available -j | python3 -c '
-import json, sys
-runtimes = {k: v for k, v in json.load(sys.stdin)["devices"].items() if ".iOS-" in k and any("iPhone" in d["name"] for d in v)}
-newest = max(runtimes, key=lambda k: [int(n) for n in k.split(".iOS-")[1].split("-")])
-phone = next(d for d in runtimes[newest] if "iPhone" in d["name"])
-print(phone["udid"])
-print(phone["name"], newest.split(".")[-1], file=sys.stderr)')
+import json, re, sys
+phones = [([int(n) for n in runtime.split(".iOS-")[1].split("-")], d["name"], d["udid"])
+          for runtime, devices in json.load(sys.stdin)["devices"].items() if ".iOS-" in runtime
+          for d in devices if re.fullmatch(r"iPhone \d+", d["name"])]
+version, name, udid = max(phones)
+print(udid)
+print(name, "iOS", ".".join(map(str, version)), file=sys.stderr)')
   xcrun simctl boot "$device"
   xcrun simctl bootstatus "$device" -b
 else
