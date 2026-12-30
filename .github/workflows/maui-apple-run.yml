@@ -1,0 +1,51 @@
+name: MAUI on Apple
+
+# Starts the two MAUI samples on a Mac of GitHub, in the iPhone simulator and as a Mac Catalyst app, and keeps a picture of each page in light and dark: what
+# maui.yml does not check, since it only compiles for these platforms. Started by hand (Actions, Run workflow, any branch), because a Mac can take a quarter of
+# an hour to come; a pull request that changes this file or its script also starts it.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/maui-apple-run.yml'
+      - 'build/run-apple-samples.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maui-apple-run-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, maccatalyst]
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        # The folder of the global.json of the samples.
+        working-directory: samples
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Install the MAUI workloads required by multi-target restore
+        run: dotnet workload install maui-android maui-ios maui-maccatalyst
+      - name: Start the samples and take the pictures
+        run: bash ../build/run-apple-samples.sh ${{ matrix.platform }} "$RUNNER_TEMP/pictures"
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures-${{ matrix.platform }}
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: warn

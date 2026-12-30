@@ -7,6 +7,7 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
+        if (Environment.GetEnvironmentVariable("KLYROO_SAMPLE_PAGE") is { Length: > 0 } path) blazorWebView.StartPath = path;
         Current = this;
     }
 

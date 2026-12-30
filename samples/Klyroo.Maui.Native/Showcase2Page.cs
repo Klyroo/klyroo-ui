@@ -7,7 +7,7 @@ public class Showcase2Page : ContentPage
 {
     private sealed record Sale(string Month, double Online, double Store);
 
-    public Showcase2Page()
+    public Showcase2Page(bool openModal = false)
     {
         Title = "More controls";
         this.SetAppThemeColor(BackgroundColorProperty, KlyTheme.Background.Light, KlyTheme.Background.Dark);
@@ -97,6 +97,7 @@ public class Showcase2Page : ContentPage
             },
         };
         Content = new KlyOverlayHost { Content = new ScrollView { Content = stack } };
+        if (openModal) Loaded += (_, _) => modal.IsOpen = true;
     }
 
     private static View Padded(View view)

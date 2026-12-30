@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# Starts the two MAUI samples on a Mac, on each page, in light and dark, and takes a picture of each: a way to see the controls on iOS and Mac Catalyst
+# without owning a Mac (Actions, "MAUI on Apple", Run workflow). Fails when a sample stops or logs an unhandled exception; the pictures are for a person to look at.
+#   build/run-apple-samples.sh ios|maccatalyst <output folder>
+set -euo pipefail
+
+platform=${1:?ios or maccatalyst}
+mkdir -p "${2:?the folder of the pictures}"
+out=$(cd "$2" && pwd)
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root/samples"
+case $platform in
+  ios) rid=iossimulator-arm64 ;;
+  maccatalyst) rid=maccatalyst-arm64 ;;
+  *) echo "Unknown platform: $platform" >&2; exit 2 ;;
+esac
+failed=0
+
+build() { # project folder
+  dotnet build "$1" -f "net11.0-$platform" -c Release "-p:RuntimeIdentifier=$rid" --nologo
+  app=$(ls -d "$1/bin/Release/net11.0-$platform/$rid/"*.app | head -n 1)
+}
+
+if [ "$platform" = ios ]; then
+  # An iPhone of the newest iOS installed with this Xcode.
+  device=$(xcrun simctl list devices available -j | python3 -c '
+import json, sys
+runtimes = {k: v for k, v in json.load(sys.stdin)["devices"].items() if ".iOS-" in k and any("iPhone" in d["name"] for d in v)}
+newest = max(runtimes, key=lambda k: [int(n) for n in k.split(".iOS-")[1].split("-")])
+phone = next(d for d in runtimes[newest] if "iPhone" in d["name"])
+print(phone["udid"])
+print(phone["name"], newest.split(".")[-1], file=sys.stderr)')
+  xcrun simctl boot "$device"
+  xcrun simctl bootstatus "$device" -b
+else
+  # The number of the largest window of a process: screencapture then takes that window alone.
+  tools=$(mktemp -d)
+  trap 'rm -rf "$tools"' EXIT
+  cat > "$tools/window.swift" <<'SWIFT'
+import CoreGraphics
+let pid = Int(CommandLine.arguments[1])!
+let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as! [[String: Any]]
+func area(_ w: [String: Any]) -> Double { let b = w["kCGWindowBounds"] as! [String: Double]; return b["Width"]! * b["Height"]! }
+if let w = windows.filter({ $0["kCGWindowOwnerPID"] as? Int == pid }).max(by: { area($0) < area($1) }) { print(w["kCGWindowNumber"]!) }
+SWIFT
+  swiftc -o "$tools/window" "$tools/window.swift"
+fi
+
+shot() { # application id, picture name, seconds to wait, page, screen, theme
+  local log="$out/$2.log" pid ok=1 window
+  if [ "$platform" = ios ]; then
+    SIMCTL_CHILD_KLYROO_SAMPLE_PAGE=$4 SIMCTL_CHILD_KLYROO_SAMPLE_SCREEN=$5 SIMCTL_CHILD_KLYROO_SAMPLE_THEME=$6 \
+      xcrun simctl launch --console --terminate-running-process "$device" "$1" > "$log" 2>&1 &
+  else
+    KLYROO_SAMPLE_PAGE=$4 KLYROO_SAMPLE_SCREEN=$5 KLYROO_SAMPLE_THEME=$6 \
+      "$app/Contents/MacOS/$(defaults read "$PWD/$app/Contents/Info" CFBundleExecutable)" > "$log" 2>&1 &
+  fi
+  pid=$!
+  sleep "$3"
+  # The command ends with the app: it is still there when the app is.
+  kill -0 "$pid" 2>/dev/null || ok=0
+  if [ "$platform" = ios ]; then
+    xcrun simctl io "$device" screenshot "$out/$2.png" > /dev/null 2>&1 || ok=0
+    xcrun simctl terminate "$device" "$1" > /dev/null 2>&1 || true
+  else
+    window=$("$tools/window" "$pid" || true)
+    if [ -n "$window" ]; then
+      screencapture -x -o -l "$window" "$out/$2.png" || ok=0
+    else
+      echo "No window" >> "$log"
+      screencapture -x "$out/$2.png" || true
+      ok=0
+    fi
+    kill "$pid" 2>/dev/null || true
+  fi
+  wait "$pid" 2>/dev/null || true
+  if grep -qiE 'unhandled exception|terminating app due to' "$log"; then ok=0; fi
+  if [ $ok = 1 ]; then echo "ok      $2"; else echo "FAILED  $2"; tail -n 40 "$log"; failed=1; fi
+}
+
+native=Klyroo.Maui.Native
+build $native
+if [ "$platform" = ios ]; then xcrun simctl install "$device" "$app"; fi
+# The first start is slower than the others: it is not a picture of the list.
+shot dev.klyroo.maui.controls native-first-start 20 controls 0 light
+for theme in light dark; do
+  for screen in 0 1 2 3; do shot dev.klyroo.maui.controls "native-controls-$screen-$theme" 5 controls $screen $theme; done
+  for screen in 0 1 2; do shot dev.klyroo.maui.controls "native-more-$screen-$theme" 5 more $screen $theme; done
+  shot dev.klyroo.maui.controls "native-modal-$theme" 5 modal 0 $theme
+done
+
+build Klyroo.Maui/Klyroo.Maui
+if [ "$platform" = ios ]; then xcrun simctl install "$device" "$app"; fi
+shot dev.klyroo.maui hybrid-first-start 25 / 0 light
+for theme in light dark; do
+  for page in / /forms /overlays /dashboard; do
+    name=${page#/}
+    shot dev.klyroo.maui "hybrid-${name:-home}-$theme" 8 $page 0 $theme
+  done
+done
+exit $failed
