@@ -25,7 +25,7 @@ For anything larger than a bug fix (a new component, a new parameter, a change o
 
    ```bash
    mkdir klyroo && cd klyroo
-   for r in ui query table form dashboard display spreadsheet guides agent hotkey stack; do
+   for r in ui query db table form dashboard display spreadsheet guides agent hotkey stack; do
      git clone https://github.com/klyroo/klyroo-$r.git
    done
    cd klyroo-ui
@@ -377,7 +377,7 @@ Maintainers cut a release this way:
    cache; add `--online` if framework packages are missing from it. `--packages <folder>` checks packages that were already
    packed (`dotnet pack -c Release -o <folder>`) instead of packing again, which is what the `verify-package` job of the
    release workflow does on the packages it is about to publish: that job is required, so `publish` waits for it.
-5. Commit (`Release X.Y.Z`) and push `main`. The eleven Klyroo repositories release together with the same version, so do
+5. Commit (`Release X.Y.Z`) and push `main`. The twelve Klyroo repositories release together with the same version, so do
    steps 2, 3 and 5 in each of them, then run `build/tag-release.sh` from klyroo-stack: it checks that every repository is
    clean, on an up-to-date `main`, at that version and with a changelog section for it, and `--tag` creates the `vX.Y.Z`
    tags without pushing them. Push the tags it lists.
