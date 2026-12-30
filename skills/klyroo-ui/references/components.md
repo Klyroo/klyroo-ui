@@ -1609,10 +1609,13 @@
 
 ### DashboardCharts
 
-`/components/dashboard-engine-charts`. A chart of series by category (KlyDashboardChart: bars, lines, areas or a donut) and a list of horizontal bars (KlyDashboardBars) with a funnel variant. The chart is drawn by KlyChart of Klyroo.UI as SVG, without a charting library. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
+`/components/dashboard-engine-charts`. A chart of series by category (KlyDashboardChart: bars, lines, areas or a donut), any chart of Klyroo.Charts (KlyDashboardPlot) and a list of horizontal bars (KlyDashboardBars) with a funnel variant. The charts are drawn as SVG, without a JavaScript charting library. Package Klyroo.Dashboard, not part of Klyroo.UI: `dotnet add package Klyroo.Dashboard --prerelease`.
 
 - `<KlyDashboardChart>`
   - Parameters: `Card`, `Categories`, `Class`, `Currency`, `Format`, `Formatter`, `Freshness`, `Height`, `Horizontal`, `IndexReferences`, `MaxPoints`, `Menu`, `References`, `RenderKey`, `Series`, `ShowLabels`, `ShowLegend`, `Source`, `Span`, `Stacked`, `Subtitle`, `TimeGap`, `Times`, `Title`, `Totals`, `Type`, `XLabel`, `XValues`, `YLabel`
+  - Events: `OnSelect`
+- `<KlyDashboardPlot>`
+  - Parameters: `Card`, `Class`, `Definition`, `Freshness`, `Height`, `LegendToggle`, `Menu`, `RenderKey`, `Skeleton`, `Source`, `Span`, `Subtitle`, `Title`
   - Events: `OnSelect`
 - `<KlyDashboardBars>`
   - Parameters: `Card`, `Class`, `Currency`, `Emphasis`, `Format`, `Formatter`, `Freshness`, `Items`, `Limit`, `Max`, `Menu`, `RenderKey`, `Source`, `Span`, `Subtitle`, `Title`, `Variant`
