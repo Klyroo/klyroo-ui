@@ -4,11 +4,11 @@ Accessible Blazor components styled with Tailwind CSS v4, for .NET developers wh
 
 [![CI](https://github.com/klyroo/klyroo-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/klyroo/klyroo-ui/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/vpre/Klyroo.UI.svg)](https://www.nuget.org/packages/Klyroo.UI)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/klyroo/klyroo-ui/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-ui.klyroo.xyz-10b981)](https://ui.klyroo.xyz/) [![Good first issues](https://img.shields.io/github/issues/Klyroo/klyroo-ui/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/Klyroo/klyroo-ui/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/klyroo/klyroo-ui/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-ui.klyroo.xyz-10b981)](https://ui.klyroo.xyz/) [![Discord](https://img.shields.io/badge/discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://klyroo.xyz/discord/) [![Good first issues](https://img.shields.io/github/issues/Klyroo/klyroo-ui/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/Klyroo/klyroo-ui/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 [![The Klyroo.UI playground: the knobs of a Button on the left (component, color, variant, size, label, icons), the live component in the middle and its Razor code on the right](https://raw.githubusercontent.com/Klyroo/klyroo-ui/main/.github/assets/playground-light.png)](https://klyroo.xyz/playground/ui/)
 
-**[Documentation](https://ui.klyroo.xyz/)** · **[Open the playground](https://klyroo.xyz/playground/ui/)** · [Getting started](docs/getting-started.md) · [Guides](docs/guides.md) · [Contributing](CONTRIBUTING.md)
+**[Documentation](https://ui.klyroo.xyz/)** · **[Open the playground](https://klyroo.xyz/playground/ui/)** · [Getting started](docs/getting-started.md) · [Guides](docs/guides.md) · [Contributing](CONTRIBUTING.md) · **[Discord](https://klyroo.xyz/discord/)**
 
 Klyroo.UI gives a Blazor app a complete set of components, a design system built on CSS variables and a build that
 bundles icons, fonts and Tailwind for you. Opening, closing, focus and keyboard handling run in the browser, so the
@@ -250,6 +250,7 @@ Klyroo.UI is built in the open, and a contribution of any size helps, from a cle
 - **Pick a [good first issue](https://github.com/Klyroo/klyroo-ui/issues?q=is%3Aopen+label%3A%22good+first+issue%22).** Each one names the files to touch and how to check the result, and you can ask questions on the issue itself.
 - **Review a translation.** Only the English, French and German texts have been reviewed by a native speaker (`KlyLocales.ReviewedCodes`). If you read Arabic, Chinese, Dutch, Italian, Japanese, Portuguese, Russian or Spanish, a review of one file in `src/Klyroo.UI/Localization/Locales` is a complete pull request.
 - **Try a native control on a device.** Every component that makes sense on a device has a native control in `src/Klyroo.UI.Maui`, but most of them were only checked by unit tests and a build, the common ones were only seen in pictures on iOS and Mac Catalyst, and none has run on Windows. A report of what looks or behaves wrong on your device is a useful issue.
+- **Join the community on [Discord](https://klyroo.xyz/discord/).** Ask for help, show what you build with Klyroo, and talk with the people who write it.
 - **Improve the documentation, or ask.** Every page of [ui.klyroo.xyz](https://ui.klyroo.xyz/) has an "Edit this page" link to its Markdown file in `docs/`, and a question in [Discussions](https://github.com/Klyroo/klyroo-ui/discussions) shows us where the docs fall short.
 
 [CONTRIBUTING.md](https://github.com/klyroo/klyroo-ui/blob/main/CONTRIBUTING.md) walks you from a fresh clone to an open pull request, with a map of the code and the rules every component follows. Please follow the [code of conduct](https://github.com/klyroo/klyroo-ui/blob/main/CODE_OF_CONDUCT.md), and report security issues privately as described in [SECURITY.md](https://github.com/klyroo/klyroo-ui/blob/main/SECURITY.md).
