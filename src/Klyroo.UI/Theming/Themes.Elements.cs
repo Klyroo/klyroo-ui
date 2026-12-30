@@ -49,6 +49,25 @@ internal static partial class Themes
         new ComponentTheme("skeleton", "base")
             .Slot("base", "animate-pulse rounded-(--klyroo-radius) bg-(--klyroo-bg-accented) motion-reduce:animate-none");
 
+    public static ComponentTheme Spinner() =>
+        new ComponentTheme("spinner", "root", "icon", "label")
+            .Slot("root", "inline-flex items-center gap-2")
+            .Slot("icon", "shrink-0 text-(--kly-color-text) motion-safe:animate-spin")
+            .Variant("size", "xs", "icon", "size-4")
+            .Variant("size", "sm", "icon", "size-5")
+            .Variant("size", "md", "icon", "size-6")
+            .Variant("size", "lg", "icon", "size-8")
+            .Variant("size", "xl", "icon", "size-10")
+            .Variant("size", "xs", "label", "text-xs")
+            .Variant("size", "sm", "label", "text-sm")
+            .Variant("size", "md", "label", "text-sm")
+            .Variant("size", "lg", "label", "text-base")
+            .Variant("size", "xl", "label", "text-lg")
+            .Variant("labelled", "true", "label", "text-(--klyroo-text-muted)")
+            .Variant("labelled", "false", "label", "sr-only")
+            .Default("size", "md")
+            .Default("labelled", "false");
+
     /// <summary>The sentinel is a 1px strip the browser watches; the button (a <c>KlyButton</c>, styled by its own theme) is the manual way to load more.</summary>
     public static ComponentTheme InfiniteScroll() =>
         new ComponentTheme("infiniteScroll", "root", "sentinel", "trigger", "spinner", "status", "end", "marker")

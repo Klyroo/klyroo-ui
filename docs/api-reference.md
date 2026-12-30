@@ -4,7 +4,7 @@
 
 ## Klyroo.UI
 
-Components (163) · Static classes and extensions (9) · Classes (20) · Records (203) · Structs (3) · Interfaces (8) · Enums (58) · Delegates (2)
+Components (164) · Static classes and extensions (9) · Classes (20) · Records (204) · Structs (3) · Interfaces (8) · Enums (58) · Delegates (2)
 
 ### Components
 
@@ -2654,6 +2654,22 @@ Slider with one thumb, bound to a number of any built-in numeric type (`double`,
 
 Also accepts the parameters of `KlyFieldBase<TNumber>`.
 
+#### `KlySpinner`
+
+`Klyroo.UI` · component · inherits `KlyComponentBase`
+
+Spinning icon for a short wait of unknown length, with an optional text. Prefer `KlySkeleton` when the shape of the content is known, `KlyProgress` when the progress is, and the `Loading` parameter of `KlyButton` for the action of a button.
+
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `Color` | `KlyColor` | Semantic color of the icon: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Icon` | `string?` | Icon that spins. Defaults to the `Loading` icon of the app, the one of loading buttons. |
+| `Label` | `string?` | Text shown next to the icon, such as "Loading the orders". Without it only the icon shows, and `KlyMessages.Loading` is there for screen readers. |
+| `Size` | `KlySize` | Size of the spinner, from `Xs` (16px) to `Xl` (40px). When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Ui` | `SpinnerUi?` | Per-instance class overrides of the slots of the spinner, see `SpinnerUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
+
+Also accepts the parameters of `KlyComponentBase`.
+
 #### `KlySplitter`
 
 `Klyroo.UI` · component · inherits `KlyComponentBase`
@@ -3604,6 +3620,7 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | `SkipLink` | `ComponentTheme` | Theme of `KlySkipLink`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Slideover` | `ComponentTheme` | Theme of `KlySlideover`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Slider` | `ComponentTheme` | Theme of `KlySlider`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
+| `Spinner` | `ComponentTheme` | Theme of `KlySpinner`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Splitter` | `ComponentTheme` | Theme of `KlySplitter`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Stat` | `ComponentTheme` | Theme of `KlyStat`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `StatGroup` | `ComponentTheme` | Theme of `KlyStatGroup`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
@@ -5899,6 +5916,7 @@ Every text the components render: accessible names, labels, placeholders, announ
 | `InputRatingValue` (init) | `string` | Label of one star of a rating; `{0}` is its value, `{1}` the maximum. |
 | `InputTagsRemove` (init) | `string` | Label of the button that removes a tag; `{0}` is the tag. |
 | `LastPage` (init) | `string` | Accessible name of the last page button of `KlyPagination`. |
+| `Loading` (init) | `string` | What a screen reader says for a `KlySpinner` that has no `Label`. |
 | `LoadingMore` (init) | `string` | Announced politely while `KlyInfiniteScroll` loads the next items. |
 | `LoadMore` (init) | `string` | Text of the button of `KlyInfiniteScroll` that loads the next items by hand. |
 | `LocaleSelectLabel` (init) | `string` | Accessible name of a language select. |
@@ -7149,6 +7167,18 @@ Per-instance class overrides of the slots of `KlyRangeSlider` and `KlySlider`, p
 | `Root` (init) | `string?` | Classes merged into the `root` slot of `KlyRangeSlider` and `KlySlider`, after the theme and the app configuration. |
 | `Thumb` (init) | `string?` | Classes merged into the `thumb` slot of `KlyRangeSlider` and `KlySlider`, after the theme and the app configuration. |
 | `Track` (init) | `string?` | Classes merged into the `track` slot of `KlyRangeSlider` and `KlySlider`, after the theme and the app configuration. |
+
+#### `SpinnerUi`
+
+`Klyroo.UI` · record
+
+Per-instance class overrides of `KlySpinner` slots.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `Icon` (init) | `string?` | Classes merged into the `icon` slot of `KlySpinner`, after the theme and the app configuration. |
+| `Label` (init) | `string?` | Classes merged into the `label` slot of `KlySpinner`, after the theme and the app configuration. |
+| `Root` (init) | `string?` | Classes merged into the `root` slot of `KlySpinner`, after the theme and the app configuration. |
 
 #### `SplitterUi`
 

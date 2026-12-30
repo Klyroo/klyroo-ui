@@ -320,6 +320,7 @@ Every text the components render: accessible names, labels, placeholders, announ
 | `InputTagsRemove` | `string` | `"Remove {0}"` | Label of the button that removes a tag; {0} is the tag. |
 | `LastPage` | `string` | `"Last page"` | Accessible name of the last page button of KlyPagination . |
 | `LoadMore` | `string` | `"Load more"` | Text of the button of KlyInfiniteScroll that loads the next items by hand. |
+| `Loading` | `string` | `"Loading"` | What a screen reader says for a KlySpinner that has no Label . |
 | `LoadingMore` | `string` | `"Loading more..."` | Announced politely while KlyInfiniteScroll loads the next items. |
 | `LocaleSelectLabel` | `string` | `"Language"` | Accessible name of a language select. |
 | `MaximumSize` | `string` | `"Maximum size {0}"` | Hint of KlyFileUpload that states the size limit; {0} is the limit, formatted for the locale. |

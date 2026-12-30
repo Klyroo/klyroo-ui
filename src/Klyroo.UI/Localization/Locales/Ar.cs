@@ -109,6 +109,7 @@ public static partial class KlyLocales
             Progress = "التقدم",
             MoreAvatars = "{0} آخرون",
             LoadMore = "تحميل المزيد",
+            Loading = "جارٍ التحميل",
             LoadingMore = "جارٍ التحميل...",
             NoMoreItems = "لا توجد عناصر أخرى",
             SelectMenuSearch = "بحث",

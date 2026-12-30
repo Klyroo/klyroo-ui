@@ -109,6 +109,7 @@ public static partial class KlyLocales
             Progress = "Прогресс",
             MoreAvatars = "ещё {0}",
             LoadMore = "Загрузить ещё",
+            Loading = "Загрузка",
             LoadingMore = "Загрузка...",
             NoMoreItems = "Больше элементов нет",
             SelectMenuSearch = "Поиск",

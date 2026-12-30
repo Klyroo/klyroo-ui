@@ -88,7 +88,7 @@ public class Showcase2Page : ContentPage
             {
                 Section("Tabs", tabs),
                 Section("Accordion", accordion),
-                Section("Progress and stat", new KlyProgress { Value = 60, AccessibleName = "Upload" }, stat),
+                Section("Progress, spinner and stat", new KlyProgress { Value = 60, AccessibleName = "Upload" }, new KlySpinner { Label = "Loading the orders" }, stat),
                 Section("Inputs", number, slider, sliderLabel),
                 Section("Chart", chart, bars),
                 Section("Overlays", new HorizontalStackLayout { Spacing = 8, Children = { open, toast } }),

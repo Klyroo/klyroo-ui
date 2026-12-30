@@ -57,6 +57,40 @@ public class ElementsTests : KlyrooTestContext
     }
 
     [Fact]
+    public void Spinner_announces_itself_and_spins_only_when_motion_is_wanted()
+    {
+        var cut = Render<KlySpinner>();
+
+        var root = cut.Find("[role=status]");
+        Assert.Equal("primary", root.GetAttribute("data-color"));
+        var label = cut.Find("[role=status] > span");
+        Assert.Equal("Loading", label.TextContent);
+        Assert.Contains("sr-only", label.ClassList);
+        var icon = cut.Find("svg");
+        Assert.Equal("true", icon.GetAttribute("aria-hidden"));
+        Assert.Equal(new KlyrooOptions().Icons.Loading, icon.GetAttribute("data-icon"));
+        Assert.Contains("motion-safe:animate-spin", icon.ClassList);
+        // The size of the spinner replaces that of the icon, which would otherwise be there too.
+        Assert.Equal("size-6", Assert.Single(icon.ClassList, c => c.StartsWith("size-", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void Spinner_shows_its_label_and_takes_an_icon_a_size_and_a_color()
+    {
+        var cut = Render<KlySpinner>(p => p.Add(s => s.Label, "Loading the orders").Add(s => s.Icon, "i-lucide-refresh-cw")
+            .Add(s => s.Size, KlySize.Xl).Add(s => s.Color, KlyColor.Success).Add(s => s.Class, "justify-center"));
+
+        var root = cut.Find("[role=status]");
+        Assert.Equal("success", root.GetAttribute("data-color"));
+        Assert.Contains("justify-center", root.ClassList);
+        var label = cut.Find("[role=status] > span");
+        Assert.Equal("Loading the orders", label.TextContent);
+        Assert.DoesNotContain("sr-only", label.ClassList);
+        Assert.Equal("i-lucide-refresh-cw", cut.Find("svg").GetAttribute("data-icon"));
+        Assert.Contains("size-10", cut.Find("svg").ClassList);
+    }
+
+    [Fact]
     public void Chip_dot_is_hidden_without_a_label()
     {
         var cut = Render<KlyChip>(p => p.AddChildContent("<b>child</b>"));
