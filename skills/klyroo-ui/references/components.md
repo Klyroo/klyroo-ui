@@ -3,7 +3,7 @@
 <!-- Generated from the Klyroo.UI docs bundle by build/Klyroo.Stack.DocsBundle. Do not edit: run
      dotnet run --project build/Klyroo.Stack.DocsBundle -- --skill-reference  to refresh it. -->
 
-179 components of Klyroo.UI 0.1.0-preview.4, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
+181 components of Klyroo.UI 0.1.0-preview.4, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
 
 ## Elements
 
@@ -1688,6 +1688,25 @@
 - `<KlySpreadsheetImport>`
   - Parameters: `Class`, `FindAndReplace`, `Importer`, `KeyboardNavigation`, `MaxFileSize`, `MaxRows`, `PageSize`, `Title`, `Wizard`
   - Events: `OnDownload`, `OnMappingProfileChanged`
+
+## Guides
+
+### GuideProvider
+
+`/components/guide-provider`. Draws the step of the guide that runs: the page is dark except for the target, and a card explains it. Mount one in the layout, and start a guide with GuideService. Package Klyroo.Guides, not part of Klyroo.UI: `dotnet add package Klyroo.Guides --prerelease`.
+
+- `<KlyGuideProvider>`
+  - Parameters: `Class`, `Dismissible`, `Ui`
+  - Slots: `StepContent`
+  - `Ui` (`GuideUi`): `Root`, `Mask`, `Highlight`, `Card`, `Header`, `Progress`, `Close`, `Title`, `Text`, `Body`, `Footer`
+
+### GuideChecklist
+
+`/components/guide-checklist`. A getting started card: the guides of the app with what is done, a progress bar and a button to start, continue or see each one again. Package Klyroo.Guides, not part of Klyroo.UI: `dotnet add package Klyroo.Guides --prerelease`.
+
+- `<KlyGuideChecklist>`
+  - Parameters: `Class`, `GuideIds`, `HideWhenCompleted`, `Title`, `Ui`
+  - `Ui` (`GuideChecklistUi`): `Root`, `Header`, `Title`, `Progress`, `Meter`, `List`, `Item`, `Status`, `StatusIcon`, `Body`, `Name`, `Description`
 
 ## Agent
 
