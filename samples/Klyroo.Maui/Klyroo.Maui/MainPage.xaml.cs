@@ -33,7 +33,9 @@ public partial class MainPage : ContentPage
             await blazorWebView.TryDispatchAsync(async services =>
             {
                 var js = services.GetRequiredService<IJSRuntime>();
+#pragma warning disable BL0016 // A failed call must stop the sample: the script that waits for the page then reports it.
                 drawn = await js.InvokeAsync<bool>("eval", "document.querySelector('main h1') !== null");
+#pragma warning restore BL0016
             });
         }
         Console.WriteLine("KLYROO_SAMPLE drawn");

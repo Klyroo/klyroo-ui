@@ -2,3 +2,8 @@
 @import "../obj/klyroo/klyroo.theme.css";
 
 /* Your own CSS goes below the two imports. The build compiles this file with the Tailwind CLI and serves the result at _content/Dashboard.Shared/app.css. */
+
+/* The router moves the focus to the title of the page for screen readers (FocusOnNavigate): it is not a control, so no ring. */
+h1:focus {
+  outline: none;
+}

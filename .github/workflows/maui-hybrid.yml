@@ -1,7 +1,7 @@
 name: MAUI Blazor Hybrid
 
 # samples/Klyroo.Maui shows the Blazor components inside a MAUI app. It depends on src/Klyroo.UI and not on the native controls, so it is built
-# apart from maui.yml: a change to the web components starts this workflow, without the iOS, Mac Catalyst and Windows builds.
+# apart from maui.yml: a change to the web components starts this workflow, on Android and Windows. maui-apple-run.yml starts it on iOS and Mac Catalyst.
 on:
   # Not for a change that cannot reach the sample. The last pattern that matches a file decides, so a new folder starts the build until somebody
   # excludes it.
@@ -96,3 +96,51 @@ jobs:
             sleep 30
             adb shell pidof dev.klyroo.maui
             if adb logcat -d | grep -E 'FATAL EXCEPTION|AndroidRuntime: Process: dev\.klyroo|chromium: .*   at [A-Z][A-Za-z]+\.'; then exit 1; fi
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: samples/Klyroo.Maui/Klyroo.Maui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Install the MAUI Windows workload
+        run: dotnet workload install maui-windows
+      - name: Build for Windows
+        # Self-contained: the runner does not have the Windows App Runtime that an unpackaged app needs.
+        run: dotnet build -f net11.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win-x64 -p:WindowsAppSDKSelfContained=true --nologo
+      - name: Start the sample on each page
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $pictures = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/pictures"
+          $exe = Get-ChildItem bin/Release -Recurse -Filter Klyroo.Maui.exe | Select-Object -First 1
+          $failed = $false
+          foreach ($page in '/', '/forms', '/overlays', '/dashboard') {
+            $name = if ($page -eq '/') { 'home' } else { $page.Trim('/') }
+            $log = "$pictures/$name.log"
+            $env:KLYROO_SAMPLE_PAGE = $page
+            $app = Start-Process $exe.FullName -PassThru -RedirectStandardOutput $log -RedirectStandardError "$pictures/$name.err.log"
+            # The app writes this line once its page is there.
+            for ($i = 0; $i -lt 120 -and -not $app.HasExited -and -not (Select-String -Path $log -Pattern 'KLYROO_SAMPLE drawn' -Quiet); $i++) { Start-Sleep -Milliseconds 500 }
+            $drawn = [bool](Select-String -Path $log -Pattern 'KLYROO_SAMPLE drawn' -Quiet)
+            Start-Sleep 2
+            $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bitmap = [System.Drawing.Bitmap]::new($screen.Width, $screen.Height)
+            [System.Drawing.Graphics]::FromImage($bitmap).CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size)
+            $bitmap.Save("$pictures/$name.png")
+            if ($drawn -and -not $app.HasExited) { "ok      $page" } else { "FAILED  $page (exited: $($app.HasExited), code: $($app.ExitCode))"; Get-Content $log, "$pictures/$name.err.log"; $failed = $true }
+            if (-not $app.HasExited) { $app.Kill($true); $app.WaitForExit() }
+          }
+          if ($failed) { exit 1 }
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures-windows
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: warn
