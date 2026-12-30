@@ -3,7 +3,7 @@ namespace Klyroo.UI;
 public static partial class KlyLocales
 {
     /// <summary>日本語 (ja).</summary>
-    public static KlyLocale Ja { get; } = new("ja", "日本語", KlyDirection.Ltr,
+    public static KlyLocale Ja => field ??= new("ja", "日本語", KlyDirection.Ltr,
         new KlyMessages
         {
             ChartLine = "折れ線グラフ",

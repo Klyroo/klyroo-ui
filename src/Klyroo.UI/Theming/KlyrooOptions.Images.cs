@@ -13,5 +13,5 @@ public sealed partial class KlyrooOptions
     /// <summary>
     /// Theme of the <c>figure</c> that <see cref="KlyImage"/> draws around an image with a <see cref="KlyImage.Caption"/>: the default classes of its slots. Configure it in <c>AddKlyrooUi</c>; it becomes read-only the first time a component renders with it.
     /// </summary>
-    public ComponentTheme ImageFigure { get; } = Themes.ImageFigure();
+    public ComponentTheme ImageFigure => field ??= Themes.ImageFigure();
 }

@@ -3,7 +3,7 @@ namespace Klyroo.UI;
 public static partial class KlyLocales
 {
     /// <summary>Nederlands (nl).</summary>
-    public static KlyLocale Nl { get; } = new("nl", "Nederlands", KlyDirection.Ltr,
+    public static KlyLocale Nl => field ??= new("nl", "Nederlands", KlyDirection.Ltr,
         new KlyMessages
         {
             ChartLine = "Lijndiagram",

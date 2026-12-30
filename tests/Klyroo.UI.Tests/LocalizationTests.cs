@@ -31,6 +31,19 @@ public partial class LocalizationTests : KlyrooTestContext
 
     // ---- The catalogue
 
+    // The codes are written once more in KlyLocales, so that choosing a locale does not create the others.
+    [Fact]
+    public void Each_built_in_locale_is_found_by_its_own_code_and_created_once()
+    {
+        foreach (var locale in KlyLocales.All)
+        {
+            Assert.Same(locale, KlyLocales.Resolve(new CultureInfo(locale.Code)));
+            Assert.Same(locale, new KlyrooOptions().ResolveLocale(new CultureInfo(locale.Code)));
+        }
+        Assert.Same(KlyLocales.En, KlyLocales.Resolve(new CultureInfo("sw")));
+        Assert.Same(KlyLocales.All, new KlyrooOptions().Locales);
+    }
+
     [Fact]
     public void All_holds_the_twelve_built_in_locales_once_each()
     {
