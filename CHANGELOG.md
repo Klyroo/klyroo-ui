@@ -21,6 +21,7 @@ All notable changes to this project are documented in this file. The format is b
 - Editor and Chat templates: when the browser refuses to store a document or a conversation (storage full or blocked), the app says so again. In every preview so far it showed "Saved" while the text was lost, and could remove older documents to make room for one that was never written. An app made from one of these templates needs the same change in `LocalStorageDocumentStore.cs` or `LocalStorageConversationStore.cs`: remove the `try`/`catch` blocks around the calls to the browser.
 - Dashboard template: adding a customer after deleting them all no longer ends in an error.
 - Dashboard template: opening a message from the "Unread" list of the inbox, and going back, keep the filter. The texts that count customers, members and devices have a singular, as has the counter of the Starter template.
+- `KlyLocaleSelect`: on a busy machine, some versions of Chromium could reload the page before they had stored the chosen language, and the page came back in the old one. The choice itself was not lost.
 
 ## [0.1.0-preview.4]
 
