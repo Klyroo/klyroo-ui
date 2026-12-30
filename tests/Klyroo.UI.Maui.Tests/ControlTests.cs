@@ -228,4 +228,31 @@ public class ControlTests
         Assert.Equal(0.6, box.Opacity);
         Assert.Equal(0.6, toggle.Opacity);
     }
+
+    [Theory]
+    [InlineData(KlySize.Xs, 28)]
+    [InlineData(KlySize.Sm, 32)]
+    [InlineData(KlySize.Md, 40)]
+    [InlineData(KlySize.Lg, 44)]
+    [InlineData(KlySize.Xl, 48)]
+    public void The_fields_and_the_button_of_a_size_share_their_least_height(KlySize size, double height)
+    {
+        Assert.Equal(height, new KlyButton { Size = size }.MinimumHeightRequest);
+        KlyFieldBase[] fields = [new KlyInput { Size = size }, new KlyInput { Size = size, IsPassword = true }, new KlySelect { Size = size }, new KlyInputDate { Size = size }, new KlyInputNumber { Size = size }];
+        Assert.All(fields, field => Assert.Equal(height, ((IView)field).Measure(200, double.PositiveInfinity).Height));
+
+        // The margin comes on top of it.
+        Assert.Equal(height + 12, ((IView)new KlyInput { Size = size, Margin = new Thickness(0, 4, 0, 8) }).Measure(200, double.PositiveInfinity).Height);
+    }
+
+    [Fact]
+    public void The_height_an_app_asks_for_wins_over_the_least_height_of_a_field()
+    {
+        static double HeightOf(KlyInput input) => ((IView)input).Measure(200, double.PositiveInfinity).Height;
+
+        // Nothing is measured without a platform view, so a height that is not the least one of the field shows as zero here.
+        Assert.Equal(0, HeightOf(new KlyInput { HeightRequest = 24 }));
+        Assert.Equal(0, HeightOf(new KlyInput { MinimumHeightRequest = 60 }));
+        Assert.Equal(30, HeightOf(new KlyInput { MaximumHeightRequest = 30 }));
+    }
 }

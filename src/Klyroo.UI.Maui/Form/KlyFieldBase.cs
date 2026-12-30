@@ -99,6 +99,29 @@ public abstract class KlyFieldBase : Border
         StyleText(KlyTheme.Text, KlyTheme.TextDimmed, fontSize);
     }
 
+    /// <summary>Least height of a one-line field: that of a <see cref="KlyButton"/> of the same size, so both line up in a row.</summary>
+    internal static double LeastHeightOf(KlySize size) => size switch
+    {
+        KlySize.Xs => 28,
+        KlySize.Sm => 32,
+        KlySize.Md => 40,
+        KlySize.Lg => 44,
+        KlySize.Xl => 48,
+        _ => throw new ArgumentOutOfRangeException(nameof(size), size, null),
+    };
+
+    /// <inheritdoc />
+    protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
+    {
+        var size = base.MeasureOverride(widthConstraint, heightConstraint);
+        // The native controls differ in height (on iOS a password entry and a picker are shorter than a text entry): a common least height keeps a form even.
+        // It is measured here and not set as MinimumHeightRequest, which belongs to the app.
+        if (HeightRequest >= 0 || MinimumHeightRequest >= 0) return size;
+        var least = Math.Min(LeastHeightOf(Size), MaximumHeightRequest) + Margin.VerticalThickness;
+        if (size.Height < least) DesiredSize = size = new Size(size.Width, least);
+        return size;
+    }
+
     /// <inheritdoc />
     protected override void OnPropertyChanged(string? propertyName = null)
     {
