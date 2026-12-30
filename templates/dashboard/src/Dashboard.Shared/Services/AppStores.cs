@@ -17,7 +17,7 @@ public sealed class CustomerStore
     /// <summary>Adds a customer with the next free id.</summary>
     public Customer Add(string name, string email, string company, string country, string plan)
     {
-        var customer = new Customer(Items.Max(c => c.Id) + 1, name, email, company, country, plan, plan == "Free" ? "Trial" : "Active", 0, 0m, DemoClock.Today, true);
+        var customer = new Customer(Items.Select(c => c.Id).DefaultIfEmpty().Max() + 1, name, email, company, country, plan, plan == "Free" ? "Trial" : "Active", 0, 0m, DemoClock.Today, true);
         Items = [.. Items, customer];
         Changed?.Invoke();
         return customer;

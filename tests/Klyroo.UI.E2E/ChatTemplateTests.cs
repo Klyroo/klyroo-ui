@@ -88,6 +88,7 @@ public class ChatTemplateTests(BrowserFixture fixture)
             await Assertions.Expect(page.GetByTestId("message-assistant").Last.GetByRole(AriaRole.Table)).ToBeVisibleAsync();
 
             await ChatChecks.AssertPersistenceAndIsolation(page, fixture.Browser, baseUrl);
+            await ChatChecks.AssertFullStorageIsTold(fixture.Browser, baseUrl);
             await ChatChecks.AssertEndpoints(page);
             await ChatChecks.AssertNoHorizontalScroll(page);
             await ChatChecks.AssertMobilePanel(page);

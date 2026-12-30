@@ -111,7 +111,7 @@
                 Confirm = new DataListActionConfirm<Customer>
                 {
                     Title = "Delete customers",
-                    Description = context => $"{context.TargetCount} customers will be removed from the table.",
+                    Description = context => context.TargetCount == 1 ? "1 customer will be removed from the table." : $"{context.TargetCount} customers will be removed from the table.",
                     ConfirmLabel = "Delete",
                     Color = KlyColor.Error,
                 },

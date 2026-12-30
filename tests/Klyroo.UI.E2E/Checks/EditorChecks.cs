@@ -598,6 +598,31 @@ internal static class EditorChecks
         Assert.DoesNotContain(await page.EvaluateAsync<string[]>("(prefix) => Object.keys(localStorage).filter((k) => k.startsWith(prefix + ':d:'))", Prefix(pathBase)), key => key.EndsWith("not-a-document", StringComparison.Ordinal));
     }
 
+    /// <summary>A browser whose storage is full: the status bar says the document is not kept, it never says "Saved", and the text stays on the screen.</summary>
+    public static async Task AssertFullStorageIsTold(IBrowser browser, string baseUrl, string? pathBase)
+    {
+        await using var context = await ServerOnlyContext(browser, baseUrl);
+        await context.AddInitScriptAsync("""
+            const setItem = Storage.prototype.setItem;
+            Storage.prototype.setItem = function (key, value) {
+              if (key.includes(':d:')) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+              return setItem.call(this, key, value);
+            };
+            """);
+        var page = await context.NewPageAsync();
+        await page.GotoAsync("");
+        await WaitServer(page);
+        await WaitStorageRead(page);
+
+        await NewDocument(page);
+        await Surface(page).ClickAsync();
+        await page.Keyboard.TypeAsync("Nobody keeps this");
+        await Assertions.Expect(page.GetByTestId("save-state")).ToContainTextAsync("Not saved: this browser did not keep it", new() { Timeout = 15_000 });
+        await Assertions.Expect(Surface(page)).ToContainTextAsync("Nobody keeps this");
+        await Assertions.Expect(Items(page)).ToHaveCountAsync(1);
+        Assert.Empty(await StoredValues(page, pathBase ?? ""));
+    }
+
     /// <summary>
     /// Two tabs of one browser: a change in one reaches the list and the open document of the other, a document being typed in is never replaced under the cursor, and a document deleted
     /// elsewhere is left with a notice.

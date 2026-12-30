@@ -6,10 +6,14 @@ using Microsoft.JSInterop;
 
 namespace Editor.Shared.Services;
 
+// BL0016 asks for a try/catch around every call to the browser. The caller has it: DocumentState must know that a read or a write failed.
+#pragma warning disable BL0016
+
 /// <summary>
 /// Keeps the documents in the local storage of the browser (the web view of the MAUI app), one key per document. Local storage belongs to one user of one
 /// browser and is shared by every app of the same site, so the keys start with a prefix that carries the path base of the app (<see cref="KlyPathScope.CookieName"/>):
 /// two apps below one host never read each other's documents. The server never sees them, which is why visitors of a public demo cannot see each other's.
+/// Every method lets the error of the browser through (storage full or blocked, page gone): <see cref="DocumentState"/> catches it, tells the user and keeps the rest for the visit.
 /// </summary>
 /// <remarks>
 /// The browser does the reading: the list is built there (<c>loadIndex</c> in <c>host.js</c>) and only the fields it shows go to the server, a document is handed over when
@@ -25,17 +29,9 @@ public sealed class LocalStorageDocumentStore(IJSRuntime js, NavigationManager n
 
     public async Task<StoredIndex> LoadIndexAsync()
     {
-        string json;
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            // A JSON text read by hand: no reflection over a type, so it survives trimming.
-            json = await module.InvokeAsync<string>("loadIndex", Prefix, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes, DocumentLimits.MaxDocumentsRead);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
-        {
-            return new StoredIndex([], 0);
-        }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        // A JSON text read by hand: no reflection over a type, so it survives trimming.
+        var json = await module.InvokeAsync<string>("loadIndex", Prefix, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes, DocumentLimits.MaxDocumentsRead);
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var entries = root.GetProperty("entries").EnumerateArray()
@@ -59,51 +55,28 @@ public sealed class LocalStorageDocumentStore(IJSRuntime js, NavigationManager n
 
     public async Task<string?> LoadAsync(string id)
     {
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            return await module.InvokeAsync<string?>("loadDocument", Prefix, id, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
-        {
-            return null;
-        }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        return await module.InvokeAsync<string?>("loadDocument", Prefix, id, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxTransferBytes);
     }
 
     public async Task<IReadOnlyList<string>> SearchAsync(string query)
     {
-        string json;
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            json = await module.InvokeAsync<string>("searchDocuments", Prefix, query, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxDocumentsRead);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
-        {
-            return [];
-        }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        var json = await module.InvokeAsync<string>("searchDocuments", Prefix, query, DocumentJson.MaxJsonCharacters, DocumentLimits.MaxDocumentsRead);
         using var document = JsonDocument.Parse(json);
         return [.. document.RootElement.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.String).Select(e => e.GetString()!)];
     }
 
     public async Task SaveAsync(string id, string json)
     {
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            await module.InvokeVoidAsync("store", $"{Prefix}:d:{id}", json);
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        await module.InvokeVoidAsync("store", $"{Prefix}:d:{id}", json);
     }
 
     public async Task DeleteAsync(string id)
     {
-        try
-        {
-            await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
-            await module.InvokeVoidAsync("remove", $"{Prefix}:d:{id}");
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException) { }
+        await using var module = await js.InvokeAsync<IJSObjectReference>("import", Module);
+        await module.InvokeVoidAsync("remove", $"{Prefix}:d:{id}");
     }
 
     public async Task<IAsyncDisposable?> WatchAsync(Func<Task> onChanged)

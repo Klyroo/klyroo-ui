@@ -36,7 +36,7 @@
                 <div class="flex flex-col gap-4">
                     <div class="flex flex-wrap items-center gap-3">
                         <KlyButton Label="Count" OnClick="() => _count++" data-testid="counter-button" />
-                        <KlyBadge Label="@($"Clicked {_count} times")" Color="KlyColor.Neutral" Variant="KlyVariant.Outline" data-testid="counter" />
+                        <KlyBadge Label="@(_count == 1 ? "Clicked 1 time" : $"Clicked {_count} times")" Color="KlyColor.Neutral" Variant="KlyVariant.Outline" data-testid="counter" />
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <KlyInput @bind-Value="_name" Immediate="true" Placeholder="Your name" aria-label="Your name" Class="w-56" data-testid="name" />

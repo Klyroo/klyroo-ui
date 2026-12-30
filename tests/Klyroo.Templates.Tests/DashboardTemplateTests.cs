@@ -108,6 +108,17 @@ public class DashboardTemplateTests
     }
 
     [Fact]
+    public void A_customer_can_be_added_after_every_other_one_was_deleted()
+    {
+        var store = new CustomerStore();
+        store.Remove([.. store.Items.Select(c => c.Id)]);
+        Assert.Empty(store.Items);
+
+        Assert.Equal(1, store.Add("Ada Test", "ada@test.example", "Test Co", "France", "Pro").Id);
+        Assert.Single(store.Items);
+    }
+
+    [Fact]
     public void The_mail_store_reads_and_archives_for_the_session_only()
     {
         var store = new MailStore();

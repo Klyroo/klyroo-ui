@@ -244,6 +244,26 @@ internal static class ChatChecks
         await Assertions.Expect(visitor.GetByTestId("empty-conversation")).ToBeVisibleAsync();
     }
 
+    /// <summary>A browser whose storage is full: the answer arrives all the same, and a toast says that the conversation is not kept.</summary>
+    public static async Task AssertFullStorageIsTold(IBrowser browser, string baseUrl)
+    {
+        await using var context = await browser.NewContextAsync(new() { BaseURL = baseUrl });
+        await context.AddInitScriptAsync("""
+            const setItem = Storage.prototype.setItem;
+            Storage.prototype.setItem = function (key, value) {
+              if (key.includes(':c:')) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+              return setItem.call(this, key, value);
+            };
+            """);
+        var page = await context.NewPageAsync();
+        await page.GotoAsync("");
+        await WaitInteractive(page);
+        await Send(page, "Compare SQLite and PostgreSQL for a small app");
+        await Assertions.Expect(page.GetByText("Not saved", new() { Exact = true })).ToBeVisibleAsync();
+        await WaitIdle(page);
+        await Assertions.Expect(page.GetByTestId("message-assistant")).ToHaveCountAsync(1);
+    }
+
     /// <summary>The endpoint of the host the WebAssembly half calls: ids and names of the models only, JSON only, and a limit per caller.</summary>
     public static async Task AssertEndpoints(IPage page)
     {

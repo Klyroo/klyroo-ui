@@ -57,7 +57,7 @@ public class TemplateTests(BrowserFixture fixture)
             var counter = page.GetByTestId("counter");
             await Assertions.Expect(page.GetByTestId("renderer")).ToHaveTextAsync(new Regex("Running on (Server|WebAssembly)"), new() { Timeout = 30_000 });
             await page.GetByTestId("counter-button").ClickAsync();
-            await Assertions.Expect(counter).ToHaveTextAsync("Clicked 1 times", new() { Timeout = 30_000 });
+            await Assertions.Expect(counter).ToHaveTextAsync("Clicked 1 time", new() { Timeout = 30_000 });
 
             // The skip link of the layout, on this page and below the path base, keeps the address.
             var before = page.Url;

@@ -42,12 +42,12 @@
     <!-- The plain C# of the Chat template: the providers of replies and their limits, the conversations, the Markdown of an answer and the endpoint of the web host. The renderer it uses is the reference compiled above (its copies are checked by TemplateCopyTests). -->
     <Compile Include="..\..\templates\chat\src\Chat.Shared\Assistant\*.cs" LinkBase="Chat\Assistant" />
     <Compile Include="..\..\templates\chat\src\Chat.Shared\Data\*.cs" LinkBase="Chat\Data" />
-    <Compile Include="..\..\templates\chat\src\Chat.Shared\Services\ConversationState.cs;..\..\templates\chat\src\Chat.Shared\Services\ConversationStore.cs" LinkBase="Chat\Services" />
+    <Compile Include="..\..\templates\chat\src\Chat.Shared\Services\ConversationState.cs;..\..\templates\chat\src\Chat.Shared\Services\ConversationStore.cs;..\..\templates\chat\src\Chat.Shared\Services\LocalStorageConversationStore.cs" LinkBase="Chat\Services" />
     <Compile Include="..\..\templates\chat\src\Chat.Shared\Markdown\MessageMarkdown.cs" LinkBase="Chat\Markdown" />
     <Compile Include="..\..\templates\chat\src\Chat.Web\AssistantEndpoints.cs;..\..\templates\chat\src\Chat.Web\CallerAccess.cs" LinkBase="Chat" />
     <!-- The plain C# of the Editor template: the allow-list that cleans the HTML of a document, the documents and their JSON, and the state that keeps them within the bounds. -->
     <Compile Include="..\..\templates\editor\src\Editor.Shared\Data\*.cs" LinkBase="Editor\Data" />
-    <Compile Include="..\..\templates\editor\src\Editor.Shared\Services\DocumentState.cs;..\..\templates\editor\src\Editor.Shared\Services\DocumentSaver.cs;..\..\templates\editor\src\Editor.Shared\Services\DocumentStore.cs" LinkBase="Editor\Services" />
+    <Compile Include="..\..\templates\editor\src\Editor.Shared\Services\DocumentState.cs;..\..\templates\editor\src\Editor.Shared\Services\DocumentSaver.cs;..\..\templates\editor\src\Editor.Shared\Services\DocumentStore.cs;..\..\templates\editor\src\Editor.Shared\Services\LocalStorageDocumentStore.cs" LinkBase="Editor\Services" />
     <!-- The list of templates of the gallery: the shared folder must never be one of them. -->
     <Compile Include="..\..\..\klyroo-stack\site\Klyroo.Stack.Site.Client\Templates\TemplateRegistry.cs" Link="TemplateRegistry.cs" />
   </ItemGroup>
