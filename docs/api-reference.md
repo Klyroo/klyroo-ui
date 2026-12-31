@@ -4,7 +4,7 @@
 
 ## Klyroo.UI
 
-Components (164) · Static classes and extensions (9) · Classes (20) · Records (204) · Structs (3) · Interfaces (8) · Enums (58) · Delegates (2)
+Components (164) · Static classes and extensions (9) · Classes (17) · Records (197) · Structs (2) · Interfaces (9) · Enums (5) · Delegates (2)
 
 ### Components
 
@@ -38,7 +38,7 @@ Inline message with an optional icon, title, description, actions and close butt
 | `Actions` | `RenderFragment?` | Buttons or links under the description of the alert. |
 | `ChildContent` | `RenderFragment?` | Rich description, instead of `KlyAlert.Description`. |
 | `Close` | `bool` | Shows a close button that removes the alert. |
-| `Color` | `KlyColor` | Semantic color of the alert: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the alert: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `DefaultOpen` | `bool` | Whether `KlyAlert.Details` starts open. It is read once, when the component first receives its parameters. |
 | `Description` | `string?` | Text of the alert. Use `ChildContent` for markup. |
 | `Details` | `string?` | Collapsible text under the description, opened with a Show details toggle. The toggle is disabled until the page is interactive. |
@@ -66,7 +66,7 @@ Root wrapper of an app, placed once in the layout around the body. It renders th
 | `Lang` | `string?` | Language of the content (the `lang` attribute), for example "fr". Defaults to the code of the locale. |
 | `Locale` | `KlyLocale?` | The locale of every component below: texts, writing direction and the culture used to format dates and numbers. Defaults to the locale of an enclosing `KlyApp`, then `KlyrooOptions.Locale`, then the one matching the current UI culture among `KlyrooOptions.Locales`. |
 | `Overlays` | `bool` | Renders the `KlyOverlayHost` after the content, which shows the dialogs opened with `IKlyOverlayService`. Turn it off when the app places its own. |
-| `Overrides` | `IReadOnlyDictionary<Type, ISlotOverrides>?` | Class overrides for every component below, by component type. See `KlyTheme`. |
+| `Overrides` | `IReadOnlyDictionary<Type, IKlySlotOverrides>?` | Class overrides for every component below, by component type. See `KlyTheme`. |
 | `SpatialNavigation` | `bool` | Turns on the remote control mode for TV screens (experimental, opt in): the arrow keys move focus to the nearest focusable element in that direction, the focus ring is thick and the sizes are larger (`data-kly-tv` on the `html` element). See docs/platforms.md in the repository. |
 | `ToastDuration` | `TimeSpan` | How long a toast stays on screen. |
 | `Toaster` | `bool` | Renders the `KlyToaster` after the content. Turn it off when the app places its own. |
@@ -82,7 +82,7 @@ Sign-in, sign-up or password reset form built from a list of fields, with option
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Color` | `KlyColor` | Semantic color of the auth form: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the auth form: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Description` | `string?` | Text under the title of the form. |
 | `Disabled` | `bool` | Disables every field and the submit button. |
 | `Enhance` | `bool` | Enhanced form handling in static server rendering: the post updates the page without a reload. |
@@ -120,7 +120,7 @@ Round picture of a person or entity, with an icon or initials fallback when the 
 | `Color` | `KlyColor?` | A color that tints the avatar and its initials. Without it the avatar is neutral. |
 | `Icon` | `RenderFragment?` | Icon shown when there is no picture and no text, as markup such as a `KlyIcon`. |
 | `ImageOptions` | `KlyImageOptions?` | Image settings forwarded to `KlyImage`: `new KlyImageOptions { Format = KlyImageFormat.WebP, Quality = 80 }`. The avatar passes its size in pixels as the width and the height, so a provider can serve a picture of that size. |
-| `Size` | `KlySize` | Size of the avatar, from `Xs` to `Xl`; it also sets the pixel size asked of the image provider. |
+| `Size` | `KlySize?` | Size of the avatar, from `Xs` to `Xl`; it also sets the pixel size asked of the image provider. |
 | `Src` | `string?` | Address of the picture. When it is missing or fails to load, the avatar shows its text or icon. |
 | `Text` | `string?` | Fallback text instead of the initials of `KlyAvatar.Alt`. |
 | `Ui` | `AvatarUi?` | Per-instance class overrides of the slots of the avatar, see `AvatarUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
@@ -138,7 +138,7 @@ Row of overlapping avatars with an optional "+N" counter for the ones that do no
 | `AriaLabel` | `string?` | Accessible name of the group ("Project members"). |
 | `Items` | `IReadOnlyList<KlyAvatarItem>` | The avatars to show, as `KlyAvatarItem`. |
 | `Max` | `int?` | Most avatars to show; the others collapse into a "+N" avatar. Null shows them all. |
-| `Size` | `KlySize` | Size of the avatar group, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the avatar group, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `AvatarGroupUi?` | Per-instance class overrides of the slots of the avatar group, see `AvatarGroupUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -152,10 +152,10 @@ Small label for a status, a count or a category, in the colors and variants of t
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | Content of the badge. |
-| `Color` | `KlyColor` | Semantic color of the badge: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the badge: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Label` | `string?` | Text of the badge. Use `ChildContent` for markup. |
 | `LeadingIcon` | `RenderFragment?` | Icon shown before the label, as markup such as a `KlyIcon`. |
-| `Size` | `KlySize` | Size of the badge, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the badge, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `TrailingIcon` | `RenderFragment?` | Icon shown after the label, as markup such as a `KlyIcon`. |
 | `Ui` | `BadgeUi?` | Per-instance class overrides of the slots of the badge, see `BadgeUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Variant` | `KlyVariant` | Look of the badge: `Solid`, `Outline`, `Soft` or `Subtle`. |
@@ -173,7 +173,7 @@ Dismissible announcement bar at the top of a page. Dismissal is remembered in th
 | `Actions` | `RenderFragment?` | Buttons or links shown at the end of the banner. |
 | `ChildContent` | `RenderFragment?` | Rich description, instead of `KlyBanner.Description`. |
 | `Close` | `bool` | Shows a close button. It needs the Klyroo browser module, which every render mode loads. |
-| `Color` | `KlyColor` | Semantic color of the banner: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the banner: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Description` | `string?` | Text of the banner. |
 | `Href` | `string?` | Turns the title into a link that covers the whole banner. |
 | `Icon` | `RenderFragment?` | Icon of the banner, as markup such as a `KlyIcon`. |
@@ -194,9 +194,9 @@ Card for one blog post: image, date, title, description, badge and authors, with
 | :--- | :--- | :--- |
 | `Authors` | `IReadOnlyList<KlyPostAuthor>` | One author shows a `KlyUser`, several show a `KlyAvatarGroup` named after them. |
 | `Badge` | `string?` | Text of a badge over the image, such as a category. |
-| `BadgeColor` | `KlyColor` | Semantic color of the badge. |
+| `BadgeColor` | `KlyColor?` | Semantic color of the badge. |
 | `ChildContent` | `RenderFragment?` | Extra content between the description and the authors. |
-| `Color` | `KlyColor` | Semantic color of the blog post: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the blog post: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Culture` | `CultureInfo?` | The culture of the date. By default the format culture of the locale in effect (the regional current culture when it has the same language), so the prerender and a WebAssembly render agree as long as they pick the same locale. |
 | `Date` | `DateTimeOffset?` | Publication date, shown in the format culture of the locale in effect (the regional current culture when it has the same language), or in `KlyBlogPost.Culture` (see `KlyBlogPost.DateFormat`) in a `time` element. |
 | `DateFormat` | `string?` | A .NET date format. Without one, the long date of the culture without the day name. |
@@ -212,7 +212,7 @@ Card for one blog post: image, date, title, description, badge and authors, with
 | `Target` | `KlyLinkTarget?` | The `target` attribute of the link of the card, such as `KlyLinkTarget.Blank`. It applies when `Href` is set. |
 | `Title` | `string?` | Title of the blog post. |
 | `Ui` | `BlogPostUi?` | Per-instance class overrides of the slots of the blog post, see `BlogPostUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `BlogPostVariant` | Look of the card: `Outline`, `Soft`, `Subtle`, `Ghost` or `Naked`. |
+| `Variant` | `KlyBlogPostVariant` | Look of the card: `Outline`, `Soft`, `Subtle`, `Ghost` or `Naked`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -278,20 +278,20 @@ Button, rendered as a `<button>`, or as a link when `KlyButton.Href` is set. Wor
 | :--- | :--- | :--- |
 | `Block` | `bool` | Full width. |
 | `ChildContent` | `RenderFragment?` | Content of the button, instead of `KlyButton.Label`. |
-| `Color` | `KlyColor` | Semantic color of the button: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else primary. |
+| `Color` | `KlyColor?` | Semantic color of the button: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else primary. |
 | `Disabled` | `bool` | Disables the button. |
 | `Href` | `string?` | Address to link to. When set the button renders as a link. |
 | `Label` | `string?` | Text of the button. Use `ChildContent` for markup. |
 | `LeadingIcon` | `RenderFragment?` | Icon before the label, as markup such as a `KlyIcon`. Replaced by a spinner while `KlyButton.Loading`. |
 | `Loading` | `bool` | Shows a spinner in place of the leading icon and disables the button. |
 | `OnClick` | `EventCallback<MouseEventArgs>` | Raised when the button is clicked. The button stays disabled until the page is interactive when this is set. |
-| `Size` | `KlySize` | Size of the button, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else medium. |
+| `Size` | `KlySize?` | Size of the button, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else medium. |
 | `Square` | `bool` | Equal padding on every side, for icon-only buttons (give them an `aria-label`). |
 | `Target` | `KlyLinkTarget?` | The `target` attribute of the link, such as `KlyLinkTarget.Blank`. It applies when `KlyButton.Href` is set. |
 | `TrailingIcon` | `RenderFragment?` | Icon after the label, as markup such as a `KlyIcon`. |
-| `Type` | `ButtonType` | The `type` attribute of the button: `ButtonType.Button` (the default), `ButtonType.Submit` or `ButtonType.Reset`. |
+| `Type` | `KlyButtonType` | The `type` attribute of the button: `KlyButtonType.Button` (the default), `KlyButtonType.Submit` or `KlyButtonType.Reset`. |
 | `Ui` | `ButtonUi?` | Per-instance class overrides of the slots of the button, see `ButtonUi`. |
-| `Variant` | `ButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
+| `Variant` | `KlyButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -332,7 +332,7 @@ Container with optional header and footer areas, in outline, soft or subtle vari
 | `Footer` | `RenderFragment?` | Content of the footer of the card. |
 | `Header` | `RenderFragment?` | Content of the header of the card. |
 | `Ui` | `CardUi?` | Per-instance class overrides of the slots of the card, see `CardUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `CardVariant` | Look of the card: `Outline`, `Soft` or `Subtle`. |
+| `Variant` | `KlyCardVariant` | Look of the card: `Outline`, `Soft` or `Subtle`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -347,7 +347,7 @@ Scroll-snap carousel with previous and next buttons, slide dots and optional aut
 | `AriaLabel` | `string?` | Accessible name of the carousel. |
 | `Arrows` | `bool` | Show the previous and next buttons. |
 | `AutoPlay` | `int` | Milliseconds between automatic slide changes. Zero (the default) turns autoplay off. Autoplay stops while the pointer or focus is inside and has a pause button; it does not start for visitors who prefer reduced motion. |
-| `Color` | `KlyColor` | Semantic color of the carousel: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the carousel: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Dots` | `bool` | Show a button for each slide. |
 | `Index` | `int` | Zero-based index of the current slide. Use `@bind-Index` to follow swipes and button presses. |
 | `IndexChanged` | `EventCallback<int>` | Raised with the index of the visible slide when it changes. |
@@ -368,9 +368,9 @@ One entry of a changelog: version, date, description, authors and image, on a ti
 | `Actions` | `RenderFragment?` | Buttons or links shown under the content of the version. |
 | `Authors` | `IReadOnlyList<KlyPostAuthor>` | The people behind the version, as `KlyPostAuthor` items. |
 | `Badge` | `string?` | Text of a badge next to the title, such as "Latest". |
-| `BadgeColor` | `KlyColor` | Semantic color of the badge. |
+| `BadgeColor` | `KlyColor?` | Semantic color of the badge. |
 | `ChildContent` | `RenderFragment?` | Rich description: paragraphs, lists, links. |
-| `Color` | `KlyColor` | Semantic color of the changelog version: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the changelog version: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Culture` | `CultureInfo?` | The culture of the date. By default the format culture of the locale in effect (the regional current culture when it has the same language), so the prerender and a WebAssembly render agree as long as they pick the same locale. |
 | `Date` | `DateTimeOffset?` | Release date, shown in the format culture of the locale in effect (the regional current culture when it has the same language), or in `KlyChangelogVersion.Culture` in a `time` element. |
 | `DateFormat` | `string?` | A .NET date format. Without one, the long date of the culture without the day name. |
@@ -401,50 +401,6 @@ Timeline of `KlyChangelogVersion` entries.
 
 Also accepts the parameters of `KlyComponentBase`.
 
-#### `KlyChart<TItem, TIndex>`
-
-`Klyroo.UI` · component · inherits `KlyComponentBase`
-
-Line, area, bar or donut chart drawn as SVG on the server, with a generated text description and a data table for accessibility. No charting library or JavaScript is involved.
-
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `AriaDescription` | `string?` | A longer description for assistive technology, in addition to the name. |
-| `AriaLabel` | `string?` | The accessible name of the chart. Without it the chart is described by a generated summary of its values. |
-| `Categories` | `IReadOnlyList<KlyChartCategory<TItem>>` | The series, in drawing order. With a donut the first one gives the size of each slice. |
-| `Center` | `RenderFragment?` | Content over the hole of a donut: a total, a caption. |
-| `Colors` | `IReadOnlyList<KlyColor>?` | The colors of the series in order, in place of the default palette. A color set on a category wins. |
-| `Culture` | `CultureInfo?` | The culture of every number, date and percentage the chart writes (axis ticks, tooltip, table, summary). Defaults to the culture of the locale in effect (the same on the server and in WebAssembly for one culture). |
-| `Curve` | `KlyChartCurve` | The shape of the line between values. Only applies to line and area. |
-| `Data` | `IReadOnlyList<TItem>` | The rows to plot: one per x value, or per slice with `KlyChartType.Donut`. |
-| `Format` | `Func<double, string>?` | Formats the values on the value axis, in the tooltip and in the table. Defaults to the format culture of the locale in effect (the regional current culture when it has the same language). |
-| `Grid` | `bool` | Draws the grid lines at the ticks of the value axis. |
-| `Height` | `int` | The height of the drawing in pixels, at `KlyChart.Width`. The chart scales down with its container. |
-| `Horizontal` | `bool` | Draws bars along the x axis, with the index on the y axis. Only applies to `KlyChartType.Bar`. |
-| `Index` | `Func<TItem, TIndex>` | The value of a row on the x axis (the label of a slice with a donut). Dates and numbers are formatted with the format culture of the locale in effect (the regional current culture when it has the same language). |
-| `IndexFormat` | `string?` | The format string of an index that is formattable (a date, a number). On an axis placed by value (`KlyChart.IndexScale`) it also writes the labels of the ticks. |
-| `IndexReferences` | `IReadOnlyList<KlyChartIndexReference<TIndex>>?` | Opt-in: lines and bands on the index axis, such as a release date or a weekend (`KlyChartIndexReference`). On an axis placed by value (`KlyChart.IndexScale`, or a scatter chart) each stands at its value and the axis stretches to include it; on a category axis it stands at the row whose index equals it, a band covering the rows from one end to the other, and one that matches no row is left out. They are described as `KlyChart.References` are. |
-| `IndexScale` | `KlyChartIndexScale?` | Opt-in: how the rows are placed along the index axis. `KlyChartIndexScale.Time` places a line, area or bar chart whose index is a `DateTime`, `DateTimeOffset` or `DateOnly` at its date and time, so a missing day or an hour without data leaves a wider gap, with ticks on whole minutes, hours, days, weeks (from the first day of the week of the culture), months or years labeled in the patterns of `KlyChart.Culture`; a tooltip names the time of day when a value has one. `KlyChartIndexScale.Linear` does the same with a numeric index on nice ticks. Rows are joined from the lowest index to the highest, bars are as wide as the two closest rows allow, a row with no index (a null) is left out of the drawing and stays in the table, and the table lists the rows in the order of the axis. An index the scale cannot place (a text with `Time`) keeps the category axis. `null`, the default, is `KlyChartIndexScale.Category`: one even slot per row in the order of the data, as before. |
-| `Legend` | `bool?` | Shows the legend. By default it shows when there is more than one series, or more than one slice with a donut. |
-| `OnSelect` | `EventCallback<KlyChartSelectEventArgs<TItem, TIndex>>` | Raised when a bar, point or donut slice is clicked, or chosen with Enter or Space on the row the arrow keys are on. The arguments carry the row, its index, the series that was picked, its value and the row item. Only a chart with a handler reacts: it gets a pointer cursor on its bars, points and slices, and its keyboard hint says Enter selects. A bar is the one under the pointer, a point on a line or area the series nearest the pointer; from the keyboard, with several series, no series is named (`SeriesIndex` -1, `SeriesKey` and `Value` null) and the handler chooses from the row item. It needs the tooltip (the keyboard row is the highlighted one) and an interactive render, since the pick is reported by the browser. |
-| `Points` | `bool` | Always shows a marker at each value of a line chart. Without it the marker shows on the value under the pointer or the keyboard. |
-| `References` | `IReadOnlyList<KlyChartReference>?` | Opt-in: lines and bands on the value axis, such as a target or a normal range (`KlyChartReference`). A band is drawn behind the series and a line, dashed, over them, each with its label at the end and in the neutral color unless it has its own. The value axis stretches to include them. They are not data: the chart names them, with their values, after its description for a screen reader and in the caption of its data table. A donut and a funnel ignore them. |
-| `Responsive` | `bool` | Draws the chart at the width it is given when that is less than `KlyChart.Width` (`true` by default), instead of shrinking a drawing made for `KlyChart.Width`: the labels and the lines keep their size, and the height follows the width down to 180 pixels, or `KlyChart.Height` when it is smaller. The browser reports the width, so without scripts (a page that is not interactive) the chart is drawn at `KlyChart.Width` and scales with its container. A donut is not concerned. |
-| `Stacked` | `bool` | Stacks the series instead of drawing them side by side or over one another. Only applies to area and bar. |
-| `Table` | `KlyChartTable` | Where the table with the chart's data goes. It is always rendered; by default it is visually hidden. |
-| `Thickness` | `int` | The width of the ring in pixels. Only applies to `KlyChartType.Donut`. |
-| `TimeGap` | `TimeSpan?` | On a time axis (`KlyChart.IndexScale`), the longest time between two neighboring rows that a line or an area still joins: farther apart, the line breaks, as it does at a missing value, so an outage reads as a hole and not as a straight line across it. `null`, the default, joins every neighbor. |
-| `Tooltip` | `bool` | Shows the value under the pointer, and under the focus when the chart is focused: the arrow keys move between points. It runs in the browser, so it works in static rendering too. |
-| `Type` | `KlyChartType` | Kind of chart to draw: line, area, bar or donut (`KlyChartType`). |
-| `Ui` | `ChartUi?` | Per-instance class overrides of the slots of the chart, see `ChartUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Width` | `int` | The width of the drawing in pixels, and the widest the chart gets. |
-| `XAxis` | `bool` | Shows the labels of the index axis (the x axis, or the y axis of horizontal bars). |
-| `XLabel` | `string?` | A title along the index axis. |
-| `YAxis` | `bool` | Shows the ticks and labels of the value axis. |
-| `YLabel` | `string?` | A title along the value axis. |
-
-Also accepts the parameters of `KlyComponentBase`.
-
 #### `KlyChatAttachment`
 
 `Klyroo.UI` · component · inherits `KlyComponentBase`
@@ -462,12 +418,12 @@ File shown as a chip or a thumbnail in a chat, with its name, size, upload statu
 | `OnRemove` | `EventCallback<MouseEventArgs>` | Raised when the user clicks the remove button. Take the attachment out of your list. |
 | `Orientation` | `KlyOrientation` | Card only: a vertical card gives an image a large preview. |
 | `Removable` | `bool` | Shows a remove button. Raise `KlyChatAttachment.OnRemove` and take the attachment out of your list. |
-| `Size` | `KlySize` | Size of the chat attachment, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
-| `Status` | `ChatAttachmentStatus` | Whether the file is idle, uploading or failed (`ChatAttachmentStatus`). |
+| `Size` | `KlySize?` | Size of the chat attachment, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Status` | `KlyChatAttachmentStatus` | Whether the file is idle, uploading or failed (`KlyChatAttachmentStatus`). |
 | `Type` | `string?` | Media type ("image/png"): images with a `KlyChatAttachment.Url` show a preview. |
 | `Ui` | `ChatAttachmentUi?` | Per-instance class overrides of the slots of the chat attachment, see `ChatAttachmentUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Url` | `string?` | Address of the file. With an image media type, the attachment shows a preview of it. |
-| `Variant` | `ChatAttachmentVariant` | Look of the attachment: a `Card` or a `Thumbnail`. |
+| `Variant` | `KlyChatAttachmentVariant` | Look of the attachment: a `Card` or a `Thumbnail`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -490,12 +446,12 @@ One message of a conversation, aligned by role, with an avatar, actions and a st
 | `Header` | `RenderFragment?` | Above the message: a name, a time. |
 | `Icon` | `RenderFragment?` | An icon in place of the avatar picture. |
 | `Leading` | `RenderFragment?` | Replaces the avatar altogether. Without any of the avatar parameters nothing is shown. |
-| `Role` | `ChatRole` | Who wrote it: tints nothing, but sets the default side and look, and the accessible name of the message. |
-| `Side` | `ChatSide?` | The side of the conversation. A user message sits on the right, the others on the left. |
+| `Role` | `KlyChatRole` | Who wrote it: tints nothing, but sets the default side and look, and the accessible name of the message. |
+| `Side` | `KlyChatSide?` | The side of the conversation. A user message sits on the right, the others on the left. |
 | `Streaming` | `bool` | Marks the message as still arriving. Pair it with the changing content. |
 | `Text` | `string?` | The message as plain text, line breaks kept. Ignored when `KlyChatMessage.ChildContent` is set. |
 | `Ui` | `ChatMessageUi?` | Per-instance class overrides of the slots of the chat message, see `ChatMessageUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `ChatMessageVariant?` | The surface of the message. A user message is soft, the others have none. |
+| `Variant` | `KlyChatMessageVariant?` | The surface of the message. A user message is soft, the others have none. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -512,7 +468,7 @@ Scrolling list of chat messages that keeps the latest one in view, announces new
 | `Error` | `RenderFragment?` | Replaces the message shown when `KlyChatMessages.Status` is Error. |
 | `Indicator` | `RenderFragment?` | Replaces the typing dots. |
 | `Label` | `string?` | Accessible name of the log. Defaults to the built-in text. |
-| `Status` | `ChatStatus` | Where the conversation is. Submitted and Streaming show the typing indicator, Error shows `KlyChatMessages.Error`. Update it from .NET as the request progresses. |
+| `Status` | `KlyChatStatus` | Where the conversation is. Submitted and Streaming show the typing indicator, Error shows `KlyChatMessages.Error`. Update it from .NET as the request progresses. |
 | `Ui` | `ChatMessagesUi?` | Per-instance class overrides of the slots of the chat messages, see `ChatMessagesUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -541,7 +497,7 @@ Chat message form with a growing textarea that submits on Enter, plus slots for 
 | :--- | :--- | :--- |
 | `Attachments` | `RenderFragment?` | Above the field: `KlyChatAttachment` items. A message may be sent with no text while this is set. |
 | `Autofocus` | `bool` | Focuses the field when the page loads. |
-| `Color` | `KlyColor` | Semantic color of the chat prompt: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the chat prompt: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Disabled` | `bool` | Disables the text area and the submit button. |
 | `Enhance` | `bool` | Enhanced form handling in static server rendering: the post updates the page without a reload. |
 | `Footer` | `RenderFragment?` | Below the field: buttons to attach files, a model picker. |
@@ -554,12 +510,12 @@ Chat message form with a growing textarea that submits on Enter, plus slots for 
 | `OnSubmit` | `EventCallback<string>` | Called with the text of the message, when the user sends it. Without a handler, nothing leaves the browser. |
 | `Placeholder` | `string?` | Hint shown in the text area while it is empty. Defaults to the built-in text. |
 | `Rows` | `int` | Rows of an empty field. |
-| `Status` | `ChatStatus` | Where the conversation is. While Submitted or Streaming a message cannot be sent (the submit button becomes a stop button); the field stays editable so the next message can be drafted. |
+| `Status` | `KlyChatStatus` | Where the conversation is. While Submitted or Streaming a message cannot be sent (the submit button becomes a stop button); the field stays editable so the next message can be drafted. |
 | `SubmitOnEnter` | `bool` | Enter sends and Shift+Enter adds a line. Set it to false and Ctrl or Cmd plus Enter sends instead. |
 | `Trailing` | `RenderFragment?` | Replaces the submit button, after the field. An empty fragment hides it. |
 | `Ui` | `ChatPromptUi?` | Per-instance class overrides of the slots of the chat prompt, see `ChatPromptUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Value` | `string?` | Text the field starts with: a draft, or the message to show again after a post. |
-| `Variant` | `FieldVariant` | Look of the prompt, as a `FieldVariant`. |
+| `Variant` | `KlyFieldVariant` | Look of the prompt, as a `KlyFieldVariant`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -576,8 +532,8 @@ Button of a chat prompt that sends, stops or retries according to the chat statu
 | `Label` | `string?` | Accessible name. Defaults to the built-in text for the status. |
 | `OnReload` | `EventCallback` | Called when the button is pressed after an error. |
 | `OnStop` | `EventCallback` | Called when the button is pressed while the answer is submitted or streaming. |
-| `Size` | `KlySize` | Size of the button, from `Xs` to `Xl`. |
-| `Status` | `ChatStatus?` | The status to show. Defaults to the one of the enclosing `KlyChatPrompt`. |
+| `Size` | `KlySize?` | Size of the button, from `Xs` to `Xl`. |
+| `Status` | `KlyChatStatus?` | The status to show. Defaults to the one of the enclosing `KlyChatPrompt`. |
 | `Ui` | `ChatPromptSubmitUi?` | Per-instance class overrides of the slots of the chat prompt submit, see `ChatPromptSubmitUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -592,7 +548,7 @@ Collapsible block that shows the thinking of a model. It opens while streaming a
 | :--- | :--- | :--- |
 | `AutoCloseDelay` | `int` | Milliseconds after streaming ends before it closes by itself. 0 keeps it open. |
 | `AutoOpen` | `bool` | Opens when streaming starts. The user's own toggle in the meantime wins over the automatic close. |
-| `Chevron` | `ChatChevron` | Side of the chevron that shows the state: `Trailing` or `Leading`. |
+| `Chevron` | `KlyChatChevron` | Side of the chevron that shows the state: `Trailing` or `Leading`. |
 | `ChildContent` | `RenderFragment?` | The reasoning text. Updates as it streams. |
 | `Disabled` | `bool` | Prevents the user from opening or closing the block. |
 | `Duration` | `int?` | Seconds the thinking took, for the finished label. Without it the time between the start and the end of streaming is measured here (interactive rendering). |
@@ -629,7 +585,7 @@ Tool call of an assistant: its name, running or failed state and, optionally, it
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `Actions` | `RenderFragment?` | Below the name, outside the collapsible part: approve and deny buttons. |
-| `Chevron` | `ChatChevron` | Side of the chevron that shows the state: `Trailing` or `Leading`. |
+| `Chevron` | `KlyChatChevron` | Side of the chevron that shows the state: `Trailing` or `Leading`. |
 | `ChildContent` | `RenderFragment?` | What the tool was given and returned. Setting it makes the block collapsible. |
 | `Disabled` | `bool` | Prevents the user from opening or closing the details. |
 | `Error` | `bool` | The call failed: error colors, and "failed" is read out after the name. |
@@ -641,7 +597,7 @@ Tool call of an assistant: its name, running or failed state and, optionally, it
 | `Suffix` | `string?` | Quieter text after the name: the query, the file. |
 | `Text` | `string?` | The name of the tool call: "Searching the web". |
 | `Ui` | `ChatToolUi?` | Per-instance class overrides of the slots of the chat tool, see `ChatToolUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `ChatToolVariant` | Look of the tool call: `Inline` or `Card`. |
+| `Variant` | `KlyChatToolVariant` | Look of the tool call: `Inline` or `Card`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -684,12 +640,12 @@ Small badge placed on a corner of its content, as a dot, a count or a status.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | The element the indicator sits on, an avatar or a button for example. |
-| `Color` | `KlyColor` | Semantic color of the chip: a built-in `KlyColor` or the name of a color you defined. |
+| `Color` | `KlyColor?` | Semantic color of the chip: a built-in `KlyColor` or the name of a color you defined. |
 | `Inset` | `bool` | Keeps the indicator inside the corner of the element instead of straddling it. |
 | `Label` | `string?` | Accessible text of the indicator ("3 unread messages"). Without it a dot is hidden from assistive technology and a text is read as it is: never rely on the color alone to convey a meaning. |
 | `Position` | `KlyChipPosition` | Corner of the content where the chip sits (`KlyChipPosition`). Defaults to the top right. |
 | `Show` | `bool` | Shows the indicator. Set it to false to hide it without removing the element it sits on. |
-| `Size` | `KlySize` | Size of the chip, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the chip, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Standalone` | `bool` | Renders the indicator on its own, in the flow, without an element to sit on. |
 | `Text` | `string?` | Text inside the indicator, a count for example. Without it the indicator is a dot. |
 | `Ui` | `ChipUi?` | Per-instance class overrides of the slots of the chip, see `ChipUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
@@ -728,7 +684,7 @@ Avatar with one picture for light mode and one for dark mode. CSS shows the matc
 | `Icon` | `RenderFragment?` | Icon shown when there is no picture and no text, as markup such as a `KlyIcon`. |
 | `ImageOptions` | `KlyImageOptions?` | Image settings forwarded to both avatars, see `KlyAvatar.ImageOptions`. |
 | `Light` | `string?` | Image in light mode. |
-| `Size` | `KlySize` | Size of the color mode avatar, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the color mode avatar, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Text` | `string?` | Initials shown when there is no picture. |
 | `Ui` | `AvatarUi?` | Per-instance class overrides of the slots of the color mode avatar, see `AvatarUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -745,8 +701,8 @@ Button that switches between light and dark mode and stays in sync with the othe
 | `AriaLabel` | `string?` | Accessible name of an icon-only button. Defaults to the built-in text. |
 | `Color` | `KlyColor` | Semantic color of the button: a built-in `KlyColor` or the name of a color you defined. Defaults to neutral. |
 | `Label` | `string?` | Visible text next to the icon. Without it the button is icon-only and needs `KlyColorModeButton.AriaLabel`. |
-| `Size` | `KlySize` | Size of the color mode button, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
-| `Variant` | `ButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. Defaults to `Ghost`. |
+| `Size` | `KlySize?` | Size of the color mode button, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Variant` | `KlyButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. Defaults to `Ghost`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -767,6 +723,10 @@ Image with one source for light mode and one for dark mode. CSS shows the matchi
 
 Also accepts the parameters of `KlyComponentBase`.
 
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `SetParametersAsync(ParameterView parameters)` | `Task` | Sets parameters supplied by the component's parent in the render tree. |
+
 #### `KlyColorModeScript`
 
 `Klyroo.UI` · component · inherits `ComponentBase`
@@ -786,10 +746,10 @@ Select that offers system, light and dark color modes.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the select. Defaults to the built-in text. |
-| `Color` | `KlyColor` | Semantic color of the color mode select: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
-| `Size` | `KlySize` | Size of the color mode select, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the color mode select: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the color mode select, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `ColorModeSelectUi?` | Per-instance class overrides of the slots of the color mode select, see `ColorModeSelectUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -802,9 +762,9 @@ Switch that is on in dark mode.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name when there is no visible label. Defaults to the built-in text. |
-| `Color` | `KlyColor` | Semantic color of the color mode switch: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the color mode switch: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Label` | `string?` | Visible label. Without it the switch needs `KlyColorModeSwitch.AriaLabel`. |
-| `Size` | `KlySize` | Size of the color mode switch, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the color mode switch, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `ColorModeSwitchUi?` | Per-instance class overrides of the slots of the color mode switch, see `ColorModeSwitchUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -819,7 +779,7 @@ Color picker with a saturation and brightness area, a hue slider and a hex field
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the picker when it is not inside a `KlyFormField` with a label. |
 | `Ui` | `ColorPickerUi?` | Per-instance class overrides of the slots of the color picker, see `ColorPickerUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the hex field, as a `FieldVariant`. |
+| `Variant` | `KlyFieldVariant` | Look of the hex field, as a `KlyFieldVariant`. |
 
 Also accepts the parameters of `KlyFieldBase<string>`.
 
@@ -894,7 +854,7 @@ Navigation tree of a documentation site, with collapsible groups and the current
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the navigation landmark. Needed when the page has several. |
-| `Color` | `KlyColor` | The color of the mark on the current page. |
+| `Color` | `KlyColor?` | The color of the mark on the current page. |
 | `Items` | `IReadOnlyList<KlyContentNavigationItem>` | The entries. A top-level entry with children is a section heading with its pages below it. |
 | `Ui` | `ContentNavigationUi?` | Per-instance class overrides of the slots of the content navigation, see `ContentNavigationUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -934,9 +894,9 @@ Button that opens the `KlyContentSearch` of the page and shows its keyboard shor
 | `For` | `string` | The `Name` of the search to open. Without it the button opens the unnamed one. |
 | `Keys` | `IReadOnlyList<string>?` | The keys of the shortcut to show, one `KlyKbd` each. Match the `Shortcut` of the search. Left out, the hint follows the platform in the browser (the command key and K on Apple devices, Ctrl and K elsewhere), matching the default `mod+k` shortcut, and the button announces `aria-keyshortcuts`. Keys you give are shown as given. |
 | `Label` | `string?` | The text of the button. Defaults to the built-in text; with `KlyContentSearchButton.Collapsed` it is the accessible name. |
-| `Size` | `KlySize` | Size of the content search button, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the content search button, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `ContentSearchButtonUi?` | Per-instance class overrides of the slots of the content search button, see `ContentSearchButtonUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `ButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
+| `Variant` | `KlyButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -965,7 +925,7 @@ Table of contents of a page that highlights the heading being read.
 | :--- | :--- | :--- |
 | `Breakpoint` | `KlyContentTocBreakpoint` | Screen width from which the table of contents is a sticky list instead of a collapsible block (`KlyContentTocBreakpoint`). |
 | `Collapsible` | `bool` | Collapses the list behind its title below `KlyContentToc.Breakpoint`, as a disclosure button. Above it, and without this, the list is always shown. |
-| `Color` | `KlyColor` | The color of the link of the heading being read. |
+| `Color` | `KlyColor?` | The color of the link of the heading being read. |
 | `Links` | `IReadOnlyList<KlyContentTocLink>` | The headings of the page, in document order. Each `Id` must be the id of an element on the page. |
 | `Title` | `string?` | The title, and the accessible name of the navigation. Defaults to the built-in text. |
 | `Ui` | `ContentTocUi?` | Per-instance class overrides of the slots of the content toc, see `ContentTocUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
@@ -1022,7 +982,7 @@ Top bar of a dashboard panel with the sidebar toggle, a title and left, center a
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `As` | `DashboardNavbarElement` | The element to render: `DashboardNavbarElement.Header` (default) or `DashboardNavbarElement.Div`. A header outside a sectioning element is the banner landmark and a page has one: use `DashboardNavbarElement.Div` for the second navbar of a page, such as the one of a detail panel next to a list. |
+| `As` | `KlyDashboardNavbarElement` | The element to render: `KlyDashboardNavbarElement.Header` (default) or `KlyDashboardNavbarElement.Div`. A header outside a sectioning element is the banner landmark and a page has one: use `KlyDashboardNavbarElement.Div` for the second navbar of a page, such as the one of a detail panel next to a list. |
 | `ChildContent` | `RenderFragment?` | The center area, between the left and the right ones. |
 | `HeadingLevel` | `int` | Level of the title heading, 1 to 6. A page has one h1: give the navbars after the first one a lower level, or no `KlyDashboardNavbar.Title`. |
 | `Leading` | `RenderFragment?` | Before the title. |
@@ -1142,8 +1102,8 @@ Button that collapses the dashboard sidebar to icons and expands it again.
 | `Color` | `KlyColor` | Semantic color of the dashboard sidebar collapse: a built-in `KlyColor` or the name of a color you defined. |
 | `For` | `string?` | The storage id of the sidebar to collapse. Defaults to the one of the enclosing group, or the sidebar of the same dashboard. |
 | `Label` | `string?` | Accessible name. Defaults to the built-in text. |
-| `Size` | `KlySize` | Size of the dashboard sidebar collapse, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
-| `Variant` | `ButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
+| `Size` | `KlySize?` | Size of the dashboard sidebar collapse, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Variant` | `KlyButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -1158,8 +1118,8 @@ Button that opens the off-canvas dashboard sidebar on small screens.
 | `Color` | `KlyColor` | Semantic color of the dashboard sidebar toggle: a built-in `KlyColor` or the name of a color you defined. |
 | `For` | `string?` | The storage id of the sidebar to open. Defaults to the one of the enclosing group, or the sidebar of the same dashboard. |
 | `Label` | `string?` | Accessible name. Defaults to the built-in text. |
-| `Size` | `KlySize` | Size of the dashboard sidebar toggle, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
-| `Variant` | `ButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
+| `Size` | `KlySize?` | Size of the dashboard sidebar toggle, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Variant` | `KlyButtonVariant` | Look of the button: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost` or `Link`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -1229,7 +1189,7 @@ Panel docked to one edge of the screen in a modal dialog, with a title, a descri
 | `ChildContent` | `RenderFragment?` | The trigger: its first button opens the drawer. |
 | `Close` | `bool` | Shows a close button in the header (a title or a description also shows the header). |
 | `Description` | `string?` | Text under the title of the drawer. |
-| `Direction` | `DrawerDirection` | The edge the drawer is docked to. |
+| `Direction` | `KlyDrawerDirection` | The edge the drawer is docked to. |
 | `Dismissible` | `bool` | Escape and a click on the backdrop close the drawer. |
 | `Footer` | `RenderFragment?` | Footer actions. Add `data-kly-close` to a button to make it close the drawer. |
 | `Handle` | `bool` | The grab handle shown on top and bottom drawers. It is decorative: the drawer closes with Escape, the backdrop or a close button. |
@@ -1276,7 +1236,7 @@ Rich text editor that binds to an HTML string, with formatting commands, links, 
 | `Placeholder` | `string?` | Shown while the editor is empty. |
 | `ReadOnly` | `bool` | The text can be selected and copied but not changed. The value still posts with the form. |
 | `Ui` | `EditorUi?` | Per-instance class overrides of the slots of the editor, see `EditorUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the editor frame, as a `FieldVariant`. |
+| `Variant` | `KlyFieldVariant` | Look of the editor frame, as a `KlyFieldVariant`. |
 
 Also accepts the parameters of `KlyFieldBase<string>`.
 
@@ -1288,8 +1248,8 @@ Handle that drags a block of the editor, or moves it with Alt and the arrow keys
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Color` | `KlyColor` | Semantic color of the handle: a built-in `KlyColor` or the name of a color you defined. |
-| `Label` | `string?` | Accessible name of the handle. Defaults to `KlyMessages.EditorDragHandle`. The handle shows beside the block under the pointer or holding the cursor, and drags it. The keyboard alternative is Alt and the up or down arrow in the text (or the arrows on the focused handle), and the `EditorAction.MoveUp` and `EditorAction.MoveDown` toolbar buttons. |
+| `Color` | `KlyColor?` | Semantic color of the handle: a built-in `KlyColor` or the name of a color you defined. |
+| `Label` | `string?` | Accessible name of the handle. Defaults to `KlyMessages.EditorDragHandle`. The handle shows beside the block under the pointer or holding the cursor, and drags it. The keyboard alternative is Alt and the up or down arrow in the text (or the arrows on the focused handle), and the `KlyEditorAction.MoveUp` and `KlyEditorAction.MoveDown` toolbar buttons. |
 | `Ui` | `EditorDragHandleUi?` | Per-instance class overrides of the slots of the editor drag handle, see `EditorDragHandleUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -1354,10 +1314,10 @@ Formatting toolbar of a `KlyEditor`.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Color` | `KlyColor` | Color of pressed buttons. |
+| `Color` | `KlyColor?` | Color of pressed buttons. |
 | `Items` | `IReadOnlyList<EditorToolbarItem>?` | The buttons, in order. Defaults to `EditorToolbarItem.Defaults`, or `EditorToolbarItem.BubbleDefaults` for a bubble toolbar. |
 | `Label` | `string?` | Accessible name of the toolbar. Defaults to `KlyMessages.EditorToolbar`. |
-| `Layout` | `EditorToolbarLayout` | Fixed (always visible, above the text) or Bubble (floats above a selection). Buttons are enabled once the editor is ready; before that, in static pages, they are disabled. |
+| `Layout` | `KlyEditorToolbarLayout` | Fixed (always visible, above the text) or Bubble (floats above a selection). Buttons are enabled once the editor is ready; before that, in static pages, they are disabled. |
 | `Size` | `KlySize` | Size of the toolbar buttons, from `Xs` to `Xl`. |
 | `Ui` | `EditorToolbarUi?` | Per-instance class overrides of the slots of the editor toolbar, see `EditorToolbarUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -1377,10 +1337,10 @@ Placeholder for an area without content, with an icon, a title, a description an
 | `Description` | `string?` | Text under the title. |
 | `HeadingLevel` | `int?` | Renders the title as a heading of this level (1 to 6) instead of a paragraph. |
 | `Icon` | `RenderFragment?` | Illustration above the title, 24x24 icons such as `KlyIcons.Named("inbox")` fit. |
-| `Size` | `KlySize` | Size of the empty, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the empty, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Title` | `string?` | Title of the placeholder, rendered with the level of `KlyEmpty.HeadingLevel`. |
 | `Ui` | `EmptyUi?` | Per-instance class overrides of the slots of the empty, see `EmptyUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `EmptyVariant` | Look of the placeholder: `Outline`, `Soft`, `Subtle` or `Naked`. |
+| `Variant` | `KlyEmptyVariant` | Look of the placeholder: `Outline`, `Soft`, `Subtle` or `Naked`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -1449,7 +1409,7 @@ File input with a drop zone, a list of the chosen files with remove buttons, and
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `Accept` | `string?` | The native `accept` attribute: comma separated extensions (`.png`) and MIME types (`image/*`). Also enforced on dropped files. |
-| `Color` | `KlyColor` | Semantic color of the drop zone: a built-in `KlyColor` or the name of a color you defined. |
+| `Color` | `KlyColor?` | Semantic color of the drop zone: a built-in `KlyColor` or the name of a color you defined. |
 | `Disabled` | `bool` | Disables the input and the drop zone. |
 | `Hint` | `string?` | Secondary text of the drop zone, such as the accepted formats. |
 | `Id` | `string?` | The `id` of the file input, which a `label` can point at. |
@@ -1549,7 +1509,7 @@ Wrapper that gives a control its label, description, hint and error, and ties th
 | `Id` | `string?` | Id of the control inside. Defaults to a generated one. |
 | `Label` | `string?` | Label of the control, tied to it with `for`. |
 | `Required` | `bool` | Marks the label and the control as required. |
-| `Size` | `KlySize` | Size passed to the controls inside, from `Xs` to `Xl`. |
+| `Size` | `KlySize?` | Size passed to the controls inside, from `Xs` to `Xl`. |
 | `Ui` | `FormFieldUi?` | Per-instance class overrides of the slots of the form field, see `FormFieldUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -1581,7 +1541,7 @@ Site header with a title or logo, links and actions. On small screens the links 
 | `Items` | `IReadOnlyList<KlyNavigationItem>` | Site links: a horizontal navigation in the middle, and a vertical one in the mobile menu. Set `KlyHeader.ChildContent` or `KlyHeader.Body` to replace either. |
 | `Left` | `RenderFragment?` | Replaces the title link: a logo, or a logo with the title. |
 | `Menu` | `bool` | Shows the mobile menu button below the lg breakpoint, when there is something to put in the menu. |
-| `MenuSide` | `SlideoverSide` | The edge the mobile menu slides in from. |
+| `MenuSide` | `KlySlideoverSide` | The edge the mobile menu slides in from. |
 | `MenuTitle` | `string?` | Title of the mobile menu panel. Defaults to the built-in text. |
 | `Right` | `RenderFragment?` | The right side: actions, color mode button, language select. Always visible. |
 | `Sticky` | `bool` | Keeps the header at the top of the screen while the page scrolls. |
@@ -1655,6 +1615,10 @@ Image element that fills in the width, height, srcset, sizes and loading attribu
 
 Also accepts the parameters of `KlyComponentBase`.
 
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `SetParametersAsync(ParameterView parameters)` | `Task` | Sets parameters supplied by the component's parent in the render tree. |
+
 #### `KlyImageGallery`
 
 `Klyroo.UI` · component · inherits `KlyComponentBase`
@@ -1708,9 +1672,9 @@ Single-line text input with a variant, a size and optional leading and trailing 
 | `LeadingIcon` | `RenderFragment?` | Icon at the start of the field, as markup such as a `KlyIcon`. |
 | `Placeholder` | `string?` | Hint shown while the field is empty. |
 | `TrailingIcon` | `RenderFragment?` | Icon at the end of the field, as markup such as a `KlyIcon`. |
-| `Type` | `InputType` | The `type` attribute: `InputType.Text` (the default), `InputType.Email`, `InputType.Password`, `InputType.Search`… |
+| `Type` | `KlyInputType` | The `type` attribute: `KlyInputType.Text` (the default), `KlyInputType.Email`, `KlyInputType.Password`, `KlyInputType.Search`… |
 | `Ui` | `InputUi?` | Per-instance class overrides of the slots of the input, see `InputUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<string>`.
 
@@ -1730,7 +1694,7 @@ Date field with a calendar popup, with localized formatting. It binds to a `Date
 | `Max` | `DateOnly?` | Latest date, for the input and the calendar. |
 | `Min` | `DateOnly?` | Earliest date, for the input and the calendar. A day (`DateOnly`) whatever the bound type: use `DateOnly.FromDateTime(...)` to limit a `DateTime` field. |
 | `Ui` | `InputDateUi?` | Per-instance class overrides of the slots of the input date, see `InputDateUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 | `WeekStart` | `DayOfWeek?` | First column of the calendar. Defaults to the culture's first day of the week. |
 
 Also accepts the parameters of `KlyFieldBase<TValue>`.
@@ -1744,18 +1708,22 @@ Text input with a list of suggestions that filters as the user types, bound to t
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `Debounce` | `int` | With `KlyInputMenu.OptionsProvider`: the quiet time in milliseconds after typing before the source is searched. |
-| `Items` | `IReadOnlyList<IKlySelectItem<TValue>>` | The suggestions, filtered by what is typed. Not needed when `KlyInputMenu.OptionsProvider` loads them; given together with it, these items are not listed but their labels are known (the label of a `KlyInputMenu.Strict` value the provider has not returned yet). The parameter must be passed when there is no provider, and a null value (`Items="@_list"` while the list is still loading) is an empty list, before and after it loads. |
+| `Items` | `IReadOnlyList<IKlySelectItem<TValue>>?` | The suggestions, filtered by what is typed. Not needed when `KlyInputMenu.OptionsProvider` loads them; given together with it, these items are not listed but their labels are known (the label of a `KlyInputMenu.Strict` value the provider has not returned yet). The parameter must be passed when there is no provider, and a null value (`Items="@_list"` while the list is still loading) is an empty list, before and after it loads. |
 | `MinLength` | `int` | With `KlyInputMenu.OptionsProvider`: the shortest text that is searched. A shorter, non-empty text shows a hint and lists nothing. |
-| `OptionsKey` | `string?` | With `KlyInputMenu.OptionsProvider`: what the suggestions depend on besides the typed text (the country whose cities are suggested). When it changes (compared ordinally), the loaded pages, the search text, the cursor and the resolved label are forgotten, a `KlyInputMenu.Strict` value is resolved again, and the list loads again the next time it opens. A new delegate with the same key keeps what was loaded. Without a key the source is assumed not to change. |
-| `OptionsProvider` | `KlyOptionsProvider?` | Loads the suggestions from a remote source, one page at a time, instead of listing `KlyInputMenu.Items`. The browser stops filtering and the field searches the source with what is typed: the text is trimmed, sent after `KlyInputMenu.Debounce` milliseconds of quiet and only when it has at least `KlyInputMenu.MinLength` characters (an empty text lists the unfiltered suggestions; a `KlyInputMenu.Strict` field searches the empty text when it opens, as it always lists everything); an older request is cancelled and an older answer never replaces a newer one. The next page loads as the list scrolls, a bit before its end, and by a "Load more" button. While loading the list is `aria-busy` and a polite status says so; when the provider throws, the list shows a translated error with a Retry button (Enter in the field also retries). Interactive only: a statically rendered page (and the prerender before the page becomes interactive) never calls the provider. A free text field then works as a plain text field with no suggestions; a `KlyInputMenu.Strict` field shows its value as it was given (read only, since no suggestion can be chosen) and still posts it. A parent that renders again with an equal or a new delegate keeps the loaded state; give the component a `@key` to start from scratch. |
+| `OptionsKey` | `string?` | With `KlyInputMenu.OptionsProvider`: what the suggestions depend on besides the typed text (the country whose cities are suggested). |
+| `OptionsProvider` | `KlyOptionsProvider<TValue>?` | Loads the suggestions from a remote source, one page at a time, instead of listing `KlyInputMenu.Items`. |
 | `PageSize` | `int` | With `KlyInputMenu.OptionsProvider`: the number of suggestions requested per page. |
 | `Placeholder` | `string?` | Hint shown while the field is empty. |
-| `ResolveSelected` | `KlySelectedOptionsResolver?` | With `KlyInputMenu.OptionsProvider` and `KlyInputMenu.Strict`: returns the option of the value when the loaded pages do not contain it (a value restored from the address or a saved form), so the field shows its label. Called once for that value, as soon as the component is interactive. Without it the field shows the raw value. |
+| `ResolveSelected` | `KlySelectedOptionsResolver<TValue>?` | With `KlyInputMenu.OptionsProvider` and `KlyInputMenu.Strict`: returns the option of the value when the loaded pages do not contain it. |
 | `Strict` | `bool` | Only a suggestion is a valid value: `Value` is the chosen item's value and the field shows its label. Otherwise (the default) the typed text is the value and suggestions only complete it. Only a string can be typed: when `TValue` is not `String` the field is always strict, whatever this parameter says. |
 | `Ui` | `InputMenuUi?` | Per-instance class overrides of the slots of the input menu, see `InputMenuUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<TValue>`.
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `SetParametersAsync(ParameterView parameters)` | `Task` | Sets parameters supplied by the component's parent in the render tree. |
 
 #### `KlyInputNumber<TNumber>`
 
@@ -1772,7 +1740,7 @@ Number field with increment and decrement buttons, limits and localized formatti
 | `Placeholder` | `string?` | Hint shown while the field is empty. |
 | `Step` | `decimal` | Amount added or removed by the buttons and the arrow keys; Page Up and Page Down use ten steps. |
 | `Ui` | `InputNumberUi?` | Per-instance class overrides of the slots of the input number, see `InputNumberUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<TNumber>`.
 
@@ -1803,7 +1771,7 @@ Input that turns each entered text into a removable tag and binds to the list of
 | `Max` | `int` | Most tags allowed. Past it, typed text is ignored. Zero means no limit. |
 | `Placeholder` | `string?` | Hint shown while no text is being typed. |
 | `Ui` | `InputTagsUi?` | Per-instance class overrides of the slots of the input tags, see `InputTagsUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyListFieldBase`.
 
@@ -1819,7 +1787,7 @@ Time field with hour and minute segments, bindable to a `TimeOnly?`, in 12 or 24
 | `Hour12` | `bool?` | Show an AM/PM segment. Defaults to what the culture's short time pattern uses. |
 | `Step` | `int` | Minutes added or removed by the arrow keys on the minute segment. |
 | `Ui` | `InputTimeUi?` | Per-instance class overrides of the slots of the input time, see `InputTimeUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<TimeOnly?>`.
 
@@ -1833,7 +1801,7 @@ Keyboard key cap, to show a shortcut.
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | The key, when `Value` is not enough. |
 | `Color` | `KlyColor` | Semantic color of the kbd: a built-in `KlyColor` or the name of a color you defined. |
-| `Size` | `KlySize` | Size of the kbd, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the kbd, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `KbdUi?` | Per-instance class overrides of the slots of the kbd, see `KbdUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Value` | `string?` | The key to show, "Ctrl" or "K" for example. `KlyKbd.ChildContent` wins when both are set. |
 | `Variant` | `KlyVariant` | Look of the key cap: `Solid`, `Outline`, `Soft` or `Subtle`. |
@@ -1905,16 +1873,16 @@ Select of the available locales. Choosing one writes the culture cookie and relo
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the select. Defaults to the built-in text. |
-| `Color` | `KlyColor` | Semantic color of the locale select: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the locale select: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `CookieName` | `string` | The cookie to write. The default is the one the ASP.NET Core request localization middleware reads. |
 | `CookiePath` | `string` | The path of the cookie. It must cover every page that is localized. The default "/" makes the culture one for the whole origin: a language chosen in an app applies to the other apps of that origin, such as the ones served below a path base. It has to stay "/" for that to work, because a server keeps the last of two cookies of the same name and the cookie of another path could win. |
 | `Locales` | `IReadOnlyList<KlyLocale>?` | The locales to offer, shown by `KlyLocale.Name` (with `KlyLocale.Flag` when set). Defaults to `KlyrooOptions.Locales`. Each code must be a culture the server supports. |
 | `OnLocaleChange` | `EventCallback<string>` | Raised with the code of the chosen locale in a Blazor Hybrid web view, after it was saved. A browser has no use for it: the page reloads. |
 | `Reload` | `bool?` | Reloads the page after the choice is saved. In a browser it is on by default (the server renders the page in the new culture). In a Blazor Hybrid web view it is off by default: the culture of a .NET process is read at start, so set it to true to apply the choice right away (the culture of the process is changed and the web view reloads, losing the state of the page), or leave it off and let the choice apply at the next start. |
-| `Size` | `KlySize` | Size of the select, from `Xs` to `Xl`. |
+| `Size` | `KlySize?` | Size of the select, from `Xs` to `Xl`. |
 | `Ui` | `LocaleSelectUi?` | Per-instance class overrides of the slots of the locale select, see `LocaleSelectUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Value` | `string?` | The selected locale code. Defaults to the code of the locale in effect (the enclosing `KlyApp`, or the one matching the current UI culture). In WebAssembly the client has its own culture: pass the value when it can differ from the server's. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -1999,6 +1967,33 @@ Modal dialog on the native dialog element, with a title, a description, a body a
 
 Also accepts the parameters of `KlyComponentBase`.
 
+#### `KlyMultiSelectMenu<TValue>`
+
+`Klyroo.UI` · component · inherits `KlyListFieldBase<TValue>`
+
+A searchable multi-select dropdown whose value is a list (`IReadOnlyList<TValue>`): filtering and keyboard navigation run in the browser (or against a remote `KlyOptionsProvider`), and each selected value posts under `Name`. For picking a single value with search, use `KlySelectMenu`.
+
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `Create` | `bool` | Offers the typed text as a new value when no item has that label. A created value is kept in the value list but is not added to `KlyMultiSelectMenu.Items`. |
+| `Debounce` | `int` | With `KlyMultiSelectMenu.OptionsProvider`: the quiet time in milliseconds after typing before the source is searched. |
+| `Items` | `IReadOnlyList<IKlySelectItem<TValue>>?` | The options. Not needed when `KlyMultiSelectMenu.OptionsProvider` loads them; given together with it, these items are not listed but their labels are known (the label of a value the provider has not returned yet). The parameter must be passed when there is no provider, and a null value (`Items="@_list"` while the list is still loading) is an empty list, before and after it loads. |
+| `MinLength` | `int` | With `KlyMultiSelectMenu.OptionsProvider`: the shortest text that is searched. A shorter, non-empty text shows a hint and lists nothing. |
+| `OptionsKey` | `string?` | With `KlyMultiSelectMenu.OptionsProvider`: what the options depend on besides the search text (the country whose cities are listed). |
+| `OptionsProvider` | `KlyOptionsProvider<TValue>?` | Loads the options from a remote source, one page at a time, instead of listing `KlyMultiSelectMenu.Items`. |
+| `PageSize` | `int` | With `KlyMultiSelectMenu.OptionsProvider`: the number of options requested per page. |
+| `Placeholder` | `string?` | Hint shown while the field is empty. |
+| `ResolveSelected` | `KlySelectedOptionsResolver<TValue>?` | With `KlyMultiSelectMenu.OptionsProvider`: returns the options of selected values the loaded pages do not contain, so the field shows their labels. |
+| `SearchLabel` | `string?` | Label of the filter field. Defaults to `KlyMessages.SelectMenuSearch`. |
+| `Ui` | `SelectMenuUi?` | Per-instance class overrides of the slots of the multi-select menu, see `SelectMenuUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+
+Also accepts the parameters of `KlyListFieldBase<TValue>`.
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `SetParametersAsync(ParameterView parameters)` | `Task` | Sets parameters supplied by the component's parent in the render tree. |
+
 #### `KlyNavigationMenu`
 
 `Klyroo.UI` · component · inherits `KlyComponentBase`
@@ -2008,7 +2003,7 @@ Site navigation of links with optional sub-items, horizontal or vertical, with t
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the navigation landmark. Needed when the page has several. |
-| `Color` | `KlyColor` | Semantic color of the navigation menu: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the navigation menu: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Items` | `IReadOnlyList<KlyNavigationItem>` | The links, with optional sub-items, as `KlyNavigationItem`. |
 | `Orientation` | `KlyOrientation` | `Horizontal` opens sub-items in a popover; `Vertical` shows them as collapsible groups. |
 | `Ui` | `NavigationMenuUi?` | Per-instance class overrides of the slots of the navigation menu, see `NavigationMenuUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
@@ -2059,7 +2054,7 @@ Sticky side column of a page, shown from the lg breakpoint up.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `As` | `PageAsideElement` | The element to render: `PageAsideElement.Aside` (default) or `PageAsideElement.Div`. |
+| `As` | `KlyPageAsideElement` | The element to render: `KlyPageAsideElement.Aside` (default) or `KlyPageAsideElement.Div`. |
 | `Bottom` | `RenderFragment?` | Content at the bottom of the column. |
 | `ChildContent` | `RenderFragment?` | Content of the page aside. |
 | `Top` | `RenderFragment?` | Content at the top of the column. |
@@ -2089,7 +2084,7 @@ Card of a page, with a title, a description, an optional link that covers the wh
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | Content beside (horizontal) or under (vertical) the text. Interactive content would sit under the stretched link: give it `relative z-10`. |
-| `Color` | `KlyColor` | Tints the icon, the spotlight and the hover ring. |
+| `Color` | `KlyColor?` | Tints the icon, the spotlight and the hover ring. |
 | `Description` | `string?` | Secondary text of the page card, shown under or next to its title. |
 | `Footer` | `RenderFragment?` | Content at the bottom of the card. |
 | `Header` | `RenderFragment?` | Content above the text, an image for example. |
@@ -2101,7 +2096,7 @@ Card of a page, with a title, a description, an optional link that covers the wh
 | `Target` | `KlyLinkTarget?` | The `target` attribute of the link of the card, such as `KlyLinkTarget.Blank`. It applies when `Href` is set. |
 | `Title` | `string?` | Title of the page card. |
 | `Ui` | `PageCardUi?` | Per-instance class overrides of the slots of the page card, see `PageCardUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `PageCardVariant` | Look of the card: `Outline`, `Soft` or `Subtle`. |
+| `Variant` | `KlyPageCardVariant` | Look of the card: `Outline`, `Soft` or `Subtle`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -2128,7 +2123,7 @@ Call to action band with a title, a description and links.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | Extra content under the description. |
-| `Color` | `KlyColor` | Semantic color of the page cta: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the page cta: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Description` | `string?` | Secondary text of the page cta, shown under or next to its title. |
 | `HeadingLevel` | `int` | Level of the title heading, 1 to 6. |
 | `Links` | `IReadOnlyList<PageLinkItem>?` | Links rendered as buttons beside (horizontal) or under (vertical) the text. |
@@ -2149,7 +2144,7 @@ Feature block with an icon, a title and a description, optionally linked.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | Extra content under the description. Interactive content would sit under the stretched link: give it `relative z-10`. |
-| `Color` | `KlyColor` | Semantic color of the page feature: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the page feature: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Description` | `string?` | Secondary text of the page feature, shown under or next to its title. |
 | `HeadingLevel` | `int?` | Renders the title as a heading of this level (1 to 6) instead of a paragraph. |
 | `Href` | `string?` | Makes the whole feature a link, carried by the title. |
@@ -2295,7 +2290,7 @@ Page navigation. With an address template every page is a link, so it works in s
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the landmark. Defaults to `KlyMessages.Pagination`. |
-| `Color` | `KlyColor` | Semantic color of the pagination: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the pagination: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `HrefTemplate` | `string?` | Turns pages into links. `{page}` is replaced by the page number, for example `/items?page={page}`. The owner of the page reads the number from the URL and passes it as `KlyPagination.Page`. |
 | `Page` | `int` | Current page, starting at 1. |
 | `PageChanged` | `EventCallback<int>` | Raised with the new page number when the user picks a page. Not used when `HrefTemplate` turns the pages into links. |
@@ -2303,7 +2298,7 @@ Page navigation. With an address template every page is a link, so it works in s
 | `ShowControls` | `bool` | Previous and next buttons. |
 | `ShowFirstLast` | `bool` | Buttons jumping to the first and the last page. |
 | `SiblingCount` | `int` | Pages shown on each side of the current one. |
-| `Size` | `KlySize` | Size of the pagination, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the pagination, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Total` | `int` | Total number of items. The page count is `ceil(Total / PageSize)`, at least 1. |
 | `Ui` | `PaginationUi?` | Per-instance class overrides of the slots of the pagination, see `PaginationUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -2320,9 +2315,9 @@ One-time code input made of separate cells, with paste support, numeric or alpha
 | `AriaLabel` | `string?` | Accessible name of the group when no `KlyFormField` label is around. |
 | `Length` | `int` | Number of boxes. |
 | `Mask` | `bool` | Hides the characters, as in a password field. |
-| `Type` | `PinInputType` | Characters the cells accept: `Numeric` or `Alphanumeric`. Defaults to numeric. |
+| `Type` | `KlyPinInputType` | Characters the cells accept: `Numeric` or `Alphanumeric`. Defaults to numeric. |
 | `Ui` | `PinInputUi?` | Per-instance class overrides of the slots of the pin input, see `PinInputUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<string>`.
 
@@ -2360,8 +2355,8 @@ Card of one pricing plan, with its price, features and call to action.
 | `ButtonColor` | `KlyColor?` | Color of the call to action button. Defaults to neutral for a solid plan, else to the color of the plan. |
 | `ButtonHref` | `string?` | Makes the button a link. |
 | `ButtonLabel` | `string?` | Label of the button at the bottom. |
-| `ButtonVariant` | `ButtonVariant?` | Look of the call to action button. Defaults to solid for a highlighted or solid plan, else to outline. |
-| `Color` | `KlyColor` | Semantic color of the pricing plan: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `ButtonVariant` | `KlyButtonVariant?` | Look of the call to action button. Defaults to solid for a highlighted or solid plan, else to outline. |
+| `Color` | `KlyColor?` | Semantic color of the pricing plan: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Description` | `string?` | Secondary text of the pricing plan, shown under or next to its title. |
 | `Discount` | `string?` | The discounted price, shown instead of `KlyPricingPlan.Price`. |
 | `Features` | `IReadOnlyList<KlyPricingFeature>` | The included features. A string converts to a feature. |
@@ -2403,7 +2398,7 @@ Comparison table of pricing tiers and their features. On small screens each tier
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `Caption` | `string?` | Name of the table for assistive technology. It is not shown. |
-| `Color` | `KlyColor` | Semantic color of the accents of the table: a built-in `KlyColor` or the name of a color you defined. |
+| `Color` | `KlyColor?` | Semantic color of the accents of the table: a built-in `KlyColor` or the name of a color you defined. |
 | `Sections` | `IReadOnlyList<KlyPricingSection>` | The groups of rows. |
 | `Sticky` | `bool` | Keeps the tier headers at the top of the viewport while the table scrolls, from the md breakpoint up. The distance from the top is the `--kly-sticky-offset` CSS variable (0 by default), for pages with a fixed header. |
 | `Tiers` | `IReadOnlyList<KlyPricingTier>` | The columns. |
@@ -2421,9 +2416,9 @@ Progress bar, determinate or indeterminate, with optional steps and a status tex
 | :--- | :--- | :--- |
 | `Animation` | `KlyProgressAnimation` | Motion of the indeterminate bar. It stops, leaving a full faded bar, when the user prefers reduced motion. |
 | `AriaLabel` | `string?` | Accessible name of the bar. Defaults to `KlyMessages.Progress`. |
-| `Color` | `KlyColor` | Semantic color of the progress: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the progress: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Max` | `double` | Largest value. Ignored when `KlyProgress.Steps` is set: the maximum is then the index of the last step. |
-| `Size` | `KlySize` | Size of the progress, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the progress, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Status` | `bool` | Shows the percentage above the bar. |
 | `Steps` | `IReadOnlyList<string>?` | Labels of the steps shown under the progress bar. `KlyProgress.Value` is the current step's index. |
 | `Ui` | `ProgressUi?` | Per-instance class overrides of the slots of the progress, see `ProgressUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
@@ -2510,33 +2505,36 @@ Select that opens a list of items in a popup, bound to a string, a number, an en
 | `Items` | `IReadOnlyList<IKlySelectItem<TValue>>` | The options, as `KlySelectItem` (`KlySelectItem` for strings). Items with a group are shown in sections. |
 | `Placeholder` | `string?` | Hint shown while the field is empty. |
 | `Ui` | `SelectUi?` | Per-instance class overrides of the slots of the select, see `SelectUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<TValue>`.
 
 #### `KlySelectMenu<TValue>`
 
-`Klyroo.UI` · component · inherits `KlyListFieldBase<TValue>`
+`Klyroo.UI` · component · inherits `KlyFieldBase<TValue>`
 
 Select with a searchable popup list, single or multiple selection, bound to a list of strings, numbers, enums, `Guid`s or any value that identifies an option, and options that can be fetched from .NET.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Create` | `bool` | Offers the typed text as a new value when no item has that label. A created value is kept in the value list but is not added to `KlySelectMenu.Items`. |
+| `Create` | `bool` | Offers the typed text as a new value when no item has that label. A created value is kept as `Value` but is not added to `KlySelectMenu.Items`. |
 | `Debounce` | `int` | With `KlySelectMenu.OptionsProvider`: the quiet time in milliseconds after typing before the source is searched. |
-| `Items` | `IReadOnlyList<IKlySelectItem<TValue>>` | The options. Not needed when `KlySelectMenu.OptionsProvider` loads them; given together with it, these items are not listed but their labels are known (the label of a value the provider has not returned yet). The parameter must be passed when there is no provider, and a null value (`Items="@_list"` while the list is still loading) is an empty list, before and after it loads. |
+| `Items` | `IReadOnlyList<IKlySelectItem<TValue>>?` | The options. Not needed when `KlySelectMenu.OptionsProvider` loads them; given together with it, these items are not listed but their labels are known (the label of a value the provider has not returned yet). The parameter must be passed when there is no provider, and a null value (`Items="@_list"` while the list is still loading) is an empty list, before and after it loads. |
 | `MinLength` | `int` | With `KlySelectMenu.OptionsProvider`: the shortest text that is searched. A shorter, non-empty text shows a hint and lists nothing. |
-| `Multiple` | `bool` | Several values can be selected; each one posts under `Name`. Otherwise the list holds at most one value. |
-| `OptionsKey` | `string?` | With `KlySelectMenu.OptionsProvider`: what the options depend on besides the search text (the country whose cities are listed). When it changes (compared ordinally), the loaded pages, the search text, the cursor and the resolved labels are forgotten, the selected values are resolved again, and the list loads again the next time it opens. A new delegate with the same key keeps what was loaded: the provider is only asked for what was not loaded yet. Without a key the source is assumed not to change. |
-| `OptionsProvider` | `KlyOptionsProvider?` | Loads the options from a remote source, one page at a time, instead of listing `KlySelectMenu.Items`. The filter field searches the source (the browser does not filter): the text is trimmed, sent after `KlySelectMenu.Debounce` milliseconds and only when it has at least `KlySelectMenu.MinLength` characters (an empty text lists the unfiltered options); an older request is cancelled and an old answer never replaces a newer one. The next page loads as the list scrolls, a bit before its end, and by the "Load more" button. While loading the list is `aria-busy` and a polite status says so; when the provider throws, the list shows a translated error with a Retry button (also reached with Enter in the filter field). Interactive only: a statically rendered page (and the prerender before the page becomes interactive) has nobody to call the provider, so the field renders its current values (as their raw values, unless `KlySelectMenu.Items` names them) with a disabled trigger, and still posts them with the form. The provider is first called when the list opens. A parent that renders again with an equal or a new delegate keeps the loaded state; give the component a `@key` to start from scratch. |
+| `OptionsKey` | `string?` | With `KlySelectMenu.OptionsProvider`: what the options depend on besides the search text (the country whose cities are listed). |
+| `OptionsProvider` | `KlyOptionsProvider<TValue>?` | Loads the options from a remote source, one page at a time, instead of listing `KlySelectMenu.Items`. |
 | `PageSize` | `int` | With `KlySelectMenu.OptionsProvider`: the number of options requested per page. |
 | `Placeholder` | `string?` | Hint shown while the field is empty. |
-| `ResolveSelected` | `KlySelectedOptionsResolver?` | With `KlySelectMenu.OptionsProvider`: returns the options of selected values the loaded pages do not contain (values restored from the address or a saved form), so the field shows their labels. Called once for each such value, as soon as the component is interactive. Without it, such values show their raw value. |
+| `ResolveSelected` | `KlySelectedOptionsResolver<TValue>?` | With `KlySelectMenu.OptionsProvider`: returns the option of the selected value when the loaded pages do not contain it. |
 | `SearchLabel` | `string?` | Label of the filter field. Defaults to `KlyMessages.SelectMenuSearch`. |
 | `Ui` | `SelectMenuUi?` | Per-instance class overrides of the slots of the select menu, see `SelectMenuUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
-Also accepts the parameters of `KlyListFieldBase<TValue>`.
+Also accepts the parameters of `KlyFieldBase<TValue>`.
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `SetParametersAsync(ParameterView parameters)` | `Task` | Sets parameters supplied by the component's parent in the render tree. |
 
 #### `KlySeparator`
 
@@ -2630,7 +2628,7 @@ Full-height side panel in a modal dialog, with a title, a description, a body an
 | `Inset` | `bool` | Floats the panel away from the edges of the screen. |
 | `Open` | `bool` | Open state. Use `@bind-Open`: the browser closes the panel on its own (Escape, backdrop, close button). |
 | `OpenChanged` | `EventCallback<bool>` | Raised with the new state when the slideover opens or closes, including Escape and a click outside. |
-| `Side` | `SlideoverSide` | The edge the panel slides in from. |
+| `Side` | `KlySlideoverSide` | The edge the panel slides in from. |
 | `Title` | `string?` | Title of the slideover, which also names the dialog. |
 | `Ui` | `SlideoverUi?` | Per-instance class overrides of the slots of the slideover, see `SlideoverUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -2662,10 +2660,10 @@ Spinning icon for a short wait of unknown length, with an optional text. Prefer 
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Color` | `KlyColor` | Semantic color of the icon: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the icon: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Icon` | `string?` | Icon that spins. Defaults to the `Loading` icon of the app, the one of loading buttons. |
 | `Label` | `string?` | Text shown next to the icon, such as "Loading the orders". Without it only the icon shows, and `KlyMessages.Loading` is there for screen readers. |
-| `Size` | `KlySize` | Size of the spinner, from `Xs` (16px) to `Xl` (40px). When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the spinner, from `Xs` (16px) to `Xl` (40px). When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `SpinnerUi?` | Per-instance class overrides of the slots of the spinner, see `SpinnerUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -2678,7 +2676,7 @@ Resizable panels separated by focusable handles.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Color` | `KlyColor` | Semantic color of the splitter: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the splitter: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Orientation` | `KlyOrientation` | Horizontal places the panels side by side (the handles are vertical); Vertical stacks them. |
 | `Panels` | `IReadOnlyList<KlySplitterPanel>` | The panels, in order, as `KlySplitterPanel`. A handle sits between two neighbors. |
 | `Sizes` | `IReadOnlyList<double>?` | Sizes in percent, one per panel. Bind it to follow resizing; unbound, resizing stays in the browser. |
@@ -2740,12 +2738,12 @@ Sequence of steps with the current one marked, which can be static or interactiv
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the list of steps. |
-| `Color` | `KlyColor` | Semantic color of the stepper: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the stepper: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Current` | `int` | Index of the current step, starting at 0. Earlier steps are completed. |
 | `CurrentChanged` | `EventCallback<int>` | Bind it to let users click a step; without it the stepper only displays progress. |
 | `Items` | `IReadOnlyList<KlyStepperItem>` | The steps, as `KlyStepperItem`. |
 | `Orientation` | `KlyOrientation` | Direction of the layout: `Horizontal` or `Vertical`. |
-| `Size` | `KlySize` | Size of the stepper, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the stepper, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Ui` | `StepperUi?` | Per-instance class overrides of the slots of the stepper, see `StepperUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
 Also accepts the parameters of `KlyComponentBase`.
@@ -2792,13 +2790,13 @@ Tabs that switch between content panels, following the WAI-ARIA tabs pattern. Se
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the tab list. |
-| `Color` | `KlyColor` | Semantic color of the tabs: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the tabs: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Items` | `IReadOnlyList<KlyTabItem>` | The tabs, as `KlyTabItem`. |
 | `Orientation` | `KlyOrientation` | Direction of the layout: `Horizontal` or `Vertical`. |
 | `Ui` | `TabsUi?` | Per-instance class overrides of the slots of the tabs, see `TabsUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Value` | `string?` | Value of the selected tab. Defaults to the first enabled one. |
 | `ValueChanged` | `EventCallback<string?>` | Raised with the value of the selected tab when the user picks another one. |
-| `Variant` | `TabsVariant` | Look of the tabs: `Pill` or `Link`. |
+| `Variant` | `KlyTabsVariant` | Look of the tabs: `Pill` or `Link`. |
 
 Also accepts the parameters of `KlyComponentBase`.
 
@@ -2848,7 +2846,7 @@ Multi-line text input that binds to a string and can resize itself to its conten
 | `Placeholder` | `string?` | Hint shown while the field is empty. |
 | `Rows` | `int` | Number of visible lines when the field is empty. Defaults to 3. |
 | `Ui` | `TextareaUi?` | Per-instance class overrides of the slots of the textarea, see `TextareaUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `FieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
+| `Variant` | `KlyFieldVariant` | Look of the field: `Outline`, `Soft`, `Subtle`, `Ghost` or `None`. |
 
 Also accepts the parameters of `KlyFieldBase<string>`.
 
@@ -2862,8 +2860,8 @@ Cascades class overrides to every component of a given type below it, merged aft
 | :--- | :--- | :--- |
 | `ChildContent` | `RenderFragment?` | The content whose components receive the overrides. |
 | `For` | `Type?` | The component type the `KlyTheme.Ui` applies to: `typeof(KlyButton)`, or `typeof(KlyTable<>)` for a generic one. |
-| `Overrides` | `IReadOnlyDictionary<Type, ISlotOverrides>?` | Overrides for several component types at once. They win over `KlyTheme.For` and `KlyTheme.Ui` on a clash. |
-| `Ui` | `ISlotOverrides?` | The overrides for `KlyTheme.For`: any `*Ui` record, such as `new ButtonUi { Base = "font-bold" }`. Slots the component does not have are ignored. |
+| `Overrides` | `IReadOnlyDictionary<Type, IKlySlotOverrides>?` | Overrides for several component types at once. They win over `KlyTheme.For` and `KlyTheme.Ui` on a clash. |
+| `Ui` | `IKlySlotOverrides?` | The overrides for `KlyTheme.For`: any `*Ui` record, such as `new ButtonUi { Base = "font-bold" }`. Slots the component does not have are ignored. |
 
 #### `KlyThemeStyle`
 
@@ -2887,7 +2885,7 @@ List of events along a line, with the current one highlighted.
 | :--- | :--- | :--- |
 | `Active` | `int?` | Index of the last highlighted item in the default layout. Null highlights none. An item with a `KlyTimelineItem.State` uses it instead. |
 | `AriaLabel` | `string?` | Accessible name of the list. |
-| `Color` | `KlyColor` | Semantic color of the timeline: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the timeline: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `DayHeadingLevel` | `int?` | Heading level (1 to 6) of the day titles of the schedule layout, so they fit the outline of the page: a schedule under an `h2` section takes 3. Null renders the day titles as plain text instead of headings. Defaults to 4. |
 | `Items` | `IReadOnlyList<KlyTimelineItem>` | The events, as `KlyTimelineItem`. |
 | `Layout` | `KlyTimelineLayout` | The layout: `KlyTimelineLayout.Default` (along a line), `KlyTimelineLayout.Pipeline`, `KlyTimelineLayout.Log` or `KlyTimelineLayout.Schedule`. |
@@ -2895,7 +2893,7 @@ List of events along a line, with the current one highlighted.
 | `Now` | `DateTimeOffset?` | The reference time of the schedule layout, which names the days "Today" and "Tomorrow". `DateTimeOffset.UtcNow` when not set. Pass it for tests and for stable server rendering. |
 | `Orientation` | `KlyOrientation` | Direction of the default layout: `Horizontal` or `Vertical`. |
 | `ShowNumbers` | `bool` | Numbers the markers of the default and pipeline layouts (1, 2, 3...) when an event has no icon. |
-| `Size` | `KlySize` | Size of the timeline, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the timeline, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Step` | `int?` | The number of events each click on Show more reveals (all the remaining ones when `null`). |
 | `Ui` | `TimelineUi?` | Per-instance class overrides of the slots of the timeline, see `TimelineUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -2905,7 +2903,7 @@ Also accepts the parameters of `KlyComponentBase`.
 
 `Klyroo.UI` · component · inherits `KlyComponentBase`
 
-Container that shows the toasts added through `IToastService`. `KlyApp` renders one for you.
+Container that shows the toasts added through `IKlyToastService`. `KlyApp` renders one for you.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
@@ -2926,7 +2924,7 @@ Button that toggles between pressed and not pressed, bound to a `bool`.
 | `Icon` | `RenderFragment?` | Icon of the button, as markup such as a `KlyIcon`. |
 | `Label` | `string?` | Text of the button. `KlyToggle.ChildContent` wins when both are given. |
 | `Ui` | `ToggleUi?` | Per-instance class overrides of the slots of the toggle, see `ToggleUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `ToggleVariant` | Look of the toggle: `Outline`, `Soft` or `Ghost`. |
+| `Variant` | `KlyToggleVariant` | Look of the toggle: `Outline`, `Soft` or `Ghost`. |
 
 Also accepts the parameters of `KlyFieldBase<bool>`.
 
@@ -2943,7 +2941,7 @@ Group of toggle buttons with single or multiple selection.
 | `Multiple` | `bool` | Several items can be pressed at once; otherwise pressing an item releases the others. |
 | `Orientation` | `KlyOrientation` | Direction of the layout: `Horizontal` or `Vertical`. |
 | `Ui` | `ToggleGroupUi?` | Per-instance class overrides of the slots of the toggle group, see `ToggleGroupUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
-| `Variant` | `ToggleVariant` | Look of the toggle: `Outline`, `Soft` or `Ghost`. |
+| `Variant` | `KlyToggleVariant` | Look of the toggle: `Outline`, `Soft` or `Ghost`. |
 
 Also accepts the parameters of `KlyListFieldBase`.
 
@@ -2973,7 +2971,7 @@ Tree view with expandable nodes, selection and arrow key navigation.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `AriaLabel` | `string?` | Accessible name of the tree. |
-| `Color` | `KlyColor` | Semantic color of the tree: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
+| `Color` | `KlyColor?` | Semantic color of the tree: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else the default of the component. |
 | `Items` | `IReadOnlyList<KlyTreeItem>` | The nodes of the tree, as `KlyTreeItem`. |
 | `Ui` | `TreeUi?` | Per-instance class overrides of the slots of the tree, see `TreeUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 | `Value` | `string?` | Value of the selected item. Selection also works unbound: the browser keeps it. |
@@ -2999,7 +2997,7 @@ Avatar with a name and a description, optionally linked.
 | `Name` | `string?` | Name of the person or entity. |
 | `Orientation` | `KlyOrientation` | Whether the name sits beside the avatar (`Horizontal`) or under it (`Vertical`). |
 | `ShowAvatar` | `bool` | Shows the avatar: the image, else the initials of `KlyUser.Name`. |
-| `Size` | `KlySize` | Size of the user, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
+| `Size` | `KlySize?` | Size of the user, from `Xs` to `Xl`. When not set, `KlyDefaults.Size` applies, else the default of the component. |
 | `Target` | `KlyLinkTarget?` | The `target` attribute of the link, such as `KlyLinkTarget.Blank`. It applies when `Href` is set. |
 | `Ui` | `UserUi?` | Per-instance class overrides of the slots of the user, see `UserUi`. They are merged after the theme and the `Class` parameter wins on the root slot. |
 
@@ -3024,7 +3022,7 @@ Base of form controls. Inside an `EditForm` with `@bind-Value`, a control takes 
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `Color` | `KlyColor` | Semantic color of the control: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else primary. |
+| `Color` | `KlyColor?` | Semantic color of the control: a built-in `KlyColor` or the name of a color you defined. When not set, `KlyDefaults.Color` applies, else primary. |
 | `Disabled` | `bool` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string?` | The `id` of the native control. Defaults to the one of the enclosing `KlyFormField`, else a generated one. |
 | `Name` | `string?` | Form field name outside an `EditForm`. Inside one, the name comes from the bound expression. |
@@ -3089,35 +3087,6 @@ Icons as render fragments, for the parameters that take one (`LeadingIcon`, `Ico
 | :--- | :--- | :--- |
 | `static Named(string name, string? class = null)` | `RenderFragment` | An icon by name, in any form `KlyIcon` accepts, drawn in `currentColor`. It finds the Lucide icons built into the library and the icons bundled by the app's build; icons registered on `KlyrooOptions.Icons` are only found by `KlyIcon`. An unknown name renders an empty icon. |
 
-#### `KlyLocales`
-
-`Klyroo.UI` · service
-
-The built-in locales (one property each, defined in `Localization/Locales`), `KlyLocales.All`, and the helpers to derive and resolve locales.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `static All` | `IReadOnlyList<KlyLocale>` | Every built-in locale: English, French, German, Spanish, Italian, Portuguese, Brazilian Portuguese, Dutch, Japanese, Simplified Chinese, Arabic (right to left) and Russian. It is the default of `KlyrooOptions.Locales`. |
-| `static Ar` | `KlyLocale` | العربية (ar). |
-| `static De` | `KlyLocale` | Deutsch (de). |
-| `static En` | `KlyLocale` | English. |
-| `static Es` | `KlyLocale` | Español (es). |
-| `static Fr` | `KlyLocale` | Français (fr). |
-| `static It` | `KlyLocale` | Italiano (it). |
-| `static Ja` | `KlyLocale` | 日本語 (ja). |
-| `static Nl` | `KlyLocale` | Nederlands (nl). |
-| `static Pt` | `KlyLocale` | Português (pt). |
-| `static PtBr` | `KlyLocale` | Português (Brasil) (pt-BR). |
-| `static ReviewedCodes` | `IReadOnlyList<string>` | The codes whose texts were reviewed by a native speaker. The other locales hold drafts, at least the messages that a comment in their file marks as "Draft translations" (the messages added since the first review: the `RemoteOptions` ones), until a native speaker reviews them. |
-| `static Ru` | `KlyLocale` | Русский (ru). |
-| `static ZhCn` | `KlyLocale` | 简体中文, code zh-Hans: zh-CN, zh-SG and zh-Hans-* reach it through their parent culture, like on the server. |
-
-| Method | Returns | Description |
-| :--- | :--- | :--- |
-| `static Extend(KlyLocale source, string? code = null, string? name = null, KlyDirection? dir = null, Func<KlyMessages, KlyMessages>? messages = null)` | `KlyLocale` | Derives a locale from another one: everything you do not override is kept. |
-| `static Resolve(CultureInfo? culture = null, IReadOnlyList<KlyLocale>? locales = null)` | `KlyLocale` | Picks the locale for a culture the way `UseRequestLocalization` picks a supported culture, so the server and the WebAssembly client agree: the exact code ("pt-BR"), then its parent cultures ("pt-PT" gets "pt", "zh-Hans-CN" tries "zh-Hans" then "zh"), then English. There is no "same language" step: "zh-TW" gets English unless the list holds "zh-TW" or "zh". |
-| `static ResolveCode(string code, IEnumerable<string> available)` | `string` | Picks one of `available` for a locale code with the same rules as `KlyLocales.Resolve`, so a package with its own message tables (keyed by locale code) follows the locale of the app: pass `KlyLocale.Code`. The exact code ("pt-BR"), then its parent cultures ("pt-PT" gets "pt", "zh-CN" and "zh-Hans-CN" get "zh-Hans" then "zh"), then "en", then the first available code. Codes compare case-insensitively and the result is the spelling found in `available`. |
-
 #### `KlyPathScope`
 
 `Klyroo.UI` · service
@@ -3128,6 +3097,16 @@ What an app remembers in the browser, scoped to the path base it is served under
 | :--- | :--- | :--- |
 | `static CookieName(string name, string? pathBase = null)` | `string` | The name of a cookie that an app keeps under `name` (`klyroo-timezone`): the name itself at the root and `{name}.{slug}~~` below a path base, the same rule as `KlyPathScope.SidebarCookieName` without an id. The cookie path is the path base, "/" at the root. |
 | `static SidebarCookieName(string id, string? pathBase = null)` | `string` | The name of the cookie that `KlySidebar` writes for `id`: `klyroo-sidebar-{id}` at the root and `klyroo-sidebar.{slug}~~{id}` below a path base. The width is kept under the same name followed by `-width`. Read the cookie on the server with it: `Request.Cookies[KlyPathScope.SidebarCookieName("app", Request.PathBase)]`. |
+
+#### `KlyRemoteOptions`
+
+`Klyroo.UI` · service
+
+Shared defaults for `KlyRemoteOptions`.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `const DefaultPageSize = 25` | `int` | The page size when none is set: 25 options. |
 
 #### `KlyrooCulture`
 
@@ -3188,40 +3167,6 @@ Payload of the `kly-change` browser event raised by Klyroo custom elements when 
 | :--- | :--- | :--- |
 | `Sequence` (get, set) | `int` | Increments with every toggle of one element. Rendered back so the element can ignore a render that was computed before .NET saw its latest toggle. |
 | `Value` (get, set) | `string?` | The new value of the element, as text. |
-
-#### `KlyColorOptions`
-
-`Klyroo.UI` · class
-
-Maps the semantic colors to palettes: `AddKlyrooUi(o => { o.Colors.Primary = KlyPalette.Blue; o.Colors.Neutral = KlyPalette.Zinc; o.Colors.Add("tertiary", KlyPalette.Indigo); })`.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `AllowLowContrast` (get, set) | `bool` | What happens when a palette cannot meet the contrast rules (a flat palette, a neutral whose shades are too close to each other…). False, the default, throws an `InvalidOperationException` naming the color, the palette and the rule the first time the stylesheet is resolved; true keeps the best combination found, which may be below the ratios. |
-| `static BuiltInNames` | `IReadOnlyList<string>` | The names of the built-in semantic colors. |
-| `Error` (get, set) | `KlyPalette` | Palette of the error color. |
-| `Extra` | `IReadOnlyDictionary<string, KlyPalette>` | Extra semantic colors added with `KlyColorOptions.Add`, usable as `Color="@("tertiary")"`. |
-| `Info` (get, set) | `KlyPalette` | Palette of the info color. |
-| `Neutral` (get, set) | `KlyPalette` | Drives the text, background and border tokens as well. |
-| `Primary` (get, set) | `KlyPalette` | Palette of the primary color. |
-| `Secondary` (get, set) | `KlyPalette` | Palette of the secondary color. |
-| `Success` (get, set) | `KlyPalette` | Palette of the success color. |
-| `Warning` (get, set) | `KlyPalette` | Palette of the warning color. |
-
-| Method | Returns | Description |
-| :--- | :--- | :--- |
-| `Add(string name, KlyPalette palette)` | `void` | Registers an extra semantic color role (e.g. 'tertiary'). |
-
-#### `KlyDefaults`
-
-`Klyroo.UI` · class
-
-Default `Color` and `Size` applied across components.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Color` (get, set) | `KlyColor?` | Color of the components whose `Color` parameter is not set. Null keeps the default of each component. |
-| `Size` (get, set) | `KlySize?` | Size of the components whose `Size` parameter is not set and whose built-in size is medium. Null keeps the default of each component. |
 
 #### `KlyImagePlaceholder`
 
@@ -3309,54 +3254,6 @@ Handed to the component shown by `IKlyOverlayService` as a cascading parameter, 
 | `Cancel()` | `void` | Dismisses the dialog: closes it and gives the caller a canceled result. Does nothing once the dialog has ended. |
 | `Close(TResult value)` | `void` | Completes the dialog: closes it and hands `value` to the caller of `ShowAsync`. Does nothing once the dialog has ended. |
 
-#### `KlyPalette`
-
-`Klyroo.UI` · class
-
-A palette of 11 shades (50, 100, 200 … 900, 950) that a semantic color is mapped to, like the palettes of Tailwind CSS Use the Tailwind v4 defaults (`KlyPalette.Blue`, `KlyPalette.Zinc` …), `KlyPalette.Custom` for your own, or `KlyPalette.Klyroo`, the hand-tuned colors Klyroo.UI ships with.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `static Amber` | `KlyPalette` | Tailwind CSS v4 `amber` palette. |
-| `static Blue` | `KlyPalette` | Tailwind CSS v4 `blue` palette. |
-| `static Cyan` | `KlyPalette` | Tailwind CSS v4 `cyan` palette. |
-| `static Emerald` | `KlyPalette` | Tailwind CSS v4 `emerald` palette. |
-| `static Fuchsia` | `KlyPalette` | Tailwind CSS v4 `fuchsia` palette. |
-| `static Gray` | `KlyPalette` | Tailwind CSS v4 `gray` palette. |
-| `static Green` | `KlyPalette` | Tailwind CSS v4 `green` palette. |
-| `static Indigo` | `KlyPalette` | Tailwind CSS v4 `indigo` palette. |
-| `IsKlyroo` | `bool` | True for `KlyPalette.Klyroo`, which carries no shades. |
-| `static Klyroo` | `KlyPalette` | The colors Klyroo.UI ships with, tuned by hand for contrast (a lime primary, #b6ff00, and a teal secondary). Assigned to a semantic color it keeps that color's default; it has no shades. |
-| `static Lime` | `KlyPalette` | Tailwind CSS v4 `lime` palette. |
-| `static Mauve` | `KlyPalette` | Tailwind CSS v4 `mauve` palette. |
-| `static Mist` | `KlyPalette` | Tailwind CSS v4 `mist` palette. |
-| `Name` | `string` | The name of the palette, such as `blue`. |
-| `static Neutral` | `KlyPalette` | Tailwind CSS v4 `neutral` palette. |
-| `static Olive` | `KlyPalette` | Tailwind CSS v4 `olive` palette. |
-| `static Orange` | `KlyPalette` | Tailwind CSS v4 `orange` palette. |
-| `static Pink` | `KlyPalette` | Tailwind CSS v4 `pink` palette. |
-| `static Purple` | `KlyPalette` | Tailwind CSS v4 `purple` palette. |
-| `static Red` | `KlyPalette` | Tailwind CSS v4 `red` palette. |
-| `static Rose` | `KlyPalette` | Tailwind CSS v4 `rose` palette. |
-| `static ShadeNumbers` | `IReadOnlyList<int>` | The shade numbers of a palette, lightest first. |
-| `Shades` | `IReadOnlyList<string>` | The shades as given, lightest first (empty for `KlyPalette.Klyroo`). |
-| `static Sky` | `KlyPalette` | Tailwind CSS v4 `sky` palette. |
-| `static Slate` | `KlyPalette` | Tailwind CSS v4 `slate` palette. |
-| `static Stone` | `KlyPalette` | Tailwind CSS v4 `stone` palette. |
-| `static TailwindPalettes` | `IReadOnlyList<KlyPalette>` | Every Tailwind CSS v4 default palette, in Tailwind's order. |
-| `static Taupe` | `KlyPalette` | Tailwind CSS v4 `taupe` palette. |
-| `static Teal` | `KlyPalette` | Tailwind CSS v4 `teal` palette. |
-| `this[int shade]` | `string` | One shade as given, for example `palette[500]`. |
-| `static Violet` | `KlyPalette` | Tailwind CSS v4 `violet` palette. |
-| `static Yellow` | `KlyPalette` | Tailwind CSS v4 `yellow` palette. |
-| `static Zinc` | `KlyPalette` | Tailwind CSS v4 `zinc` palette. |
-
-| Method | Returns | Description |
-| :--- | :--- | :--- |
-| `static Custom(string name, IReadOnlyDictionary<int, string> shades)` | `KlyPalette` | A palette from all 11 shades, keyed by shade number (50 to 950). |
-| `static Custom(string name, params string[] shades)` | `KlyPalette` | A palette from its 11 shades, lightest (50) first. |
-| `ToString()` | `string` | Returns the name of the palette. |
-
 #### `KlyPersistedStateBudget`
 
 `Klyroo.UI` · class
@@ -3377,15 +3274,15 @@ The share of persistent component state that the Klyroo libraries of one page ma
 | `static SentBytes(string key, string text)` | `long` | What a value persisted as text under `key` weighs in the message that starts a Server circuit. Blazor writes the text as a JSON string, which escapes quotes, `+`, `<` and non-ASCII characters, keeps it as bytes in a dictionary that is serialized with base64, then protects and base64-encodes the whole state again: about the escaped length plus the key, times 16/9. |
 | `TryReserve(long bytes)` | `bool` | Takes `bytes` from the budget when they fit, and returns whether they did. Nothing is taken when they do not. |
 
-#### `KlyRemoteOptions`
+#### `KlyRemoteOptions<TValue>`
 
 `Klyroo.UI` · class
 
-Loads options from a `KlyOptionsProvider` one page at a time: the pages listed so far, the search term, the cancellation of stale requests and the error state. It is the engine behind `KlySelectMenu` and `KlyInputMenu` when they have an `OptionsProvider`, public so that components of other Klyroo libraries (such as filter editors) list remote options the same way. A plain class with no rendering: `changed` is called after every transition, possibly on another thread, so a component calls `InvokeAsync(StateHasChanged)`. Dispose it with the component: it cancels the request in flight.
+Loads strongly-typed options from a `KlyOptionsProvider` one page at a time: the pages listed so far, the search term, the cancellation of stale requests and the error state. It is the engine behind `KlySelectMenu`, `KlyMultiSelectMenu` and `KlyInputMenu` when they have an `OptionsProvider`, public so that components of other Klyroo libraries (such as filter editors) list remote options the same way. A plain class with no rendering: `changed` is called after every transition, possibly on another thread, so a component calls `InvokeAsync(StateHasChanged)`. Dispose it with the component: it cancels the request in flight.
 
 | Constructor | Description |
 | :--- | :--- |
-| `KlyRemoteOptions(KlyOptionsProvider provider, Action changed)` | Creates the engine. |
+| `KlyRemoteOptions<TValue>(KlyOptionsProvider<TValue> provider, Action changed)` | Creates the engine. |
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
@@ -3395,10 +3292,10 @@ Loads options from a `KlyOptionsProvider` one page at a time: the pages listed s
 | :--- | :--- | :--- |
 | `Busy` | `bool` | A page is on its way: `KlyRemoteOptions.Status` is `KlyRemoteStatus.Loading` or `KlyRemoteStatus.LoadingMore`. |
 | `HasMore` | `bool` | Whether the source has another page after the last one listed (`KlyRemoteOptions.LoadMoreAsync` asks for it). |
-| `Items` | `IReadOnlyList<KlySelectItem>` | The options of the pages loaded so far, in the order of the source. The value of each is the text of the value the provider gave (a string as it is, a number or a date in the invariant culture, an enum by name), which is how the engine tells options apart. The list is live: read it on the thread that renders, and copy it to keep it. |
+| `Items` | `IReadOnlyList<IKlySelectItem<TValue>>` | The options of the pages loaded so far, in the order of the source, with their typed values. The list is live: read it on the thread that renders, and copy it to keep it. |
 | `MinLength` (get, set) | `int` | Terms shorter than this (and not empty) are not searched. An empty term always lists the unfiltered options. |
 | `PageSize` (get, set) | `int` | The number of options asked per page (at least 1). |
-| `Provider` (get, set) | `KlyOptionsProvider` | The provider used for the next request. A parent that renders again with an equal one (a lambda that captures) keeps the state of the list. |
+| `Provider` (get, set) | `KlyOptionsProvider<TValue>` | The provider used for the next request. A parent that renders again with an equal one (a lambda that captures) keeps the state of the list. |
 | `Status` | `KlyRemoteStatus` | Where the engine stands. |
 | `Term` | `string` | The trimmed term of the current (or last) search. |
 
@@ -3487,7 +3384,7 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | `Accordion` | `ComponentTheme` | Theme of `KlyAccordion`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Alert` | `ComponentTheme` | Theme of `KlyAlert`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `AllowUnsafeLinks` (get, set) | `bool` | Lets the link components (`KlyLink`, `KlyButton`, the items of breadcrumbs, menus, lists, trees and the like) draw any address. By default an address whose scheme is `javascript:`, `vbscript:` or `data:` is left out of `href` (read the way a browser reads it: case, tabs, line breaks, leading spaces and control characters ignored), because addresses often come from data and such a link runs script when clicked. Set it only when the app puts such addresses in its links itself and never from data. |
-| `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the `ComponentTheme` properties of this class, whichever file declares them, then those of each registered `KlyrooOptions.Extension`. Feeds the Tailwind build and the generated-assets tests. |
+| `AllThemes` | `IEnumerable<ComponentTheme>` | Every theme: the built-in component themes of this class, then those of each registered `KlyrooOptions.Extension`. Discovered without reflection (Native AOT safe). Feeds the Tailwind build and the generated-assets tests. |
 | `App` | `ComponentTheme` | Theme of `KlyApp`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `AuthForm` | `ComponentTheme` | Theme of `KlyAuthForm`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Avatar` | `ComponentTheme` | Theme of `KlyAvatar`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
@@ -3504,7 +3401,6 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | `Carousel` | `ComponentTheme` | Theme of `KlyCarousel`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `ChangelogVersion` | `ComponentTheme` | Theme of `KlyChangelogVersion`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `ChangelogVersions` | `ComponentTheme` | Theme of `KlyChangelogVersions`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
-| `Chart` | `ComponentTheme` | Theme of `KlyChart`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `ChatAttachment` | `ComponentTheme` | Theme of `KlyChatAttachment`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `ChatMessage` | `ComponentTheme` | Theme of `KlyChatMessage`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `ChatMessages` | `ComponentTheme` | Theme of `KlyChatMessages`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
@@ -3636,11 +3532,12 @@ Global configuration of Klyroo.UI. Register it from code shared by the server an
 | `ToggleGroup` | `ComponentTheme` | Theme of `KlyToggleGroup`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Tooltip` | `ComponentTheme` | Theme of `KlyTooltip`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 | `Tree` | `ComponentTheme` | Theme of `KlyTree`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
+| `Unstyled` (get, set) | `bool` | Headless/unstyled mode: when `true`, built-in theme slot and variant classes are omitted so every slot starts empty, while `KlyTheme` scopes, `Ui` overrides and `Class` parameters still apply. Becomes read-only the first time a component renders: configure it in `AddKlyrooUi`. |
 | `User` | `ComponentTheme` | Theme of `KlyUser`: the default classes of its slots, its variants and its defaults. Configure it in `AddKlyrooUi`; it becomes read-only the first time a component renders with it. |
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
-| `Extension<T>()` | `T` | The options of a sister package, created on the first call and shared afterwards: one instance per `T` and per `KlyrooOptions`, whichever thread asks first. Its public `ComponentTheme` properties are themes like those of this class: `KlyrooOptions.AllThemes` lists them, the Tailwind class extractor and the docs bundle read them, and a theme becomes read-only when a component resolves it, with the same `InvalidOperationException` as the themes of this class. |
+| `Extension<T>()` | `T` | The options of a sister package, created on the first call and shared afterwards: one instance per `T` and per `KlyrooOptions`, whichever thread asks first. `T` implements `IKlyThemeExtension` so `KlyrooOptions.AllThemes` and the Tailwind class extractor discover its themes without reflection (trimming and Native AOT safe). |
 | `ResolveLocale(CultureInfo culture)` | `KlyLocale` | The locale for a culture: `KlyrooOptions.Locale` when set, otherwise the match in `KlyrooOptions.Locales` (see `KlyLocales.Resolve`). The result of each culture is cached, and the first call makes `KlyrooOptions.Locale` and `KlyrooOptions.Locales` read-only. |
 
 #### `KlySearchEventArgs`
@@ -3669,7 +3566,7 @@ Payload of the `kly-toggle` browser event raised by Klyroo custom elements when 
 
 `Klyroo.UI.Theming` · class
 
-Declarative theme of a component, the C# counterpart of a tailwind-variants definition: base classes per slot, classes per variant value, compound variants and default variant values. Every class must be written as a literal so the Tailwind build can see it. Overriding a theme through `AddKlyrooUi` appends classes; conflicts are resolved by tailwind-merge, so the last class wins.
+Declarative theme of a component, the C# counterpart of a tailwind-variants definition: base classes per slot, classes per variant value, compound variants and default variant values. Every class must be written as a literal so the Tailwind build can see it. Overriding a theme through `AddKlyrooUi` appends classes; conflicts are resolved by tailwind-merge, so the last class wins. Use `ComponentTheme.ReplaceSlot` or `ComponentTheme.ClearSlot` to replace or clear a slot's base classes.
 
 | Constructor | Description |
 | :--- | :--- |
@@ -3686,8 +3583,10 @@ Declarative theme of a component, the C# counterpart of a tailwind-variants defi
 | Method | Returns | Description |
 | :--- | :--- | :--- |
 | `AllClassTokens()` | `IEnumerable<string>` | Every class token used anywhere in the theme. Feeds the Tailwind build. |
+| `ClearSlot(string slot)` | `ComponentTheme` | Clears a slot's base classes to an empty string. |
 | `Compound(Dictionary<string, string> when, string slot, string classes)` | `ComponentTheme` | Appends classes applied to `slot` when every entry of `when` matches. The dictionary is copied. |
 | `Default(string variant, string value)` | `ComponentTheme` | Sets the value of a variant that applies when a component does not choose one. |
+| `ReplaceSlot(string slot, string classes)` | `ComponentTheme` | Replaces a slot's base classes instead of appending to them. |
 | `Slot(string slot, string classes)` | `ComponentTheme` | Appends classes to a slot's base classes. |
 | `Variant(string variant, string value, string slot, string classes)` | `ComponentTheme` | Appends classes applied to `slot` when variant `variant` equals `value`. |
 
@@ -4037,57 +3936,6 @@ Per-instance class overrides of the slots of `KlyChangelogVersion`, passed to it
 | `Meta` (init) | `string?` | Classes merged into the `meta` slot of `KlyChangelogVersion`, after the theme and the app configuration. |
 | `Root` (init) | `string?` | Classes merged into the `root` slot of `KlyChangelogVersion`, after the theme and the app configuration. |
 | `Title` (init) | `string?` | Classes merged into the `title` slot of `KlyChangelogVersion`, after the theme and the app configuration. |
-
-#### `ChartUi`
-
-`Klyroo.UI` · record
-
-Per-instance class overrides of `KlyChart` slots.
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `AxisLine` (init) | `string?` | Classes merged into the `axisLine` slot of `KlyChart`, after the theme and the app configuration. |
-| `AxisTitle` (init) | `string?` | Classes merged into the `axisTitle` slot of `KlyChart`, after the theme and the app configuration. |
-| `Bar` (init) | `string?` | Classes merged into the `bar` slot of `KlyChart`, after the theme and the app configuration. |
-| `Center` (init) | `string?` | Classes merged into the `center` slot of `KlyChart`, after the theme and the app configuration. |
-| `Details` (init) | `string?` | Classes merged into the `details` slot of `KlyChart`, after the theme and the app configuration. |
-| `Funnel` (init) | `string?` | Classes merged into the `funnel` slot of `KlyChart`, after the theme and the app configuration. |
-| `FunnelBar` (init) | `string?` | Classes merged into the `funnelBar` slot of `KlyChart`, after the theme and the app configuration. |
-| `FunnelEmpty` (init) | `string?` | Classes merged into the `funnelEmpty` slot of `KlyChart`, after the theme and the app configuration. |
-| `FunnelHeader` (init) | `string?` | Classes merged into the `funnelHeader` slot of `KlyChart`, after the theme and the app configuration. |
-| `FunnelLabel` (init) | `string?` | Classes merged into the `funnelLabel` slot of `KlyChart`, after the theme and the app configuration. |
-| `FunnelStep` (init) | `string?` | Classes merged into the `funnelStep` slot of `KlyChart`, after the theme and the app configuration. |
-| `FunnelValue` (init) | `string?` | Classes merged into the `funnelValue` slot of `KlyChart`, after the theme and the app configuration. |
-| `Grid` (init) | `string?` | Classes merged into the `grid` slot of `KlyChart`, after the theme and the app configuration. |
-| `Hit` (init) | `string?` | Classes merged into the `hit` slot of `KlyChart`, after the theme and the app configuration. |
-| `HitArea` (init) | `string?` | Classes merged into the `hitArea` slot of `KlyChart`, after the theme and the app configuration. |
-| `Legend` (init) | `string?` | Classes merged into the `legend` slot of `KlyChart`, after the theme and the app configuration. |
-| `LegendItem` (init) | `string?` | Classes merged into the `legendItem` slot of `KlyChart`, after the theme and the app configuration. |
-| `LegendLabel` (init) | `string?` | Classes merged into the `legendLabel` slot of `KlyChart`, after the theme and the app configuration. |
-| `LegendSwatch` (init) | `string?` | Classes merged into the `legendSwatch` slot of `KlyChart`, after the theme and the app configuration. |
-| `LegendValue` (init) | `string?` | Classes merged into the `legendValue` slot of `KlyChart`, after the theme and the app configuration. |
-| `Line` (init) | `string?` | Classes merged into the `line` slot of `KlyChart`, after the theme and the app configuration. |
-| `Marker` (init) | `string?` | Classes merged into the `marker` slot of `KlyChart`, after the theme and the app configuration. |
-| `Plot` (init) | `string?` | Classes merged into the `plot` slot of `KlyChart`, after the theme and the app configuration. |
-| `Point` (init) | `string?` | Classes merged into the `point` slot of `KlyChart` (a mark of a scatter chart), after the theme and the app configuration. |
-| `Reference` (init) | `string?` | Classes merged into the `reference` slot of `KlyChart` (a reference line), after the theme and the app configuration. |
-| `ReferenceBand` (init) | `string?` | Classes merged into the `referenceBand` slot of `KlyChart` (a reference band), after the theme and the app configuration. |
-| `ReferenceLabel` (init) | `string?` | Classes merged into the `referenceLabel` slot of `KlyChart` (the label of a reference line or band), after the theme and the app configuration. |
-| `Root` (init) | `string?` | Classes merged into the `root` slot of `KlyChart`, after the theme and the app configuration. |
-| `Slice` (init) | `string?` | Classes merged into the `slice` slot of `KlyChart`, after the theme and the app configuration. |
-| `Summary` (init) | `string?` | Classes merged into the `summary` slot of `KlyChart`, after the theme and the app configuration. |
-| `Svg` (init) | `string?` | Classes merged into the `svg` slot of `KlyChart`, after the theme and the app configuration. |
-| `Table` (init) | `string?` | Classes merged into the `table` slot of `KlyChart`, after the theme and the app configuration. |
-| `TableWrapper` (init) | `string?` | Classes merged into the `tableWrapper` slot of `KlyChart`, after the theme and the app configuration. |
-| `Td` (init) | `string?` | Classes merged into the `td` slot of `KlyChart`, after the theme and the app configuration. |
-| `Th` (init) | `string?` | Classes merged into the `th` slot of `KlyChart`, after the theme and the app configuration. |
-| `Tick` (init) | `string?` | Classes merged into the `tick` slot of `KlyChart`, after the theme and the app configuration. |
-| `Tooltip` (init) | `string?` | Classes merged into the `tooltip` slot of `KlyChart`, after the theme and the app configuration. |
-| `TooltipIndicator` (init) | `string?` | Classes merged into the `tooltipIndicator` slot of `KlyChart`, after the theme and the app configuration. |
-| `TooltipLabel` (init) | `string?` | Classes merged into the `tooltipLabel` slot of `KlyChart`, after the theme and the app configuration. |
-| `TooltipRow` (init) | `string?` | Classes merged into the `tooltipRow` slot of `KlyChart`, after the theme and the app configuration. |
-| `TooltipTitle` (init) | `string?` | Classes merged into the `tooltipTitle` slot of `KlyChart`, after the theme and the app configuration. |
-| `TooltipValue` (init) | `string?` | Classes merged into the `tooltipValue` slot of `KlyChart`, after the theme and the app configuration. |
 
 #### `ChatAttachmentUi`
 
@@ -4674,17 +4522,17 @@ An entry of `KlyEditorSuggestionMenu`: a block or a format the user can insert.
 
 | Constructor | Description |
 | :--- | :--- |
-| `EditorSuggestionItem(EditorAction action, string label)` | Creates an entry for an action. |
+| `EditorSuggestionItem(KlyEditorAction action, string label)` | Creates an entry for an action. |
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
-| `Action` | `EditorAction` | What the entry inserts or applies. |
+| `Action` | `KlyEditorAction` | What the entry inserts or applies. |
 | `static Defaults` | `IReadOnlyList<EditorSuggestionItem>` | The default entries in English. The menu itself uses `EditorSuggestionItem.For` with the messages of the locale in effect. |
 | `Description` (init) | `string?` | Text shown under the label. |
 | `Disabled` (init) | `bool` | Disables the entry. |
 | `Keywords` (init) | `string?` | Extra words the typed text is matched against. |
 | `Label` | `string` | Text of the entry. |
-| `Level` (init) | `int` | Heading level for `EditorAction.Heading`. |
+| `Level` (init) | `int` | Heading level for `KlyEditorAction.Heading`. |
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
@@ -4698,16 +4546,16 @@ A button of `KlyEditorToolbar`, or a separator between groups of buttons.
 
 | Constructor | Description |
 | :--- | :--- |
-| `EditorToolbarItem(EditorAction action)` | Creates a button for an action. |
+| `EditorToolbarItem(KlyEditorAction action)` | Creates a button for an action. |
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
-| `Action` | `EditorAction` | What the button does. |
+| `Action` | `KlyEditorAction` | What the button does. |
 | `static BubbleDefaults` | `IReadOnlyList<EditorToolbarItem>` | Inline formatting: what a bubble toolbar shows by default. |
 | `static Defaults` | `IReadOnlyList<EditorToolbarItem>` | Formatting buttons and lists, grouped: what a fixed toolbar shows by default. |
 | `IsSeparator` | `bool` | True for `EditorToolbarItem.Separator`, which is a line between groups and not a button. |
 | `Label` (init) | `string?` | Accessible name and tooltip. Defaults to the text of `KlyMessages` for the action. |
-| `Level` (init) | `int` | Heading level for `EditorAction.Heading`. |
+| `Level` (init) | `int` | Heading level for `KlyEditorAction.Heading`. |
 | `static Separator` | `EditorToolbarItem` | A thin line between two groups of buttons. |
 
 | Method | Returns | Description |
@@ -5148,7 +4996,7 @@ A button or link shown in a block, drawn as a small `KlyButton`.
 | `Label` (init) | `string` | The button text. |
 | `OnClick` (init) | `EventCallback` | The callback invoked when the button is clicked. The button stays disabled until the page is interactive when this is set and there is no `KlyActionItem.Href`. |
 | `Target` (init) | `KlyLinkTarget?` | The `target` of the link, such as `KlyLinkTarget.Blank`. It applies only with `KlyActionItem.Href`. |
-| `Variant` (init) | `ButtonVariant` | The button look (outline by default). |
+| `Variant` (init) | `KlyButtonVariant` | The button look (outline by default). |
 
 #### `KlyAuthField`
 
@@ -5292,81 +5140,6 @@ A slide of a `KlyCarousel`.
 | :--- | :--- | :--- |
 | `Content` (init) | `RenderFragment?` | Content of the slide. |
 | `Label` (init) | `string?` | Accessible name of the slide. Defaults to "1 of 3". |
-
-#### `KlyChartCategory<TItem>`
-
-`Klyroo.UI` · record
-
-One series of a chart: where its value comes from in a row, and how it is named and colored.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyChartCategory<TItem>(string Key, Func<TItem, double?> Value)` | One series of a chart: where its value comes from in a row, and how it is named and colored. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Color` (init) | `KlyColor?` | The color of the series, through the `--kly-color` tokens. Defaults to the chart's palette, in order. |
-| `Key` (init) | `string` | Identifies the series. Also its name when there is no `KlyChartCategory.Label`. |
-| `Label` (init) | `string?` | The name shown in the legend, the tooltip and the table. Defaults to `KlyChartCategory.Key`. |
-| `Size` (init) | `Func<TItem, double?>?` | Opt-in, for `KlyChartType.Scatter`: a third measure of the row that sets the area of its mark (a bubble chart). The largest size of the chart gets the largest bubble and the area grows with the size, so a size twice as large looks twice as large; a missing, zero or negative size gets the smallest mark. The tooltip and the table show it. Other chart types ignore it. |
-| `Value` (init) | `Func<TItem, double?>` | The value of the series in a row. `null` leaves a gap. |
-
-#### `KlyChartIndexReference<TIndex>`
-
-`Klyroo.UI` · record
-
-A reference line or band on the index axis of a `KlyChart` (`IndexReferences`): a release date, a weekend, an incident. On an axis placed by value (`IndexScale`, or a scatter chart) it stands at its value and the axis stretches to include it; on a category axis it stands at the row whose index equals it (a band covers the rows from one to the other), and one that matches no row is left out.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyChartIndexReference<TIndex>(TIndex at, string? label = null)` | A line at an index. |
-| `KlyChartIndexReference<TIndex>(TIndex from, TIndex to, string? label = null)` | A band from one index to another. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Color` (init) | `KlyColor?` | The color of the line or band, through the `--kly-color` tokens. Defaults to neutral. |
-| `From` (init) | `TIndex` | The index of a line, or one end of a band. |
-| `IsBand` (init) | `bool` | Whether it is a band from `KlyChartIndexReference.From` to `KlyChartIndexReference.To` rather than a line. |
-| `Label` (init) | `string?` | The text beside the line or in the band, and its name in the description of the chart. Without it, the chart calls it a reference. |
-| `To` (init) | `TIndex` | The index of a line, or the other end of a band. |
-
-#### `KlyChartReference`
-
-`Klyroo.UI` · record
-
-A reference line or band on the value axis of a `KlyChart` (`References`): a target, a threshold, a normal range. It is drawn across the plot behind the series (a band) or over them (a line, dashed), with its label at the end, the value axis stretches to include it, and the chart describes it to a screen reader and in the caption of its data table.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyChartReference(double value, string? label = null)` | A line at a value. |
-| `KlyChartReference(double from, double to, string? label = null)` | A band from one value to another. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Color` (init) | `KlyColor?` | The color of the line or band, through the `--kly-color` tokens. Defaults to neutral. |
-| `From` (init) | `double` | The value of a line, or one end of a band. |
-| `IsBand` (init) | `bool` | Whether it is a band from `KlyChartReference.From` to `KlyChartReference.To` rather than a line. |
-| `Label` (init) | `string?` | The text beside the line or in the band, and its name in the description of the chart. Without it, the chart calls it a reference. |
-| `To` (init) | `double` | The value of a line, or the other end of a band. |
-
-#### `KlyChartSelectEventArgs<TItem, TIndex>`
-
-`Klyroo.UI` · record
-
-What `KlyChart.OnSelect` reports: the row of the bar, point or slice that was clicked or chosen with Enter or Space.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyChartSelectEventArgs<TItem, TIndex>(int Row, TIndex Index, string? SeriesKey, int SeriesIndex, double? Value, TItem Item)` | What `KlyChart.OnSelect` reports: the row of the bar, point or slice that was clicked or chosen with Enter or Space. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Index` (init) | `TIndex` | The value of the row on the x axis (`KlyChart.Index`): a date, a number, a label. The label of the slice with a donut. |
-| `Item` (init) | `TItem` | The row of `KlyChart.Data`. |
-| `Row` (init) | `int` | The position of the row in `KlyChart.Data`. |
-| `SeriesIndex` (init) | `int` | The position of that series in `KlyChart.Categories`, or -1 when the chart has none or the pick named none. |
-| `SeriesKey` (init) | `string?` | The `KlyChartCategory.Key` of the series that was picked (the only category of a donut or of a chart with one series), or null when the chart has none or the pick named none (the keyboard on a chart with several series: the handler chooses from `Item`). |
-| `Value` (init) | `double?` | The value of that series in the row, or null for a gap or when no series was named. |
 
 #### `KlyCheckboxItem<TValue>`
 
@@ -5701,26 +5474,6 @@ One item of a `KlyList`.
 | `Meta` (init) | `string?` | Text shown at the end of the row. |
 | `Text` (init) | `string` | The item text. It is a link when `KlyListItem.Href` is set. |
 
-#### `KlyLocale`
-
-`Klyroo.UI` · record
-
-A language of the UI: its code, its name, its writing direction and every text the components render. Locale definition for component labels and text direction. Use a built-in one from `KlyLocales`, derive one with `KlyLocales.Extend`, or create it with `new KlyLocale(...)`.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyLocale(string Code, string Name, KlyDirection Dir, KlyMessages Messages)` | A language of the UI: its code, its name, its writing direction and every text the components render. Locale definition for component labels and text direction. Use a built-in one from `KlyLocales`, derive one with `KlyLocales.Extend`, or create it with `new KlyLocale(...)`. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `Code` (init) | `string` | A culture name such as "fr" or "pt-BR". It is the value written to the culture cookie by `KlyLocaleSelect`, the `lang` attribute of the page, and the culture used to format dates and numbers. |
-| `Culture` | `CultureInfo` | The culture of `KlyLocale.Code`, used by date, number and file size formatting when a component has no explicit `Culture`. A code the runtime does not know gives the invariant culture. |
-| `Dir` (init) | `KlyDirection` | The writing direction of the language, `KlyDirection.Ltr` or `KlyDirection.Rtl`. |
-| `DirAttribute` | `string` | The value of the `dir` attribute: "ltr" or "rtl". |
-| `Flag` (init) | `string?` | Shown before the name by `KlyLocaleSelect`: a flag emoji, or any short text. Some systems (Windows) draw flag emoji as letters. |
-| `Messages` (init) | `KlyMessages` | The texts of the components. |
-| `Name` (init) | `string` | The name of the language in that language ("Français"), shown by `KlyLocaleSelect`. |
-
 #### `KlyMenuItem`
 
 `Klyroo.UI` · record
@@ -5744,245 +5497,6 @@ An entry of `KlyDropdownMenu`: an action, a link (with `KlyMenuItem.Href`), a he
 | :--- | :--- | :--- |
 | `static Heading(string label)` | `KlyMenuItem` | Creates a heading that names the group of items below it. |
 | `static Separator()` | `KlyMenuItem` | Creates a separator between two groups of items. |
-
-#### `KlyMessages`
-
-`Klyroo.UI` · record
-
-Every text the components render: accessible names, labels, placeholders, announcements. A `KlyLocale` carries one set; build a variant with a `with` expression (`KlyLocales.En.Messages with { Close = "Dismiss" }`).
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `AllDay` (init) | `string` | The time of a schedule event that lasts whole days (`"All day"`). |
-| `AuthFormIncompleteCode` (init) | `string` | Error of an incomplete one-time code; `{0}` is the number of characters. |
-| `AuthFormInvalidEmail` (init) | `string` | Error that `KlyAuthForm` shows when an email field holds an address that is not valid. |
-| `AuthFormRequired` (init) | `string` | Error of an empty required field of an auth form; `{0}` is the field label. |
-| `AuthFormSeparator` (init) | `string` | Text between the providers and the fields of an auth form, unless `Separator` is set. |
-| `AuthFormShowPassword` (init) | `string` | Accessible name of the button of an auth form that shows or hides a password. |
-| `AuthFormSubmit` (init) | `string` | Label of the submit button of an auth form that has none. |
-| `Breadcrumb` (init) | `string` | Accessible name of the navigation landmark of `KlyBreadcrumb`. |
-| `Brightness` (init) | `string` | Accessible name of the brightness control of `KlyColorPicker`. |
-| `Cancel` (init) | `string` | Label of the cancel button of the dialog opened by `IKlyOverlayService.ConfirmAsync`. |
-| `CarouselRoleDescription` (init) | `string` | Spoken by screen readers for the carousel itself (`aria-roledescription`). |
-| `CarouselSlideRoleDescription` (init) | `string` | Spoken by screen readers for each slide (`aria-roledescription`). |
-| `ChartArea` (init) | `string` | Accessible name of an area chart (`KlyChart`), read before its generated description. |
-| `ChartBar` (init) | `string` | Accessible name of a bar chart (`KlyChart`), read before its generated description. |
-| `ChartBarHorizontal` (init) | `string` | Accessible name of a horizontal bar chart (`KlyChart`), read before its generated description. |
-| `ChartDonut` (init) | `string` | Accessible name of a donut chart (`KlyChart`), read before its generated description. |
-| `ChartHint` (init) | `string` | Accessible name of a chart that can be explored with the keyboard. |
-| `ChartHintSelect` (init) | `string` | Added to `KlyMessages.ChartHint` when the chart reports a selection (`OnSelect`): how to choose the point the arrow keys are on. |
-| `ChartIndex` (init) | `string` | Header of the first column of the data table, when the chart has no x axis title. |
-| `ChartLegend` (init) | `string` | Accessible name of the legend. |
-| `ChartLine` (init) | `string` | Kind of chart, used in the generated description. |
-| `ChartRange` (init) | `string` | One series in the description. {0} name, {1} lowest value, {2} highest value. |
-| `ChartReference` (init) | `string` | The name of a reference line or band that has no label. |
-| `ChartReferenceBand` (init) | `string` | One reference band in `KlyMessages.ChartReferences`. {0} its label, {1} one end, {2} the other. |
-| `ChartReferenceLine` (init) | `string` | One reference line in `KlyMessages.ChartReferences`. {0} its label, {1} its value. |
-| `ChartReferences` (init) | `string` | The reference lines and bands of a chart, read after its description and in the caption of its data table. {0} the references (each formatted with `KlyMessages.ChartReferenceLine` or `KlyMessages.ChartReferenceBand`). |
-| `ChartScatter` (init) | `string` | Accessible name of a scatter chart (`KlyChart`), read before its generated description. |
-| `ChartSizeOf` (init) | `string` | The size of a bubble of a scatter chart, in the tooltip and as the header of its column in the data table. {0} is the name of the series. |
-| `ChartSlice` (init) | `string` | One slice in the description. {0} name, {1} value, {2} share. |
-| `ChartSummary` (init) | `string` | Generated description of a line, area or bar chart. {0} kind, {1} number of points, {2} first, {3} last, {4} the series (each formatted with `KlyMessages.ChartRange`). |
-| `ChartSummaryDonut` (init) | `string` | Generated description of a donut chart. {0} kind, {1} the slices (each formatted with `KlyMessages.ChartSlice`). |
-| `ChartTable` (init) | `string` | Summary of the disclosure that holds the chart's data table. |
-| `ChartValue` (init) | `string` | The name of the series of a funnel `KlyChart` or a chart without a name, used in the tooltip and the data table (`"Value"`). |
-| `ChatAssistant` (init) | `string` | Name of the author of an assistant message in `KlyChatMessage`, used as the accessible name of its avatar. |
-| `ChatAttachmentFailed` (init) | `string` | Word that `KlyChatAttachment` shows when the upload of a file failed. |
-| `ChatAttachmentUploading` (init) | `string` | Read out after the name of an attachment that is uploading or failed. |
-| `ChatConversation` (init) | `string` | Accessible name of the list of messages of a conversation. |
-| `ChatError` (init) | `string` | Shown under the messages when the last request failed. |
-| `ChatJumpToLatest` (init) | `string` | Text of the button that scrolls a conversation back to its latest message. |
-| `ChatPromptLabel` (init) | `string` | Accessible name and placeholder of the message field of a chat prompt. |
-| `ChatPromptPlaceholder` (init) | `string` | Placeholder of the text area of `KlyChatPrompt`. |
-| `ChatRemoveAttachment` (init) | `string` | Accessible name of the button that removes an attachment: {0} is the file name. |
-| `ChatResponding` (init) | `string` | Read out while an answer is pending or arriving. |
-| `ChatRetry` (init) | `string` | Label of the retry button of `KlyChatPromptSubmit`, shown after an error. |
-| `ChatSend` (init) | `string` | Accessible names of the submit button of a chat prompt: send, stop the answer, retry after an error. |
-| `ChatStop` (init) | `string` | Label of the stop button of `KlyChatPromptSubmit`, shown while an answer is on its way. |
-| `ChatSystem` (init) | `string` | Name of the author of a system message in `KlyChatMessage`, used as the accessible name of its avatar. |
-| `ChatThinking` (init) | `string` | Label of a reasoning block while it streams, and when it is done without a known duration. |
-| `ChatThought` (init) | `string` | Title of `KlyChatReasoning` once the reasoning has finished. |
-| `ChatThoughtFor` (init) | `string` | Label of a finished reasoning block: {0} is the number of seconds. |
-| `ChatToolFailed` (init) | `string` | Word that `KlyChatTool` adds to its name when the tool call failed. |
-| `ChatToolRunning` (init) | `string` | Read out after the name of a tool call that is running or failed. |
-| `ChatUser` (init) | `string` | Accessible names of the authors of a message. |
-| `ChooseDate` (init) | `string` | Accessible name of the button of `KlyInputDate` that opens its calendar. |
-| `Close` (init) | `string` | Accessible name of the close button of alerts, banners, modals, drawers, slideovers, toasts, tags, chat attachments and the other dismissible components. |
-| `CollapseSidebar` (init) | `string` | Name of the button that collapses a sidebar to icons; it is pressed while the sidebar is collapsed. |
-| `ColorMode` (init) | `string` | Accessible name of `KlyColorModeSelect`. |
-| `ColorModeDark` (init) | `string` | Label of the dark option of `KlyColorModeSelect`. |
-| `ColorModeLight` (init) | `string` | Label of the light option of `KlyColorModeSelect`. |
-| `ColorModeSystem` (init) | `string` | Label of the option of `KlyColorModeSelect` that follows the system setting. |
-| `CommandPaletteClose` (init) | `string` | Accessible name of the "Esc" button that closes a `KlyCommandPalette` opened with `CloseOnSelect` (a content search, a dashboard search). It starts with the visible text of the button, so a voice control user can say it (WCAG 2.5.3). |
-| `CommandResults` (init) | `string` | Announced to screen readers after filtering; `{0}` is the number of results. |
-| `Confirm` (init) | `string` | Label of the confirm button of the dialog opened by `IKlyOverlayService.ConfirmAsync`. |
-| `ContentNavigation` (init) | `string` | Accessible name of a `KlyContentNavigation` that has no `AriaLabel`. |
-| `ContentNext` (init) | `string` | Caption of the link to the next page. |
-| `ContentPrevious` (init) | `string` | Caption of the link to the previous page. |
-| `ContentSearch` (init) | `string` | Accessible name of the documentation search dialog and its search field. |
-| `ContentSearchButton` (init) | `string` | Text of the button that opens the documentation search. |
-| `ContentSearchError` (init) | `string` | Shown when the search index could not be fetched. |
-| `ContentSearchLoading` (init) | `string` | Shown while the search index of a `KlyContentSearch` with an `IndexUrl` is being fetched. |
-| `ContentSearchPlaceholder` (init) | `string` | Placeholder of the documentation search field. |
-| `ContentSearchRetry` (init) | `string` | Text of the button that fetches the search index again after an error. |
-| `ContentSurround` (init) | `string` | Accessible name of the previous and next page links. |
-| `ContentToc` (init) | `string` | Title of a `KlyContentToc` that has no `Title`. |
-| `ContextMenu` (init) | `string` | Accessible name of the menu of `KlyContextMenu`. |
-| `CopyValue` (init) | `string` | The accessible name of a copy button. `{0}` is the label or value it copies (`"Copy Email"`). |
-| `DashboardSearch` (init) | `string` | Accessible name of the dashboard search dialog and its search field. |
-| `DashboardSearchButton` (init) | `string` | Text of the button that opens the dashboard search. |
-| `DashboardSearchPlaceholder` (init) | `string` | Placeholder of the dashboard search field. |
-| `DayCount` (init) | `Func<int, string>` | The length of a range `KlyDateTile` or of an all-day event of a schedule, given the number of days (`"7 days"`). |
-| `DayPeriod` (init) | `string` | Accessible name of the AM/PM segment of `KlyInputTime`. |
-| `DaysOverdue` (init) | `Func<int, string>` | The countdown text of a `KlyDateTile` for a past date, given the number of days (`"3 days overdue"`). |
-| `Details` (init) | `string` | The toggle that opens the lines of a collapsible `KlyBreakdown` (`"Details"`). |
-| `DropFiles` (init) | `string` | Text of the drop zone of `KlyFileUpload`. |
-| `Duration` (init) | `Func<int, string>` | The length of a schedule event, given its total number of minutes (`"1 h 30 min"`, `"45 min"`, `"2 h"`). The length is never negative. |
-| `EditorAddressRefused` (init) | `string` | Explains why the editor refused an address when no list of schemes is known. |
-| `EditorBlockquote` (init) | `string` | Label of the quote button of the editor toolbar and of its slash menu entry. |
-| `EditorBold` (init) | `string` | Label of the bold button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorBulletList` (init) | `string` | Label of the bulleted list button of the editor toolbar and of its slash menu entry. |
-| `EditorClearFormatting` (init) | `string` | Label of the button of the editor toolbar that removes the formatting of the selection. |
-| `EditorCode` (init) | `string` | Label of the inline code button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorCodeBlock` (init) | `string` | Label of the code block button of the editor toolbar and of its slash menu entry. |
-| `EditorDescriptionBlockquote` (init) | `string` | Description of the quote entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionBulletList` (init) | `string` | Description of the bulleted list entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionCodeBlock` (init) | `string` | Description of the code block entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionHeading1` (init) | `string` | Description of the level 1 heading entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionHeading2` (init) | `string` | Description of the level 2 heading entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionHeading3` (init) | `string` | Description of the level 3 heading entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionHorizontalRule` (init) | `string` | Description of the divider entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionOrderedList` (init) | `string` | Description of the numbered list entry of the slash menu of `KlyEditor`. |
-| `EditorDescriptionParagraph` (init) | `string` | Description of the paragraph entry of the slash menu of `KlyEditor`. |
-| `EditorDragHandle` (init) | `string` | Accessible name of the button that drags a block (it also moves with Alt and the arrow keys). |
-| `EditorEmojiMenu` (init) | `string` | Accessible name of the list of the emoji menu. |
-| `EditorHeading` (init) | `string` | Label of a heading button; `{0}` is the level. |
-| `EditorHorizontalRule` (init) | `string` | Label of the divider button of the editor toolbar and of its slash menu entry. |
-| `EditorImage` (init) | `string` | Label of the image button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorImageUrl` (init) | `string` | Accessible name of the field that takes the address of an image (the button is `KlyMessages.EditorLinkApply`). |
-| `EditorItalic` (init) | `string` | Label of the italic button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorLabel` (init) | `string` | Accessible name of the editable area when no label is given. |
-| `EditorLink` (init) | `string` | Label of the link button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorLinkApply` (init) | `string` | Label of the button of the link and image address form of `KlyEditorToolbar` that applies the address. |
-| `EditorLinkRemove` (init) | `string` | Label of the button of the link form of `KlyEditorToolbar` that removes the link. |
-| `EditorLinkUrl` (init) | `string` | Accessible name of the field that takes the address of a link. |
-| `EditorMentionMenu` (init) | `string` | Accessible name of the list of the mention menu. |
-| `EditorMoveDown` (init) | `string` | Accessible name of the action that moves the current block of the editor down. |
-| `EditorMoveUp` (init) | `string` | Accessible name of the action that moves the current block of the editor up. |
-| `EditorNoResults` (init) | `string` | Text shown by the slash, mention and emoji menus of `KlyEditor` when nothing matches what was typed. |
-| `EditorOrderedList` (init) | `string` | Label of the numbered list button of the editor toolbar and of its slash menu entry. |
-| `EditorParagraph` (init) | `string` | Label of the paragraph button of the editor toolbar and of its slash menu entry. |
-| `EditorRedo` (init) | `string` | Label of the redo button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorSchemesOnly` (init) | `string` | Explains why the editor refused an address when it takes only some schemes; `{0}` lists them ("https, http, mailto"). |
-| `EditorStrike` (init) | `string` | Label of the strikethrough button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorSuggestionMenu` (init) | `string` | Accessible name of the list of the slash menu. |
-| `EditorSuggestionText` (init) | `string` | Name of the plain text entry of the slash menu. |
-| `EditorTaskItem` (init) | `string` | Accessible name of the checkbox of a task item; `{0}` is the text of the item. |
-| `EditorTaskList` (init) | `string` | Label of the task list button of the editor toolbar. |
-| `EditorToolbar` (init) | `string` | Accessible name of the editor toolbar. |
-| `EditorUnderline` (init) | `string` | Label of the underline button of the editor toolbar (`KlyEditorToolbar`). |
-| `EditorUndo` (init) | `string` | Label of the undo button of the editor toolbar (`KlyEditorToolbar`). |
-| `ErrorBackHome` (init) | `string` | Label of the link of `KlyError` that goes back to the home page. |
-| `ErrorForbidden` (init) | `string` | Title of `KlyError` for status 403. |
-| `ErrorForbiddenMessage` (init) | `string` | Message of `KlyError` for status 403. |
-| `ErrorNotFound` (init) | `string` | Title of `KlyError` for status 404. |
-| `ErrorNotFoundMessage` (init) | `string` | Message of `KlyError` for status 404. |
-| `ErrorServer` (init) | `string` | Title of `KlyError` for status 500 and any other status without its own text. |
-| `ErrorServerMessage` (init) | `string` | Message of `KlyError` for status 500 and any other status without its own text. |
-| `ErrorUnauthorized` (init) | `string` | Title of `KlyError` for status 401. |
-| `ErrorUnauthorizedMessage` (init) | `string` | Message of `KlyError` for status 401. |
-| `FileNotAccepted` (init) | `string` | Error of `KlyFileUpload` for a file whose type is not accepted; `{0}` is the file name. |
-| `FileSizeBytes` (init) | `string` | A size in bytes (`{0}` is the number, formatted for the culture of the locale). |
-| `FileSizeGigabytes` (init) | `string` | A size in gigabytes. |
-| `FileSizeKilobytes` (init) | `string` | A size in kilobytes. |
-| `FileSizeMegabytes` (init) | `string` | A size in megabytes. |
-| `FileTooLarge` (init) | `string` | Error of `KlyFileUpload` for a file over the size limit; `{0}` is the file name and `{1}` the limit. |
-| `FirstPage` (init) | `string` | Accessible name of the first page button of `KlyPagination`. |
-| `FooterLinks` (init) | `string` | Accessible name of the link columns of a footer. |
-| `FormSummaryTitle` (init) | `string` | Title of the list of validation errors that `KlyForm` shows when `ShowSummary` is on. |
-| `GoToSlide` (init) | `string` | Accessible name of a slide dot of `KlyCarousel`; `{0}` is the slide number. |
-| `HeaderMenu` (init) | `string` | Title of the mobile menu panel of a header, and name of its navigation. |
-| `HeaderNavigation` (init) | `string` | Accessible name of the site navigation of a header. |
-| `HexColor` (init) | `string` | Accessible name of the hex field of `KlyColorPicker`. |
-| `HideDetails` (init) | `string` | The toggle that closes the details of a `KlyAlert` or the lines of a collapsible `KlyBreakdown` (`"Hide details"`). |
-| `Hours` (init) | `string` | Accessible name of the hours segment of `KlyInputTime`. |
-| `Hue` (init) | `string` | Accessible name of the hue slider of `KlyColorPicker`. |
-| `ImageAlt` (init) | `string` | The alternative text of an image of a `KlyImageGallery` that has none. `{0}` is its position (`"Image 2"`). |
-| `InDays` (init) | `Func<int, string>` | The countdown text of a `KlyDateTile` for a date two days away or more, given the number of days (`"In 5 days"`). |
-| `InputMenuNoResults` (init) | `string` | Text shown by `KlyInputMenu` when no suggestion matches what was typed. |
-| `InputMenuSuggestions` (init) | `string` | Accessible name of the list of suggestions of `KlyInputMenu`. |
-| `InputNumberDecrement` (init) | `string` | Accessible name of the decrease button of `KlyInputNumber`. |
-| `InputNumberIncrement` (init) | `string` | Accessible name of the increase button of `KlyInputNumber`. |
-| `InputRatingValue` (init) | `string` | Label of one star of a rating; `{0}` is its value, `{1}` the maximum. |
-| `InputTagsRemove` (init) | `string` | Label of the button that removes a tag; `{0}` is the tag. |
-| `LastPage` (init) | `string` | Accessible name of the last page button of `KlyPagination`. |
-| `Loading` (init) | `string` | What a screen reader says for a `KlySpinner` that has no `Label`. |
-| `LoadingMore` (init) | `string` | Announced politely while `KlyInfiniteScroll` loads the next items. |
-| `LoadMore` (init) | `string` | Text of the button of `KlyInfiniteScroll` that loads the next items by hand. |
-| `LocaleSelectLabel` (init) | `string` | Accessible name of a language select. |
-| `MaximumSize` (init) | `string` | Hint of `KlyFileUpload` that states the size limit; `{0}` is the limit, formatted for the locale. |
-| `Meter` (init) | `string` | The accessible name of a `KlyMeter` without a title (`"Meter"`). |
-| `Minutes` (init) | `string` | Accessible name of the minutes segment of `KlyInputTime`. |
-| `ModifierKey` (init) | `string` | Name of the key that "mod" stands for in the hint of a shortcut (`mod+k`): "Ctrl", "Strg" in German. On Apple devices the browser shows the command symbol instead. |
-| `MoreAvatars` (init) | `string` | Name of the "+N" avatar of an avatar group; `{0}` is the number of hidden avatars. |
-| `NextMonth` (init) | `string` | Accessible name of the next month button of `KlyCalendar`. |
-| `NextPage` (init) | `string` | Accessible name of the next page button of `KlyPagination`. |
-| `NextSlide` (init) | `string` | Accessible name of the next button of `KlyCarousel`. |
-| `NoCommandResults` (init) | `string` | Text shown by `KlyCommandPalette` when no command matches the search. |
-| `NoData` (init) | `string` | Text shown by `KlyChart` and `KlyTable` when there is nothing to show. |
-| `NoMoreItems` (init) | `string` | Announced politely when `KlyInfiniteScroll` has no more items to load, and shown by `ShowEnd`. |
-| `Notifications` (init) | `string` | Accessible name of the list of toasts of `KlyToaster`. |
-| `OpenHeaderMenu` (init) | `string` | Name of the button that opens the mobile menu of a header. |
-| `OpenSidebar` (init) | `string` | Name of the button that opens the mobile panel of a sidebar. |
-| `OpensInNewTab` (init) | `string` | Hidden text added to the name of a page link that opens in a new tab. |
-| `Page` (init) | `string` | Prefix of the accessible name of a page button of `KlyPagination` ("Page 3"). |
-| `PageAnchors` (init) | `string` | Accessible name of a `KlyPageAnchors` list that has no `AriaLabel`. |
-| `PageLinks` (init) | `string` | Accessible name of a `KlyPageLinks` list that has neither a title nor an `AriaLabel`. |
-| `Pagination` (init) | `string` | Accessible name of the navigation landmark of `KlyPagination` when no `AriaLabel` is given. |
-| `PauseSlides` (init) | `string` | Accessible name of the button of `KlyCarousel` that pauses the automatic rotation. |
-| `PinInputCharacter` (init) | `string` | Label of one box of a pin input; `{0}` is its position, `{1}` the number of boxes. |
-| `PlaySlides` (init) | `string` | Accessible name of the button of `KlyCarousel` that starts the automatic rotation. |
-| `PreviousMonth` (init) | `string` | Accessible name of the previous month button of `KlyCalendar`. |
-| `PreviousPage` (init) | `string` | Accessible name of the previous page button of `KlyPagination`. |
-| `PreviousSlide` (init) | `string` | Accessible name of the previous button of `KlyCarousel`. |
-| `PricingDiscountedPrice` (init) | `string` | Hidden text before the discounted price of a pricing plan. |
-| `PricingFeatures` (init) | `string` | Hidden name of the column of a pricing table that lists the features. |
-| `PricingIncluded` (init) | `string` | Hidden text of a pricing table cell that has a check mark. |
-| `PricingNotIncluded` (init) | `string` | Hidden text of a pricing table cell that has a minus sign. |
-| `PricingOriginalPrice` (init) | `string` | Hidden text before the original price of a pricing plan that has a discount. |
-| `Progress` (init) | `string` | Accessible name of a progress bar that has no `AriaLabel`. |
-| `ReadMore` (init) | `string` | The toggle that expands a clamped `KlyText` (`"Read more"`). |
-| `RemoteOptionsError` (init) | `string` | Shown (and announced) when the `OptionsProvider` of a `SelectMenu` or `InputMenu` fails. |
-| `RemoteOptionsLoading` (init) | `string` | Announced politely while a `SelectMenu` or `InputMenu` with an `OptionsProvider` loads its options. |
-| `RemoteOptionsMinLength` (init) | `string` | Shown when the typed text is shorter than `MinLength`; `{0}` is that length. |
-| `RemoteOptionsRetry` (init) | `string` | Text of the button that asks the `OptionsProvider` again after a failure. |
-| `RemoveFile` (init) | `string` | Accessible name of the remove button of a file in `KlyFileUpload`; `{0}` is the file name. |
-| `ResizePanels` (init) | `string` | Accessible name of the resize handle of `KlySplitter` and `KlyDashboardResizeHandle`. |
-| `ResizeSidebar` (init) | `string` | Name of the handle that resizes a sidebar. |
-| `Saturation` (init) | `string` | Accessible name of the saturation control of `KlyColorPicker`. |
-| `SearchCommands` (init) | `string` | Placeholder and accessible name of the search field of `KlyCommandPalette`. |
-| `SelectMenuCreate` (init) | `string` | Label of the option that adds the typed text as a new value; `{0}` is the text. |
-| `SelectMenuNoResults` (init) | `string` | Text shown by `KlySelectMenu` when no option matches the filter. |
-| `SelectMenuSearch` (init) | `string` | Accessible name of the filter field of the popup of `KlySelectMenu`. |
-| `ShowDetails` (init) | `string` | The toggle that opens the details of a `KlyAlert` (`"Show details"`). |
-| `ShowLess` (init) | `string` | The toggle that clamps an expanded `KlyText` again (`"Show less"`). |
-| `ShowMore` (init) | `Func<int, string>` | The button that reveals more items of a list-like block, given the number of items the next click reveals (`"Show more · 3"`). |
-| `SidebarLabel` (init) | `string` | Accessible name of a sidebar, and title of its mobile panel. |
-| `SkipToContent` (init) | `string` | Text of the skip link (`KlySkipLink`): the first link of a page, to the main content. |
-| `SlideControls` (init) | `string` | Accessible name of the group of slide dots of `KlyCarousel`. |
-| `SlideOf` (init) | `string` | Default accessible name of a slide of `KlyCarousel`; `{0}` is its number and `{1}` the count. |
-| `SliderMaximum` (init) | `string` | Accessible name of the thumb that sets the upper bound of `KlyRangeSlider`. |
-| `SliderMinimum` (init) | `string` | Accessible name of the thumb that sets the lower bound of `KlyRangeSlider`. |
-| `SortAscending` (init) | `string` | Tooltip of the button of a sortable column that sorts it in ascending order. |
-| `SortDescending` (init) | `string` | Tooltip of the button of a sorted column that reverses the order. |
-| `StepCompleted` (init) | `string` | Word read by assistive technology after the title of a finished step of `KlyStepper`. |
-| `TimeAm` (init) | `string` | Label of the morning segment when the culture has no designator for it. |
-| `TimePm` (init) | `string` | Label of the afternoon segment when the culture has no designator for it. |
-| `Today` (init) | `string` | The countdown text of a `KlyDateTile` for the current day, and the heading of today in a schedule (`"Today"`). |
-| `ToggleColorMode` (init) | `string` | Accessible name of `KlyColorModeButton` and `KlyColorModeSwitch`. |
-| `Tomorrow` (init) | `string` | The countdown text of a `KlyDateTile` for the next day, and the heading of tomorrow in a schedule (`"Tomorrow"`). |
-| `TooManyFiles` (init) | `string` | Error of `KlyFileUpload` when more files than allowed are chosen; `{0}` is the limit. |
-| `Unscheduled` (init) | `string` | The heading of the events of a schedule that have no date (`"Unscheduled"`). |
 
 #### `KlyMeterPart`
 
@@ -6041,21 +5555,20 @@ What `KlyOptionsProvider` is asked for: one page of options for a search term. B
 | `Skip` (init) | `int` | How many options the earlier pages of this search returned (0 for the first page). |
 | `Take` (init) | `int` | The number of options wanted (`PageSize` of the component). |
 
-#### `KlyOptionsResult`
+#### `KlyOptionsResult<TValue>`
 
 `Klyroo.UI` · record
 
-One page of options returned by a `KlyOptionsProvider`.
+One page of strongly-typed options returned by a `KlyOptionsProvider`.
 
 | Constructor | Description |
 | :--- | :--- |
-| `KlyOptionsResult(IReadOnlyList<KlySelectItem> Items, bool HasMore = false, string? NextCursor = null)` | Creates a page of options whose values are strings. |
-| `KlyOptionsResult(IReadOnlyList<IKlySelectItem> Items, bool HasMore = false, string? NextCursor = null)` | Creates a page of options of any value type: `KlySelectItem` of the type the menu is bound to (an `int`, an enum, a `Guid`...). A menu that is given an option of another type throws when it reads it. |
+| `KlyOptionsResult<TValue>(IReadOnlyList<IKlySelectItem<TValue>> Items, bool HasMore = false, string? NextCursor = null)` | One page of strongly-typed options returned by a `KlyOptionsProvider`. |
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
-| `HasMore` (init) | `bool` | Whether another page exists. A non-null `KlyOptionsResult.NextCursor` also means there is one. |
-| `Items` (init) | `IReadOnlyList<IKlySelectItem>` | The options of this page, in the order to list them. |
+| `HasMore` (init) | `bool` | Whether another page exists. A non-null `NextCursor` also means there is one. |
+| `Items` (init) | `IReadOnlyList<IKlySelectItem<TValue>>` | The options of this page, in the order to list them. A value that an earlier page of the same search already listed is skipped. |
 | `NextCursor` (init) | `string?` | The cursor that asks for the page after this one; null when the provider pages by `Skip` and `Take` or this is the last page. |
 
 #### `KlyOverlayOptions`
@@ -6071,7 +5584,7 @@ Presentation of a dialog opened with `IKlyOverlayService`.
 | `Description` (init) | `string?` | Text under the title. |
 | `Dismissible` (init) | `bool` | Escape and a click on the backdrop cancel the dialog. Turn it off to force an explicit answer. |
 | `Kind` (init) | `KlyOverlayKind` | A centered modal (the default) or a slideover. |
-| `Side` (init) | `SlideoverSide` | Edge a slideover comes from. Ignored for a modal. |
+| `Side` (init) | `KlySlideoverSide` | Edge a slideover comes from. Ignored for a modal. |
 | `Size` (init) | `KlySize` | Size of a modal, from `Xs` to `Xl`. Ignored for a slideover. |
 | `Title` (init) | `string?` | Title of the dialog, which also names it for assistive technology. |
 
@@ -6254,11 +5767,11 @@ An option whose value is a string, so `new KlySelectItem("fr", "France")` keeps 
 
 `Klyroo.UI` · record
 
-An option of `KlySelect`, `KlySelectMenu`, `KlyInputMenu` and `KlyListbox`.
+An option of `KlySelect`, `KlySelectMenu`, `KlyMultiSelectMenu`, `KlyInputMenu` and `KlyListbox`.
 
 | Constructor | Description |
 | :--- | :--- |
-| `KlySelectItem<TValue>(TValue Value, string Label)` | An option of `KlySelect`, `KlySelectMenu`, `KlyInputMenu` and `KlyListbox`. |
+| `KlySelectItem<TValue>(TValue Value, string Label)` | An option of `KlySelect`, `KlySelectMenu`, `KlyMultiSelectMenu`, `KlyInputMenu` and `KlyListbox`. |
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
@@ -6748,7 +6261,7 @@ A link of the page family. `KlyPageHeader`, `KlyPageHero`, `KlyPageSection` and 
 | `Label` (init) | `string` | Text of the link. |
 | `Target` (init) | `KlyLinkTarget?` | The `target` attribute of the link, such as `KlyLinkTarget.Blank`. |
 | `TrailingIcon` (init) | `string?` | Name of a built-in icon shown after the label (buttons only). |
-| `Variant` (init) | `ButtonVariant` | Look of the button when the link is rendered as one. |
+| `Variant` (init) | `KlyButtonVariant` | Look of the button when the link is rendered as one. |
 
 #### `PageLinksUi`
 
@@ -7482,31 +6995,6 @@ Per-instance class overrides of `KlyUser` slots.
 
 ### Structs
 
-#### `KlyColor`
-
-`Klyroo.UI` · struct
-
-Semantic color of a component, rendered as `data-color`. Built-in colors map to the `--klyroo-*` tokens. A custom color only needs CSS rules for its name, for example `[data-color="brand"] { --kly-color: ...; --kly-color-contrast: ...; --kly-color-text: ...; }`, which works with and without Tailwind in the app.
-
-| Constructor | Description |
-| :--- | :--- |
-| `KlyColor(string value)` | Creates a color from the name of a built-in or custom semantic color. |
-
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `static Error` | `KlyColor` | The color of errors. |
-| `static Info` | `KlyColor` | The color of informational messages. |
-| `static Neutral` | `KlyColor` | The neutral color, a gray that also drives text, background and border tokens. |
-| `static Primary` | `KlyColor` | The primary color of the app. |
-| `static Secondary` | `KlyColor` | The secondary color of the app. |
-| `static Success` | `KlyColor` | The color of success messages. |
-| `Value` | `string` | The name of the color, such as `primary`. |
-| `static Warning` | `KlyColor` | The color of warnings. |
-
-| Operator | Returns | Description |
-| :--- | :--- | :--- |
-| `implicit operator KlyColor(string value)` | `KlyColor` | Converts a color name, such as `"brand"`, into a color. |
-
 #### `KlyLinkTarget`
 
 `Klyroo.UI` · struct
@@ -7592,7 +7080,7 @@ Turns a source image into the URL of a resized, converted version of it. Registe
 
 `Klyroo.UI` · interface
 
-Opens dialogs from code and awaits how they end. Needs an interactive render mode and a `KlyOverlayHost` (`KlyApp` renders one), like `IToastService` needs a toaster. Call it from an event handler or `OnAfterRenderAsync`, never from `OnInitialized` or while prerendering.
+Opens dialogs from code and awaits how they end. Needs an interactive render mode and a `KlyOverlayHost` (`KlyApp` renders one), like `IKlyToastService` needs a toaster. Call it from an event handler or `OnAfterRenderAsync`, never from `OnInitialized` or while prerendering.
 
 | Method | Returns | Description |
 | :--- | :--- | :--- |
@@ -7618,7 +7106,7 @@ The HTTP request a component is rendering for, as far as Klyroo needs it: the co
 
 `Klyroo.UI` · interface
 
-What a list control reads of an option, whatever the type of its value: `KlySelectItem` is the usual implementation. The value itself is on `IKlySelectItem`, which is the interface to implement. The remote options of a menu (see `KlyOptionsResult`) are given as this interface, so one provider serves a menu of any value type.
+Metadata of an option of a list control, independent of the type of its value. The typed value itself lives on `IKlySelectItem`, which is the interface to implement; `KlySelectItem` is the standard implementation.
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
@@ -7638,7 +7126,7 @@ An option with a typed value. The interface is covariant in the value, so a list
 | :--- | :--- | :--- |
 | `Value` | `TValue` | Value the control takes when the option is chosen. |
 
-#### `IToastService`
+#### `IKlyToastService`
 
 `Klyroo.UI` · interface
 
@@ -7648,7 +7136,7 @@ Shows toasts in the page's `KlyToaster`. Needs an interactive render mode.
 | :--- | :--- | :--- |
 | `Add(KlyToast toast)` | `ValueTask` | Shows a toast in the `KlyToaster` of the page. |
 
-#### `ISlotOverrides`
+#### `IKlySlotOverrides`
 
 `Klyroo.UI.Theming` · interface
 
@@ -7658,455 +7146,17 @@ Per-instance class overrides of a component's slots.
 | :--- | :--- | :--- |
 | `For(string slot)` | `string?` | Gets the classes to merge into a slot, or null when there are none. |
 
+#### `IKlyThemeExtension`
+
+`Klyroo.UI.Theming` · interface
+
+Implemented by a sister package's options class registered with `KlyrooOptions.Extension` so its themes are enumerated without reflection (trimming and Native AOT safe).
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `AllThemes` | `IEnumerable<ComponentTheme>` | Every `ComponentTheme` declared by this extension. |
+
 ### Enums
-
-#### `BlogPostVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyBlogPost` card.
-
-| Value | Description |
-| :--- | :--- |
-| `Outline` | A border around the card. |
-| `Soft` | A tinted background. |
-| `Subtle` | A tinted background with a border. |
-| `Ghost` | A transparent card with the usual padding. |
-| `Naked` | A transparent card that does not clip its content. |
-
-#### `ButtonType`
-
-`Klyroo.UI` · enum
-
-The `type` attribute of a `KlyButton`.
-
-| Value | Description |
-| :--- | :--- |
-| `Button` | Does nothing by itself, even inside a form (the default). |
-| `Submit` | Submits the form it belongs to. |
-| `Reset` | Resets the form it belongs to. |
-
-#### `ButtonVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyButton`.
-
-| Value | Description |
-| :--- | :--- |
-| `Solid` | A filled button in the semantic color. |
-| `Outline` | A border in the semantic color and no fill. |
-| `Soft` | A light tint of the semantic color. |
-| `Subtle` | A light tint with a border. |
-| `Ghost` | No border and no fill until hovered. |
-| `Link` | Looks like a text link. |
-
-#### `CardVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyCard`.
-
-| Value | Description |
-| :--- | :--- |
-| `Outline` | A border around the card. |
-| `Soft` | A tinted background. |
-| `Subtle` | A tinted background with a border. |
-
-#### `ChatAttachmentStatus`
-
-`Klyroo.UI` · enum
-
-State of a `KlyChatAttachment`.
-
-| Value | Description |
-| :--- | :--- |
-| `Idle` | The file is ready. |
-| `Uploading` | The file is being uploaded. |
-| `Error` | The upload failed. |
-
-#### `ChatAttachmentVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyChatAttachment`.
-
-| Value | Description |
-| :--- | :--- |
-| `Card` | A chip with an icon or a small preview, the name and the size. |
-| `Thumbnail` | The picture alone. |
-
-#### `ChatChevron`
-
-`Klyroo.UI` · enum
-
-Which side of a collapsible block carries the chevron.
-
-| Value | Description |
-| :--- | :--- |
-| `Trailing` | The chevron is at the end of the header. |
-| `Leading` | The chevron is at the start of the header. |
-
-#### `ChatMessageVariant`
-
-`Klyroo.UI` · enum
-
-Look of a message bubble. `ChatMessageVariant.Naked` has no surface at all.
-
-| Value | Description |
-| :--- | :--- |
-| `Solid` | A filled bubble in the semantic color. |
-| `Outline` | A border and no fill. |
-| `Soft` | A light tint of the color. |
-| `Subtle` | A light tint with a border. |
-| `Naked` | No surface. |
-
-#### `ChatRole`
-
-`Klyroo.UI` · enum
-
-Who wrote a `KlyChatMessage`.
-
-| Value | Description |
-| :--- | :--- |
-| `User` | Written by the person using the chat. |
-| `Assistant` | Written by the model or the agent. |
-| `System` | A notice from the app, such as an instruction or a status. |
-
-#### `ChatSide`
-
-`Klyroo.UI` · enum
-
-Which side of the conversation a message sits on.
-
-| Value | Description |
-| :--- | :--- |
-| `Left` | At the start of the line. |
-| `Right` | At the end of the line. |
-
-#### `ChatStatus`
-
-`Klyroo.UI` · enum
-
-Where a conversation is: nothing pending, the request sent and no answer yet, the answer arriving, or failed.
-
-| Value | Description |
-| :--- | :--- |
-| `Idle` | Nothing is pending. |
-| `Submitted` | The request is sent and no answer has started. |
-| `Streaming` | The answer is arriving. |
-| `Error` | The request failed. |
-
-#### `ChatToolVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyChatTool`.
-
-| Value | Description |
-| :--- | :--- |
-| `Inline` | One line of text. |
-| `Card` | A bordered block. |
-
-#### `DashboardNavbarElement`
-
-`Klyroo.UI` · enum
-
-The element a `KlyDashboardNavbar` renders as.
-
-| Value | Description |
-| :--- | :--- |
-| `Header` | A `header`: the banner landmark of the page when it sits outside any sectioning element, so a page has one. |
-| `Div` | A `div`, for the second navbar of a page, such as the one of a detail panel next to a list. |
-
-#### `DrawerDirection`
-
-`Klyroo.UI` · enum
-
-Edge of the screen a `KlyDrawer` is docked to.
-
-| Value | Description |
-| :--- | :--- |
-| `Bottom` | The bottom edge. |
-| `Top` | The top edge. |
-| `Left` | The left edge. |
-| `Right` | The right edge. |
-
-#### `EditorAction`
-
-`Klyroo.UI` · enum
-
-What a toolbar button or a slash-menu item does to the editor.
-
-| Value | Description |
-| :--- | :--- |
-| `Bold` | Bold text. |
-| `Italic` | Italic text. |
-| `Strike` | Struck-through text. |
-| `Underline` | Underlined text. |
-| `Code` | Inline code. |
-| `Paragraph` | A plain paragraph. |
-| `Heading` | A heading; the level comes from `Level` (1 to 6). |
-| `BulletList` | A list with bullets. |
-| `OrderedList` | A list with numbers. |
-| `TaskList` | A list of items with a checkbox each. |
-| `Blockquote` | A quotation block. |
-| `CodeBlock` | A block of code. |
-| `HorizontalRule` | A horizontal divider. |
-| `Link` | Sets or removes the link of the selection; the toolbar asks for the address in a small field. |
-| `Image` | Inserts an image from an http or https address; the toolbar asks for the address in a small field. |
-| `ClearFormatting` | Removes the formatting of the selection. |
-| `Undo` | Undoes the last change. |
-| `Redo` | Redoes the change that was undone. |
-| `MoveUp` | Moves the block holding the selection up. Alt and the up arrow does the same in the text. |
-| `MoveDown` | Moves the block holding the selection down. Alt and the down arrow does the same in the text. |
-
-#### `EditorToolbarLayout`
-
-`Klyroo.UI` · enum
-
-Where the toolbar shows.
-
-| Value | Description |
-| :--- | :--- |
-| `Fixed` | Always visible, above the text. |
-| `Bubble` | Floats above the selection while some text is selected. |
-
-#### `EmptyVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyEmpty` placeholder.
-
-| Value | Description |
-| :--- | :--- |
-| `Outline` | A border around the placeholder. |
-| `Soft` | A tinted background. |
-| `Subtle` | A tinted background with a border. |
-| `Naked` | No surface. |
-
-#### `FieldVariant`
-
-`Klyroo.UI` · enum
-
-Look of text fields: input, textarea, select.
-
-| Value | Description |
-| :--- | :--- |
-| `Outline` | A border around the field. |
-| `Soft` | A tinted background. |
-| `Subtle` | A tinted background with a border. |
-| `Ghost` | No border and no background until hovered or focused. |
-| `None` | A transparent field with no border, for a field placed inside a surface of your own. |
-
-#### `InputType`
-
-`Klyroo.UI` · enum
-
-The `type` attribute of a `KlyInput`: the kinds of single-line text control the browser offers.
-
-| Value | Description |
-| :--- | :--- |
-| `Text` | Plain text (the default). |
-| `Email` | An email address. |
-| `Password` | A secret: the browser hides the characters. |
-| `Search` | A search term; the browser may add a clear button. |
-| `Tel` | A telephone number. |
-| `Url` | A web address. |
-| `Number` | A number; the value stays text in `KlyInput`, use `KlyInputNumber` for a typed number. |
-| `Date` | A date picked by the browser (`yyyy-MM-dd`); `KlyInputDate` is the typed field. |
-| `Time` | A time of day picked by the browser (`HH:mm`). |
-| `DateTimeLocal` | A date and a time without a time zone (`datetime-local`). |
-| `Month` | A month of a year (`yyyy-MM`). |
-| `Week` | A week of a year (`yyyy-Www`). |
-
-#### `KlyAlertLive`
-
-`Klyroo.UI` · enum
-
-Whether a `KlyAlert` is a live region, and how urgently it is announced.
-
-| Value | Description |
-| :--- | :--- |
-| `None` | No live region: the alert is read in its place, like any content. |
-| `Polite` | A polite announcement (`role="status"`) that waits for the user to be idle. |
-| `Assertive` | An assertive announcement (`role="alert"`) that interrupts. |
-
-#### `KlyAuthFieldType`
-
-`Klyroo.UI` · enum
-
-The kind of control of a `KlyAuthField`.
-
-| Value | Description |
-| :--- | :--- |
-| `Text` | A text input (the default). |
-| `Email` | An email address; the form checks its shape. |
-| `Password` | A secret with a button that shows it. |
-| `Search` | A search term. |
-| `Tel` | A telephone number. |
-| `Url` | A web address. |
-| `Number` | A number. |
-| `Date` | A date. |
-| `Time` | A time of day. |
-| `DateTimeLocal` | A date and a time without a time zone. |
-| `Month` | A month of a year. |
-| `Week` | A week of a year. |
-| `Checkbox` | A checkbox; its value is `"true"` or `"false"`. |
-| `Select` | A select over `KlyAuthField.Items`. |
-| `Otp` | A one-time code of `KlyAuthField.Length` characters. |
-
-#### `KlyCalendarMode`
-
-`Klyroo.UI` · enum
-
-What a `KlyCalendar` selects.
-
-| Value | Description |
-| :--- | :--- |
-| `Single` | One date, bound with `Value`. |
-| `Multiple` | Any number of dates, bound with `Values`. |
-| `Range` | A start and an end date, bound with `Range`. |
-
-#### `KlyChartCurve`
-
-`Klyroo.UI` · enum
-
-The shape of the line between values of a line or area chart.
-
-| Value | Description |
-| :--- | :--- |
-| `Linear` | Straight segments between values. |
-| `Monotone` | A smooth curve that never overshoots the values. |
-| `Step` | The line holds each value until the next one, with right angles. |
-
-#### `KlyChartIndexScale`
-
-`Klyroo.UI` · enum
-
-How `KlyChart` places its rows along the index axis (`IndexScale`).
-
-| Value | Description |
-| :--- | :--- |
-| `Category` | One even slot per row, in the order of the data, each labeled with its index: the chart of a list of categories. |
-| `Linear` | Each row at its number (an index of a built-in numeric type) on a linear scale rounded out to nice ticks. Rows are joined from the lowest index to the highest, whatever their order in the data. |
-| `Time` | Each row at its date and time (an index of type `DateTime`, `DateTimeOffset` or `DateOnly`, nullable or not) on a time scale: a missing day leaves a wider gap, and the ticks fall on whole minutes, hours, days, weeks, months or years labeled for the culture of the chart. Rows are joined from the earliest to the latest, whatever their order in the data. |
-
-#### `KlyChartTable`
-
-`Klyroo.UI` · enum
-
-Where the table with the chart's data goes.
-
-| Value | Description |
-| :--- | :--- |
-| `Hidden` | Visually hidden, still read by assistive technology. |
-| `Visible` | Shown under the chart. |
-| `Toggle` | Behind a disclosure under the chart. |
-
-#### `KlyChartType`
-
-`Klyroo.UI` · enum
-
-The kind of chart `KlyChart` draws.
-
-| Value | Description |
-| :--- | :--- |
-| `Line` | Values joined by a line. |
-| `Area` | Values joined by a line with the area under it filled. |
-| `Bar` | One bar per value, vertical or, with `Horizontal`, horizontal. |
-| `Donut` | One slice per row, sized by the first category. |
-| `Funnel` | One horizontal bar per row, sized by the first category relative to the largest one, with the share kept from the previous step: a conversion funnel. Rows are the steps in order. |
-| `Scatter` | One mark per value, at the index of its row across and at the value up: the relation between two measures. The index is placed by its number or its date (`IndexScale` defaults to `KlyChartIndexScale.Linear` or `KlyChartIndexScale.Time` for it), the value axis fits the values without starting at zero, and a category with a `KlyChartCategory.Size` draws bubbles. Every mark can be reached with the pointer and the arrow keys. |
-
-#### `KlyChipPosition`
-
-`Klyroo.UI` · enum
-
-Corner of its content where a `KlyChip` sits.
-
-| Value | Description |
-| :--- | :--- |
-| `TopRight` | Top end corner. |
-| `TopLeft` | Top start corner. |
-| `BottomRight` | Bottom end corner. |
-| `BottomLeft` | Bottom start corner. |
-
-#### `KlyColumnAlign`
-
-`Klyroo.UI` · enum
-
-The alignment of a column of a `KlyTable`.
-
-| Value | Description |
-| :--- | :--- |
-| `Start` | At the start of the cell. |
-| `End` | At the end of the cell. |
-
-#### `KlyContentTocBreakpoint`
-
-`Klyroo.UI` · enum
-
-The width below which `KlyContentToc` collapses behind its title.
-
-| Value | Description |
-| :--- | :--- |
-| `Lg` | 1024px. |
-| `Xl` | 1280px. |
-| `Xxl` | 1536px. |
-
-#### `KlyDateTileMode`
-
-`Klyroo.UI` · enum
-
-What a `KlyDateTile` says beside its calendar tile.
-
-| Value | Description |
-| :--- | :--- |
-| `Date` | The date in the long format of the culture, or the title. |
-| `Countdown` | The days until the date, or since it (today, tomorrow, in 5 days, 3 days overdue), with the title as a caption. |
-| `Range` | The start and end dates with the number of days, with the title as a caption. Without an end date the tile shows the date. |
-
-#### `KlyDeltaDirection`
-
-`Klyroo.UI` · enum
-
-The direction of the change shown beside a `KlyStat` value. It only chooses the color of the badge.
-
-| Value | Description |
-| :--- | :--- |
-| `Up` | Success color. |
-| `Down` | Error color. |
-| `Flat` | Neutral color. |
-
-#### `KlyDirection`
-
-`Klyroo.UI` · enum
-
-The writing direction of a language: the `dir` attribute of the page.
-
-| Value | Description |
-| :--- | :--- |
-| `Ltr` | Left to right. |
-| `Rtl` | Right to left (Arabic, Hebrew, Persian...). |
-| `Auto` | The browser picks the direction from the first strong character of the content. Only the `Dir` of `KlyApp` takes it; a `KlyLocale` refuses it. |
-
-#### `KlyElement`
-
-`Klyroo.UI` · enum
-
-The HTML element a layout component renders its box as (the `As` parameter). Layout components render a generic box by default; pick a landmark element when the box is one, keeping to one `main` and one top-level `header` per page.
-
-| Value | Description |
-| :--- | :--- |
-| `Div` | A generic box with no meaning of its own. |
-| `Section` | A thematic section of a page. |
-| `Article` | A self-contained piece of content. |
-| `Aside` | A complementary landmark, such as a sidebar. |
-| `Header` | A header: the banner landmark of the page when it sits outside any sectioning element. |
-| `Footer` | A footer: the content-info landmark of the page when it sits outside any sectioning element. |
-| `Main` | The main landmark. A page has only one. |
-| `Nav` | A navigation landmark. |
 
 #### `KlyFetchPriority`
 
@@ -8162,6 +7212,864 @@ The `loading` attribute of an image.
 | `Lazy` | Wait until the image is near the viewport (the default). |
 | `Eager` | Load right away. Use it for the image that is visible at first paint. |
 
+#### `KlyRemoteStatus`
+
+`Klyroo.UI` · enum
+
+Where a `KlyRemoteOptions` stands: nothing asked yet, a request on its way, a page listed, or a failure.
+
+| Value | Description |
+| :--- | :--- |
+| `Idle` | Nothing was asked yet (the list has never been opened). |
+| `Loading` | The first page of a search is on its way; the options of the previous search, if any, are still listed. |
+| `Loaded` | A page is listed. `KlyRemoteOptions.HasMore` says whether another one exists. |
+| `LoadingMore` | The next page is on its way. |
+| `Error` | The last request failed; `KlyRemoteOptions.RetryAsync` repeats it. |
+| `TooShort` | The term is shorter than `KlyRemoteOptions.MinLength`: nothing is asked and nothing is listed. |
+
+### Delegates
+
+#### `KlyOptionsProvider<TValue>`
+
+`Klyroo.UI` · delegate
+
+Loads the options of a `KlySelectMenu`, `KlyMultiSelectMenu` or `KlyInputMenu` from a remote source, one page at a time. The token is cancelled when a newer search replaces the request (the component also ignores a late answer that the provider did not stop). An exception shows the translated error with a retry button; it is not logged by the component.
+
+```csharp
+delegate ValueTask<KlyOptionsResult<TValue>> KlyOptionsProvider<TValue>(KlyOptionsRequest request, CancellationToken cancellationToken);
+```
+
+#### `KlySelectedOptionsResolver<TValue>`
+
+`Klyroo.UI` · delegate
+
+Returns the options of selected values the component has not listed (values restored from the address or a saved form whose page was never loaded), so the field can show their labels. Values it cannot find may be left out: the component then shows their raw text value.
+
+```csharp
+delegate ValueTask<IReadOnlyList<IKlySelectItem<TValue>>> KlySelectedOptionsResolver<TValue>(IReadOnlyList<TValue> values, CancellationToken cancellationToken);
+```
+
+## Klyroo.UI.Tokens
+
+Static classes and extensions (2) · Classes (3) · Records (2) · Structs (1) · Enums (49)
+
+### Static classes and extensions
+
+#### `KlyLocales`
+
+`Klyroo.UI` · service
+
+The built-in locales (one property each, defined in `Localization/Locales`), `KlyLocales.All`, and the helpers to derive and resolve locales.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `static All` | `IReadOnlyList<KlyLocale>` | Every built-in locale: English, French, German, Spanish, Italian, Portuguese, Brazilian Portuguese, Dutch, Japanese, Simplified Chinese, Arabic (right to left) and Russian. It is the default of `KlyrooOptions.Locales`. |
+| `static Ar` | `KlyLocale` | العربية (ar). |
+| `static De` | `KlyLocale` | Deutsch (de). |
+| `static En` | `KlyLocale` | English. |
+| `static Es` | `KlyLocale` | Español (es). |
+| `static Fr` | `KlyLocale` | Français (fr). |
+| `static It` | `KlyLocale` | Italiano (it). |
+| `static Ja` | `KlyLocale` | 日本語 (ja). |
+| `static Nl` | `KlyLocale` | Nederlands (nl). |
+| `static Pt` | `KlyLocale` | Português (pt). |
+| `static PtBr` | `KlyLocale` | Português (Brasil) (pt-BR). |
+| `static ReviewedCodes` | `IReadOnlyList<string>` | The codes whose texts were reviewed by a native speaker. The other locales hold drafts, at least the messages that a comment in their file marks as "Draft translations" (the messages added since the first review: the `RemoteOptions` ones), until a native speaker reviews them. |
+| `static Ru` | `KlyLocale` | Русский (ru). |
+| `static ZhCn` | `KlyLocale` | 简体中文, code zh-Hans: zh-CN, zh-SG and zh-Hans-* reach it through their parent culture, like on the server. |
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `static Extend(KlyLocale source, string? code = null, string? name = null, KlyDirection? dir = null, Func<KlyMessages, KlyMessages>? messages = null)` | `KlyLocale` | Derives a locale from another one: everything you do not override is kept. |
+| `static Resolve(CultureInfo? culture = null, IReadOnlyList<KlyLocale>? locales = null)` | `KlyLocale` | Picks the locale for a culture the way `UseRequestLocalization` picks a supported culture, so the server and the WebAssembly client agree: the exact code ("pt-BR"), then its parent cultures ("pt-PT" gets "pt", "zh-Hans-CN" tries "zh-Hans" then "zh"), then English. There is no "same language" step: "zh-TW" gets English unless the list holds "zh-TW" or "zh". |
+| `static ResolveCode(string code, IEnumerable<string> available)` | `string` | Picks one of `available` for a locale code with the same rules as `KlyLocales.Resolve`, so a package with its own message tables (keyed by locale code) follows the locale of the app: pass `KlyLocale.Code`. The exact code ("pt-BR"), then its parent cultures ("pt-PT" gets "pt", "zh-CN" and "zh-Hans-CN" get "zh-Hans" then "zh"), then "en", then the first available code. Codes compare case-insensitively and the result is the spelling found in `available`. |
+
+#### `KlyColorMath`
+
+`Klyroo.UI.Theming` · service
+
+Color conversion and WCAG 2.x contrast, on the 8-bit sRGB values that are written to the stylesheet and native themes.
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `static Blend(string foreground, string background, double alpha)` | `string` | Alpha-blends a `#rrggbb` foreground over a `#rrggbb` background. |
+| `static Contrast(string a, string b)` | `double` | WCAG 2.x contrast ratio between two `#rrggbb` sRGB colors (1..21). |
+| `static Luminance(string hex)` | `double` | WCAG 2.x relative luminance of a `#rrggbb` sRGB color (0..1). |
+| `static Parse(string css)` | `(int, int, int)` | Parses a CSS color (`#rgb`, `#rrggbb` or `oklch(L C H)`) into 8-bit sRGB channels. |
+| `static Rgb(string hex)` | `(double, double, double)` | Decodes a `#rrggbb` hex color into RGB channel values (0..255). |
+| `static ToHex(string css)` | `string` | Any supported CSS color as lower-case `#rrggbb`. |
+
+### Classes
+
+#### `KlyColorOptions`
+
+`Klyroo.UI` · class
+
+Maps the semantic colors to palettes: `AddKlyrooUi(o => { o.Colors.Primary = KlyPalette.Blue; o.Colors.Neutral = KlyPalette.Zinc; o.Colors.Add("tertiary", KlyPalette.Indigo); })`.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `AllowLowContrast` (get, set) | `bool` | What happens when a palette cannot meet the contrast rules (a flat palette, a neutral whose shades are too close to each other…). False, the default, throws an `InvalidOperationException` naming the color, the palette and the rule the first time the stylesheet is resolved; true keeps the best combination found, which may be below the ratios. |
+| `static BuiltInNames` | `IReadOnlyList<string>` | The names of the built-in semantic colors. |
+| `Error` (get, set) | `KlyPalette` | Palette of the error color. |
+| `Extra` | `IReadOnlyDictionary<string, KlyPalette>` | Extra semantic colors added with `KlyColorOptions.Add`, usable as `Color="@("tertiary")"`. |
+| `Info` (get, set) | `KlyPalette` | Palette of the info color. |
+| `Neutral` (get, set) | `KlyPalette` | Drives the text, background and border tokens as well. |
+| `Primary` (get, set) | `KlyPalette` | Palette of the primary color. |
+| `Secondary` (get, set) | `KlyPalette` | Palette of the secondary color. |
+| `Success` (get, set) | `KlyPalette` | Palette of the success color. |
+| `Warning` (get, set) | `KlyPalette` | Palette of the warning color. |
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `Add(string name, KlyPalette palette)` | `void` | Registers an extra semantic color role (e.g. 'tertiary'). |
+
+#### `KlyDefaults`
+
+`Klyroo.UI` · class
+
+Default `Color` and `Size` applied across components.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `Color` (get, set) | `KlyColor?` | Color of the components whose `Color` parameter is not set. Null keeps the default of each component. |
+| `Size` (get, set) | `KlySize?` | Size of the components whose `Size` parameter is not set and whose built-in size is medium. Null keeps the default of each component. |
+
+#### `KlyPalette`
+
+`Klyroo.UI` · class
+
+A palette of 11 shades (50, 100, 200 … 900, 950) that a semantic color is mapped to, like the palettes of Tailwind CSS Use the Tailwind v4 defaults (`KlyPalette.Blue`, `KlyPalette.Zinc` …), `KlyPalette.Custom` for your own, or `KlyPalette.Klyroo`, the hand-tuned colors Klyroo.UI ships with.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `static Amber` | `KlyPalette` | Tailwind CSS v4 `amber` palette. |
+| `static Blue` | `KlyPalette` | Tailwind CSS v4 `blue` palette. |
+| `static Cyan` | `KlyPalette` | Tailwind CSS v4 `cyan` palette. |
+| `static Emerald` | `KlyPalette` | Tailwind CSS v4 `emerald` palette. |
+| `static Fuchsia` | `KlyPalette` | Tailwind CSS v4 `fuchsia` palette. |
+| `static Gray` | `KlyPalette` | Tailwind CSS v4 `gray` palette. |
+| `static Green` | `KlyPalette` | Tailwind CSS v4 `green` palette. |
+| `static Indigo` | `KlyPalette` | Tailwind CSS v4 `indigo` palette. |
+| `IsKlyroo` | `bool` | True for `KlyPalette.Klyroo`, which carries no shades. |
+| `static Klyroo` | `KlyPalette` | The colors Klyroo.UI ships with, tuned by hand for contrast (a lime primary, #b6ff00, and a teal secondary). Assigned to a semantic color it keeps that color's default; it has no shades. |
+| `static Lime` | `KlyPalette` | Tailwind CSS v4 `lime` palette. |
+| `static Mauve` | `KlyPalette` | Tailwind CSS v4 `mauve` palette. |
+| `static Mist` | `KlyPalette` | Tailwind CSS v4 `mist` palette. |
+| `Name` | `string` | The name of the palette, such as `blue`. |
+| `static Neutral` | `KlyPalette` | Tailwind CSS v4 `neutral` palette. |
+| `static Olive` | `KlyPalette` | Tailwind CSS v4 `olive` palette. |
+| `static Orange` | `KlyPalette` | Tailwind CSS v4 `orange` palette. |
+| `static Pink` | `KlyPalette` | Tailwind CSS v4 `pink` palette. |
+| `static Purple` | `KlyPalette` | Tailwind CSS v4 `purple` palette. |
+| `static Red` | `KlyPalette` | Tailwind CSS v4 `red` palette. |
+| `static Rose` | `KlyPalette` | Tailwind CSS v4 `rose` palette. |
+| `static ShadeNumbers` | `IReadOnlyList<int>` | The shade numbers of a palette, lightest first. |
+| `Shades` | `IReadOnlyList<string>` | The shades as given, lightest first (empty for `KlyPalette.Klyroo`). |
+| `static Sky` | `KlyPalette` | Tailwind CSS v4 `sky` palette. |
+| `static Slate` | `KlyPalette` | Tailwind CSS v4 `slate` palette. |
+| `static Stone` | `KlyPalette` | Tailwind CSS v4 `stone` palette. |
+| `static TailwindPalettes` | `IReadOnlyList<KlyPalette>` | Every Tailwind CSS v4 default palette, in Tailwind's order. |
+| `static Taupe` | `KlyPalette` | Tailwind CSS v4 `taupe` palette. |
+| `static Teal` | `KlyPalette` | Tailwind CSS v4 `teal` palette. |
+| `this[int shade]` | `string` | One shade as given, for example `palette[500]`. |
+| `static Violet` | `KlyPalette` | Tailwind CSS v4 `violet` palette. |
+| `static Yellow` | `KlyPalette` | Tailwind CSS v4 `yellow` palette. |
+| `static Zinc` | `KlyPalette` | Tailwind CSS v4 `zinc` palette. |
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `static Custom(string name, IReadOnlyDictionary<int, string> shades)` | `KlyPalette` | A palette from all 11 shades, keyed by shade number (50 to 950). |
+| `static Custom(string name, params string[] shades)` | `KlyPalette` | A palette from its 11 shades, lightest (50) first. |
+| `ToString()` | `string` | Returns the name of the palette. |
+
+### Records
+
+#### `KlyLocale`
+
+`Klyroo.UI` · record
+
+A language of the UI: its code, its name, its writing direction and every text the components render. Locale definition for component labels and text direction. Use a built-in one from `KlyLocales`, derive one with `KlyLocales.Extend`, or create it with `new KlyLocale(...)`.
+
+| Constructor | Description |
+| :--- | :--- |
+| `KlyLocale(string Code, string Name, KlyDirection Dir, KlyMessages Messages)` | A language of the UI: its code, its name, its writing direction and every text the components render. Locale definition for component labels and text direction. Use a built-in one from `KlyLocales`, derive one with `KlyLocales.Extend`, or create it with `new KlyLocale(...)`. |
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `Code` (init) | `string` | A culture name such as "fr" or "pt-BR". It is the value written to the culture cookie by `KlyLocaleSelect`, the `lang` attribute of the page, and the culture used to format dates and numbers. |
+| `Culture` | `CultureInfo` | The culture of `KlyLocale.Code`, used by date, number and file size formatting when a component has no explicit `Culture`. A code the runtime does not know gives the invariant culture. |
+| `Dir` (init) | `KlyDirection` | The writing direction of the language, `KlyDirection.Ltr` or `KlyDirection.Rtl`. |
+| `DirAttribute` | `string` | The value of the `dir` attribute: "ltr" or "rtl". |
+| `Flag` (init) | `string?` | Shown before the name by `KlyLocaleSelect`: a flag emoji, or any short text. Some systems (Windows) draw flag emoji as letters. |
+| `Messages` (init) | `KlyMessages` | The texts of the components. |
+| `Name` (init) | `string` | The name of the language in that language ("Français"), shown by `KlyLocaleSelect`. |
+
+#### `KlyMessages`
+
+`Klyroo.UI` · record
+
+Every text the components render: accessible names, labels, placeholders, announcements. A `KlyLocale` carries one set; build a variant with a `with` expression (`KlyLocales.En.Messages with { Close = "Dismiss" }`).
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `AllDay` (init) | `string` | The time of a schedule event that lasts whole days (`"All day"`). |
+| `AuthFormIncompleteCode` (init) | `string` | Error of an incomplete one-time code; `{0}` is the number of characters. |
+| `AuthFormInvalidEmail` (init) | `string` | Error that `KlyAuthForm` shows when an email field holds an address that is not valid. |
+| `AuthFormRequired` (init) | `string` | Error of an empty required field of an auth form; `{0}` is the field label. |
+| `AuthFormSeparator` (init) | `string` | Text between the providers and the fields of an auth form, unless `Separator` is set. |
+| `AuthFormShowPassword` (init) | `string` | Accessible name of the button of an auth form that shows or hides a password. |
+| `AuthFormSubmit` (init) | `string` | Label of the submit button of an auth form that has none. |
+| `Breadcrumb` (init) | `string` | Accessible name of the navigation landmark of `KlyBreadcrumb`. |
+| `Brightness` (init) | `string` | Accessible name of the brightness control of `KlyColorPicker`. |
+| `Cancel` (init) | `string` | Label of the cancel button of the dialog opened by `IKlyOverlayService.ConfirmAsync`. |
+| `CarouselRoleDescription` (init) | `string` | Spoken by screen readers for the carousel itself (`aria-roledescription`). |
+| `CarouselSlideRoleDescription` (init) | `string` | Spoken by screen readers for each slide (`aria-roledescription`). |
+| `ChartArea` (init) | `string` | Accessible name of an area chart (`KlyChart{TItem, TIndex}`), read before its generated description. |
+| `ChartBar` (init) | `string` | Accessible name of a bar chart (`KlyChart{TItem, TIndex}`), read before its generated description. |
+| `ChartBarHorizontal` (init) | `string` | Accessible name of a horizontal bar chart (`KlyChart{TItem, TIndex}`), read before its generated description. |
+| `ChartDonut` (init) | `string` | Accessible name of a donut chart (`KlyChart{TItem, TIndex}`), read before its generated description. |
+| `ChartHint` (init) | `string` | Accessible name of a chart that can be explored with the keyboard. |
+| `ChartHintSelect` (init) | `string` | Added to `KlyMessages.ChartHint` when the chart reports a selection (`OnSelect`): how to choose the point the arrow keys are on. |
+| `ChartIndex` (init) | `string` | Header of the first column of the data table, when the chart has no x axis title. |
+| `ChartLegend` (init) | `string` | Accessible name of the legend. |
+| `ChartLine` (init) | `string` | Kind of chart, used in the generated description. |
+| `ChartRange` (init) | `string` | One series in the description. {0} name, {1} lowest value, {2} highest value. |
+| `ChartReference` (init) | `string` | The name of a reference line or band that has no label. |
+| `ChartReferenceBand` (init) | `string` | One reference band in `KlyMessages.ChartReferences`. {0} its label, {1} one end, {2} the other. |
+| `ChartReferenceLine` (init) | `string` | One reference line in `KlyMessages.ChartReferences`. {0} its label, {1} its value. |
+| `ChartReferences` (init) | `string` | The reference lines and bands of a chart, read after its description and in the caption of its data table. {0} the references (each formatted with `KlyMessages.ChartReferenceLine` or `KlyMessages.ChartReferenceBand`). |
+| `ChartScatter` (init) | `string` | Accessible name of a scatter chart (`KlyChart{TItem, TIndex}`), read before its generated description. |
+| `ChartSizeOf` (init) | `string` | The size of a bubble of a scatter chart, in the tooltip and as the header of its column in the data table. {0} is the name of the series. |
+| `ChartSlice` (init) | `string` | One slice in the description. {0} name, {1} value, {2} share. |
+| `ChartSummary` (init) | `string` | Generated description of a line, area or bar chart. {0} kind, {1} number of points, {2} first, {3} last, {4} the series (each formatted with `KlyMessages.ChartRange`). |
+| `ChartSummaryDonut` (init) | `string` | Generated description of a donut chart. {0} kind, {1} the slices (each formatted with `KlyMessages.ChartSlice`). |
+| `ChartTable` (init) | `string` | Summary of the disclosure that holds the chart's data table. |
+| `ChartValue` (init) | `string` | The name of the series of a funnel `KlyChart{TItem, TIndex}` or a chart without a name, used in the tooltip and the data table (`"Value"`). |
+| `ChatAssistant` (init) | `string` | Name of the author of an assistant message in `KlyChatMessage`, used as the accessible name of its avatar. |
+| `ChatAttachmentFailed` (init) | `string` | Word that `KlyChatAttachment` shows when the upload of a file failed. |
+| `ChatAttachmentUploading` (init) | `string` | Read out after the name of an attachment that is uploading or failed. |
+| `ChatConversation` (init) | `string` | Accessible name of the list of messages of a conversation. |
+| `ChatError` (init) | `string` | Shown under the messages when the last request failed. |
+| `ChatJumpToLatest` (init) | `string` | Text of the button that scrolls a conversation back to its latest message. |
+| `ChatPromptLabel` (init) | `string` | Accessible name and placeholder of the message field of a chat prompt. |
+| `ChatPromptPlaceholder` (init) | `string` | Placeholder of the text area of `KlyChatPrompt`. |
+| `ChatRemoveAttachment` (init) | `string` | Accessible name of the button that removes an attachment: {0} is the file name. |
+| `ChatResponding` (init) | `string` | Read out while an answer is pending or arriving. |
+| `ChatRetry` (init) | `string` | Label of the retry button of `KlyChatPromptSubmit`, shown after an error. |
+| `ChatSend` (init) | `string` | Accessible names of the submit button of a chat prompt: send, stop the answer, retry after an error. |
+| `ChatStop` (init) | `string` | Label of the stop button of `KlyChatPromptSubmit`, shown while an answer is on its way. |
+| `ChatSystem` (init) | `string` | Name of the author of a system message in `KlyChatMessage`, used as the accessible name of its avatar. |
+| `ChatThinking` (init) | `string` | Label of a reasoning block while it streams, and when it is done without a known duration. |
+| `ChatThought` (init) | `string` | Title of `KlyChatReasoning` once the reasoning has finished. |
+| `ChatThoughtFor` (init) | `string` | Label of a finished reasoning block: {0} is the number of seconds. |
+| `ChatToolFailed` (init) | `string` | Word that `KlyChatTool` adds to its name when the tool call failed. |
+| `ChatToolRunning` (init) | `string` | Read out after the name of a tool call that is running or failed. |
+| `ChatUser` (init) | `string` | Accessible names of the authors of a message. |
+| `ChooseDate` (init) | `string` | Accessible name of the button of `KlyInputDate{TValue}` that opens its calendar. |
+| `Close` (init) | `string` | Accessible name of the close button of alerts, banners, modals, drawers, slideovers, toasts, tags, chat attachments and the other dismissible components. |
+| `CollapseSidebar` (init) | `string` | Name of the button that collapses a sidebar to icons; it is pressed while the sidebar is collapsed. |
+| `ColorMode` (init) | `string` | Accessible name of `KlyColorModeSelect`. |
+| `ColorModeDark` (init) | `string` | Label of the dark option of `KlyColorModeSelect`. |
+| `ColorModeLight` (init) | `string` | Label of the light option of `KlyColorModeSelect`. |
+| `ColorModeSystem` (init) | `string` | Label of the option of `KlyColorModeSelect` that follows the system setting. |
+| `CommandPaletteClose` (init) | `string` | Accessible name of the "Esc" button that closes a `KlyCommandPalette` opened with `CloseOnSelect` (a content search, a dashboard search). It starts with the visible text of the button, so a voice control user can say it (WCAG 2.5.3). |
+| `CommandResults` (init) | `string` | Announced to screen readers after filtering; `{0}` is the number of results. |
+| `Confirm` (init) | `string` | Label of the confirm button of the dialog opened by `IKlyOverlayService.ConfirmAsync`. |
+| `ContentNavigation` (init) | `string` | Accessible name of a `KlyContentNavigation` that has no `AriaLabel`. |
+| `ContentNext` (init) | `string` | Caption of the link to the next page. |
+| `ContentPrevious` (init) | `string` | Caption of the link to the previous page. |
+| `ContentSearch` (init) | `string` | Accessible name of the documentation search dialog and its search field. |
+| `ContentSearchButton` (init) | `string` | Text of the button that opens the documentation search. |
+| `ContentSearchError` (init) | `string` | Shown when the search index could not be fetched. |
+| `ContentSearchLoading` (init) | `string` | Shown while the search index of a `KlyContentSearch` with an `IndexUrl` is being fetched. |
+| `ContentSearchPlaceholder` (init) | `string` | Placeholder of the documentation search field. |
+| `ContentSearchRetry` (init) | `string` | Text of the button that fetches the search index again after an error. |
+| `ContentSurround` (init) | `string` | Accessible name of the previous and next page links. |
+| `ContentToc` (init) | `string` | Title of a `KlyContentToc` that has no `Title`. |
+| `ContextMenu` (init) | `string` | Accessible name of the menu of `KlyContextMenu`. |
+| `CopyValue` (init) | `string` | The accessible name of a copy button. `{0}` is the label or value it copies (`"Copy Email"`). |
+| `DashboardSearch` (init) | `string` | Accessible name of the dashboard search dialog and its search field. |
+| `DashboardSearchButton` (init) | `string` | Text of the button that opens the dashboard search. |
+| `DashboardSearchPlaceholder` (init) | `string` | Placeholder of the dashboard search field. |
+| `DayCount` (init) | `Func<int, string>` | The length of a range `KlyDateTile` or of an all-day event of a schedule, given the number of days (`"7 days"`). |
+| `DayPeriod` (init) | `string` | Accessible name of the AM/PM segment of `KlyInputTime`. |
+| `DaysOverdue` (init) | `Func<int, string>` | The countdown text of a `KlyDateTile` for a past date, given the number of days (`"3 days overdue"`). |
+| `Details` (init) | `string` | The toggle that opens the lines of a collapsible `KlyBreakdown` (`"Details"`). |
+| `DropFiles` (init) | `string` | Text of the drop zone of `KlyFileUpload`. |
+| `Duration` (init) | `Func<int, string>` | The length of a schedule event, given its total number of minutes (`"1 h 30 min"`, `"45 min"`, `"2 h"`). The length is never negative. |
+| `EditorAddressRefused` (init) | `string` | Explains why the editor refused an address when no list of schemes is known. |
+| `EditorBlockquote` (init) | `string` | Label of the quote button of the editor toolbar and of its slash menu entry. |
+| `EditorBold` (init) | `string` | Label of the bold button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorBulletList` (init) | `string` | Label of the bulleted list button of the editor toolbar and of its slash menu entry. |
+| `EditorClearFormatting` (init) | `string` | Label of the button of the editor toolbar that removes the formatting of the selection. |
+| `EditorCode` (init) | `string` | Label of the inline code button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorCodeBlock` (init) | `string` | Label of the code block button of the editor toolbar and of its slash menu entry. |
+| `EditorDescriptionBlockquote` (init) | `string` | Description of the quote entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionBulletList` (init) | `string` | Description of the bulleted list entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionCodeBlock` (init) | `string` | Description of the code block entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionHeading1` (init) | `string` | Description of the level 1 heading entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionHeading2` (init) | `string` | Description of the level 2 heading entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionHeading3` (init) | `string` | Description of the level 3 heading entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionHorizontalRule` (init) | `string` | Description of the divider entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionOrderedList` (init) | `string` | Description of the numbered list entry of the slash menu of `KlyEditor`. |
+| `EditorDescriptionParagraph` (init) | `string` | Description of the paragraph entry of the slash menu of `KlyEditor`. |
+| `EditorDragHandle` (init) | `string` | Accessible name of the button that drags a block (it also moves with Alt and the arrow keys). |
+| `EditorEmojiMenu` (init) | `string` | Accessible name of the list of the emoji menu. |
+| `EditorHeading` (init) | `string` | Label of a heading button; `{0}` is the level. |
+| `EditorHorizontalRule` (init) | `string` | Label of the divider button of the editor toolbar and of its slash menu entry. |
+| `EditorImage` (init) | `string` | Label of the image button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorImageUrl` (init) | `string` | Accessible name of the field that takes the address of an image (the button is `KlyMessages.EditorLinkApply`). |
+| `EditorItalic` (init) | `string` | Label of the italic button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorLabel` (init) | `string` | Accessible name of the editable area when no label is given. |
+| `EditorLink` (init) | `string` | Label of the link button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorLinkApply` (init) | `string` | Label of the button of the link and image address form of `KlyEditorToolbar` that applies the address. |
+| `EditorLinkRemove` (init) | `string` | Label of the button of the link form of `KlyEditorToolbar` that removes the link. |
+| `EditorLinkUrl` (init) | `string` | Accessible name of the field that takes the address of a link. |
+| `EditorMentionMenu` (init) | `string` | Accessible name of the list of the mention menu. |
+| `EditorMoveDown` (init) | `string` | Accessible name of the action that moves the current block of the editor down. |
+| `EditorMoveUp` (init) | `string` | Accessible name of the action that moves the current block of the editor up. |
+| `EditorNoResults` (init) | `string` | Text shown by the slash, mention and emoji menus of `KlyEditor` when nothing matches what was typed. |
+| `EditorOrderedList` (init) | `string` | Label of the numbered list button of the editor toolbar and of its slash menu entry. |
+| `EditorParagraph` (init) | `string` | Label of the paragraph button of the editor toolbar and of its slash menu entry. |
+| `EditorRedo` (init) | `string` | Label of the redo button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorSchemesOnly` (init) | `string` | Explains why the editor refused an address when it takes only some schemes; `{0}` lists them ("https, http, mailto"). |
+| `EditorStrike` (init) | `string` | Label of the strikethrough button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorSuggestionMenu` (init) | `string` | Accessible name of the list of the slash menu. |
+| `EditorSuggestionText` (init) | `string` | Name of the plain text entry of the slash menu. |
+| `EditorTaskItem` (init) | `string` | Accessible name of the checkbox of a task item; `{0}` is the text of the item. |
+| `EditorTaskList` (init) | `string` | Label of the task list button of the editor toolbar. |
+| `EditorToolbar` (init) | `string` | Accessible name of the editor toolbar. |
+| `EditorUnderline` (init) | `string` | Label of the underline button of the editor toolbar (`KlyEditorToolbar`). |
+| `EditorUndo` (init) | `string` | Label of the undo button of the editor toolbar (`KlyEditorToolbar`). |
+| `ErrorBackHome` (init) | `string` | Label of the link of `KlyError` that goes back to the home page. |
+| `ErrorForbidden` (init) | `string` | Title of `KlyError` for status 403. |
+| `ErrorForbiddenMessage` (init) | `string` | Message of `KlyError` for status 403. |
+| `ErrorNotFound` (init) | `string` | Title of `KlyError` for status 404. |
+| `ErrorNotFoundMessage` (init) | `string` | Message of `KlyError` for status 404. |
+| `ErrorServer` (init) | `string` | Title of `KlyError` for status 500 and any other status without its own text. |
+| `ErrorServerMessage` (init) | `string` | Message of `KlyError` for status 500 and any other status without its own text. |
+| `ErrorUnauthorized` (init) | `string` | Title of `KlyError` for status 401. |
+| `ErrorUnauthorizedMessage` (init) | `string` | Message of `KlyError` for status 401. |
+| `FileNotAccepted` (init) | `string` | Error of `KlyFileUpload` for a file whose type is not accepted; `{0}` is the file name. |
+| `FileSizeBytes` (init) | `string` | A size in bytes (`{0}` is the number, formatted for the culture of the locale). |
+| `FileSizeGigabytes` (init) | `string` | A size in gigabytes. |
+| `FileSizeKilobytes` (init) | `string` | A size in kilobytes. |
+| `FileSizeMegabytes` (init) | `string` | A size in megabytes. |
+| `FileTooLarge` (init) | `string` | Error of `KlyFileUpload` for a file over the size limit; `{0}` is the file name and `{1}` the limit. |
+| `FirstPage` (init) | `string` | Accessible name of the first page button of `KlyPagination`. |
+| `FooterLinks` (init) | `string` | Accessible name of the link columns of a footer. |
+| `FormSummaryTitle` (init) | `string` | Title of the list of validation errors that `KlyForm` shows when `ShowSummary` is on. |
+| `GoToSlide` (init) | `string` | Accessible name of a slide dot of `KlyCarousel`; `{0}` is the slide number. |
+| `HeaderMenu` (init) | `string` | Title of the mobile menu panel of a header, and name of its navigation. |
+| `HeaderNavigation` (init) | `string` | Accessible name of the site navigation of a header. |
+| `HexColor` (init) | `string` | Accessible name of the hex field of `KlyColorPicker`. |
+| `HideDetails` (init) | `string` | The toggle that closes the details of a `KlyAlert` or the lines of a collapsible `KlyBreakdown` (`"Hide details"`). |
+| `Hours` (init) | `string` | Accessible name of the hours segment of `KlyInputTime`. |
+| `Hue` (init) | `string` | Accessible name of the hue slider of `KlyColorPicker`. |
+| `ImageAlt` (init) | `string` | The alternative text of an image of a `KlyImageGallery` that has none. `{0}` is its position (`"Image 2"`). |
+| `InDays` (init) | `Func<int, string>` | The countdown text of a `KlyDateTile` for a date two days away or more, given the number of days (`"In 5 days"`). |
+| `InputMenuNoResults` (init) | `string` | Text shown by `KlyInputMenu{TValue}` when no suggestion matches what was typed. |
+| `InputMenuSuggestions` (init) | `string` | Accessible name of the list of suggestions of `KlyInputMenu{TValue}`. |
+| `InputNumberDecrement` (init) | `string` | Accessible name of the decrease button of `KlyInputNumber{TNumber}`. |
+| `InputNumberIncrement` (init) | `string` | Accessible name of the increase button of `KlyInputNumber{TNumber}`. |
+| `InputRatingValue` (init) | `string` | Label of one star of a rating; `{0}` is its value, `{1}` the maximum. |
+| `InputTagsRemove` (init) | `string` | Label of the button that removes a tag; `{0}` is the tag. |
+| `LastPage` (init) | `string` | Accessible name of the last page button of `KlyPagination`. |
+| `Loading` (init) | `string` | What a screen reader says for a `KlySpinner` that has no `Label`. |
+| `LoadingMore` (init) | `string` | Announced politely while `KlyInfiniteScroll` loads the next items. |
+| `LoadMore` (init) | `string` | Text of the button of `KlyInfiniteScroll` that loads the next items by hand. |
+| `LocaleSelectLabel` (init) | `string` | Accessible name of a language select. |
+| `MaximumSize` (init) | `string` | Hint of `KlyFileUpload` that states the size limit; `{0}` is the limit, formatted for the locale. |
+| `Meter` (init) | `string` | The accessible name of a `KlyMeter` without a title (`"Meter"`). |
+| `Minutes` (init) | `string` | Accessible name of the minutes segment of `KlyInputTime`. |
+| `ModifierKey` (init) | `string` | Name of the key that "mod" stands for in the hint of a shortcut (`mod+k`): "Ctrl", "Strg" in German. On Apple devices the browser shows the command symbol instead. |
+| `MoreAvatars` (init) | `string` | Name of the "+N" avatar of an avatar group; `{0}` is the number of hidden avatars. |
+| `NextMonth` (init) | `string` | Accessible name of the next month button of `KlyCalendar`. |
+| `NextPage` (init) | `string` | Accessible name of the next page button of `KlyPagination`. |
+| `NextSlide` (init) | `string` | Accessible name of the next button of `KlyCarousel`. |
+| `NoCommandResults` (init) | `string` | Text shown by `KlyCommandPalette` when no command matches the search. |
+| `NoData` (init) | `string` | Text shown by `KlyChart{TItem, TIndex}` and `KlyTable{TItem}` when there is nothing to show. |
+| `NoMoreItems` (init) | `string` | Announced politely when `KlyInfiniteScroll` has no more items to load, and shown by `ShowEnd`. |
+| `Notifications` (init) | `string` | Accessible name of the list of toasts of `KlyToaster`. |
+| `OpenHeaderMenu` (init) | `string` | Name of the button that opens the mobile menu of a header. |
+| `OpenSidebar` (init) | `string` | Name of the button that opens the mobile panel of a sidebar. |
+| `OpensInNewTab` (init) | `string` | Hidden text added to the name of a page link that opens in a new tab. |
+| `Page` (init) | `string` | Prefix of the accessible name of a page button of `KlyPagination` ("Page 3"). |
+| `PageAnchors` (init) | `string` | Accessible name of a `KlyPageAnchors` list that has no `AriaLabel`. |
+| `PageLinks` (init) | `string` | Accessible name of a `KlyPageLinks` list that has neither a title nor an `AriaLabel`. |
+| `Pagination` (init) | `string` | Accessible name of the navigation landmark of `KlyPagination` when no `AriaLabel` is given. |
+| `PauseSlides` (init) | `string` | Accessible name of the button of `KlyCarousel` that pauses the automatic rotation. |
+| `PinInputCharacter` (init) | `string` | Label of one box of a pin input; `{0}` is its position, `{1}` the number of boxes. |
+| `PlaySlides` (init) | `string` | Accessible name of the button of `KlyCarousel` that starts the automatic rotation. |
+| `PreviousMonth` (init) | `string` | Accessible name of the previous month button of `KlyCalendar`. |
+| `PreviousPage` (init) | `string` | Accessible name of the previous page button of `KlyPagination`. |
+| `PreviousSlide` (init) | `string` | Accessible name of the previous button of `KlyCarousel`. |
+| `PricingDiscountedPrice` (init) | `string` | Hidden text before the discounted price of a pricing plan. |
+| `PricingFeatures` (init) | `string` | Hidden name of the column of a pricing table that lists the features. |
+| `PricingIncluded` (init) | `string` | Hidden text of a pricing table cell that has a check mark. |
+| `PricingNotIncluded` (init) | `string` | Hidden text of a pricing table cell that has a minus sign. |
+| `PricingOriginalPrice` (init) | `string` | Hidden text before the original price of a pricing plan that has a discount. |
+| `Progress` (init) | `string` | Accessible name of a progress bar that has no `AriaLabel`. |
+| `ReadMore` (init) | `string` | The toggle that expands a clamped `KlyText` (`"Read more"`). |
+| `RemoteOptionsError` (init) | `string` | Shown (and announced) when the `OptionsProvider` of a `SelectMenu` or `InputMenu` fails. |
+| `RemoteOptionsLoading` (init) | `string` | Announced politely while a `SelectMenu` or `InputMenu` with an `OptionsProvider` loads its options. |
+| `RemoteOptionsMinLength` (init) | `string` | Shown when the typed text is shorter than `MinLength`; `{0}` is that length. |
+| `RemoteOptionsRetry` (init) | `string` | Text of the button that asks the `OptionsProvider` again after a failure. |
+| `RemoveFile` (init) | `string` | Accessible name of the remove button of a file in `KlyFileUpload`; `{0}` is the file name. |
+| `ResizePanels` (init) | `string` | Accessible name of the resize handle of `KlySplitter` and `KlyDashboardResizeHandle`. |
+| `ResizeSidebar` (init) | `string` | Name of the handle that resizes a sidebar. |
+| `Saturation` (init) | `string` | Accessible name of the saturation control of `KlyColorPicker`. |
+| `SearchCommands` (init) | `string` | Placeholder and accessible name of the search field of `KlyCommandPalette`. |
+| `SelectMenuCreate` (init) | `string` | Label of the option that adds the typed text as a new value; `{0}` is the text. |
+| `SelectMenuNoResults` (init) | `string` | Text shown by `KlySelectMenu{TValue}` when no option matches the filter. |
+| `SelectMenuSearch` (init) | `string` | Accessible name of the filter field of the popup of `KlySelectMenu{TValue}`. |
+| `ShowDetails` (init) | `string` | The toggle that opens the details of a `KlyAlert` (`"Show details"`). |
+| `ShowLess` (init) | `string` | The toggle that clamps an expanded `KlyText` again (`"Show less"`). |
+| `ShowMore` (init) | `Func<int, string>` | The button that reveals more items of a list-like block, given the number of items the next click reveals (`"Show more · 3"`). |
+| `SidebarLabel` (init) | `string` | Accessible name of a sidebar, and title of its mobile panel. |
+| `SkipToContent` (init) | `string` | Text of the skip link (`KlySkipLink`): the first link of a page, to the main content. |
+| `SlideControls` (init) | `string` | Accessible name of the group of slide dots of `KlyCarousel`. |
+| `SlideOf` (init) | `string` | Default accessible name of a slide of `KlyCarousel`; `{0}` is its number and `{1}` the count. |
+| `SliderMaximum` (init) | `string` | Accessible name of the thumb that sets the upper bound of `KlyRangeSlider`. |
+| `SliderMinimum` (init) | `string` | Accessible name of the thumb that sets the lower bound of `KlyRangeSlider`. |
+| `SortAscending` (init) | `string` | Tooltip of the button of a sortable column that sorts it in ascending order. |
+| `SortDescending` (init) | `string` | Tooltip of the button of a sorted column that reverses the order. |
+| `StepCompleted` (init) | `string` | Word read by assistive technology after the title of a finished step of `KlyStepper`. |
+| `TimeAm` (init) | `string` | Label of the morning segment when the culture has no designator for it. |
+| `TimePm` (init) | `string` | Label of the afternoon segment when the culture has no designator for it. |
+| `Today` (init) | `string` | The countdown text of a `KlyDateTile` for the current day, and the heading of today in a schedule (`"Today"`). |
+| `ToggleColorMode` (init) | `string` | Accessible name of `KlyColorModeButton` and `KlyColorModeSwitch`. |
+| `Tomorrow` (init) | `string` | The countdown text of a `KlyDateTile` for the next day, and the heading of tomorrow in a schedule (`"Tomorrow"`). |
+| `TooManyFiles` (init) | `string` | Error of `KlyFileUpload` when more files than allowed are chosen; `{0}` is the limit. |
+| `Unscheduled` (init) | `string` | The heading of the events of a schedule that have no date (`"Unscheduled"`). |
+
+### Structs
+
+#### `KlyColor`
+
+`Klyroo.UI` · struct
+
+Semantic color of a component, rendered as `data-color`. Built-in colors map to the `--klyroo-*` tokens. A custom color only needs CSS rules for its name, for example `[data-color="brand"] { --kly-color: ...; --kly-color-contrast: ...; --kly-color-text: ...; }`, which works with and without Tailwind in the app.
+
+| Constructor | Description |
+| :--- | :--- |
+| `KlyColor(string value)` | Creates a color from the name of a built-in or custom semantic color. |
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `static Error` | `KlyColor` | The color of errors. |
+| `static Info` | `KlyColor` | The color of informational messages. |
+| `static Neutral` | `KlyColor` | The neutral color, a gray that also drives text, background and border tokens. |
+| `static Primary` | `KlyColor` | The primary color of the app. |
+| `static Secondary` | `KlyColor` | The secondary color of the app. |
+| `static Success` | `KlyColor` | The color of success messages. |
+| `Value` | `string` | The name of the color, such as `primary`. `default(KlyColor)` resolves to `"primary"`. |
+| `static Warning` | `KlyColor` | The color of warnings. |
+
+| Operator | Returns | Description |
+| :--- | :--- | :--- |
+| `implicit operator KlyColor(string value)` | `KlyColor` | Converts a color name, such as `"brand"`, into a color. |
+
+### Enums
+
+#### `KlyAlertLive`
+
+`Klyroo.UI` · enum
+
+Whether a `KlyAlert` is a live region, and how urgently it is announced.
+
+| Value | Description |
+| :--- | :--- |
+| `None` | No live region: the alert is read in its place, like any content. |
+| `Polite` | A polite announcement (`role="status"`) that waits for the user to be idle. |
+| `Assertive` | An assertive announcement (`role="alert"`) that interrupts. |
+
+#### `KlyAuthFieldType`
+
+`Klyroo.UI` · enum
+
+The kind of control of a `KlyAuthField`.
+
+| Value | Description |
+| :--- | :--- |
+| `Text` | A text input (the default). |
+| `Email` | An email address; the form checks its shape. |
+| `Password` | A secret with a button that shows it. |
+| `Search` | A search term. |
+| `Tel` | A telephone number. |
+| `Url` | A web address. |
+| `Number` | A number. |
+| `Date` | A date. |
+| `Time` | A time of day. |
+| `DateTimeLocal` | A date and a time without a time zone. |
+| `Month` | A month of a year. |
+| `Week` | A week of a year. |
+| `Checkbox` | A checkbox; its value is `"true"` or `"false"`. |
+| `Select` | A select over the field's items. |
+| `Otp` | A one-time code of the configured length. |
+
+#### `KlyBlogPostVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyBlogPost` card.
+
+| Value | Description |
+| :--- | :--- |
+| `Outline` | A border around the card. |
+| `Soft` | A tinted background. |
+| `Subtle` | A tinted background with a border. |
+| `Ghost` | A transparent card with the usual padding. |
+| `Naked` | A transparent card that does not clip its content. |
+
+#### `KlyButtonType`
+
+`Klyroo.UI` · enum
+
+The `type` attribute of a `KlyButton`.
+
+| Value | Description |
+| :--- | :--- |
+| `Button` | Does nothing by itself, even inside a form (the default). |
+| `Submit` | Submits the form it belongs to. |
+| `Reset` | Resets the form it belongs to. |
+
+#### `KlyButtonVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyButton`.
+
+| Value | Description |
+| :--- | :--- |
+| `Solid` | A filled button in the semantic color. |
+| `Outline` | A border in the semantic color and no fill. |
+| `Soft` | A light tint of the semantic color. |
+| `Subtle` | A light tint with a border. |
+| `Ghost` | No border and no fill until hovered. |
+| `Link` | Looks like a text link. |
+
+#### `KlyCalendarMode`
+
+`Klyroo.UI` · enum
+
+What a `KlyCalendar` selects.
+
+| Value | Description |
+| :--- | :--- |
+| `Single` | One date, bound with `Value`. |
+| `Multiple` | Any number of dates, bound with `Values`. |
+| `Range` | A start and an end date, bound with `Range`. |
+
+#### `KlyCardVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyCard`.
+
+| Value | Description |
+| :--- | :--- |
+| `Outline` | A border around the card. |
+| `Soft` | A tinted background. |
+| `Subtle` | A tinted background with a border. |
+
+#### `KlyChatAttachmentStatus`
+
+`Klyroo.UI` · enum
+
+State of a `KlyChatAttachment`.
+
+| Value | Description |
+| :--- | :--- |
+| `Idle` | The file is ready. |
+| `Uploading` | The file is being uploaded. |
+| `Error` | The upload failed. |
+
+#### `KlyChatAttachmentVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyChatAttachment`.
+
+| Value | Description |
+| :--- | :--- |
+| `Card` | A chip with an icon or a small preview, the name and the size. |
+| `Thumbnail` | The picture alone. |
+
+#### `KlyChatChevron`
+
+`Klyroo.UI` · enum
+
+Which side of a collapsible block carries the chevron.
+
+| Value | Description |
+| :--- | :--- |
+| `Trailing` | The chevron is at the end of the header. |
+| `Leading` | The chevron is at the start of the header. |
+
+#### `KlyChatMessageVariant`
+
+`Klyroo.UI` · enum
+
+Look of a message bubble. `KlyChatMessageVariant.Naked` has no surface at all.
+
+| Value | Description |
+| :--- | :--- |
+| `Solid` | A filled bubble in the semantic color. |
+| `Outline` | A border and no fill. |
+| `Soft` | A light tint of the color. |
+| `Subtle` | A light tint with a border. |
+| `Naked` | No surface. |
+
+#### `KlyChatRole`
+
+`Klyroo.UI` · enum
+
+Who wrote a `KlyChatMessage`.
+
+| Value | Description |
+| :--- | :--- |
+| `User` | Written by the person using the chat. |
+| `Assistant` | Written by the model or the agent. |
+| `System` | A notice from the app, such as an instruction or a status. |
+
+#### `KlyChatSide`
+
+`Klyroo.UI` · enum
+
+Which side of the conversation a message sits on.
+
+| Value | Description |
+| :--- | :--- |
+| `Left` | At the start of the line. |
+| `Right` | At the end of the line. |
+
+#### `KlyChatStatus`
+
+`Klyroo.UI` · enum
+
+Where a conversation is: nothing pending, the request sent and no answer yet, the answer arriving, or failed.
+
+| Value | Description |
+| :--- | :--- |
+| `Idle` | Nothing is pending. |
+| `Submitted` | The request is sent and no answer has started. |
+| `Streaming` | The answer is arriving. |
+| `Error` | The request failed. |
+
+#### `KlyChatToolVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyChatTool`.
+
+| Value | Description |
+| :--- | :--- |
+| `Inline` | One line of text. |
+| `Card` | A bordered block. |
+
+#### `KlyChipPosition`
+
+`Klyroo.UI` · enum
+
+Corner of its content where a `KlyChip` sits.
+
+| Value | Description |
+| :--- | :--- |
+| `TopRight` | Top end corner. |
+| `TopLeft` | Top start corner. |
+| `BottomRight` | Bottom end corner. |
+| `BottomLeft` | Bottom start corner. |
+
+#### `KlyColumnAlign`
+
+`Klyroo.UI` · enum
+
+The alignment of a column of a `KlyTable`.
+
+| Value | Description |
+| :--- | :--- |
+| `Start` | At the start of the cell. |
+| `End` | At the end of the cell. |
+
+#### `KlyContentTocBreakpoint`
+
+`Klyroo.UI` · enum
+
+The width below which `KlyContentToc` collapses behind its title.
+
+| Value | Description |
+| :--- | :--- |
+| `Lg` | 1024px. |
+| `Xl` | 1280px. |
+| `Xxl` | 1536px. |
+
+#### `KlyDashboardNavbarElement`
+
+`Klyroo.UI` · enum
+
+The element a `KlyDashboardNavbar` renders as.
+
+| Value | Description |
+| :--- | :--- |
+| `Header` | A `header`: the banner landmark of the page when it sits outside any sectioning element, so a page has one. |
+| `Div` | A `div`, for the second navbar of a page, such as the one of a detail panel next to a list. |
+
+#### `KlyDateTileMode`
+
+`Klyroo.UI` · enum
+
+What a `KlyDateTile` says beside its calendar tile.
+
+| Value | Description |
+| :--- | :--- |
+| `Date` | The date in the long format of the culture, or the title. |
+| `Countdown` | The days until the date, or since it (today, tomorrow, in 5 days, 3 days overdue), with the title as a caption. |
+| `Range` | The start and end dates with the number of days, with the title as a caption. Without an end date the tile shows the date. |
+
+#### `KlyDeltaDirection`
+
+`Klyroo.UI` · enum
+
+The direction of the change shown beside a `KlyStat` value. It only chooses the color of the badge.
+
+| Value | Description |
+| :--- | :--- |
+| `Up` | Success color. |
+| `Down` | Error color. |
+| `Flat` | Neutral color. |
+
+#### `KlyDirection`
+
+`Klyroo.UI` · enum
+
+The writing direction of a language: the `dir` attribute of the page.
+
+| Value | Description |
+| :--- | :--- |
+| `Ltr` | Left to right. |
+| `Rtl` | Right to left (Arabic, Hebrew, Persian...). |
+| `Auto` | The browser picks the direction from the first strong character of the content. Only the `Dir` of `KlyApp` takes it; a `KlyLocale` refuses it. |
+
+#### `KlyDrawerDirection`
+
+`Klyroo.UI` · enum
+
+Edge of the screen a `KlyDrawer` is docked to.
+
+| Value | Description |
+| :--- | :--- |
+| `Bottom` | The bottom edge. |
+| `Top` | The top edge. |
+| `Left` | The left edge. |
+| `Right` | The right edge. |
+
+#### `KlyEditorAction`
+
+`Klyroo.UI` · enum
+
+What a toolbar button or a slash-menu item does to the editor.
+
+| Value | Description |
+| :--- | :--- |
+| `Bold` | Bold text. |
+| `Italic` | Italic text. |
+| `Strike` | Struck-through text. |
+| `Underline` | Underlined text. |
+| `Code` | Inline code. |
+| `Paragraph` | A plain paragraph. |
+| `Heading` | A heading; the level comes from `Level` (1 to 6). |
+| `BulletList` | A list with bullets. |
+| `OrderedList` | A list with numbers. |
+| `TaskList` | A list of items with a checkbox each. |
+| `Blockquote` | A quotation block. |
+| `CodeBlock` | A block of code. |
+| `HorizontalRule` | A horizontal divider. |
+| `Link` | Sets or removes the link of the selection; the toolbar asks for the address in a small field. |
+| `Image` | Inserts an image from an http or https address; the toolbar asks for the address in a small field. |
+| `ClearFormatting` | Removes the formatting of the selection. |
+| `Undo` | Undoes the last change. |
+| `Redo` | Redoes the change that was undone. |
+| `MoveUp` | Moves the block holding the selection up. Alt and the up arrow does the same in the text. |
+| `MoveDown` | Moves the block holding the selection down. Alt and the down arrow does the same in the text. |
+
+#### `KlyEditorToolbarLayout`
+
+`Klyroo.UI` · enum
+
+Where the editor toolbar shows.
+
+| Value | Description |
+| :--- | :--- |
+| `Fixed` | Always visible, above the text. |
+| `Bubble` | Floats above the selection while some text is selected. |
+
+#### `KlyElement`
+
+`Klyroo.UI` · enum
+
+The HTML element a layout component renders its box as (the `As` parameter). Layout components render a generic box by default; pick a landmark element when the box is one, keeping to one `main` and one top-level `header` per page.
+
+| Value | Description |
+| :--- | :--- |
+| `Div` | A generic box with no meaning of its own. |
+| `Section` | A thematic section of a page. |
+| `Article` | A self-contained piece of content. |
+| `Aside` | A complementary landmark, such as a sidebar. |
+| `Header` | A header: the banner landmark of the page when it sits outside any sectioning element. |
+| `Footer` | A footer: the content-info landmark of the page when it sits outside any sectioning element. |
+| `Main` | The main landmark. A page has only one. |
+| `Nav` | A navigation landmark. |
+
+#### `KlyEmptyVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyEmpty` placeholder.
+
+| Value | Description |
+| :--- | :--- |
+| `Outline` | A border around the placeholder. |
+| `Soft` | A tinted background. |
+| `Subtle` | A tinted background with a border. |
+| `Naked` | No surface. |
+
+#### `KlyFieldVariant`
+
+`Klyroo.UI` · enum
+
+Look of text fields: input, textarea, select.
+
+| Value | Description |
+| :--- | :--- |
+| `Outline` | A border around the field. |
+| `Soft` | A tinted background. |
+| `Subtle` | A tinted background with a border. |
+| `Ghost` | No border and no background until hovered or focused. |
+| `None` | A transparent field with no border, for a field placed inside a surface of your own. |
+
+#### `KlyInputType`
+
+`Klyroo.UI` · enum
+
+The `type` attribute of a `KlyInput`: the kinds of single-line text control the browser offers.
+
+| Value | Description |
+| :--- | :--- |
+| `Text` | Plain text (the default). |
+| `Email` | An email address. |
+| `Password` | A secret: the browser hides the characters. |
+| `Search` | A search term; the browser may add a clear button. |
+| `Tel` | A telephone number. |
+| `Url` | A web address. |
+| `Number` | A number; the value stays text in `KlyInput`, use `KlyInputNumber` for a typed number. |
+| `Date` | A date picked by the browser (`yyyy-MM-dd`); `KlyInputDate` is the typed field. |
+| `Time` | A time of day picked by the browser (`HH:mm`). |
+| `DateTimeLocal` | A date and a time without a time zone (`datetime-local`). |
+| `Month` | A month of a year (`yyyy-MM`). |
+| `Week` | A week of a year (`yyyy-Www`). |
+
 #### `KlyListVariant`
 
 `Klyroo.UI` · enum
@@ -8196,7 +8104,7 @@ The drawing of a `KlyMeter`.
 | :--- | :--- |
 | `Bar` | A horizontal bar. |
 | `Ring` | A ring with the value in its center. |
-| `Scale` | Discrete levels, the ones up to `KlyMeter.CurrentLevel` highlighted. |
+| `Scale` | Discrete levels, the ones up to `CurrentLevel` highlighted. |
 
 #### `KlyOrientation`
 
@@ -8213,12 +8121,47 @@ Direction of a layout.
 
 `Klyroo.UI` · enum
 
-How `IKlyOverlayService` presents the component it opens.
+How an overlay service presents the overlay it opens.
 
 | Value | Description |
 | :--- | :--- |
 | `Modal` | A centered modal dialog (`KlyModal`). |
 | `Slideover` | A panel on an edge of the screen (`KlySlideover`). |
+
+#### `KlyPageAsideElement`
+
+`Klyroo.UI` · enum
+
+The element a `KlyPageAside` renders as.
+
+| Value | Description |
+| :--- | :--- |
+| `Aside` | An `aside`: a complementary landmark. Name it with `aria-label` when the page has more than one. |
+| `Div` | A `div`, inside another landmark. |
+
+#### `KlyPageCardVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyPageCard`.
+
+| Value | Description |
+| :--- | :--- |
+| `Outline` | A border around the card. |
+| `Soft` | A tinted background. |
+| `Subtle` | A tinted background with a border. |
+| `Spotlight` | A subtle card with a glow that fades in on hover. |
+
+#### `KlyPinInputType`
+
+`Klyroo.UI` · enum
+
+Characters a `KlyPinInput` accepts.
+
+| Value | Description |
+| :--- | :--- |
+| `Numeric` | Digits only. |
+| `Alphanumeric` | Letters and digits. |
 
 #### `KlyPlacement`
 
@@ -8252,21 +8195,6 @@ Animation of an indeterminate `KlyProgress`.
 | `Carousel` | The bar slides across the track and starts again. |
 | `Swing` | The bar moves back and forth. |
 
-#### `KlyRemoteStatus`
-
-`Klyroo.UI` · enum
-
-Where a `KlyRemoteOptions` stands: nothing asked yet, a request on its way, a page listed, or a failure.
-
-| Value | Description |
-| :--- | :--- |
-| `Idle` | Nothing was asked yet (the list has never been opened). |
-| `Loading` | The first page of a search is on its way; the options of the previous search, if any, are still listed. |
-| `Loaded` | A page is listed. `KlyRemoteOptions.HasMore` says whether another one exists. |
-| `LoadingMore` | The next page is on its way. |
-| `Error` | The last request failed; `KlyRemoteOptions.RetryAsync` repeats it. |
-| `TooShort` | The term is shorter than `KlyRemoteOptions.MinLength`: nothing is asked and nothing is listed. |
-
 #### `KlySeparatorType`
 
 `Klyroo.UI` · enum
@@ -8293,6 +8221,19 @@ Size of a component, which scales its text, padding and icons.
 | `Lg` | Large. |
 | `Xl` | Extra large. |
 
+#### `KlySlideoverSide`
+
+`Klyroo.UI` · enum
+
+Edge of the screen a `KlySlideover` comes from.
+
+| Value | Description |
+| :--- | :--- |
+| `Right` | The right edge. |
+| `Left` | The left edge. |
+| `Top` | The top edge. |
+| `Bottom` | The bottom edge. |
+
 #### `KlySurface`
 
 `Klyroo.UI` · enum
@@ -8305,6 +8246,17 @@ The surface treatment of a read-only block such as `KlyFacts` or `KlyStat`: bord
 | `Muted` | A muted background with padding. |
 | `Bordered` | A border and padding. |
 | `Elevated` | A border, an elevated background, padding and a shadow. |
+
+#### `KlyTabsVariant`
+
+`Klyroo.UI` · enum
+
+Look of `KlyTabs`.
+
+| Value | Description |
+| :--- | :--- |
+| `Pill` | The selected tab is a filled pill. |
+| `Link` | The selected tab is marked by an underline. |
 
 #### `KlyTextVariant`
 
@@ -8325,7 +8277,7 @@ The layout of a `KlyTimeline`.
 
 | Value | Description |
 | :--- | :--- |
-| `Default` | Events along a line, vertical or horizontal (`KlyTimeline.Orientation`). |
+| `Default` | Events along a line, vertical or horizontal. |
 | `Pipeline` | Events in a row that wraps, each with a marker and no connecting line. |
 | `Log` | Compact lines that start with the date and time of each event. |
 | `Schedule` | An agenda: events grouped by day, each with a time column, a length, all-day events and a group of events without a date. |
@@ -8342,6 +8294,18 @@ The state of an event of a `KlyTimeline`.
 | `Current` | The event is happening now. |
 | `Upcoming` | The event has not happened yet. |
 
+#### `KlyToggleVariant`
+
+`Klyroo.UI` · enum
+
+Look of a `KlyToggle` and of the buttons of a `KlyToggleGroup`.
+
+| Value | Description |
+| :--- | :--- |
+| `Outline` | A border around the button. |
+| `Soft` | A tinted background when pressed. |
+| `Ghost` | No border and no background until hovered or pressed. |
+
 #### `KlyVariant`
 
 `Klyroo.UI` · enum
@@ -8354,99 +8318,6 @@ Look of colored surfaces: badges, alerts.
 | `Outline` | A border in the semantic color and no fill. |
 | `Soft` | A light tint of the semantic color. |
 | `Subtle` | A light tint with a border. |
-
-#### `PageAsideElement`
-
-`Klyroo.UI` · enum
-
-The element a `KlyPageAside` renders as.
-
-| Value | Description |
-| :--- | :--- |
-| `Aside` | An `aside`: a complementary landmark. Name it with `aria-label` when the page has more than one. |
-| `Div` | A `div`, inside another landmark. |
-
-#### `PageCardVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyPageCard`.
-
-| Value | Description |
-| :--- | :--- |
-| `Outline` | A border around the card. |
-| `Soft` | A tinted background. |
-| `Subtle` | A tinted background with a border. |
-| `Spotlight` | A subtle card with a glow that fades in on hover. |
-
-#### `PinInputType`
-
-`Klyroo.UI` · enum
-
-Characters a `KlyPinInput` accepts.
-
-| Value | Description |
-| :--- | :--- |
-| `Numeric` | Digits only. |
-| `Alphanumeric` | Letters and digits. |
-
-#### `SlideoverSide`
-
-`Klyroo.UI` · enum
-
-Edge of the screen a `KlySlideover` comes from.
-
-| Value | Description |
-| :--- | :--- |
-| `Right` | The right edge. |
-| `Left` | The left edge. |
-| `Top` | The top edge. |
-| `Bottom` | The bottom edge. |
-
-#### `TabsVariant`
-
-`Klyroo.UI` · enum
-
-Look of `KlyTabs`.
-
-| Value | Description |
-| :--- | :--- |
-| `Pill` | The selected tab is a filled pill. |
-| `Link` | The selected tab is marked by an underline. |
-
-#### `ToggleVariant`
-
-`Klyroo.UI` · enum
-
-Look of a `KlyToggle` and of the buttons of a `KlyToggleGroup`.
-
-| Value | Description |
-| :--- | :--- |
-| `Outline` | A border around the button. |
-| `Soft` | A tinted background when pressed. |
-| `Ghost` | No border and no background until hovered or pressed. |
-
-### Delegates
-
-#### `KlyOptionsProvider`
-
-`Klyroo.UI` · delegate
-
-Loads the options of a `KlySelectMenu` or `KlyInputMenu` from a remote source, one page at a time. The token is cancelled when a newer search replaces the request (the component also ignores a late answer that the provider did not stop). An exception shows the translated error with a retry button; it is not logged by the component.
-
-```csharp
-delegate ValueTask<KlyOptionsResult> KlyOptionsProvider(KlyOptionsRequest request, CancellationToken cancellationToken);
-```
-
-#### `KlySelectedOptionsResolver`
-
-`Klyroo.UI` · delegate
-
-Returns the options of values the component has not listed (the value was restored from the address or a saved form, and its page was never loaded), so the field can show their labels. Values it cannot find may be left out: the component then shows their raw value. The values come as text, whatever the type the control is bound to: strings as they are, numbers, dates and `Guid`s in the invariant culture, enums by name. Each item returned is matched by the text of its value.
-
-```csharp
-delegate ValueTask<IReadOnlyList<KlySelectItem>> KlySelectedOptionsResolver(IReadOnlyList<string> values, CancellationToken cancellationToken);
-```
 
 ## Klyroo.UI.Server
 
