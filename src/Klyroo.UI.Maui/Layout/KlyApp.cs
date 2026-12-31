@@ -26,8 +26,11 @@ public class KlyApp : ContentView
     }
 
     /// <summary>
-    /// Keeps the content out of the system bars, the display cutout and the soft keyboard (default). Turn it off for a full-bleed app that handles the insets itself.
+    /// Keeps the content out of the system bars and the display cutout (default), and out of the soft keyboard. Turn it off for a full-bleed app that handles the insets itself.
     /// The other layout controls leave the safe area to this one, so it is applied once.
+    /// On Android the keyboard counts only in the <c>Resize</c> mode, set once in the constructor of the app:
+    /// <c>On&lt;Android&gt;().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize)</c>. In the default mode of MAUI, <c>Pan</c>, Android moves the whole page up instead:
+    /// the focused field is visible, the top of the page goes under the status bar and what is below the field stays behind the keyboard.
     /// </summary>
     public bool SafeArea { get => (bool)GetValue(SafeAreaProperty); set => SetValue(SafeAreaProperty, value); }
 

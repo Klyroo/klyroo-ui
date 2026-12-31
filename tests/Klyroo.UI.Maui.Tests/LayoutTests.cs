@@ -84,6 +84,26 @@ public class LayoutTests
     }
 
     [Fact]
+    public void The_sample_keeps_its_pages_above_the_keyboard()
+    {
+        // One without the other leaves the end of a page behind the keyboard of Android, and no build says so.
+        Assert.Contains("UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize)", Sample("App.cs"));
+        Assert.Contains("Content = new KlyApp {", Sample("ShowcasePage.cs"));
+        // A KlyApp inside the host would leave out the dialogs, which are drawn in the host.
+        Assert.Contains("new KlyOverlayHost { SafeAreaEdges = SafeAreaEdges.All,", Sample("Showcase2Page.cs"));
+
+        static string Sample(string file)
+        {
+            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            {
+                var folder = Path.Combine(dir.FullName, "samples", "Klyroo.Maui.Native");
+                if (Directory.Exists(folder)) return File.ReadAllText(Path.Combine(folder, file));
+            }
+            throw new DirectoryNotFoundException("samples/Klyroo.Maui.Native not found above the test output directory.");
+        }
+    }
+
+    [Fact]
     public void App_wraps_its_content()
     {
         var content = new Label { Text = "Hello" };

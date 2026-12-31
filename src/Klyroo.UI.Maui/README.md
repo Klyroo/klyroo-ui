@@ -43,6 +43,26 @@ KlyTheme.Register(KlyColor.Primary, new KlyColorSet(
 
 The colors are bound to the app theme: `Application.Current.UserAppTheme` switches every control live.
 
+### The keyboard and the system bars
+
+`KlyApp` around the content of a page keeps it clear of the status bar, the notch and the gesture bar. On Android it keeps the page clear of the keyboard too, once the app asks for the `Resize` mode. MAUI starts in the `Pan` mode, where Android moves the whole page up: the focused field is visible, but the title is gone and what is below the field stays behind the keyboard. Set the mode in `App`, because MAUI replaces a `WindowSoftInputMode` set on `MainActivity`:
+
+```csharp
+using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
+using AndroidPlatform = Microsoft.Maui.Controls.PlatformConfiguration.Android;
+
+public class App : Microsoft.Maui.Controls.Application
+{
+    public App() => On<AndroidPlatform>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
+}
+```
+
+On a page with overlays, give the safe area to the `KlyOverlayHost` instead. The dialogs are drawn in the host, so a `KlyApp` inside it protects the page but leaves the last fields of a dialog behind the keyboard:
+
+```csharp
+Content = new KlyOverlayHost { SafeAreaEdges = SafeAreaEdges.All, Content = page };
+```
+
 ## Build
 
 This project is not part of `Klyroo.UI.slnx`: it needs the MAUI workload. It targets `net11.0` (the unit tests run on it) and `net11.0-android`, plus iOS and Mac Catalyst outside Linux and Windows on Windows.

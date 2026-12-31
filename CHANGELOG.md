@@ -31,6 +31,7 @@ All notable changes to this project are documented in this file. The format is b
 - `KlyLocaleSelect`: on a busy machine, some versions of Chromium could reload the page before they had stored the chosen language, and the page came back in the old one. The choice itself was not lost.
 - Starter, Dashboard, Editor and Chat templates, and the Blazor Hybrid sample: the title of a page no longer shows a focus ring when the page opens.
 - Starter, Dashboard, Editor and Chat templates, and the Blazor Hybrid sample: on Android, the page gets smaller when the keyboard opens. The keyboard covered the fields at the bottom, such as the prompt of the Chat template.
+- `Klyroo.UI.Maui`: the documentation of `KlyApp.SafeArea` says that Android needs the `Resize` keyboard mode to keep the content above the keyboard, and the readme shows how to set it, also for a page with dialogs. The native sample does both: with the keyboard open, its title stays in place and the end of its form can be reached.
 
 ## [0.1.0-preview.4]
 
