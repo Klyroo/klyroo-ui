@@ -947,6 +947,43 @@ public class OverlaysTests
     }
 
     [Fact]
+    public void The_body_of_a_panel_is_as_tall_as_its_content_so_a_short_one_leaves_no_empty_space()
+    {
+        // On Android, a ScrollView that fills takes all the height it is offered, and stretches a shorter content to it.
+        var modal = new KlyModal { Body = new Label() };
+        var top = new KlyDrawer { Direction = DrawerDirection.Top, Body = new Label() };
+        var bottom = new KlySlideover { Side = SlideoverSide.Bottom, Body = new Label() };
+        var side = new KlyDrawer { Direction = DrawerDirection.Left, Body = new Label() };
+        var (host, _) = Hosted(modal, top, bottom, side);
+
+        foreach (var overlay in new KlyPanelOverlay[] { modal, top, bottom, side })
+        {
+            overlay.IsOpen = true;
+            Assert.Equal(LayoutOptions.Start, overlay.Panel!.BodyScroll.VerticalOptions);
+        }
+        Assert.Equal(4, host.Layers.Count);
+    }
+
+    [Fact]
+    public void A_body_that_sets_its_vertical_options_gets_the_height_of_a_side_panel_but_not_of_a_sheet()
+    {
+        var drawer = new KlyDrawer { Direction = DrawerDirection.Right, Body = new Label { VerticalOptions = LayoutOptions.Fill } };
+        Hosted(drawer);
+        drawer.IsOpen = true;
+        var scroll = drawer.Panel!.BodyScroll;
+        Assert.Equal(LayoutOptions.Fill, scroll.VerticalOptions);
+
+        drawer.Direction = DrawerDirection.Bottom;
+        Assert.Equal(LayoutOptions.Start, scroll.VerticalOptions);
+
+        drawer.Direction = DrawerDirection.Left;
+        Assert.Equal(LayoutOptions.Fill, scroll.VerticalOptions);
+
+        drawer.Body = new Label();
+        Assert.Equal(LayoutOptions.Start, scroll.VerticalOptions);
+    }
+
+    [Fact]
     public void Drawer_defaults_to_the_bottom_with_a_handle_and_no_close_button()
     {
         var drawer = new KlyDrawer { Title = "Share" };

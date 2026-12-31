@@ -207,6 +207,10 @@ internal sealed class OverlaysPanel : Border
             _body.Content = null;
         }
         _body.IsVisible = BodyView is not null;
+        // As tall as its content, up to the space there is: on Android a ScrollView that fills takes all of that space and stretches a shorter content to it.
+        // A side panel has the height of the screen anyway, so a body that sets its own vertical options is laid out in that height.
+        var fills = Mode is OverlaysPanelMode.Left or OverlaysPanelMode.Right && BodyView?.IsSet(View.VerticalOptionsProperty) == true;
+        _body.VerticalOptions = fills ? LayoutOptions.Fill : LayoutOptions.Start;
 
         if (FooterView is not null && !ReferenceEquals(_footerContent.Content, FooterView))
         {
