@@ -2,7 +2,7 @@
 @using Klyroo.UI.Internal
 @inherits KlyComponentBase
 
-<div data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<div data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <div class="@_slots["intro"]" data-slot="intro">
         @if (Title is not null || Description is not null || Badge is not null)
         {
@@ -16,7 +16,7 @@
                         }
                         @if (Badge is not null)
                         {
-                            <KlyBadge Label="@Badge" Color="@(Variant == KlyVariant.Solid ? KlyColor.Neutral : BadgeColor ?? Color)" Variant="KlyVariant.Subtle" Size="KlySize.Sm" Class="@_slots["badge"]" />
+                            <KlyBadge Label="@Badge" Color="@(Variant == KlyVariant.Solid ? KlyColor.Neutral : BadgeColor ?? EffectiveColor)" Variant="KlyVariant.Subtle" Size="KlySize.Sm" Class="@_slots["badge"]" />
                         }
                     </div>
                 }
@@ -83,8 +83,8 @@
     {
         <div class="@_slots["footer"]" data-slot="footer">
             <KlyButton Label="@ButtonLabel" Href="@ButtonHref" Block Size="KlySize.Lg"
-                      Color="@(ButtonColor ?? (Variant == KlyVariant.Solid ? KlyColor.Neutral : Color))"
-                      Variant="@(ButtonVariant ?? (Highlight || Variant == KlyVariant.Solid ? Klyroo.UI.ButtonVariant.Solid : Klyroo.UI.ButtonVariant.Outline))"
+                      Color="@(ButtonColor ?? (Variant == KlyVariant.Solid ? KlyColor.Neutral : EffectiveColor))"
+                      Variant="@(ButtonVariant ?? (Highlight || Variant == KlyVariant.Solid ? KlyButtonVariant.Solid : KlyButtonVariant.Outline))"
                       OnClick="OnButtonClick" />
         </div>
     }
@@ -132,7 +132,7 @@
     /// <summary>Color of the call to action button. Defaults to neutral for a solid plan, else to the color of the plan.</summary>
     [Parameter] public KlyColor? ButtonColor { get; set; }
     /// <summary>Look of the call to action button. Defaults to solid for a highlighted or solid plan, else to outline.</summary>
-    [Parameter] public ButtonVariant? ButtonVariant { get; set; }
+    [Parameter] public KlyButtonVariant? ButtonVariant { get; set; }
 
     /// <summary>Click of the button. As for <see cref="KlyButton"/>, it stays disabled until the page is interactive.</summary>
     [Parameter] public EventCallback<Microsoft.AspNetCore.Components.Web.MouseEventArgs> OnButtonClick { get; set; }
@@ -153,19 +153,17 @@
     /// <summary>
     /// Semantic color of the pricing plan: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>
     /// Per-instance class overrides of the slots of the pricing plan, see <see cref="PricingPlanUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public PricingPlanUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PricingPlan, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["highlight"] = VariantValue.Of(Highlight),
-            ["scale"] = VariantValue.Of(Scale),
-            ["orientation"] = Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PricingPlan, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("highlight", VariantValue.Of(Highlight)),
+            ("scale", VariantValue.Of(Scale)),
+            ("orientation", Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical"));
 }

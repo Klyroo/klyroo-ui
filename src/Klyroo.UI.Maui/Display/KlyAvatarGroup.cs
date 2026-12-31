@@ -86,8 +86,8 @@ public class KlyAvatarGroup : HorizontalStackLayout
             var fontSize = Size switch { KlySize.Xs => 10d, KlySize.Sm => 12d, KlySize.Md => 14d, KlySize.Lg => 16d, _ => 18d };
             var more = new Border { WidthRequest = diameter, HeightRequest = diameter, StrokeThickness = 0, Padding = 0 };
             more.SetRadius(diameter / 2);
-            more.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundAccented);
-            var label = DisplayParts.NewLabel(fontSize, KlyTheme.Text, FontAttributes.Bold, LineBreakMode.NoWrap);
+            more.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundAccented);
+            var label = DisplayParts.NewLabel(fontSize, KlyMauiTheme.Text, FontAttributes.Bold, LineBreakMode.NoWrap);
             label.Text = $"+{Hidden}";
             label.HorizontalOptions = LayoutOptions.Center;
             label.VerticalOptions = LayoutOptions.Center;
@@ -100,7 +100,7 @@ public class KlyAvatarGroup : HorizontalStackLayout
     private static Border Ring(View inner, double diameter)
     {
         var ring = new Border { StrokeThickness = RingWidth, Padding = 0, Content = inner };
-        ring.SetStroke(KlyTheme.Background);
+        ring.SetStroke(KlyMauiTheme.Background);
         ring.SetRadius((diameter + 2 * RingWidth) / 2);
         return ring;
     }

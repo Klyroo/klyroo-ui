@@ -79,13 +79,13 @@ public class KlySwitch : Grid
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         _switch.SetThemeColor(Switch.OnColorProperty, set.Fill);
         // The thumb is wider than the track and overhangs it, so on a dark page it must not take the dark contrast color of the fill:
         // on the colored track it is the contrast color in the light theme and white in the dark one; on the gray track it is white.
         if (IsToggled) _switch.SetThemeColor(Switch.ThumbColorProperty, new KlyThemeColor(set.Contrast.Light, Colors.White));
         else _switch.ThumbColor = Colors.White;
-        _label.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
-        _description.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        _label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
+        _description.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
     }
 }

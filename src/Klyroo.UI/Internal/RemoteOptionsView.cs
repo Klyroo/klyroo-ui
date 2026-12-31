@@ -6,18 +6,18 @@ using Microsoft.AspNetCore.Components.Web;
 namespace Klyroo.UI.Internal;
 
 /// <summary>
-/// The scrolled area of a menu whose options come from an <see cref="KlyOptionsProvider"/>: the listbox, then the states of the
+/// The scrolled area of a menu whose options come from a <see cref="KlyOptionsProvider{TValue}"/>: the listbox, then the states of the
 /// load (loading, no results, text too short, error with a retry button) and <see cref="KlyInfiniteScroll"/>, whose sentinel watches
 /// this area and asks for the next page before the end is reached. The states sit beside the listbox, not in it: a listbox
 /// may only own options and groups. One polite status carries what a screen reader should hear.
-/// Shared by <see cref="KlySelectMenu{TValue}"/> and <see cref="KlyInputMenu{TValue}"/>, which pass their own slots and texts.
+/// Shared by <see cref="KlySelectMenu{TValue}"/>, <see cref="KlyMultiSelectMenu{TValue}"/> and <see cref="KlyInputMenu{TValue}"/>, which pass their own slots and texts.
 /// </summary>
 internal static class RemoteOptionsView
 {
     /// <summary>What the browser side needs to find the area: it scrolls here, and the sentinel is watched against it.</summary>
     public static string Selector(string scrollerId) => "#" + scrollerId;
 
-    public static string Announcement(KlyRemoteOptions source, KlyMessages messages, CultureInfo culture, string emptyText, bool hideEmpty) => source.Status switch
+    public static string Announcement<TValue>(KlyRemoteOptions<TValue> source, KlyMessages messages, CultureInfo culture, string emptyText, bool hideEmpty) => source.Status switch
     {
         KlyRemoteStatus.Loading => messages.RemoteOptionsLoading,
         KlyRemoteStatus.TooShort => string.Format(culture, messages.RemoteOptionsMinLength, source.MinLength),
@@ -25,11 +25,8 @@ internal static class RemoteOptionsView
         _ => "",
     };
 
-    // receiver: the component, owner of the callbacks of the retry button and of the infinite scroll. spinner: the loading icon, already
-    // themed. emptyText: the "no results" text of the menu. hideEmpty: something else is offered when nothing matches (the option that
-    // creates the typed value), so "no results" would contradict it.
-    public static RenderFragment Scroller(
-        KlyRemoteOptions source, SlotSet slots, string scrollerId, KlyMessages messages, CultureInfo culture,
+    public static RenderFragment Scroller<TValue>(
+        KlyRemoteOptions<TValue> source, SlotSet slots, string scrollerId, KlyMessages messages, CultureInfo culture,
         RenderFragment spinner, string emptyText, bool hideEmpty, IHandleEvent receiver, RenderFragment listbox) => builder =>
     {
         builder.OpenElement(0, "div");
@@ -52,7 +49,6 @@ internal static class RemoteOptionsView
             builder.OpenElement(12, "div");
             builder.AddAttribute(13, "class", slots["loading"]);
             builder.AddAttribute(14, "data-slot", "loading");
-            // The status above says it; the visible row is not read a second time.
             builder.AddAttribute(15, "aria-hidden", "true");
             builder.AddContent(16, spinner);
             builder.OpenElement(17, "span");
@@ -87,7 +83,7 @@ internal static class RemoteOptionsView
             builder.AddContent(32, messages.RemoteOptionsError);
             builder.CloseElement();
             builder.OpenComponent<KlyButton>(33);
-            builder.AddAttribute(34, "Variant", ButtonVariant.Outline);
+            builder.AddAttribute(34, "Variant", KlyButtonVariant.Outline);
             builder.AddAttribute(35, "Size", KlySize.Xs);
             builder.AddAttribute(36, "Label", messages.RemoteOptionsRetry);
             builder.AddAttribute(37, "OnClick", EventCallback.Factory.Create<MouseEventArgs>(receiver, () => source.RetryAsync()));
@@ -103,7 +99,6 @@ internal static class RemoteOptionsView
             builder.AddAttribute(41, "Loading", source.Status == KlyRemoteStatus.LoadingMore);
             builder.AddAttribute(42, "OnLoadMore", EventCallback.Factory.Create(receiver, () => source.LoadMoreAsync()));
             builder.AddAttribute(43, "Root", Selector(scrollerId));
-            // Starts the next page one list height before the end.
             builder.AddAttribute(44, "RootMargin", "0px 0px 100% 0px");
             builder.CloseComponent();
         }

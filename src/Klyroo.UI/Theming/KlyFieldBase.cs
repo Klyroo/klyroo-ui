@@ -34,8 +34,7 @@ public abstract class KlyFieldBase<TValue> : KlyComponentBase
     /// <summary>
     /// Semantic color of the control: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else primary.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
 
     /// <summary>Defaults to the size of the enclosing <see cref="KlyFormField"/>, or medium.</summary>
     [Parameter] public KlySize? Size { get; set; }
@@ -43,6 +42,8 @@ public abstract class KlyFieldBase<TValue> : KlyComponentBase
     private protected bool UseEditContext => EditContext is not null && ValueExpression is not null;
 
     private protected string ControlId => Id ?? Field?.InputId ?? (_generatedId ??= NewId(GetType().Name.Split('`')[0].ToLowerInvariant()));
+
+    private protected KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     private protected KlySize EffectiveSize => Size ?? Field?.Size ?? DefaultSize(KlySize.Md);
 

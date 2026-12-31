@@ -13,7 +13,7 @@ These buttons open the search of this site, the one in the header.
 <div class="flex flex-wrap items-center gap-3" data-testid="content-search-button-example">
     <KlyContentSearchButton Collapsed="false" data-testid="content-search-button-full" />
     <KlyContentSearchButton data-testid="content-search-button-icon" />
-    <KlyContentSearchButton Collapsed="false" Variant="ButtonVariant.Soft" Label="Find a page" />
+    <KlyContentSearchButton Collapsed="false" Variant="KlyButtonVariant.Soft" Label="Find a page" />
 </div>
 ```
 
@@ -33,9 +33,9 @@ Button that opens the KlyContentSearch of the page and shows its keyboard shortc
 | `For` | `string` | `""` | The Name of the search to open. Without it the button opens the unnamed one. |
 | `Keys` | `IReadOnlyList<string>` |  | The keys of the shortcut to show, one KlyKbd each. Match the Shortcut of the search. Left out, the hint follows the platform in the browser (the command key and K on Apple devices, Ctrl and K elsewhere), matching the default mod+k shortcut, and the button announces aria-keyshortcuts . Keys you give are shown as given. |
 | `Label` | `string` |  | The text of the button. Defaults to the built-in text; with Collapsed it is the accessible name. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the content search button, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size of the content search button, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Ui` | `ContentSearchButtonUi` |  | Per-instance class overrides of the slots of the content search button, see ContentSearchButtonUi . They are merged after the theme and the Class parameter wins on the root slot. |
-| `Variant` | `ButtonVariant` | `ButtonVariant.Outline` | Look of the button: Solid , Outline , Soft , Subtle , Ghost or Link . Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |
+| `Variant` | `KlyButtonVariant` | `KlyButtonVariant.Outline` | Look of the button: Solid , Outline , Soft , Subtle , Ghost or Link . Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |
 
 #### Ui slots
 

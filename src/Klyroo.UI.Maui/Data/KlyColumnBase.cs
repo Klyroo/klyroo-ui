@@ -75,7 +75,7 @@ public abstract class KlyColumnBase<TItem> : BindableObject
             HorizontalTextAlignment = AtEnd ? TextAlignment.End : TextAlignment.Start,
         };
         if (Mono) label.FontFamily = ChatDataMotion.MonospaceFont;
-        label.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
         return label;
     }
 

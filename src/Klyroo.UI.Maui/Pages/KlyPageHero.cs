@@ -29,8 +29,8 @@ public class KlyPageHero : ContentView
     public static readonly BindableProperty HeadingLevelProperty = BindableProperty.Create(nameof(HeadingLevel), typeof(int), typeof(KlyPageHero), 1, propertyChanged: (b, _, v) => PagesUi.Heading(((KlyPageHero)b)._title, (int)v));
 
     private readonly Label _headline = PagesUi.Eyebrow();
-    private readonly Label _title = PagesUi.Text(48, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(18, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(48, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(18, KlyMauiTheme.TextMuted);
     private readonly FlexLayout _links = PagesUi.Row();
     private readonly ContentView _body = PagesUi.Slot();
     private readonly ContentView _media = PagesUi.Slot();

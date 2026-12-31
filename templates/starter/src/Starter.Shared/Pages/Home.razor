@@ -1,5 +1,5 @@
 @page "/"
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <PageTitle>Starter</PageTitle>
 
@@ -40,7 +40,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <KlyInput @bind-Value="_name" Immediate="true" Placeholder="Your name" aria-label="Your name" Class="w-56" data-testid="name" />
-                        <KlyButton Label="Say hello" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="SayHello" data-testid="hello" />
+                        <KlyButton Label="Say hello" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="SayHello" data-testid="hello" />
                     </div>
                 </div>
             </ChildContent>
@@ -55,7 +55,7 @@
     private static readonly IReadOnlyList<PageLinkItem> _heroLinks =
     [
         new("Try the demo", "./#demo") { Icon = "ph:lightning" },
-        new("Read the About page", "about") { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Read the About page", "about") { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     private static readonly IReadOnlyList<PageFeatureItem> _features =

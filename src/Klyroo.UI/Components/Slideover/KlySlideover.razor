@@ -76,7 +76,7 @@
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
 
     /// <summary>The edge the panel slides in from.</summary>
-    [Parameter] public SlideoverSide Side { get; set; } = SlideoverSide.Right;
+    [Parameter] public KlySlideoverSide Side { get; set; } = KlySlideoverSide.Right;
 
     /// <summary>Floats the panel away from the edges of the screen.</summary>
     [Parameter] public bool Inset { get; set; }
@@ -99,11 +99,9 @@
     {
         _id ??= NewId("slideover");
         _side = Side.ToString().ToLowerInvariant();
-        _slots = ResolveSlots(Options.Slideover, new Dictionary<string, string?>
-        {
-            ["side"] = _side,
-            ["inset"] = VariantValue.Of(Inset),
-        }, Ui, "content");
+        _slots = ResolveSlots(Options.Slideover, Ui, "content",
+            ("side", _side),
+            ("inset", VariantValue.Of(Inset)));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

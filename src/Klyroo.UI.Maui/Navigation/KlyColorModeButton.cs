@@ -9,7 +9,7 @@ public class KlyColorModeButton : ContentView
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyColorModeButton), KlyColor.Neutral, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ButtonVariant), typeof(KlyColorModeButton), ButtonVariant.Ghost, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyButtonVariant), typeof(KlyColorModeButton), KlyButtonVariant.Ghost, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyColorModeButton), KlySize.Md, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Label"/>.</summary>
@@ -30,7 +30,7 @@ public class KlyColorModeButton : ContentView
         _sun.SetAppTheme(IsVisibleProperty, false, true);
         var row = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Children = { _moon, _sun, _label } };
         _button.Face.Content = row;
-        _button.Face.SetRadius(KlyTheme.RadiusOf(1));
+        _button.Face.SetRadius(KlyMauiTheme.RadiusOf(1));
         _button.Clicked += (_, _) => KlyColorMode.Toggle();
         Content = _button;
         HorizontalOptions = LayoutOptions.Start;
@@ -41,7 +41,7 @@ public class KlyColorModeButton : ContentView
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Link</c>. Defaults to <c>Ghost</c>.</summary>
-    public ButtonVariant Variant { get => (ButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyButtonVariant Variant { get => (KlyButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the button, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -71,7 +71,7 @@ public class KlyColorModeButton : ContentView
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(Variant, KlyTheme.Resolve(Color));
+        var surface = Surface.For(Variant, KlyMauiTheme.Resolve(Color));
         _button.Face.Apply(surface);
         _moon.IconColor = surface.Text;
         _sun.IconColor = surface.Text;

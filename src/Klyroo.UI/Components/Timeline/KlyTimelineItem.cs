@@ -3,30 +3,6 @@ using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI;
 
-/// <summary>The state of an event of a <see cref="KlyTimeline"/>.</summary>
-public enum KlyTimelineState
-{
-    /// <summary>The event happened.</summary>
-    Done,
-    /// <summary>The event is happening now.</summary>
-    Current,
-    /// <summary>The event has not happened yet.</summary>
-    Upcoming,
-}
-
-/// <summary>The layout of a <see cref="KlyTimeline"/>.</summary>
-public enum KlyTimelineLayout
-{
-    /// <summary>Events along a line, vertical or horizontal (<see cref="KlyTimeline.Orientation"/>).</summary>
-    Default,
-    /// <summary>Events in a row that wraps, each with a marker and no connecting line.</summary>
-    Pipeline,
-    /// <summary>Compact lines that start with the date and time of each event.</summary>
-    Log,
-    /// <summary>An agenda: events grouped by day, each with a time column, a length, all-day events and a group of events without a date.</summary>
-    Schedule,
-}
-
 /// <summary>An event of a <see cref="KlyTimeline"/>.</summary>
 /// <param name="Title">Title of the event.</param>
 public sealed record KlyTimelineItem(string Title)
@@ -62,7 +38,7 @@ public sealed record KlyTimelineItem(string Title)
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyTimeline"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record TimelineUi : ISlotOverrides
+public sealed record TimelineUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyTimeline"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -161,7 +137,7 @@ public sealed record TimelineUi : ISlotOverrides
     /// <summary>Classes merged into the <c>scheduleEvent</c> slot of <see cref="KlyTimeline"/>, after the theme and the app configuration.</summary>
     public string? ScheduleEvent { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "item" => Item,

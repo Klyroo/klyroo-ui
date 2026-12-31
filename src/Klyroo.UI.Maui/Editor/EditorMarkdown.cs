@@ -53,26 +53,26 @@ internal static class EditorMarkdown
     private static readonly Regex Marks = new(@"\*+|~~|`|</?u>", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
     /// <summary>Runs an action on the text. Returns null when it does not apply (a link to remove where there is none, no block to move). Undo and redo belong to the editor history.</summary>
-    public static EditorEdit? Apply(EditorAction action, int level, string? argument, string text, int start, int length)
+    public static EditorEdit? Apply(KlyEditorAction action, int level, string? argument, string text, int start, int length)
     {
         start = Math.Clamp(start, 0, text.Length);
         length = Math.Clamp(length, 0, text.Length - start);
         return action switch
         {
-            EditorAction.Bold => ToggleInline(text, start, length, Mark.Bold),
-            EditorAction.Italic => ToggleInline(text, start, length, Mark.Italic),
-            EditorAction.Strike => ToggleInline(text, start, length, Mark.Strike),
-            EditorAction.Underline => ToggleInline(text, start, length, Mark.Underline),
-            EditorAction.Code => ToggleInline(text, start, length, Mark.Code),
-            EditorAction.Paragraph or EditorAction.Heading or EditorAction.BulletList or EditorAction.OrderedList or EditorAction.TaskList or EditorAction.Blockquote =>
+            KlyEditorAction.Bold => ToggleInline(text, start, length, Mark.Bold),
+            KlyEditorAction.Italic => ToggleInline(text, start, length, Mark.Italic),
+            KlyEditorAction.Strike => ToggleInline(text, start, length, Mark.Strike),
+            KlyEditorAction.Underline => ToggleInline(text, start, length, Mark.Underline),
+            KlyEditorAction.Code => ToggleInline(text, start, length, Mark.Code),
+            KlyEditorAction.Paragraph or KlyEditorAction.Heading or KlyEditorAction.BulletList or KlyEditorAction.OrderedList or KlyEditorAction.TaskList or KlyEditorAction.Blockquote =>
                 ToggleBlock(action, Math.Clamp(level, 1, 6), text, start, length),
-            EditorAction.CodeBlock => ToggleCodeBlock(text, start, length),
-            EditorAction.HorizontalRule => InsertRule(text, start, length),
-            EditorAction.Link => SetLink(text, start, length, argument),
-            EditorAction.Image => SetImage(text, start, length, argument),
-            EditorAction.ClearFormatting => Clear(text, start, length),
-            EditorAction.MoveUp => Move(text, start, length, -1),
-            EditorAction.MoveDown => Move(text, start, length, 1),
+            KlyEditorAction.CodeBlock => ToggleCodeBlock(text, start, length),
+            KlyEditorAction.HorizontalRule => InsertRule(text, start, length),
+            KlyEditorAction.Link => SetLink(text, start, length, argument),
+            KlyEditorAction.Image => SetImage(text, start, length, argument),
+            KlyEditorAction.ClearFormatting => Clear(text, start, length),
+            KlyEditorAction.MoveUp => Move(text, start, length, -1),
+            KlyEditorAction.MoveDown => Move(text, start, length, 1),
             _ => null,
         };
     }
@@ -290,13 +290,13 @@ internal static class EditorMarkdown
         return used.Length > 0 ? used : rows;
     }
 
-    private static EditorEdit ToggleBlock(EditorAction action, int level, string text, int start, int length)
+    private static EditorEdit ToggleBlock(KlyEditorAction action, int level, string text, int start, int length)
     {
         var rows = RowsOf(text, start, length);
         var used = Considered(rows);
         var edits = new List<Replace>();
 
-        if (action == EditorAction.Blockquote)
+        if (action == KlyEditorAction.Blockquote)
         {
             var quoted = used.All(r => r.QuoteLength > 0);
             var hasText = rows.Any(r => !r.Blank);
@@ -317,22 +317,22 @@ internal static class EditorMarkdown
         {
             var same = used.All(r => action switch
             {
-                EditorAction.Heading => r.Kind == Marker.Heading && r.Level == level,
-                EditorAction.BulletList => r.Kind == Marker.Bullet,
-                EditorAction.OrderedList => r.Kind == Marker.Ordered,
-                EditorAction.TaskList => r.Kind == Marker.Task,
+                KlyEditorAction.Heading => r.Kind == Marker.Heading && r.Level == level,
+                KlyEditorAction.BulletList => r.Kind == Marker.Bullet,
+                KlyEditorAction.OrderedList => r.Kind == Marker.Ordered,
+                KlyEditorAction.TaskList => r.Kind == Marker.Task,
                 _ => r.Kind == Marker.None,
             });
             var number = 0;
             foreach (var r in used)
             {
-                var wanted = same || action == EditorAction.Paragraph
+                var wanted = same || action == KlyEditorAction.Paragraph
                     ? ""
                     : action switch
                     {
-                        EditorAction.Heading => new string('#', level) + " ",
-                        EditorAction.BulletList => "- ",
-                        EditorAction.OrderedList => $"{++number}. ",
+                        KlyEditorAction.Heading => new string('#', level) + " ",
+                        KlyEditorAction.BulletList => "- ",
+                        KlyEditorAction.OrderedList => $"{++number}. ",
                         _ => "- [ ] ",
                     };
                 if (r.MarkerLength > 0 || wanted.Length > 0) edits.Add(new Replace(r.MarkerAt, r.MarkerLength, wanted));

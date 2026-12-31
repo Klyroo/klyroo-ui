@@ -26,7 +26,7 @@ public class KlyTooltip : KlyOverlayBase
     /// <summary>Creates a tooltip.</summary>
     public KlyTooltip()
     {
-        _label.SetThemeColor(Label.TextColorProperty, KlyTheme.Background);
+        _label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Background);
     }
 
     /// <summary>Text of the tooltip. Use <see cref="PanelContent"/> for other content.</summary>
@@ -73,8 +73,8 @@ public class KlyTooltip : KlyOverlayBase
     protected override KlyOverlayLayer Present(KlyOverlayHost host)
     {
         var bubble = new Border { Padding = new Thickness(8, 4), MaximumWidthRequest = 320, StrokeThickness = 0 };
-        bubble.SetRadius(KlyTheme.RadiusOf(1));
-        bubble.SetThemeColor(BackgroundColorProperty, KlyTheme.Text);
+        bubble.SetRadius(KlyMauiTheme.RadiusOf(1));
+        bubble.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Text);
         _bubble = bubble;
         ShowContent();
         return host.Show(bubble, new KlyOverlayLayerOptions

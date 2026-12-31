@@ -5,7 +5,7 @@ internal sealed class OverlaysCloseButton : Border
 {
     public OverlaysCloseButton(string label)
     {
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         StrokeThickness = 0;
         Padding = new Thickness(10);
         MinimumWidthRequest = 40;
@@ -13,7 +13,7 @@ internal sealed class OverlaysCloseButton : Border
         HorizontalOptions = LayoutOptions.End;
         VerticalOptions = LayoutOptions.Start;
         BackgroundColor = Colors.Transparent;
-        Content = new KlyIcon { Name = KlyIconNames.Close, Size = KlySize.Md, IconColor = KlyTheme.TextMuted, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
+        Content = new KlyIcon { Name = KlyIconNames.Close, Size = KlySize.Md, IconColor = KlyMauiTheme.TextMuted, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         Label = label;
 
         var tap = new TapGestureRecognizer();
@@ -21,7 +21,7 @@ internal sealed class OverlaysCloseButton : Border
         GestureRecognizers.Add(tap);
 
         var pointer = new PointerGestureRecognizer();
-        pointer.PointerEntered += (_, _) => this.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
+        pointer.PointerEntered += (_, _) => this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
         pointer.PointerExited += (_, _) => BackgroundColor = Colors.Transparent;
         GestureRecognizers.Add(pointer);
     }

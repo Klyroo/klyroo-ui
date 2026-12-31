@@ -37,9 +37,9 @@ Small label for a status, a count or a category, in the colors and variants of t
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the badge: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the badge: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Label` | `string` |  | Text of the badge. Use ChildContent for markup. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the badge, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size of the badge, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Ui` | `BadgeUi` |  | Per-instance class overrides of the slots of the badge, see BadgeUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Variant` | `KlyVariant` | `KlyVariant.Solid` | Look of the badge: Solid , Outline , Soft or Subtle . Values: `Solid`, `Outline`, `Soft`, `Subtle`. |
 

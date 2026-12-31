@@ -28,7 +28,7 @@
                 <KlyButton Label="New document" OnClick="NewAsync" Disabled="@(!Documents.Loaded || _busy)" data-testid="home-new">
                     <LeadingIcon>@KlyIcons.Named("plus")</LeadingIcon>
                 </KlyButton>
-                <KlyButton Label="Open the guide" OnClick="GuideAsync" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Disabled="@(!Documents.Loaded || _busy)" data-testid="home-guide" />
+                <KlyButton Label="Open the guide" OnClick="GuideAsync" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Disabled="@(!Documents.Loaded || _busy)" data-testid="home-guide" />
             </div>
         </div>
     </ChildContent>

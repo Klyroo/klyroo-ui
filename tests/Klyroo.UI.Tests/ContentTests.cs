@@ -553,7 +553,7 @@ public class ContentTests : KlyrooTestContext
     [Fact]
     public void Search_button_names_the_search_it_opens()
     {
-        var cut = Render<KlyContentSearchButton>(p => p.Add(b => b.For, "docs").Add(b => b.Collapsed, false).Add(b => b.Variant, ButtonVariant.Soft));
+        var cut = Render<KlyContentSearchButton>(p => p.Add(b => b.For, "docs").Add(b => b.Collapsed, false).Add(b => b.Variant, KlyButtonVariant.Soft));
 
         Assert.Equal("docs", cut.Find("button").GetAttribute("data-kly-content-search-open"));
     }

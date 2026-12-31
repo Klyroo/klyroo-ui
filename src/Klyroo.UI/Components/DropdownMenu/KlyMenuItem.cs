@@ -2,17 +2,6 @@ using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI;
 
-/// <summary>What a <see cref="KlyMenuItem"/> is.</summary>
-public enum KlyMenuItemKind
-{
-    /// <summary>An action, or a link when <c>Href</c> is set.</summary>
-    Item,
-    /// <summary>A line between two groups of items.</summary>
-    Separator,
-    /// <summary>A non-interactive title of a group of items.</summary>
-    Heading,
-}
-
 /// <summary>An entry of <see cref="KlyDropdownMenu"/>: an action, a link (with <see cref="Href"/>), a heading or a separator.</summary>
 public sealed record KlyMenuItem
 {

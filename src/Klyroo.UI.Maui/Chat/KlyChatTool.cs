@@ -25,9 +25,9 @@ public class KlyChatTool : Grid
     /// <summary>Identifies <see cref="Streaming"/>.</summary>
     public static readonly BindableProperty StreamingProperty = BindableProperty.Create(nameof(Streaming), typeof(bool), typeof(KlyChatTool), false, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ChatToolVariant), typeof(KlyChatTool), ChatToolVariant.Inline, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyChatToolVariant), typeof(KlyChatTool), KlyChatToolVariant.Inline, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Chevron"/>.</summary>
-    public static readonly BindableProperty ChevronProperty = BindableProperty.Create(nameof(Chevron), typeof(ChatChevron), typeof(KlyChatTool), ChatChevron.Trailing, propertyChanged: Restyle);
+    public static readonly BindableProperty ChevronProperty = BindableProperty.Create(nameof(Chevron), typeof(KlyChatChevron), typeof(KlyChatTool), KlyChatChevron.Trailing, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Actions"/>.</summary>
     public static readonly BindableProperty ActionsProperty = BindableProperty.Create(nameof(Actions), typeof(View), typeof(KlyChatTool), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Open"/>.</summary>
@@ -77,8 +77,8 @@ public class KlyChatTool : Grid
         ChatDataGrid.Row(_leftBar, 1);
         ChatDataGrid.Row(_scroll, 1);
         ChatDataGrid.Column(_scroll, 1);
-        _topLine.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
-        _leftBar.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+        _topLine.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
+        _leftBar.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
 
         _stack.Children.Add(_trigger);
         _stack.Children.Add(_actions);
@@ -113,10 +113,10 @@ public class KlyChatTool : Grid
     public bool Streaming { get => (bool)GetValue(StreamingProperty); set => SetValue(StreamingProperty, value); }
 
     /// <summary>Look of the tool call: <c>Inline</c> or <c>Card</c>.</summary>
-    public ChatToolVariant Variant { get => (ChatToolVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyChatToolVariant Variant { get => (KlyChatToolVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Side of the chevron that shows the state: <c>Trailing</c> or <c>Leading</c>.</summary>
-    public ChatChevron Chevron { get => (ChatChevron)GetValue(ChevronProperty); set => SetValue(ChevronProperty, value); }
+    public KlyChatChevron Chevron { get => (KlyChatChevron)GetValue(ChevronProperty); set => SetValue(ChevronProperty, value); }
 
     /// <summary>Below the name, outside the collapsible part: approve and deny buttons.</summary>
     public View? Actions { get => (View?)GetValue(ActionsProperty); set => SetValue(ActionsProperty, value); }
@@ -169,28 +169,28 @@ public class KlyChatTool : Grid
 
     private void ApplyStyle()
     {
-        var card = Variant == ChatToolVariant.Card;
+        var card = Variant == KlyChatToolVariant.Card;
         var collapsible = Collapsible;
-        var errorSet = KlyTheme.Resolve(KlyColor.Error);
-        var muted = Error ? errorSet.Text : KlyTheme.TextMuted;
+        var errorSet = KlyMauiTheme.Resolve(KlyColor.Error);
+        var muted = Error ? errorSet.Text : KlyMauiTheme.TextMuted;
 
         // The block: a bordered card or a plain line.
-        _surface.SetRadius(KlyTheme.RadiusOf(1));
-        _surface.SetThemeColor(BackgroundColorProperty, card ? KlyTheme.BackgroundElevated.WithAlpha(0.5f) : KlyThemeColor.Transparent);
-        _surface.SetStroke(KlyTheme.BorderAccented);
+        _surface.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _surface.SetThemeColor(BackgroundColorProperty, card ? KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f) : KlyThemeColor.Transparent);
+        _surface.SetStroke(KlyMauiTheme.BorderAccented);
         _surface.StrokeThickness = card ? 1 : 0;
         HorizontalOptions = card ? LayoutOptions.Fill : LayoutOptions.Start;
 
         // The line: [chevron] [spinner or alert or icon] name suffix [chevron].
-        var leading = Chevron == ChatChevron.Leading;
+        var leading = Chevron == KlyChatChevron.Leading;
         _chevron.IsVisible = collapsible;
-        _chevron.IconColor = KlyTheme.TextMuted;
+        _chevron.IconColor = KlyMauiTheme.TextMuted;
         _chevron.Rotation = Open ? 180 : 0;
         _chevron.Margin = leading ? new Thickness(0, 0, 6, 0) : new Thickness(6, 0, 0, 0);
         ChatDataGrid.Column(_chevron, leading ? 0 : 5);
         _status.IsVisible = Loading || Error;
         _status.Name = Loading ? KlyIconNames.Loading : KlyIconNames.Caution;
-        _status.IconColor = Error && !Loading ? errorSet.Text : KlyTheme.TextMuted;
+        _status.IconColor = Error && !Loading ? errorSet.Text : KlyMauiTheme.TextMuted;
         _status.Margin = new Thickness(0, 0, 6, 0);
         ChatDataGrid.Column(_status, 1);
         var custom = Icon is not null && !Loading && !Error;
@@ -200,7 +200,7 @@ public class KlyChatTool : Grid
         ChatDataGrid.Column(_iconHost, 2);
 
         _name.Text = Text;
-        _name.SetThemeColor(Label.TextColorProperty, Error ? errorSet.Text : KlyTheme.TextMuted);
+        _name.SetThemeColor(Label.TextColorProperty, Error ? errorSet.Text : KlyMauiTheme.TextMuted);
         _name.IsVisible = !Streaming;
         _shimmer.Text = Text ?? string.Empty;
         _shimmer.IsVisible = Streaming;

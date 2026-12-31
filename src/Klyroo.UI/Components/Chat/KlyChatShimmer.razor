@@ -24,7 +24,7 @@
 
     protected override void OnParametersSet()
     {
-        _slots = ResolveSlots(Options.ChatShimmer, new Dictionary<string, string?>(), Ui, "base");
+        _slots = ResolveSlots(Options.ChatShimmer, Ui, "base");
         var size = (50 + Math.Max(Spread, 0.5) * 100).ToString("0.##", CultureInfo.InvariantCulture);
         var duration = Math.Max(Duration, 0.1).ToString("0.##", CultureInfo.InvariantCulture);
         _style = $"animation-duration:{duration}s;background-size:{size}% 100%";

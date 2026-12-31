@@ -30,7 +30,7 @@ Dismissible announcement bar at the top of a page. Dismissal is remembered in th
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Close` | `bool` | `false` | Shows a close button. It needs the Klyroo browser module, which every render mode loads. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the banner: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the banner: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Text of the banner. |
 | `Href` | `string` |  | Turns the title into a link that covers the whole banner. |
 | `Id` | `string` |  | Identifies the banner in the browser's localStorage: a dismissed banner stays hidden on later visits. Without an Id a dismissal only lasts until the page is reloaded. |

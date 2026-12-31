@@ -55,12 +55,12 @@ internal static partial class Themes
 
     public static ComponentTheme Alert() =>
         new ComponentTheme("alert", "root", "icon", "wrapper", "title", "description", "actions", "close", "toggle", "toggleIcon", "detailsPanel")
-            .Slot("root", "relative flex w-full gap-2.5 overflow-hidden rounded-(--klyroo-radius) p-4")
+            .Slot("root", "relative flex w-full gap-2.5 overflow-hidden rounded-(--klyroo-radius) p-4 max-sm:flex-wrap")
             .Slot("icon", "size-5 shrink-0")
             .Slot("wrapper", "flex min-w-0 flex-1 flex-col gap-1")
             .Slot("title", "text-sm font-medium")
             .Slot("description", "text-sm")
-            .Slot("actions", "flex flex-wrap items-center gap-1.5 shrink-0")
+            .Slot("actions", "flex flex-wrap items-center gap-1.5 shrink-0 max-sm:order-last max-sm:basis-full")
             .Slot("close", "-m-1 shrink-0 self-start rounded-(--klyroo-radius) p-1 opacity-80 hover:opacity-100 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-current")
             .Slot("toggle", "inline-flex items-center gap-1 self-start rounded-sm text-xs font-medium underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-current")
             .Slot("toggleIcon", "size-3.5")

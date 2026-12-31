@@ -38,7 +38,7 @@ A select-all box in the mixed state; the parent owns it.
     </div>
     <div class="flex flex-col gap-2">
         <KlyCheckbox @bind-Value="_pinned" Indeterminate Label="Always mixed" Description="Indeterminate stays true: every render puts the mixed state back." data-testid="mixed" />
-        <KlyButton Variant="ButtonVariant.Outline" Label="@($"Render again ({_renders})")" OnClick="() => _renders++" data-testid="rerender" />
+        <KlyButton Variant="KlyButtonVariant.Outline" Label="@($"Render again ({_renders})")" OnClick="() => _renders++" data-testid="rerender" />
     </div>
 </div>
 
@@ -71,7 +71,7 @@ Checkbox with a label and a description, bindable to a bool and usable in an Edi
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Text under the label of the checkbox. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |

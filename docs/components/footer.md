@@ -19,7 +19,7 @@ A site footer with top and bottom areas and left, center and right slots.
             </nav>
         </ChildContent>
         <Right>
-            <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Href="https://github.com" Target="KlyLinkTarget.Blank"
+            <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" Href="https://github.com" Target="KlyLinkTarget.Blank"
                       LeadingIcon='KlyIcons.Named("code", "size-5")' aria-label="Source code" />
         </Right>
     </KlyFooter>

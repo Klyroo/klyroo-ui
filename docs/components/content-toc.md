@@ -50,7 +50,7 @@ Table of contents of a page that highlights the heading being read.
 | `Breakpoint` | `KlyContentTocBreakpoint` | `KlyContentTocBreakpoint.Lg` | Screen width from which the table of contents is a sticky list instead of a collapsible block ( KlyContentTocBreakpoint ). Values: `Lg`, `Xl`, `Xxl`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Collapsible` | `bool` | `true` | Collapses the list behind its title below Breakpoint , as a disclosure button. Above it, and without this, the list is always shown. |
-| `Color` | `KlyColor` | `"primary"` | The color of the link of the heading being read. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | The color of the link of the heading being read. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Links` (required) | `IReadOnlyList<KlyContentTocLink>` |  | The headings of the page, in document order. Each Id must be the id of an element on the page. |
 | `Title` | `string` |  | The title, and the accessible name of the navigation. Defaults to the built-in text. |
 | `Ui` | `ContentTocUi` |  | Per-instance class overrides of the slots of the content toc, see ContentTocUi . They are merged after the theme and the Class parameter wins on the root slot. |

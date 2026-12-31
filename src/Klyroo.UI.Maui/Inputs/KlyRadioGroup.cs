@@ -113,17 +113,17 @@ public class KlyRadioGroup : Border, IInputsFieldTarget
     {
         _layout.Items.Children.Clear();
         _radios.Clear();
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var fontSize = FontSizeOf(Size);
         foreach (var item in Items ?? [])
         {
             var label = new Label { Text = item.Label, FontSize = fontSize, FontAttributes = FontAttributes.Bold };
-            label.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
+            label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
             var texts = new VerticalStackLayout { Spacing = 2, Children = { label } };
             if (!string.IsNullOrEmpty(item.Description))
             {
                 var description = new Label { Text = item.Description, FontSize = fontSize };
-                description.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+                description.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
                 texts.Children.Add(description);
             }
 
@@ -137,7 +137,7 @@ public class KlyRadioGroup : Border, IInputsFieldTarget
             };
             // The text color, not the fill: a light fill such as the lime primary has no contrast against the page.
             radio.SetThemeColor(RadioButton.TextColorProperty, set.Text);
-            radio.SetThemeColor(RadioButton.BorderColorProperty, KlyTheme.BorderAccented);
+            radio.SetThemeColor(RadioButton.BorderColorProperty, KlyMauiTheme.BorderAccented);
             SemanticProperties.SetDescription(radio, string.IsNullOrEmpty(item.Description) ? item.Label : item.Label + ", " + item.Description);
             var chosen = item;
             radio.CheckedChanged += (_, e) =>

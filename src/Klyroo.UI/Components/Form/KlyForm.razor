@@ -67,7 +67,7 @@
             throw new InvalidOperationException($"{nameof(KlyForm)} needs either {nameof(Model)} or {nameof(EditContext)}, not both.");
         }
         _context = EditContext ?? (_context is not null && ReferenceEquals(_context.Model, Model) ? _context : new EditContext(Model ?? throw new InvalidOperationException($"{nameof(KlyForm)} needs a {nameof(Model)} or an {nameof(EditContext)}.")));
-        _slots = ResolveSlots(Options.Form, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Form, Ui, "root");
     }
 
     private async Task HandleSubmit(EditContext context)

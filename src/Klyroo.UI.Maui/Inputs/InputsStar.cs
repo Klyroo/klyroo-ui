@@ -58,11 +58,11 @@ internal sealed class InputsStar : ThemedGraphicsView
         canvas.StrokeLineCap = LineCap.Round;
         canvas.StrokeLineJoin = LineJoin.Round;
         canvas.StrokeSize = 1.5f;
-        canvas.StrokeColor = KlyTheme.TextDimmed.Resolve();
+        canvas.StrokeColor = KlyMauiTheme.TextDimmed.Resolve();
         canvas.DrawPath(_path);
 
         if (_filled <= 0) return;
-        var set = KlyTheme.Resolve(_color);
+        var set = KlyMauiTheme.Resolve(_color);
         canvas.SaveState();
         canvas.ClipRectangle(0, 0, (float)(BuiltinIcons.Size * Math.Min(_filled, 1)), (float)BuiltinIcons.Size);
         canvas.FillColor = set.Fill.Resolve();

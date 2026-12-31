@@ -115,10 +115,10 @@ public class KlySlider : ContentView, IInputsFieldTarget
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         // The text color, not the fill: a light fill such as the lime primary has no contrast against the page.
         _slider.SetThemeColor(Slider.MinimumTrackColorProperty, set.Text);
         _slider.SetThemeColor(Slider.ThumbColorProperty, set.Text);
-        _slider.SetThemeColor(Slider.MaximumTrackColorProperty, KlyTheme.BackgroundAccented);
+        _slider.SetThemeColor(Slider.MaximumTrackColorProperty, KlyMauiTheme.BackgroundAccented);
     }
 }

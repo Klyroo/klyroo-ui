@@ -18,7 +18,7 @@ public class KlyStatGroup<TValue> : KlyBlockBase
     /// <summary>Identifies <see cref="Culture"/>.</summary>
     public static readonly BindableProperty CultureProperty = BindableProperty.Create(nameof(Culture), typeof(CultureInfo), typeof(KlyStatGroup<TValue>), null, propertyChanged: Update);
 
-    private readonly Label _title = DisplayParts.NewLabel(12, KlyTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _title = DisplayParts.NewLabel(12, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
     private readonly Grid _grid = new() { ColumnSpacing = 16, RowSpacing = 16 };
     private int _columns = 1;
 
@@ -80,15 +80,15 @@ public class KlyStatGroup<TValue> : KlyBlockBase
     private View Cell(KlyStatItem<TValue> item)
     {
         var cell = new VerticalStackLayout { Spacing = 2 };
-        var label = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+        var label = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
         label.Text = item.Label;
-        var value = DisplayParts.NewLabel(20, item.Color is { } color ? KlyTheme.Resolve(color).Text : KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
+        var value = DisplayParts.NewLabel(20, item.Color is { } color ? KlyMauiTheme.Resolve(color).Text : KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
         value.Text = Text(item.Value);
         cell.Children.Add(label);
         cell.Children.Add(value);
         if (!string.IsNullOrEmpty(item.Caption))
         {
-            var caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             caption.Text = item.Caption;
             cell.Children.Add(caption);
         }

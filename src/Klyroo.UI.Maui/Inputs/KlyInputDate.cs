@@ -65,7 +65,7 @@ public class KlyInputDate : KlyFieldBase
     {
         _picker.SetThemeColor(DatePicker.TextColorProperty, text);
         _picker.FontSize = fontSize;
-        _open.IconColor = KlyTheme.TextMuted;
+        _open.IconColor = KlyMauiTheme.TextMuted;
     }
 
     /// <inheritdoc />

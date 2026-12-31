@@ -5,11 +5,11 @@
     @foreach (var item in Visible)
     {
         var label = Label(item);
-        <KlyAvatar Src="@item.Src" Alt="@label" Text="@(item.Text ?? (item.Alt is null ? null : Initials(item.Alt)))" Color="item.Color" Size="@Size" Class="@_slots["avatar"]" title="@label" />
+        <KlyAvatar Src="@item.Src" Alt="@label" Text="@(item.Text ?? (item.Alt is null ? null : Initials(item.Alt)))" Color="item.Color" Size="@EffectiveSize" Class="@_slots["avatar"]" title="@label" />
     }
     @if (Hidden > 0)
     {
-        <KlyAvatar Text="@($"+{Hidden}")" Alt="@string.Format(Messages.MoreAvatars, Hidden)" Size="@Size" Class="@_slots["avatar"]" />
+        <KlyAvatar Text="@($"+{Hidden}")" Alt="@string.Format(Messages.MoreAvatars, Hidden)" Size="@EffectiveSize" Class="@_slots["avatar"]" />
     }
 </div>
 
@@ -22,8 +22,8 @@
     /// <summary>Most avatars to show; the others collapse into a "+N" avatar. Null shows them all.</summary>
     [Parameter] public int? Max { get; set; }
     /// <summary>Size of the avatar group, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <summary>Accessible name of the group ("Project members").</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -47,5 +47,5 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.AvatarGroup, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.AvatarGroup, Ui, "root");
 }

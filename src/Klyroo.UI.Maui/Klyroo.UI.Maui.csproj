@@ -11,11 +11,15 @@
     <SingleProject>false</SingleProject>
     <RootNamespace>Klyroo.UI.Maui</RootNamespace>
     <PackageId>Klyroo.UI.Maui</PackageId>
-    <Description>157 native .NET MAUI controls (no WebView) aligned with the Klyroo.UI design tokens: buttons, inputs, forms, overlays, navigation, app/dashboard shell, charts, tables, Markdown editor, and 90 built-in Lucide icons with live light and dark theming.</Description>
-    <PackageTags>klyroo;maui;dotnet-maui;android;ios;controls;ui;design-system;dark-mode;charts;overlays</PackageTags>
+    <Description>Native .NET MAUI controls (no WebView) aligned with the Klyroo.UI design tokens, palettes, WCAG contrast solver, and 12 locales: buttons, inputs, forms, overlays, navigation, app/dashboard shell, tables, Markdown editor, and 90 built-in Lucide icons with live light and dark theming.</Description>
+    <PackageTags>klyroo;maui;dotnet-maui;android;ios;controls;ui;design-system;dark-mode;overlays;wcag;palettes</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- On Windows, the collections that reach WinRT need code that CsWinRT generates with unsafe (CsWinRT1030). -->
+    <AllowUnsafeBlocks Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">true</AllowUnsafeBlocks>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
@@ -25,7 +29,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Klyroo.UI.Tokens\Klyroo.UI.Tokens.csproj" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Klyroo.UI" />
   </ItemGroup>
 
   <ItemGroup>
@@ -34,10 +43,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The index axis placed by value (the time and linear scales of KlyChart) is the same file as in the SVG chart of Klyroo.UI. -->
-    <Compile Include="..\Klyroo.UI\Components\Chart\ChartIndexAxis.cs" Link="Data\ChartIndexAxis.cs" />
-  </ItemGroup>
-  <ItemGroup>
     <InternalsVisibleTo Include="Klyroo.UI.Maui.Tests" />
     <InternalsVisibleTo Include="Klyroo.Display.Maui" />
     <InternalsVisibleTo Include="Klyroo.Dashboard.Maui" />
@@ -45,5 +50,8 @@
     <InternalsVisibleTo Include="Klyroo.Form.Maui" />
     <InternalsVisibleTo Include="Klyroo.Spreadsheet.Maui" />
   </ItemGroup>
+
+  <!-- Exact dependency version ([x.y.z]) on Klyroo.UI.Tokens in the nuspec. -->
+  <Import Project="..\..\build\ExactProjectReferences.targets" />
 
 </Project>

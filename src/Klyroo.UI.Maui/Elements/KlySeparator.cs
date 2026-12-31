@@ -32,7 +32,7 @@ public class KlySeparator : Border
 
     private void ApplyStyle()
     {
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.Resolve(Color).Fill.WithAlpha(0.3f));
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Resolve(Color).Fill.WithAlpha(0.3f));
         var thickness = (double)(int)Size + 1;
         if (Orientation == StackOrientation.Horizontal)
         {

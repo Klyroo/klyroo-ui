@@ -13,7 +13,7 @@ internal sealed class DisplayIconButton : Border
         HeightRequest = 40;
         HorizontalOptions = LayoutOptions.End;
         VerticalOptions = LayoutOptions.Center;
-        _icon = new KlyIcon { Name = iconName, Size = KlySize.Sm, IconColor = color ?? KlyTheme.TextMuted, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
+        _icon = new KlyIcon { Name = iconName, Size = KlySize.Sm, IconColor = color ?? KlyMauiTheme.TextMuted, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         Content = _icon;
         SemanticProperties.SetDescription(this, description);
         DisplayParts.Tap(this, () => Clicked?.Invoke(this, EventArgs.Empty));

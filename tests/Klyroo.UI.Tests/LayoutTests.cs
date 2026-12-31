@@ -35,7 +35,7 @@ public class LayoutTests : KlyrooTestContext
     [Fact]
     public void App_cascades_global_overrides_to_its_components()
     {
-        var overrides = new Dictionary<Type, ISlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "rounded-full" } };
+        var overrides = new Dictionary<Type, IKlySlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "rounded-full" } };
         var cut = Render<KlyApp>(p => p.Add(a => a.Toaster, false).Add(a => a.Overrides, overrides)
             .Add(a => a.ChildContent, b => b.AddContent(0, (RenderFragment)(inner =>
             {
@@ -595,7 +595,7 @@ public class LayoutTests : KlyrooTestContext
     [Fact]
     public void Theme_nested_scopes_merge_and_the_innermost_wins()
     {
-        var outer = new Dictionary<Type, ISlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "rounded-full uppercase" } };
+        var outer = new Dictionary<Type, IKlySlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "rounded-full uppercase" } };
         var cut = RenderTheme(p => p.Add(t => t.Overrides, outer).Add(t => t.ChildContent, b =>
         {
             b.AddContent(0, Button("Outer"));
@@ -617,7 +617,7 @@ public class LayoutTests : KlyrooTestContext
     [Fact]
     public void Theme_reaches_a_generic_component_through_its_type_definition()
     {
-        var overrides = new Dictionary<Type, ISlotOverrides> { [typeof(KlyTable<>)] = new TableUi { Root = "border-2" } };
+        var overrides = new Dictionary<Type, IKlySlotOverrides> { [typeof(KlyTable<>)] = new TableUi { Root = "border-2" } };
         var cut = RenderTheme(p => p.Add(t => t.Overrides, overrides).Add(t => t.ChildContent, b =>
         {
             b.OpenComponent<KlyTable<string>>(0);
@@ -652,14 +652,14 @@ public class LayoutTests : KlyrooTestContext
     {
         [Parameter] public int Tick { get; set; }
         [Parameter] public bool Inline { get; set; }
-        [Parameter] public IReadOnlyDictionary<Type, ISlotOverrides>? Shared { get; set; }
+        [Parameter] public IReadOnlyDictionary<Type, IKlySlotOverrides>? Shared { get; set; }
 
         protected override void BuildRenderTree(RenderTreeBuilder b)
         {
             b.AddContent(0, Tick);
             b.OpenComponent<KlyTheme>(1);
             b.AddAttribute(2, nameof(KlyTheme.Overrides), Inline
-                ? new Dictionary<Type, ISlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "font-bold" } }
+                ? new Dictionary<Type, IKlySlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "font-bold" } }
                 : Shared);
             b.AddAttribute(3, nameof(KlyTheme.ChildContent), (RenderFragment)(c => { c.OpenComponent<ParameterCounter>(0); c.CloseComponent(); }));
             b.CloseComponent();
@@ -672,7 +672,7 @@ public class LayoutTests : KlyrooTestContext
     public void Theme_does_not_render_the_components_below_again_when_nothing_changed(bool inline)
     {
         ParameterCounter.Count = 0;
-        var shared = new Dictionary<Type, ISlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "font-bold" } };
+        var shared = new Dictionary<Type, IKlySlotOverrides> { [typeof(KlyButton)] = new ButtonUi { Base = "font-bold" } };
         var cut = Render<ThemeHost>(p => p.Add(h => h.Shared, shared).Add(h => h.Inline, inline).Add(h => h.Tick, 0));
         for (var i = 1; i <= 5; i++)
         {

@@ -32,19 +32,19 @@ public class EnumAttributeTests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(InputType.Text, "text")]
-    [InlineData(InputType.Email, "email")]
-    [InlineData(InputType.Password, "password")]
-    [InlineData(InputType.Search, "search")]
-    [InlineData(InputType.Tel, "tel")]
-    [InlineData(InputType.Url, "url")]
-    [InlineData(InputType.Number, "number")]
-    [InlineData(InputType.Date, "date")]
-    [InlineData(InputType.Time, "time")]
-    [InlineData(InputType.DateTimeLocal, "datetime-local")]
-    [InlineData(InputType.Month, "month")]
-    [InlineData(InputType.Week, "week")]
-    public void Input_type_is_the_html_type(InputType type, string expected) =>
+    [InlineData(KlyInputType.Text, "text")]
+    [InlineData(KlyInputType.Email, "email")]
+    [InlineData(KlyInputType.Password, "password")]
+    [InlineData(KlyInputType.Search, "search")]
+    [InlineData(KlyInputType.Tel, "tel")]
+    [InlineData(KlyInputType.Url, "url")]
+    [InlineData(KlyInputType.Number, "number")]
+    [InlineData(KlyInputType.Date, "date")]
+    [InlineData(KlyInputType.Time, "time")]
+    [InlineData(KlyInputType.DateTimeLocal, "datetime-local")]
+    [InlineData(KlyInputType.Month, "month")]
+    [InlineData(KlyInputType.Week, "week")]
+    public void Input_type_is_the_html_type(KlyInputType type, string expected) =>
         Assert.Equal(expected, Render<KlyInput>(p => p.Add(i => i.Type, type)).Find("input").GetAttribute("type"));
 
     [Fact]
@@ -55,10 +55,10 @@ public class EnumAttributeTests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(ButtonType.Button, "button")]
-    [InlineData(ButtonType.Submit, "submit")]
-    [InlineData(ButtonType.Reset, "reset")]
-    public void Button_type_is_the_html_type(ButtonType type, string expected) =>
+    [InlineData(KlyButtonType.Button, "button")]
+    [InlineData(KlyButtonType.Submit, "submit")]
+    [InlineData(KlyButtonType.Reset, "reset")]
+    public void Button_type_is_the_html_type(KlyButtonType type, string expected) =>
         Assert.Equal(expected, Render<KlyButton>(p => p.Add(b => b.Label, "Go").Add(b => b.Type, type)).Find("button").GetAttribute("type"));
 
     [Theory]

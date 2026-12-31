@@ -40,9 +40,9 @@ public class KlyError : ContentView
         Padding = new Thickness(16, 64);
         VerticalOptions = LayoutOptions.Center;
         Content = _stack;
-        _code.SetThemeColor(Label.TextColorProperty, KlyTheme.Resolve(KlyColor.Primary).Text);
-        _title.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
-        _message.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        _code.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Resolve(KlyColor.Primary).Text);
+        _title.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
+        _message.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
         _clear.Clicked += (_, _) => ClearClicked?.Invoke(this, EventArgs.Empty);
         Rebuild();
     }

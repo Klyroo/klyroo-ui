@@ -8,7 +8,7 @@ public class PageTests : KlyrooTestContext
     private static readonly PageLinkItem[] Links =
     [
         new("Docs", "/docs"),
-        new("Source", "https://example.com/") { Target = KlyLinkTarget.Blank, Icon = "code", Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Source", "https://example.com/") { Target = KlyLinkTarget.Blank, Icon = "code", Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     // Page
@@ -235,11 +235,11 @@ public class PageTests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(PageCardVariant.Outline, false)]
-    [InlineData(PageCardVariant.Soft, false)]
-    [InlineData(PageCardVariant.Subtle, false)]
-    [InlineData(PageCardVariant.Spotlight, true)]
-    public void PageCard_renders_the_decorative_spotlight_only_in_its_variant(PageCardVariant variant, bool spotlight)
+    [InlineData(KlyPageCardVariant.Outline, false)]
+    [InlineData(KlyPageCardVariant.Soft, false)]
+    [InlineData(KlyPageCardVariant.Subtle, false)]
+    [InlineData(KlyPageCardVariant.Spotlight, true)]
+    public void PageCard_renders_the_decorative_spotlight_only_in_its_variant(KlyPageCardVariant variant, bool spotlight)
     {
         var cut = Render<KlyPageCard>(p => p.Add(c => c.Title, "T").Add(c => c.Variant, variant));
 
@@ -477,7 +477,7 @@ public class PageTests : KlyrooTestContext
     [Fact]
     public void PageAside_can_render_as_a_div_to_avoid_nesting_landmarks()
     {
-        var cut = Render<KlyPageAside>(p => p.Add(c => c.As, PageAsideElement.Div).AddChildContent("<i>body</i>"));
+        var cut = Render<KlyPageAside>(p => p.Add(c => c.As, KlyPageAsideElement.Div).AddChildContent("<i>body</i>"));
 
         Assert.Empty(cut.FindAll("aside"));
         Assert.Contains("sticky", cut.Find("div").ClassList);

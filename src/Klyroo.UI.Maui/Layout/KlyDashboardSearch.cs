@@ -32,13 +32,13 @@ public class KlyDashboardSearch : Border
     /// <summary>Creates a search.</summary>
     public KlyDashboardSearch()
     {
-        this.Apply(new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text));
-        this.SetRadius(KlyTheme.RadiusOf(1));
-        _search.SetThemeColor(InputView.TextColorProperty, KlyTheme.Text);
-        _search.SetThemeColor(InputView.PlaceholderColorProperty, KlyTheme.TextDimmed);
-        _search.SetThemeColor(SearchBar.CancelButtonColorProperty, KlyTheme.TextMuted);
-        _search.SetThemeColor(SearchBar.SearchIconColorProperty, KlyTheme.TextMuted);
-        _empty.SetThemeColor(TextLabel.TextColorProperty, KlyTheme.TextMuted);
+        this.Apply(new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _search.SetThemeColor(InputView.TextColorProperty, KlyMauiTheme.Text);
+        _search.SetThemeColor(InputView.PlaceholderColorProperty, KlyMauiTheme.TextDimmed);
+        _search.SetThemeColor(SearchBar.CancelButtonColorProperty, KlyMauiTheme.TextMuted);
+        _search.SetThemeColor(SearchBar.SearchIconColorProperty, KlyMauiTheme.TextMuted);
+        _empty.SetThemeColor(TextLabel.TextColorProperty, KlyMauiTheme.TextMuted);
         _search.Placeholder = Placeholder;
         SemanticProperties.SetDescription(_search, Label);
         _search.TextChanged += (_, e) => Text = e.NewTextValue ?? "";
@@ -160,7 +160,7 @@ public class KlyDashboardSearch : Border
     private static TextLabel BuildHeading(string text)
     {
         var heading = new TextLabel { Text = text, FontSize = 12, FontAttributes = FontAttributes.Bold, Padding = new Thickness(8, 8, 8, 4) };
-        heading.SetThemeColor(TextLabel.TextColorProperty, KlyTheme.TextMuted);
+        heading.SetThemeColor(TextLabel.TextColorProperty, KlyMauiTheme.TextMuted);
         SemanticProperties.SetHeadingLevel(heading, SemanticHeadingLevel.Level3);
         return heading;
     }
@@ -168,16 +168,16 @@ public class KlyDashboardSearch : Border
     private View BuildRow(KlyDashboardSearchItem item)
     {
         var row = new Grid { ColumnSpacing = 8, Padding = new Thickness(8, 6), MinimumHeightRequest = 40, ColumnDefinitions = [new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Auto)] };
-        if (!string.IsNullOrEmpty(item.Icon)) row.Add(new KlyIcon { Name = item.Icon, IconColor = KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
+        if (!string.IsNullOrEmpty(item.Icon)) row.Add(new KlyIcon { Name = item.Icon, IconColor = KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
 
         var texts = new VerticalStackLayout { VerticalOptions = LayoutOptions.Center };
         var label = new TextLabel { Text = item.Label, FontSize = 14 };
-        label.SetThemeColor(TextLabel.TextColorProperty, KlyTheme.Text);
+        label.SetThemeColor(TextLabel.TextColorProperty, KlyMauiTheme.Text);
         texts.Add(label);
         if (!string.IsNullOrEmpty(item.Description))
         {
             var description = new TextLabel { Text = item.Description, FontSize = 12 };
-            description.SetThemeColor(TextLabel.TextColorProperty, KlyTheme.TextMuted);
+            description.SetThemeColor(TextLabel.TextColorProperty, KlyMauiTheme.TextMuted);
             texts.Add(description);
         }
         row.Add(texts, 1);
@@ -194,7 +194,7 @@ public class KlyDashboardSearch : Border
     private static TextLabel Muted(string text)
     {
         var label = new TextLabel { Text = text, FontSize = 12, VerticalOptions = LayoutOptions.Center };
-        label.SetThemeColor(TextLabel.TextColorProperty, KlyTheme.TextMuted);
+        label.SetThemeColor(TextLabel.TextColorProperty, KlyMauiTheme.TextMuted);
         return label;
     }
 }

@@ -116,7 +116,7 @@ public static class SiteInfo
     public static IReadOnlyList<PageLinkItem> HeroLinks { get; } =
     [
         new("Start free", SignUpHref) { TrailingIcon = "ph:arrow-right" },
-        new("Read the docs", DocsHref) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Read the docs", DocsHref) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     // Features
@@ -181,7 +181,7 @@ public static class SiteInfo
     public static IReadOnlyList<PageLinkItem> CtaLinks { get; } =
     [
         new("Create an account", SignUpHref),
-        new("Talk to us", ContactUrl) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Talk to us", ContactUrl) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     // Documentation home

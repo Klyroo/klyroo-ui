@@ -38,9 +38,9 @@ internal sealed class OverlaysPanel : Border
     public OverlaysPanel()
     {
         Padding = 0;
-        _title.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
-        _description.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
-        _handle.SetThemeColor(BoxView.ColorProperty, KlyTheme.BorderAccented);
+        _title.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
+        _description.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
+        _handle.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.BorderAccented);
         SemanticProperties.SetHeadingLevel(_title, SemanticHeadingLevel.Level2);
         _close.Clicked += (_, _) => RequestClose();
 
@@ -64,7 +64,7 @@ internal sealed class OverlaysPanel : Border
         _grid.Add(_footer, 0, 3);
         Content = _grid;
 
-        this.ApplySurface(KlyTheme.RadiusOf(2));
+        this.ApplySurface(KlyMauiTheme.RadiusOf(2));
         Configure(OverlaysPanelMode.Modal, KlySize.Md, false);
         Refresh();
     }
@@ -139,7 +139,7 @@ internal sealed class OverlaysPanel : Border
     {
         Mode = mode;
         _size = size;
-        var radius = KlyTheme.RadiusOf(2);
+        var radius = KlyMauiTheme.RadiusOf(2);
         var corners = new CornerRadius(radius);
         var margin = inset ? 8 : 0;
         switch (mode)
@@ -264,7 +264,7 @@ internal sealed class OverlaysPanel : Border
     private static BoxView Line()
     {
         var line = new BoxView { HeightRequest = 1 };
-        line.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+        line.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
         return line;
     }
 }

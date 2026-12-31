@@ -40,8 +40,8 @@
     /// <summary>Icon shown when there is no picture and no text, as markup such as a <see cref="KlyIcon"/>.</summary>
     [Parameter] public RenderFragment? Icon { get; set; }
     /// <summary>Size of the avatar, from <c>Xs</c> to <c>Xl</c>; it also sets the pixel size asked of the image provider.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>
     /// Per-instance class overrides of the slots of the avatar, see <see cref="AvatarUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -73,7 +73,7 @@
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
-        _pixels = Pixels(Size);
-        _slots = ResolveSlots(Options.Avatar, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "root");
+        _pixels = Pixels(EffectiveSize);
+        _slots = ResolveSlots(Options.Avatar, Ui, "root", ("size", VariantValue.Of(EffectiveSize)));
     }
 }

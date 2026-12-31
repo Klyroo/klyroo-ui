@@ -60,7 +60,7 @@ public class NavigationTests : IDisposable
     {
         var tabs = new KlyTabs();
 
-        Assert.Equal(TabsVariant.Pill, tabs.Variant);
+        Assert.Equal(KlyTabsVariant.Pill, tabs.Variant);
         Assert.Equal(StackOrientation.Horizontal, tabs.Orientation);
         Assert.Equal(KlyColor.Primary, tabs.Color);
         Assert.Null(tabs.Value);
@@ -139,7 +139,7 @@ public class NavigationTests : IDisposable
         Assert.Equal(0, tabs.TabButtons[1].Face.StrokeThickness);
         Assert.Equal(new Thickness(12, 6), tabs.TabButtons[0].Face.Padding);
 
-        tabs.Variant = TabsVariant.Link;
+        tabs.Variant = KlyTabsVariant.Link;
         Assert.All(tabs.TabButtons, button => Assert.Equal(new Thickness(12, 8, 12, 0), button.Face.Padding));
         Assert.All(tabs.TabButtons, button => Assert.IsType<Grid>(button.Face.Content));
         Assert.Equal(2, ((BoxView)((Grid)tabs.TabButtons[0].Face.Content!).Children[1]).HeightRequest);
@@ -513,7 +513,7 @@ public class NavigationTests : IDisposable
 
         Assert.Equal(1, pagination.Buttons.Single(b => Describe(b) == "Seite 2").Face.StrokeThickness);
         Assert.Equal(0, pagination.Buttons.Single(b => Describe(b) == "Seite 1").Face.StrokeThickness);
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Primary).Fill.Light, pagination.Buttons.Single(b => Describe(b) == "Seite 2").Face.BackgroundColor);
+        Assert.Equal(KlyMauiTheme.Resolve(KlyColor.Primary).Fill.Light, pagination.Buttons.Single(b => Describe(b) == "Seite 2").Face.BackgroundColor);
         Assert.Equal(0f, pagination.Buttons.Single(b => Describe(b) == "Seite 1").Face.BackgroundColor.Alpha, 3);
         Assert.Equal("Pagination", DescriptionOf(pagination));
         pagination.AccessibleName = "Pages";
@@ -1729,7 +1729,7 @@ public class NavigationTests : IDisposable
         var button = new KlyColorModeButton();
 
         Assert.Equal(KlyColor.Neutral, button.Color);
-        Assert.Equal(ButtonVariant.Ghost, button.Variant);
+        Assert.Equal(KlyButtonVariant.Ghost, button.Variant);
         Assert.Equal(KlySize.Md, button.Size);
         Assert.Equal(40, button.Button.Face.WidthRequest);
         Assert.Equal(40, button.Button.Face.HeightRequest);
@@ -1766,7 +1766,7 @@ public class NavigationTests : IDisposable
         Assert.Null(DescriptionOf(button.Button));
         Assert.Equal(0, button.Button.Face.StrokeThickness);
 
-        button.Variant = ButtonVariant.Outline;
+        button.Variant = KlyButtonVariant.Outline;
         Assert.Equal(1, button.Button.Face.StrokeThickness);
     }
 

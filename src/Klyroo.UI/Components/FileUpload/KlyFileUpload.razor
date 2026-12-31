@@ -7,7 +7,7 @@
     the file list with remove buttons and the size, count and type limits in the browser. With OnChange bound, the input is
     Blazor's InputFile, which hands the chosen files to .NET over the render mode's connection.
 *@
-<kly-file-upload data-color="@Color.Value"
+<kly-file-upload data-color="@EffectiveColor.Value"
                 multiple="@(Multiple ? "" : null)"
                 accept="@Accept"
                 max-size="@(MaxSize?.ToString(CultureInfo.InvariantCulture))"
@@ -78,8 +78,8 @@ data-icon-close="@IconRender.Svg(Options.Icons, Options.Icons.Close, "size-4")"
     /// <summary>Marks the input as required for the browser and for assistive technology.</summary>
     [Parameter] public bool Required { get; set; }
     /// <summary>Semantic color of the drop zone: a built-in <see cref="KlyColor"/> or the name of a color you defined.</summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Defaults to the size of the enclosing <see cref="KlyFormField"/>, or medium.</summary>
     [Parameter] public KlySize? Size { get; set; }
@@ -106,10 +106,7 @@ data-icon-close="@IconRender.Svg(Options.Icons, Options.Icons.Close, "size-4")"
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.FileUpload, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(Size ?? Field?.Size ?? DefaultSize(KlySize.Md)),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.FileUpload, Ui, "root", ("size", VariantValue.Of(Size ?? Field?.Size ?? DefaultSize(KlySize.Md))));
 
     private string FormatSize(long bytes) => Klyroo.UI.Internal.FileSizeText.Format(bytes, CurrentLocale, FormatCulture);
 

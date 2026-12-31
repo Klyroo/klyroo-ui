@@ -11,7 +11,7 @@ An aside is a complementary landmark: name it when the page has several, and ren
 ```razor demo="PageAsideExample"
 @* Sticky below the header and shown from the lg breakpoint. Rendered here with As="div" because the example sits inside a landmark. *@
 <div class="w-full max-w-xs rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) px-4">
-    <KlyPageAside As="PageAsideElement.Div" Class="static block py-4">
+    <KlyPageAside As="KlyPageAsideElement.Div" Class="static block py-4">
         <Top><p class="text-sm font-semibold text-(--klyroo-text-highlighted)">Docs</p></Top>
         <ChildContent><KlyPageLinks aria-label="Docs navigation" Links="_links" /></ChildContent>
         <Bottom><p class="text-xs text-(--klyroo-text-muted)">Version 0.1</p></Bottom>
@@ -37,7 +37,7 @@ Sticky side column of a page, shown from the lg breakpoint up.
 
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `As` | `PageAsideElement` | `PageAsideElement.Aside` | The element to render: Aside (default) or Div . Values: `Aside`, `Div`. |
+| `As` | `KlyPageAsideElement` | `KlyPageAsideElement.Aside` | The element to render: Aside (default) or Div . Values: `Aside`, `Div`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Ui` | `PageAsideUi` |  | Per-instance class overrides of the slots of the page aside, see PageAsideUi . They are merged after the theme and the Class parameter wins on the root slot. |
 

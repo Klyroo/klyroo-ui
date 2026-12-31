@@ -9,13 +9,13 @@ internal sealed class InputsChoiceLayout
     {
         _root = root;
         Legend = new Label { FontAttributes = FontAttributes.Bold, IsVisible = false, Margin = new Thickness(0, 0, 0, 4) };
-        Legend.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
+        Legend.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
         SemanticProperties.SetHeadingLevel(Legend, SemanticHeadingLevel.Level2);
         Items = new FlexLayout { Direction = Microsoft.Maui.Layouts.FlexDirection.Column, Wrap = Microsoft.Maui.Layouts.FlexWrap.NoWrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start };
         root.Content = new VerticalStackLayout { Spacing = 0, Children = { Legend, Items } };
         root.StrokeThickness = 0;
         root.SetStroke(KlyThemeColor.Transparent);
-        root.SetRadius(KlyTheme.RadiusOf(1));
+        root.SetRadius(KlyMauiTheme.RadiusOf(1));
         root.HorizontalOptions = LayoutOptions.Fill;
     }
 
@@ -47,7 +47,7 @@ internal sealed class InputsChoiceLayout
 
     public void ShowInvalid(bool invalid)
     {
-        _root.SetStroke(invalid ? KlyTheme.Resolve(KlyColor.Error).Fill : KlyThemeColor.Transparent);
+        _root.SetStroke(invalid ? KlyMauiTheme.Resolve(KlyColor.Error).Fill : KlyThemeColor.Transparent);
         _root.StrokeThickness = invalid ? 2 : 0;
         _root.Padding = invalid ? new Thickness(8) : new Thickness(0);
     }

@@ -88,9 +88,7 @@
     [Parameter] public PageSectionUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageSection, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["reverse"] = VariantValue.Of(Reverse),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PageSection, Ui, "root",
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("reverse", VariantValue.Of(Reverse)));
 }

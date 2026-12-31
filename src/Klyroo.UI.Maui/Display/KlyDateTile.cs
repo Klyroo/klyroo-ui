@@ -23,10 +23,10 @@ public class KlyDateTile : KlyBlockBase
     public static readonly BindableProperty TomorrowTextProperty = BindableProperty.Create(nameof(TomorrowText), typeof(string), typeof(KlyDateTile), "Tomorrow", propertyChanged: Update);
 
     private readonly Label _month = DisplayParts.NewLabel(10, DisplayParts.PrimaryText, FontAttributes.Bold, LineBreakMode.NoWrap);
-    private readonly Label _day = DisplayParts.NewLabel(16, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
-    private readonly Label _title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
-    private readonly Label _description = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+    private readonly Label _day = DisplayParts.NewLabel(16, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
+    private readonly Label _title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
+    private readonly Label _description = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
     private Func<int, string> _inDays = n => $"In {n} days";
     private Func<int, string> _daysOverdue = n => n == 1 ? "1 day overdue" : $"{n} days overdue";
     private Func<int, string> _dayCount = n => n == 1 ? "1 day" : $"{n} days";
@@ -35,9 +35,9 @@ public class KlyDateTile : KlyBlockBase
     public KlyDateTile() : base(KlySurface.Plain)
     {
         var tile = new Border { WidthRequest = 48, HeightRequest = 48, StrokeThickness = 1, Padding = 0, VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.Start };
-        tile.SetRadius(KlyTheme.RadiusOf(1));
-        tile.SetStroke(KlyTheme.Border);
-        tile.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundMuted);
+        tile.SetRadius(KlyMauiTheme.RadiusOf(1));
+        tile.SetStroke(KlyMauiTheme.Border);
+        tile.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundMuted);
         _month.HorizontalTextAlignment = TextAlignment.Center;
         _month.TextTransform = TextTransform.Uppercase;
         _day.HorizontalTextAlignment = TextAlignment.Center;

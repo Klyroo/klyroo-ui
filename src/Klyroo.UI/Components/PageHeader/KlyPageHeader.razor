@@ -52,5 +52,5 @@
     [Parameter] public PageHeaderUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageHeader, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.PageHeader, Ui, "root");
 }

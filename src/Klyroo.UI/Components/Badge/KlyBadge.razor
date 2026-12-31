@@ -1,7 +1,7 @@
 @namespace Klyroo.UI
 @inherits KlyComponentBase
 
-<span data-color="@Color.Value" class="@_slots["base"]" @attributes="AdditionalAttributes">
+<span data-color="@EffectiveColor.Value" class="@_slots["base"]" @attributes="AdditionalAttributes">
     @if (LeadingIcon is not null)
     {
         <span class="@_slots["leadingIcon"]" aria-hidden="true">@LeadingIcon</span>
@@ -26,13 +26,13 @@
     /// <summary>
     /// Semantic color of the badge: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Look of the badge: <c>Solid</c>, <c>Outline</c>, <c>Soft</c> or <c>Subtle</c>.</summary>
     [Parameter] public KlyVariant Variant { get; set; } = KlyVariant.Solid;
     /// <summary>Size of the badge, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>Icon shown before the label, as markup such as a <see cref="KlyIcon"/>.</summary>
     [Parameter] public RenderFragment? LeadingIcon { get; set; }
     /// <summary>Icon shown after the label, as markup such as a <see cref="KlyIcon"/>.</summary>
@@ -43,9 +43,7 @@
     [Parameter] public BadgeUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Badge, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(Size),
-        }, Ui, "base");
+        _slots = ResolveSlots(Options.Badge, Ui, "base",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)));
 }

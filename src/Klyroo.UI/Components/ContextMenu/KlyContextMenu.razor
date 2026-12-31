@@ -81,7 +81,7 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ContextMenu, new Dictionary<string, string?>(), Ui, "trigger");
+        _slots = ResolveSlots(Options.ContextMenu, Ui, "trigger");
 
     private RenderFragment ItemContent(KlyMenuItem item) =>
         @<text>

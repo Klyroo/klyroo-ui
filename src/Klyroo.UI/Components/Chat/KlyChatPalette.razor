@@ -32,5 +32,5 @@
     [Parameter] public ChatPaletteUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ChatPalette, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.ChatPalette, Ui, "root");
 }

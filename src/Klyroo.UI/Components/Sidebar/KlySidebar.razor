@@ -28,7 +28,7 @@
     @if (MobileTrigger)
     {
         <div class="@_slots["mobile"]">
-            <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" LeadingIcon="@(RenderIcon(Options.Icons.Menu, "size-5"))"
+            <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" LeadingIcon="@(RenderIcon(Options.Icons.Menu, "size-5"))"
                       aria-label="@Messages.OpenSidebar" aria-haspopup="dialog" popovertarget="@_id" data-kly-sidebar-open="" />
         </div>
     }
@@ -141,7 +141,7 @@
         // name the panel from the server too. (An "id" attribute is the storage Id of the sidebar, never the element's.)
         _id = Id is { Length: > 0 } ? PanelId(Id) : _generatedId ??= NewId("sidebar");
         _tag = Klyroo.UI.Internal.Wire.Of(As);
-        _slots = ResolveSlots(Options.Sidebar, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Sidebar, Ui, "root");
     }
 
     // The event reports whether the sidebar is expanded ("open"), like every other toggle.

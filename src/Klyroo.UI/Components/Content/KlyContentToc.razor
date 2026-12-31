@@ -10,7 +10,7 @@
     below the breakpoint. Both happen in the browser; without it the links still jump to their headings.
     The state attributes are not rendered here, so a render never fights the browser over them.
 *@
-<kly-content-toc data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<kly-content-toc data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <nav aria-label="@(Title ?? Messages.ContentToc)">
         @if (Collapsible)
         {
@@ -48,8 +48,8 @@
     [Parameter] public string? Title { get; set; }
 
     /// <summary>The color of the link of the heading being read.</summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>
     /// Collapses the list behind its title below <see cref="Breakpoint"/>, as a disclosure button. Above it, and without
@@ -100,10 +100,8 @@
     {
         _id ??= NewId("toc");
         _page = PageOf(Navigation.Uri);
-        _slots = ResolveSlots(Options.ContentToc, new Dictionary<string, string?>
-        {
-            ["breakpoint"] = Breakpoint switch { KlyContentTocBreakpoint.Xl => "xl", KlyContentTocBreakpoint.Xxl => "2xl", _ => "lg" },
-            ["collapsible"] = VariantValue.Of(Collapsible),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ContentToc, Ui, "root",
+            ("breakpoint", Breakpoint switch { KlyContentTocBreakpoint.Xl => "xl", KlyContentTocBreakpoint.Xxl => "2xl", _ => "lg" }),
+            ("collapsible", VariantValue.Of(Collapsible)));
     }
 }

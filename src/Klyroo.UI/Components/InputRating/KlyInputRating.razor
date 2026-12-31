@@ -36,12 +36,10 @@ else
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.InputRating, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["half"] = VariantValue.Of(AllowHalf && !ReadOnly),
-            ["readonly"] = VariantValue.Of(ReadOnly),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.InputRating, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("half", VariantValue.Of(AllowHalf && !ReadOnly)),
+            ("readonly", VariantValue.Of(ReadOnly)));
 
     private static string Invariant(double value) => value.ToString(CultureInfo.InvariantCulture);
 
@@ -78,7 +76,7 @@ else
 
     private RenderFragment Markup(EditBinding binding) =>
         ReadOnly ? ReadOnlyMarkup(binding) :
-        @<div id="@ControlId" role="radiogroup" class="@binding.WithFieldClass(_slots["root"])" data-color="@Color.Value"
+        @<div id="@ControlId" role="radiogroup" class="@binding.WithFieldClass(_slots["root"])" data-color="@EffectiveColor.Value"
               aria-label="@AriaLabel" aria-labelledby="@(AriaLabel is null ? Field?.LabelId : null)" aria-describedby="@Field?.DescribedBy"
               aria-invalid="@(binding.Invalid ? "true" : null)" aria-required="@(Required || Field?.Required == true ? "true" : null)"
               @attributes="AdditionalAttributes">
@@ -89,7 +87,7 @@ else
         </div>;
 
     private RenderFragment ReadOnlyMarkup(EditBinding binding) =>
-        @<div id="@ControlId" role="img" class="@_slots["root"]" data-color="@Color.Value" aria-label="@Describe(Value)" aria-describedby="@Field?.DescribedBy"
+        @<div id="@ControlId" role="img" class="@_slots["root"]" data-color="@EffectiveColor.Value" aria-label="@Describe(Value)" aria-describedby="@Field?.DescribedBy"
               @attributes="AdditionalAttributes">
             @if (binding.Name is not null)
             {

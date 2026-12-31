@@ -13,7 +13,7 @@ public class KlyToggleGroup : StackLayout, IInputsFieldTarget
     /// <summary>Identifies <see cref="Multiple"/>.</summary>
     public static readonly BindableProperty MultipleProperty = BindableProperty.Create(nameof(Multiple), typeof(bool), typeof(KlyToggleGroup), false);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ToggleVariant), typeof(KlyToggleGroup), ToggleVariant.Outline, propertyChanged: (b, _, _) => ((KlyToggleGroup)b).Rebuild());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyToggleVariant), typeof(KlyToggleGroup), KlyToggleVariant.Outline, propertyChanged: (b, _, _) => ((KlyToggleGroup)b).Rebuild());
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyToggleGroup), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyToggleGroup)b).Rebuild());
     /// <summary>Identifies <see cref="Size"/>.</summary>
@@ -45,7 +45,7 @@ public class KlyToggleGroup : StackLayout, IInputsFieldTarget
     public bool Multiple { get => (bool)GetValue(MultipleProperty); set => SetValue(MultipleProperty, value); }
 
     /// <summary>Look of the buttons: <c>Outline</c>, <c>Soft</c> or <c>Ghost</c>.</summary>
-    public ToggleVariant Variant { get => (ToggleVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyToggleVariant Variant { get => (KlyToggleVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color of the pressed state.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }

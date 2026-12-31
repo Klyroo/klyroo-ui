@@ -8,7 +8,7 @@ A native modal dialog: the page becomes inert and focus stays inside.
 
 ```razor demo="ModalExample"
 <KlyModal @bind-Open="_open" Title="Edit profile" Description="Changes are saved when you close the dialog.">
-    <ChildContent><KlyButton Label="Edit profile" Variant="ButtonVariant.Outline" data-testid="modal-trigger" /></ChildContent>
+    <ChildContent><KlyButton Label="Edit profile" Variant="KlyButtonVariant.Outline" data-testid="modal-trigger" /></ChildContent>
     <Body>
         <div class="flex flex-col gap-4">
             <KlyFormField Label="Name"><KlyInput Value="Ada Lovelace" /></KlyFormField>
@@ -16,7 +16,7 @@ A native modal dialog: the page becomes inert and focus stays inside.
         </div>
     </Body>
     <Footer>
-        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="ButtonVariant.Ghost" data-kly-close />
+        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Ghost" data-kly-close />
         <KlyButton Label="Save" data-kly-close data-testid="modal-save" />
     </Footer>
 </KlyModal>
@@ -33,9 +33,9 @@ Not dismissible: Escape and the backdrop do nothing.
 
 ```razor demo="ModalConfirmExample"
 <KlyModal Title="Delete project?" Description="This removes the project and its history. It cannot be undone." Dismissible="false" Close="false" Size="KlySize.Sm">
-    <ChildContent><KlyButton Label="Delete project" Color="KlyColor.Error" Variant="ButtonVariant.Soft" /></ChildContent>
+    <ChildContent><KlyButton Label="Delete project" Color="KlyColor.Error" Variant="KlyButtonVariant.Soft" /></ChildContent>
     <Footer>
-        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-kly-close />
+        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" data-kly-close />
         <KlyButton Label="Delete" Color="KlyColor.Error" data-kly-close />
     </Footer>
 </KlyModal>
@@ -47,12 +47,12 @@ A confirmation opened from a modal closes on its own.
 
 ```razor demo="ModalNestedExample"
 <KlyModal Title="Edit invoice" data-testid="outer-modal">
-    <ChildContent><KlyButton Label="Edit invoice" Variant="ButtonVariant.Outline" /></ChildContent>
+    <ChildContent><KlyButton Label="Edit invoice" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Body>
         <KlyModal Title="Discard changes?" Size="KlySize.Sm" Close="false">
-            <ChildContent><KlyButton Label="Discard" Color="KlyColor.Error" Variant="ButtonVariant.Soft" /></ChildContent>
+            <ChildContent><KlyButton Label="Discard" Color="KlyColor.Error" Variant="KlyButtonVariant.Soft" /></ChildContent>
             <Footer>
-                <KlyButton Label="Keep editing" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-kly-close />
+                <KlyButton Label="Keep editing" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" data-kly-close />
             </Footer>
         </KlyModal>
     </Body>
@@ -65,13 +65,13 @@ Back closes the open list first, then the modal.
 
 ```razor demo="ModalSelectExample"
 <KlyModal Title="Shipping" Description="Choose where to ship the order.">
-    <ChildContent><KlyButton Label="Ship order" Variant="ButtonVariant.Outline" data-testid="modal-select-trigger" /></ChildContent>
+    <ChildContent><KlyButton Label="Ship order" Variant="KlyButtonVariant.Outline" data-testid="modal-select-trigger" /></ChildContent>
     <Body>
         <KlyFormField Label="Country">
             <KlySelect @bind-Value="_country" Items="Countries" Placeholder="Choose a country" data-testid="modal-country" />
         </KlyFormField>
     </Body>
-    <Footer><KlyButton Label="Close" Color="KlyColor.Neutral" Variant="ButtonVariant.Ghost" data-kly-close /></Footer>
+    <Footer><KlyButton Label="Close" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Ghost" data-kly-close /></Footer>
 </KlyModal>
 
 @code {

@@ -128,12 +128,12 @@ public class KlyMeter : KlyBlockBase
             foreach (var part in Parts!)
             {
                 var share = Math.Clamp(PartAmount(part) / EffectiveMax * 100.0, 0, 100 - offset);
-                arcs.Add(new DisplayRingArc(share, offset, KlyTheme.Resolve(part.Color ?? KlyColor.Primary).Fill));
+                arcs.Add(new DisplayRingArc(share, offset, KlyMauiTheme.Resolve(part.Color ?? KlyColor.Primary).Fill));
                 offset += share;
             }
             return arcs;
         }
-        return Percent > 0 ? (DisplayRingArc[])[new DisplayRingArc(Percent, 0, KlyTheme.Resolve(Tone).Fill, RoundCap: true)] : [];
+        return Percent > 0 ? (DisplayRingArc[])[new DisplayRingArc(Percent, 0, KlyMauiTheme.Resolve(Tone).Fill, RoundCap: true)] : [];
     }
 
     private void Rebuild()
@@ -152,7 +152,7 @@ public class KlyMeter : KlyBlockBase
             _stack.Children.Add(IsScale ? BuildScale() : BuildTrack(name));
             if (!string.IsNullOrEmpty(Description))
             {
-                var caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+                var caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
                 caption.Text = Description;
                 _stack.Children.Add(caption);
             }
@@ -169,9 +169,9 @@ public class KlyMeter : KlyBlockBase
         var header = new Grid { ColumnSpacing = 8 };
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        var label = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+        var label = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
         label.Text = Title;
-        var value = DisplayParts.NewLabel(12, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
+        var value = DisplayParts.NewLabel(12, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
         value.Text = ValueLabel;
         value.HorizontalTextAlignment = TextAlignment.End;
         header.Add(label, 0);
@@ -183,7 +183,7 @@ public class KlyMeter : KlyBlockBase
     {
         var track = new Border { StrokeThickness = 0, Padding = 0, HeightRequest = 10 };
         track.SetRadius(9999);
-        track.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundMuted);
+        track.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundMuted);
 
         // Each part takes its share of the width of the track: star columns need no measure of the track, and the rest of the track is the last column.
         var cells = new Grid { ColumnSpacing = 0 };
@@ -195,7 +195,7 @@ public class KlyMeter : KlyBlockBase
                 var share = Math.Clamp(PartAmount(part) / EffectiveMax * 100.0, 0, 100 - used);
                 used += share;
                 cells.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(share, GridUnitType.Star)));
-                cells.Add(Fill(KlyTheme.Resolve(part.Color ?? KlyColor.Primary), 0), cells.ColumnDefinitions.Count - 1);
+                cells.Add(Fill(KlyMauiTheme.Resolve(part.Color ?? KlyColor.Primary), 0), cells.ColumnDefinitions.Count - 1);
             }
             cells.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(Math.Max(0, 100 - used), GridUnitType.Star)));
         }
@@ -203,7 +203,7 @@ public class KlyMeter : KlyBlockBase
         {
             cells.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(Percent, GridUnitType.Star)));
             cells.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(100 - Percent, GridUnitType.Star)));
-            cells.Add(Fill(KlyTheme.Resolve(Tone), 9999), 0);
+            cells.Add(Fill(KlyMauiTheme.Resolve(Tone), 9999), 0);
         }
         track.Content = cells;
         Describe(track, name);
@@ -228,10 +228,10 @@ public class KlyMeter : KlyBlockBase
             scale.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
             var reached = Reached(i);
             var cell = new Border { StrokeThickness = 1, Padding = new Thickness(8, 4) };
-            cell.SetRadius(KlyTheme.RadiusOf(1));
-            cell.SetStroke(reached ? DisplayParts.PrimaryText : KlyTheme.Border);
-            cell.SetThemeColor(BackgroundColorProperty, reached ? KlyTheme.BackgroundMuted : KlyThemeColor.Transparent);
-            var label = DisplayParts.NewLabel(12, reached ? KlyTheme.TextHighlighted : KlyTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
+            cell.SetRadius(KlyMauiTheme.RadiusOf(1));
+            cell.SetStroke(reached ? DisplayParts.PrimaryText : KlyMauiTheme.Border);
+            cell.SetThemeColor(BackgroundColorProperty, reached ? KlyMauiTheme.BackgroundMuted : KlyThemeColor.Transparent);
+            var label = DisplayParts.NewLabel(12, reached ? KlyMauiTheme.TextHighlighted : KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
             label.Text = levels[i];
             label.HorizontalTextAlignment = TextAlignment.Center;
             cell.Content = label;
@@ -244,7 +244,7 @@ public class KlyMeter : KlyBlockBase
     private View BuildRing(string name)
     {
         var ring = new DisplayMeterRing { Arcs = RingArcs() };
-        var center = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
+        var center = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
         center.Text = ValueText ?? $"{Math.Round(Percent).ToString(CultureInfo.CurrentCulture)}%";
         center.HorizontalOptions = LayoutOptions.Center;
         center.VerticalOptions = LayoutOptions.Center;
@@ -254,13 +254,13 @@ public class KlyMeter : KlyBlockBase
         var texts = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center };
         if (!string.IsNullOrEmpty(Title))
         {
-            var label = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var label = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             label.Text = Title;
             texts.Children.Add(label);
         }
         if (!string.IsNullOrEmpty(Description))
         {
-            var caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             caption.Text = Description;
             texts.Children.Add(caption);
         }
@@ -279,7 +279,7 @@ public class KlyMeter : KlyBlockBase
         var legend = new FlexLayout { Wrap = FlexWrap.Wrap, AlignItems = FlexAlignItems.Center };
         foreach (var part in Parts!)
         {
-            var set = KlyTheme.Resolve(part.Color ?? KlyColor.Primary);
+            var set = KlyMauiTheme.Resolve(part.Color ?? KlyColor.Primary);
             var item = new HorizontalStackLayout { Spacing = 6, Margin = new Thickness(0, 0, 16, 4), VerticalOptions = LayoutOptions.Center };
             if (!string.IsNullOrEmpty(part.Icon))
             {
@@ -295,9 +295,9 @@ public class KlyMeter : KlyBlockBase
                 dot.SetStroke(set.Text);
                 item.Children.Add(dot);
             }
-            var label = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var label = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             label.Text = part.Label;
-            var value = DisplayParts.NewLabel(12, KlyTheme.TextHighlighted, FontAttributes.Bold);
+            var value = DisplayParts.NewLabel(12, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
             value.Text = PartValueText(part);
             item.Children.Add(label);
             item.Children.Add(value);

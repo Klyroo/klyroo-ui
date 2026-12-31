@@ -8,7 +8,7 @@
     A native date input (typed segments in the browser's locale, always posting yyyy-MM-dd) next to a button that opens a KlyCalendar
     in a kly-popover. <kly-date-field> keeps the two in step in the browser, so it works in static rendering too.
 *@
-<kly-date-field class="@_slots["root"]" data-color="@Color.Value">
+<kly-date-field class="@_slots["root"]" data-color="@EffectiveColor.Value">
     @if (UseEditContext)
     {
         <InputDate TValue="TValue" Value="@Value" ValueChanged="EditChangeHandler" ValueExpression="ValueExpression" @attributes="Attributes()" />
@@ -29,7 +29,7 @@
                 </button>
             </ChildContent>
             <Content>
-                <KlyCalendar Value="@Day" Min="Min" Max="Max" Culture="Culture" WeekStart="WeekStart" Size="EffectiveSize" Color="Color" />
+                <KlyCalendar Value="@Day" Min="Min" Max="Max" Culture="Culture" WeekStart="WeekStart" Size="EffectiveSize" Color="EffectiveColor" />
             </Content>
         </KlyPopover>
     </span>
@@ -55,18 +55,16 @@
     /// <summary>First column of the calendar. Defaults to the culture's first day of the week.</summary>
     [Parameter] public DayOfWeek? WeekStart { get; set; }
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the input date, see <see cref="InputDateUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public InputDateUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.InputDate, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.InputDate, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)));
 
     private EventCallback<TValue> EditChangeHandler => EventCallback.Factory.Create<TValue>(this, OnEditChange);
 

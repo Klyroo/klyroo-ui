@@ -3,7 +3,7 @@
 @using Klyroo.UI.Internal
 
 @* A call to action band, named by its title. In the solid variant use a neutral button, a primary one would vanish. *@
-<section data-color="@Color.Value" aria-labelledby="@(Title is null ? null : _titleId)" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<section data-color="@EffectiveColor.Value" aria-labelledby="@(Title is null ? null : _titleId)" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <div class="@_slots["container"]">
         <div class="@_slots["wrapper"]">
             @if (Title is not null)
@@ -42,8 +42,8 @@
     /// <summary>
     /// Semantic color of the page cta: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Horizontal puts the links beside the text from the lg breakpoint; vertical centers everything.</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Horizontal;
@@ -59,10 +59,8 @@
     [Parameter] public PageCtaUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageCta, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["reverse"] = VariantValue.Of(Reverse),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PageCta, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("reverse", VariantValue.Of(Reverse)));
 }

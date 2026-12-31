@@ -2,23 +2,8 @@ using Klyroo.UI.Theming;
 
 namespace Klyroo.UI;
 
-/// <summary>Look of a <see cref="KlyBlogPost"/> card.</summary>
-public enum BlogPostVariant
-{
-    /// <summary>A border around the card.</summary>
-    Outline,
-    /// <summary>A tinted background.</summary>
-    Soft,
-    /// <summary>A tinted background with a border.</summary>
-    Subtle,
-    /// <summary>A transparent card with the usual padding.</summary>
-    Ghost,
-    /// <summary>A transparent card that does not clip its content.</summary>
-    Naked,
-}
-
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyBlogPost"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record BlogPostUi : ISlotOverrides
+public sealed record BlogPostUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyBlogPost"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -45,7 +30,7 @@ public sealed record BlogPostUi : ISlotOverrides
     /// <summary>Classes merged into the <c>footer</c> slot of <see cref="KlyBlogPost"/>, after the theme and the app configuration.</summary>
     public string? Footer { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "header" => Header,

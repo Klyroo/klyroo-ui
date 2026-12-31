@@ -314,7 +314,6 @@ before:w-px
 bg-(--kly-color)
 bg-(--kly-color)/10
 bg-(--kly-color-contrast)
-bg-(--kly-color-text)
 bg-(--kly-swatch,transparent)
 bg-(--klyroo-bg)
 bg-(--klyroo-bg)/75
@@ -442,11 +441,8 @@ data-[state=done]:text-(--kly-color-contrast)
 data-[state=done]:text-(--klyroo-success-text)
 data-[state=done]:text-(--klyroo-text-muted)
 data-[state=open]:block
-data-[state=open]:opacity-100
-data-[state=open]:visible
 data-active:border-(--kly-color-text)
 data-active:font-medium
-data-active:opacity-70
 data-active:text-(--kly-color-text)
 data-disabled:cursor-not-allowed
 data-disabled:opacity-60
@@ -494,14 +490,7 @@ end-[calc(100%-var(--kly-hi))]
 end-[max(1rem,var(--kly-safe-right))]
 end-auto
 field-sizing-content
-fill-(--kly-color)/15
-fill-(--kly-color-text)
-fill-(--kly-color-text)/35
-fill-(--klyroo-bg)
-fill-(--klyroo-text-muted)
 fill-current
-fill-none
-fill-transparent
 first:pt-0
 first:rounded-s-full
 fixed
@@ -581,7 +570,6 @@ gap-x-2
 gap-x-3
 gap-x-4
 gap-y-1
-gap-y-1.5
 gap-y-3
 gap-y-6
 grid
@@ -612,8 +600,6 @@ group-data-[state=collapsed]/sidebar:px-0
 group-data-[state=collapsed]/sidebar:sr-only
 group-data-[state=open]/disclosure:rotate-180
 group-data-[state=open]/item:rotate-180
-group-data-active/col:fill-(--klyroo-text)/5
-group-data-active/col:opacity-100
 group-data-disabled:cursor-not-allowed
 group-data-disabled:opacity-60
 group-data-has-count:ms-0
@@ -628,7 +614,6 @@ group-hover:text-(--klyroo-primary-text)
 group/card
 group/carousel
 group/cmd
-group/col
 group/disclosure
 group/item
 group/link
@@ -662,7 +647,6 @@ h-[18px]
 h-[22px]
 h-[calc(100dvh_-_1rem)]
 h-[calc(var(--kly-header-height,var(--klyroo-header-height))_+_var(--kly-safe-top))]
-h-auto
 h-dvh
 h-full
 h-px
@@ -747,7 +731,6 @@ last:rounded-e-full
 leading-[0.95]
 leading-none
 leading-tight
-left-0
 left-1/2
 lg:block
 lg:col-span-10
@@ -834,7 +817,10 @@ max-lg:open:starting:rtl:translate-x-full
 max-lg:open:transition-[translate]
 max-lg:open:translate-x-0
 max-lg:open:w-80
+max-sm:basis-full
+max-sm:flex-wrap
 max-sm:hidden
+max-sm:order-last
 max-w-(--breakpoint-2xl)
 max-w-(--breakpoint-xl)
 max-w-(--klyroo-container)
@@ -925,7 +911,6 @@ motion-reduce:w-full
 motion-safe:after:animate-pulse
 motion-safe:animate-pulse
 motion-safe:animate-spin
-motion-safe:transition-opacity
 ms-0
 ms-3
 ms-auto
@@ -954,7 +939,6 @@ nth-3:[animation-delay:300ms]
 object-contain
 object-cover
 opacity-0
-opacity-100
 opacity-60
 opacity-70
 opacity-80
@@ -1075,7 +1059,6 @@ ring-inset
 rotate-90
 rounded
 rounded-(--klyroo-radius)
-rounded-[2px]
 rounded-[calc(var(--klyroo-radius)*2)]
 rounded-[calc(var(--klyroo-radius)*3)]
 rounded-[calc(var(--klyroo-radius)-2px)]
@@ -1192,14 +1175,6 @@ starting:open:translate-x-full
 starting:open:translate-y-full
 starting:translate-y-2
 sticky
-stroke-(--kly-color-text)
-stroke-(--klyroo-bg)
-stroke-(--klyroo-border)
-stroke-(--klyroo-border-accented)
-stroke-1
-stroke-2
-stroke-[1.5]
-stroke-none
 tabular-nums
 text-(--kly-color)
 text-(--kly-color-contrast)

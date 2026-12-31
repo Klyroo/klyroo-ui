@@ -56,7 +56,7 @@ public class KlyDiff : KlyBlockBase
         _stack.Children.Clear();
         if (!string.IsNullOrEmpty(Title))
         {
-            var title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
+            var title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
             title.Text = Title;
             _stack.Children.Add(title);
         }
@@ -64,7 +64,7 @@ public class KlyDiff : KlyBlockBase
         var visible = (Items ?? []).Where(d => ShowUnchanged || d.Changed).ToList();
         for (var i = 0; i < visible.Count; i++)
         {
-            if (i > 0) _stack.Children.Add(DisplayParts.Divider(KlyTheme.Border));
+            if (i > 0) _stack.Children.Add(DisplayParts.Divider(KlyMauiTheme.Border));
             _stack.Children.Add(Row(visible[i]));
         }
     }
@@ -76,7 +76,7 @@ public class KlyDiff : KlyBlockBase
         row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
 
         var label = new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center };
-        var text = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+        var text = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
         text.Text = item.Label;
         label.Children.Add(text);
         if (item.Note is { } note) label.Children.Add(DisplayParts.Badge(note));
@@ -89,26 +89,26 @@ public class KlyDiff : KlyBlockBase
         {
             if (!string.IsNullOrEmpty(before))
             {
-                var old = DisplayParts.NewLabel(12, KlyTheme.Resolve(KlyColor.Error).Text);
+                var old = DisplayParts.NewLabel(12, KlyMauiTheme.Resolve(KlyColor.Error).Text);
                 old.Text = before;
                 old.TextDecorations = TextDecorations.Strikethrough;
                 values.Children.Add(old);
             }
             if (!string.IsNullOrEmpty(before) && !string.IsNullOrEmpty(after))
             {
-                var arrow = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+                var arrow = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
                 arrow.Text = "→";
                 AutomationProperties.SetIsInAccessibleTree(arrow, false);
                 values.Children.Add(arrow);
             }
-            var now = DisplayParts.NewLabel(12, KlyTheme.Resolve(KlyColor.Success).Text, FontAttributes.Bold);
+            var now = DisplayParts.NewLabel(12, KlyMauiTheme.Resolve(KlyColor.Success).Text, FontAttributes.Bold);
             now.Text = after ?? "—";
             values.Children.Add(now);
             SemanticProperties.SetDescription(row, string.Format(ChangedFormat, item.Label, before ?? "—", after ?? "—"));
         }
         else
         {
-            var same = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var same = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             same.Text = after ?? before ?? "—";
             values.Children.Add(same);
         }

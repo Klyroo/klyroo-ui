@@ -56,7 +56,7 @@ public class DisplayTests
         var skeleton = new KlySkeleton();
 
         Assert.Equal(16, skeleton.HeightRequest);
-        Assert.Equal(KlyTheme.RadiusOf(1), Radius(skeleton));
+        Assert.Equal(KlyMauiTheme.RadiusOf(1), Radius(skeleton));
         Assert.False(AutomationProperties.GetIsInAccessibleTree(skeleton));
         Assert.False(skeleton.IsPulsing);
         Assert.Equal(1, skeleton.Opacity);
@@ -408,7 +408,7 @@ public class DisplayTests
         Assert.Equal(KlyVariant.Outline, kbd.Variant);
         Assert.Equal(KlyColor.Neutral, kbd.Color);
         Assert.Equal(KlySize.Md, kbd.Size);
-        Assert.Equal(KlyTheme.RadiusOf(0.5), Radius(kbd));
+        Assert.Equal(KlyMauiTheme.RadiusOf(0.5), Radius(kbd));
         Assert.Equal(1, kbd.StrokeThickness);
 
         kbd.Variant = KlyVariant.Soft;
@@ -992,7 +992,7 @@ public class DisplayTests
         var button = All<KlyButton>(heading).Single();
         Assert.Equal("View all", button.Text);
         Assert.Equal(KlySize.Sm, button.Size);
-        Assert.Equal(ButtonVariant.Outline, button.Variant);
+        Assert.Equal(KlyButtonVariant.Outline, button.Variant);
         Assert.Equal(KlyColor.Neutral, button.Color);
         button.SendClicked();
         Assert.Equal(1, clicks);
@@ -1890,19 +1890,19 @@ public class DisplayTests
     public void Empty_variants_change_the_border_and_only_the_outline_is_dashed()
     {
         var empty = new KlyEmpty();
-        Assert.Equal(EmptyVariant.Outline, empty.Variant);
+        Assert.Equal(KlyEmptyVariant.Outline, empty.Variant);
         Assert.Equal(1, empty.StrokeThickness);
         Assert.Equal([4d, 4d], empty.StrokeDashArray!.ToArray());
 
-        empty.Variant = EmptyVariant.Soft;
+        empty.Variant = KlyEmptyVariant.Soft;
         Assert.Equal(0, empty.StrokeThickness);
         Assert.Empty(empty.StrokeDashArray!);
 
-        empty.Variant = EmptyVariant.Subtle;
+        empty.Variant = KlyEmptyVariant.Subtle;
         Assert.Equal(1, empty.StrokeThickness);
         Assert.Empty(empty.StrokeDashArray!);
 
-        empty.Variant = EmptyVariant.Naked;
+        empty.Variant = KlyEmptyVariant.Naked;
         Assert.Equal(0, empty.StrokeThickness);
     }
 
@@ -1917,7 +1917,7 @@ public class DisplayTests
             Description = "Messages show here",
             Body = new Label { Text = "Body" },
             Actions = new Button { Text = "Raw action" },
-            ActionItems = [new KlyActionItem("Compose") { OnClick = () => clicks++, Variant = ButtonVariant.Solid, Color = KlyColor.Primary }],
+            ActionItems = [new KlyActionItem("Compose") { OnClick = () => clicks++, Variant = KlyButtonVariant.Solid, Color = KlyColor.Primary }],
         };
 
         var root = Assert.IsType<VerticalStackLayout>(empty.Content);
@@ -1927,7 +1927,7 @@ public class DisplayTests
         Assert.False(AutomationProperties.GetIsInAccessibleTree(All<KlyIcon>(empty).Single()));
         var buttons = All<Button>(empty);
         Assert.Equal(["Raw action", "Compose"], buttons.Select(b => b.Text).ToArray());
-        Assert.Equal(ButtonVariant.Solid, ((KlyButton)buttons[1]).Variant);
+        Assert.Equal(KlyButtonVariant.Solid, ((KlyButton)buttons[1]).Variant);
         ((KlyButton)buttons[1]).SendClicked();
         Assert.Equal(1, clicks);
     }
@@ -2159,7 +2159,7 @@ public class DisplayTests
         var item = new KlyActionItem("Go");
 
         Assert.Equal(KlyColor.Neutral, item.Color);
-        Assert.Equal(ButtonVariant.Outline, item.Variant);
+        Assert.Equal(KlyButtonVariant.Outline, item.Variant);
         Assert.Null(item.Href);
         Assert.Null(item.OnClick);
     }

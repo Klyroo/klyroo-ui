@@ -1,6 +1,6 @@
 @page "/customers"
 @inject CustomerStore Store
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
 
@@ -105,7 +105,7 @@
                 Key = "delete",
                 Label = "Delete",
                 Icon = "trash",
-                Variant = ButtonVariant.Soft,
+                Variant = KlyButtonVariant.Soft,
                 Color = KlyColor.Error,
                 ClearSelection = DataListSelectionClear.Success,
                 Confirm = new DataListActionConfirm<Customer>

@@ -18,7 +18,7 @@ public class KlySkeleton : Border
         HeightRequest = 16;
         HorizontalOptions = LayoutOptions.Fill;
         AutomationProperties.SetIsInAccessibleTree(this, false);
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundAccented);
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundAccented);
         ApplyStyle();
         HandlerChanged += (_, _) =>
         {
@@ -33,7 +33,7 @@ public class KlySkeleton : Border
     /// <summary>Whether the pulse runs: only while the skeleton has a native view, so a skeleton that left the page costs nothing.</summary>
     internal bool IsPulsing { get; private set; }
 
-    private void ApplyStyle() => this.SetRadius(Circle ? 9999 : KlyTheme.RadiusOf(1));
+    private void ApplyStyle() => this.SetRadius(Circle ? 9999 : KlyMauiTheme.RadiusOf(1));
 
     private void StartPulse()
     {

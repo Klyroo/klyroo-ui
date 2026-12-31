@@ -19,8 +19,8 @@ public class KlyPageAside : ContentView
     private readonly ContentView _top = PagesUi.Slot();
     private readonly ContentView _body = PagesUi.Slot();
     private readonly ContentView _bottom = PagesUi.Slot();
-    private readonly BoxView _topLine = PagesUi.Line(KlyTheme.Border);
-    private readonly BoxView _bottomLine = PagesUi.Line(KlyTheme.Border);
+    private readonly BoxView _topLine = PagesUi.Line(KlyMauiTheme.Border);
+    private readonly BoxView _bottomLine = PagesUi.Line(KlyMauiTheme.Border);
     private VisualElement? _parent;
     private double _parentWidth = double.PositiveInfinity;
 

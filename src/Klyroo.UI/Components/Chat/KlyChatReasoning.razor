@@ -20,7 +20,7 @@
                     @attributes="AdditionalAttributes">
     <button type="button" data-kly-disclosure-trigger id="@($"{_id}-trigger")" aria-controls="@($"{_id}-content")"
             aria-expanded="@(Open ? "true" : "false")" disabled="@Disabled" class="@_slots["trigger"]">
-        @if (Chevron == ChatChevron.Leading)
+        @if (Chevron == KlyChatChevron.Leading)
         {
             @RenderIcon(Options.Icons.ChevronDown, _slots["chevronIcon"])
         }
@@ -38,7 +38,7 @@
                 @_label
             }
         </span>
-        @if (Chevron == ChatChevron.Trailing)
+        @if (Chevron == KlyChatChevron.Trailing)
         {
             @RenderIcon(Options.Icons.ChevronDown, _slots["chevronIcon"])
         }
@@ -77,7 +77,7 @@
     /// <summary>An icon before the label.</summary>
     [Parameter] public RenderFragment? Icon { get; set; }
     /// <summary>Side of the chevron that shows the state: <c>Trailing</c> or <c>Leading</c>.</summary>
-    [Parameter] public ChatChevron Chevron { get; set; } = ChatChevron.Trailing;
+    [Parameter] public KlyChatChevron Chevron { get; set; } = KlyChatChevron.Trailing;
 
     /// <summary>Opens when streaming starts. The user's own toggle in the meantime wins over the automatic close.</summary>
     [Parameter] public bool AutoOpen { get; set; } = true;
@@ -103,7 +103,7 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("reasoning");
-        _slots = ResolveSlots(Options.ChatReasoning, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.ChatReasoning, Ui, "root");
         if (Streaming && !_wasStreaming)
         {
             _started = Stopwatch.GetTimestamp();

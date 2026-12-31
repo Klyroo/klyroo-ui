@@ -40,7 +40,7 @@ Without a binding the browser keeps the current slide, even when other parameter
 ```razor demo="CarouselUnboundExample"
 <div class="w-full max-w-md">
     <KlyCarousel Items="Items" Loop="_loop" AriaLabel="Unbound slides" data-testid="unbound-carousel" />
-    <KlyButton Variant="ButtonVariant.Outline" Label="Toggle looping" OnClick="Toggle" class="mt-2" />
+    <KlyButton Variant="KlyButtonVariant.Outline" Label="Toggle looping" OnClick="Toggle" class="mt-2" />
 </div>
 
 @code {
@@ -96,7 +96,7 @@ Scroll-snap carousel with previous and next buttons, slide dots and optional aut
 | `Arrows` | `bool` | `true` | Show the previous and next buttons. |
 | `AutoPlay` | `int` | `0` | Milliseconds between automatic slide changes. Zero (the default) turns autoplay off. Autoplay stops while the pointer or focus is inside and has a pause button; it does not start for visitors who prefer reduced motion. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the carousel: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the carousel: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Dots` | `bool` | `true` | Show a button for each slide. |
 | `Index` (`@bind-Index`) | `int` | `0` | Zero-based index of the current slide. Use @bind-Index to follow swipes and button presses. |
 | `Items` (required) | `IReadOnlyList<KlyCarouselItem>` |  | The slides, as KlyCarouselItem . |

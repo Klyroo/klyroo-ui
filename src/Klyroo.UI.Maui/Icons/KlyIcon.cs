@@ -48,7 +48,7 @@ public class KlyIcon : ThemedGraphicsView
         if (_paths.Length == 0) return;
         var scale = (float)(SizeOf(Size) / BuiltinIcons.Size);
         canvas.Scale(scale, scale);
-        canvas.StrokeColor = (IconColor ?? KlyTheme.Text).Resolve();
+        canvas.StrokeColor = (IconColor ?? KlyMauiTheme.Text).Resolve();
         canvas.StrokeSize = (float)BuiltinIcons.StrokeWidth;
         canvas.StrokeLineCap = LineCap.Round;
         canvas.StrokeLineJoin = LineJoin.Round;

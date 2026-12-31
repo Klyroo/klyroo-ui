@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlySwitch"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record SwitchUi : ISlotOverrides
+public sealed record SwitchUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlySwitch"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -21,7 +21,7 @@ public sealed record SwitchUi : ISlotOverrides
     /// <summary>Classes merged into the <c>description</c> slot of <see cref="KlySwitch"/>, after the theme and the app configuration.</summary>
     public string? Description { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "container" => Container,
@@ -53,10 +53,7 @@ public partial class KlySwitch
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Switch, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(EffectiveSize),
-        }, Ui, rootSlot: "root");
+        _slots = ResolveSlots(Options.Switch, Ui, rootSlot: "root", ("size", VariantValue.Of(EffectiveSize)));
 
     private Dictionary<string, object> Attributes()
     {

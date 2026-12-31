@@ -11,12 +11,12 @@
         @Actions
         <KlyColorModeButton />
         <KlyChip Show="@(Notifications.UnreadCount > 0)" Label="@($"{Notifications.UnreadCount} unread notifications")" Size="KlySize.Sm" Inset>
-            <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Notifications" OnClick="App.OpenNotifications" data-testid="notifications-button">
+            <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Notifications" OnClick="App.OpenNotifications" data-testid="notifications-button">
                 <LeadingIcon>@KlyIcons.Named("bell")</LeadingIcon>
             </KlyButton>
         </KlyChip>
         <KlyDropdownMenu Items="_create" Placement="KlyPlacement.BottomEnd">
-            <KlyButton Square Variant="ButtonVariant.Solid" aria-label="Create" data-testid="create-button">
+            <KlyButton Square Variant="KlyButtonVariant.Solid" aria-label="Create" data-testid="create-button">
                 <LeadingIcon>@KlyIcons.Named("plus")</LeadingIcon>
             </KlyButton>
         </KlyDropdownMenu>

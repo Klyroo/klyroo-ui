@@ -99,7 +99,7 @@ The consequences are practical:
 The JavaScript initializer, `Klyroo.UI.lib.module.js`, is loaded automatically by `blazor.web.js`, `blazor.server.js`,
 `blazor.webassembly.js` and `blazor.webview.js`, so there is no script tag to add. It also defines a small global,
 `Klyroo`: `Klyroo.setColorMode('light' | 'dark' | 'system')`, `Klyroo.getColorMode()` and `Klyroo.toast(...)`, which
-`IToastService` calls. All interop calls from .NET pass strings and numbers only, so they survive trimming.
+`IKlyToastService` calls. All interop calls from .NET pass strings and numbers only, so they survive trimming.
 
 Dialogs opened from code with `IKlyOverlayService` need no extra JavaScript: a `KlyOverlayHost` (rendered by `KlyApp`) turns each
 call into a `KlyModal` or `KlySlideover` in the Blazor tree, so the native dialog does the focus work. Unlike toasts, the dialog

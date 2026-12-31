@@ -38,7 +38,7 @@ Group of checkboxes that binds to the list of the selected values.
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Items` (required) | `IReadOnlyList<KlyCheckboxItem<TValue>>` |  | The checkboxes of the group, as KlyCheckboxItem`1 . |

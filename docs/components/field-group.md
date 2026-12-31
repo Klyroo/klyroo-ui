@@ -9,17 +9,17 @@ Attaches buttons and fields to each other: the children lose the inner radii, wi
 ```razor demo="FieldGroupExample"
 <div class="flex flex-col items-center gap-6">
     <KlyFieldGroup AriaLabel="Text alignment">
-        <KlyButton Label="Left" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
-        <KlyButton Label="Center" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
-        <KlyButton Label="Right" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
+        <KlyButton Label="Left" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
+        <KlyButton Label="Center" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
+        <KlyButton Label="Right" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
     </KlyFieldGroup>
     <KlyFieldGroup>
         <KlyInput Placeholder="Search" aria-label="Search" />
         <KlyButton Label="Go" />
     </KlyFieldGroup>
     <KlyFieldGroup Orientation="KlyOrientation.Vertical">
-        <KlyButton Label="Top" Variant="ButtonVariant.Subtle" Color="KlyColor.Neutral" />
-        <KlyButton Label="Bottom" Variant="ButtonVariant.Subtle" Color="KlyColor.Neutral" />
+        <KlyButton Label="Top" Variant="KlyButtonVariant.Subtle" Color="KlyColor.Neutral" />
+        <KlyButton Label="Bottom" Variant="KlyButtonVariant.Subtle" Color="KlyColor.Neutral" />
     </KlyFieldGroup>
 </div>
 ```

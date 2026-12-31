@@ -6,7 +6,7 @@
   "scripts": {
     "classes": "dotnet run --project build/Klyroo.UI.ClassExtractor -- src/Klyroo.UI",
     "css": "tailwindcss -i src/Klyroo.UI/styles/klyroo.css -o src/Klyroo.UI/wwwroot/klyroo.css --minify && tailwindcss -i src/Klyroo.UI/styles/klyroo.preflight.css -o src/Klyroo.UI/wwwroot/klyroo.preflight.css --minify",
-    "js": "esbuild src/Klyroo.UI/js/index.js --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=src/Klyroo.UI/wwwroot/Klyroo.UI.lib.module.js",
+    "js": "esbuild src/Klyroo.UI/js/index.js --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=src/Klyroo.UI/wwwroot/Klyroo.UI.lib.module.js && esbuild src/Klyroo.UI/js/calendar.js --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=src/Klyroo.UI/wwwroot/klyroo-calendar.js && esbuild src/Klyroo.UI/js/color-picker.js --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=src/Klyroo.UI/wwwroot/klyroo-color-picker.js && esbuild src/Klyroo.UI/js/agent-entry.js --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=src/Klyroo.UI/wwwroot/klyroo-agent.js",
     "editor": "esbuild src/Klyroo.UI/js/editor-engine.js --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=src/Klyroo.UI/wwwroot/klyroo-editor.js",
     "icons": "node build/gen-icons.mjs && node build/gen-icon-gallery.mjs",
     "test:js": "node --test tests/js/*.test.mjs",

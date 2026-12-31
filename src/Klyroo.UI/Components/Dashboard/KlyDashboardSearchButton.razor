@@ -46,5 +46,5 @@
     [Parameter] public DashboardSearchButtonUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.DashboardSearchButton, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.DashboardSearchButton, Ui, "root");
 }

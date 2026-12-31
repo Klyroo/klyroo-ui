@@ -6,7 +6,7 @@
          value="@Current"
          orientation="@(Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal")"
          class="@_slots["root"]"
-         data-color="@Color.Value"
+         data-color="@EffectiveColor.Value"
          @onklychange="ChangeHandler"
          @onklychange:stopPropagation="true"
          @attributes="AdditionalAttributes">
@@ -52,14 +52,14 @@
     /// <summary>Raised with the value of the selected tab when the user picks another one.</summary>
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
     /// <summary>Look of the tabs: <c>Pill</c> or <c>Link</c>.</summary>
-    [Parameter] public TabsVariant Variant { get; set; } = TabsVariant.Pill;
+    [Parameter] public KlyTabsVariant Variant { get; set; } = KlyTabsVariant.Pill;
     /// <summary>Direction of the layout: <c>Horizontal</c> or <c>Vertical</c>.</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Horizontal;
     /// <summary>
     /// Semantic color of the tabs: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Accessible name of the tab list.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -88,11 +88,9 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("tabs");
-        _slots = ResolveSlots(Options.Tabs, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant == TabsVariant.Link ? "link" : "pill",
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Tabs, Ui, "root",
+            ("variant", Variant == KlyTabsVariant.Link ? "link" : "pill"),
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

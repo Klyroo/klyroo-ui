@@ -69,7 +69,7 @@ public class KlyList : KlyBlockBase
 
         if (!string.IsNullOrEmpty(Title))
         {
-            var title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
+            var title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
             title.Text = Title;
             _stack.Children.Add(title);
         }
@@ -80,7 +80,7 @@ public class KlyList : KlyBlockBase
 
         if (remaining > 0 && Items is { } items)
         {
-            _stack.Children.Add(DisplayParts.TextButton(string.Format(ShowMoreFormat, remaining), KlyTheme.TextMuted, 12, () =>
+            _stack.Children.Add(DisplayParts.TextButton(string.Format(ShowMoreFormat, remaining), KlyMauiTheme.TextMuted, 12, () =>
             {
                 _reveal.More(items.Count, Max, Step);
                 Rebuild();
@@ -100,17 +100,17 @@ public class KlyList : KlyBlockBase
         var body = new VerticalStackLayout { VerticalOptions = LayoutOptions.Center };
         if (!string.IsNullOrEmpty(item.Href))
         {
-            body.Children.Add(DisplayParts.LinkLabel(item.Text, KlyTheme.TextHighlighted, 14, item.Href, null, FontAttributes.Bold));
+            body.Children.Add(DisplayParts.LinkLabel(item.Text, KlyMauiTheme.TextHighlighted, 14, item.Href, null, FontAttributes.Bold));
         }
         else
         {
-            var text = DisplayParts.NewLabel(14, KlyTheme.Text, lineBreak: LineBreakMode.TailTruncation);
+            var text = DisplayParts.NewLabel(14, KlyMauiTheme.Text, lineBreak: LineBreakMode.TailTruncation);
             text.Text = item.Text;
             body.Children.Add(text);
         }
         if (!string.IsNullOrEmpty(item.Description))
         {
-            var description = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var description = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             description.Text = item.Description;
             body.Children.Add(description);
         }
@@ -119,7 +119,7 @@ public class KlyList : KlyBlockBase
 
         if (!string.IsNullOrEmpty(item.Meta))
         {
-            var meta = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var meta = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             meta.Text = item.Meta;
             meta.VerticalOptions = LayoutOptions.Center;
             row.Add(meta, 1);
@@ -138,15 +138,15 @@ public class KlyList : KlyBlockBase
 
     private static View Bullet(KlyListItem item)
     {
-        var color = item.Color is { } c ? KlyTheme.Resolve(c) : (KlyColorSet?)null;
+        var color = item.Color is { } c ? KlyMauiTheme.Resolve(c) : (KlyColorSet?)null;
         View visual;
         if (!string.IsNullOrEmpty(item.Icon))
         {
-            visual = new KlyIcon { Name = item.Icon, Size = KlySize.Sm, IconColor = color?.Text ?? KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center };
+            visual = new KlyIcon { Name = item.Icon, Size = KlySize.Sm, IconColor = color?.Text ?? KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center };
         }
         else
         {
-            var dot = DisplayParts.Tile(6, 3, color?.Fill ?? KlyTheme.TextMuted);
+            var dot = DisplayParts.Tile(6, 3, color?.Fill ?? KlyMauiTheme.TextMuted);
             dot.Margin = new Thickness(5, 0);
             visual = dot;
         }
@@ -156,11 +156,11 @@ public class KlyList : KlyBlockBase
 
     private static View Marker(KlyListItem item, int index)
     {
-        var success = KlyTheme.Resolve(KlyColor.Success);
-        var primary = KlyTheme.Resolve(KlyColor.Primary);
+        var success = KlyMauiTheme.Resolve(KlyColor.Success);
+        var primary = KlyMauiTheme.Resolve(KlyColor.Primary);
         var (background, foreground) = item.Done
             ? (success.Fill.WithAlpha(0.15f), success.Text)
-            : item.Current ? (primary.Fill, primary.Contrast) : (KlyTheme.BackgroundMuted, KlyTheme.TextMuted);
+            : item.Current ? (primary.Fill, primary.Contrast) : (KlyMauiTheme.BackgroundMuted, KlyMauiTheme.TextMuted);
         var marker = DisplayParts.Tile(20, 10, background);
         if (item.Done)
         {

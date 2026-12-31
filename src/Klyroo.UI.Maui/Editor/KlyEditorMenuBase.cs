@@ -32,8 +32,8 @@ public abstract class KlyEditorMenuBase : Border
         Padding = new Thickness(4);
         HorizontalOptions = LayoutOptions.Fill;
         Content = new ScrollView { MaximumHeightRequest = MaxHeight, Content = new VerticalStackLayout { Children = { _list, _empty } } };
-        this.SetRadius(KlyTheme.RadiusOf(1));
-        _empty.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.TextMuted);
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _empty.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.TextMuted);
         ApplyStyle();
         Describe();
     }
@@ -151,31 +151,31 @@ public abstract class KlyEditorMenuBase : Border
         };
 
         var title = new Label { Text = option.Label, FontSize = fontSize, LineBreakMode = LineBreakMode.TailTruncation };
-        title.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.Text);
+        title.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.Text);
         var body = new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { title } };
         if (option.Description is not null)
         {
             var description = new Label { Text = option.Description, FontSize = 12, LineBreakMode = LineBreakMode.TailTruncation };
-            description.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.TextMuted);
+            description.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.TextMuted);
             body.Children.Add(description);
         }
 
         var grid = new Grid { ColumnSpacing = 6, Padding = padding, ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) } };
         if (option.IconName is not null)
         {
-            grid.Add(new KlyIcon { Name = option.IconName, Size = KlySize.Md, IconColor = KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
+            grid.Add(new KlyIcon { Name = option.IconName, Size = KlySize.Md, IconColor = KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
         }
         else if (option.Prefix is not null)
         {
             var prefix = new Label { Text = option.Prefix, FontSize = fontSize, WidthRequest = 20, HorizontalTextAlignment = TextAlignment.Center, VerticalOptions = LayoutOptions.Center };
-            prefix.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.TextMuted);
+            prefix.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.TextMuted);
             AutomationProperties.SetIsInAccessibleTree(prefix, false);
             grid.Add(prefix, 0);
         }
         grid.Add(body, 1);
 
         var row = new Border { StrokeThickness = 0, BackgroundColor = Colors.Transparent, MinimumHeightRequest = EditorToolbarButton.TouchTarget, Opacity = option.Disabled ? 0.6 : 1, Content = grid };
-        row.SetRadius(KlyTheme.RadiusOf(1) - 2);
+        row.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
         SemanticProperties.SetDescription(row, option.Description is null ? option.Label : $"{option.Label}, {option.Description}");
         var tap = new TapGestureRecognizer();
         tap.Tapped += (_, _) => Choose(option);
@@ -185,5 +185,5 @@ public abstract class KlyEditorMenuBase : Border
 
     private void Describe() => SemanticProperties.SetDescription(_list, Label ?? DefaultLabel);
 
-    private void ApplyStyle() => this.Apply(new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text));
+    private void ApplyStyle() => this.Apply(new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text));
 }

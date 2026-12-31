@@ -32,7 +32,7 @@ public sealed record KlyNavigationItem(string Label)
 /// <summary>
 /// Per-instance class overrides of the slots of <see cref="KlyNavigationMenu"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.
 /// </summary>
-public sealed record NavigationMenuUi : ISlotOverrides
+public sealed record NavigationMenuUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyNavigationMenu"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -59,7 +59,7 @@ public sealed record NavigationMenuUi : ISlotOverrides
     /// <summary>Classes merged into the <c>groupList</c> slot of <see cref="KlyNavigationMenu"/>, after the theme and the app configuration.</summary>
     public string? GroupList { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "list" => List,

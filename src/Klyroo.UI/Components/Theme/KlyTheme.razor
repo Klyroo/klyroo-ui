@@ -16,9 +16,9 @@
 @code {
     private KlyThemeScope? _scope;
     private KlyThemeScope? _usedParent;
-    private ISlotOverrides? _usedUi;
+    private IKlySlotOverrides? _usedUi;
     private Type? _usedFor;
-    private IReadOnlyDictionary<Type, ISlotOverrides>? _usedOverrides;
+    private IReadOnlyDictionary<Type, IKlySlotOverrides>? _usedOverrides;
     private bool _built;
 
     [CascadingParameter] private KlyThemeScope? Parent { get; set; }
@@ -33,10 +33,10 @@
     /// The overrides for <see cref="For"/>: any <c>*Ui</c> record, such as <c>new ButtonUi { Base = "font-bold" }</c>.
     /// Slots the component does not have are ignored.
     /// </summary>
-    [Parameter] public ISlotOverrides? Ui { get; set; }
+    [Parameter] public IKlySlotOverrides? Ui { get; set; }
 
     /// <summary>Overrides for several component types at once. They win over <see cref="For"/> and <see cref="Ui"/> on a clash.</summary>
-    [Parameter] public IReadOnlyDictionary<Type, ISlotOverrides>? Overrides { get; set; }
+    [Parameter] public IReadOnlyDictionary<Type, IKlySlotOverrides>? Overrides { get; set; }
 
     protected override void OnParametersSet()
     {
@@ -47,9 +47,9 @@
             return;
         }
         (_built, _usedParent, _usedUi, _usedFor) = (true, Parent, Ui, For);
-        _usedOverrides = Overrides is null ? null : new Dictionary<Type, ISlotOverrides>(Overrides);
+        _usedOverrides = Overrides is null ? null : new Dictionary<Type, IKlySlotOverrides>(Overrides);
 
-        var map = new Dictionary<Type, ISlotOverrides>();
+        var map = new Dictionary<Type, IKlySlotOverrides>();
         if (For is not null && Ui is not null) map[For] = Ui;
         if (Overrides is not null)
         {
@@ -58,7 +58,7 @@
         _scope = map.Count == 0 ? Parent : new KlyThemeScope(Parent, map);
     }
 
-    private static bool SameOverrides(IReadOnlyDictionary<Type, ISlotOverrides>? a, IReadOnlyDictionary<Type, ISlotOverrides>? b)
+    private static bool SameOverrides(IReadOnlyDictionary<Type, IKlySlotOverrides>? a, IReadOnlyDictionary<Type, IKlySlotOverrides>? b)
     {
         if (ReferenceEquals(a, b)) return true;
         if (a is null || b is null || a.Count != b.Count) return false;

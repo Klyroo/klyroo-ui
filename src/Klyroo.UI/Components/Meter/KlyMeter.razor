@@ -180,9 +180,6 @@
         _level = ErrorThreshold is { } error && _percent >= error ? "error" : WarningThreshold is { } warning && _percent >= warning ? "warning" : "primary";
         _scale = Layout == KlyMeterLayout.Scale && Levels is { Count: > 0 };
         _valueText = ValueText ?? $"{_value.ToString("0.##", FormatCulture)} / {_max.ToString("0.##", FormatCulture)}";
-        _slots = ResolveSlots(Options.Meter, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Meter, Ui, "root", ("surface", Surface is { } surface ? Wire.Of(surface) : null));
     }
 }

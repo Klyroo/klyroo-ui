@@ -25,7 +25,7 @@ public class KlySelectMenu : VerticalStackLayout, IInputsFieldTarget
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlySelectMenu), KlyColor.Primary, propertyChanged: (b, _, v) => { var menu = (KlySelectMenu)b; menu._field.Color = (KlyColor)v; menu.Refresh(); });
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(FieldVariant), typeof(KlySelectMenu), FieldVariant.Outline, propertyChanged: (b, _, v) => ((KlySelectMenu)b)._field.Variant = (FieldVariant)v);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyFieldVariant), typeof(KlySelectMenu), KlyFieldVariant.Outline, propertyChanged: (b, _, v) => ((KlySelectMenu)b)._field.Variant = (KlyFieldVariant)v);
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlySelectMenu), KlySize.Md, propertyChanged: (b, _, v) => ((KlySelectMenu)b)._field.Size = (KlySize)v);
     /// <summary>Identifies <see cref="Invalid"/>.</summary>
@@ -87,7 +87,7 @@ public class KlySelectMenu : VerticalStackLayout, IInputsFieldTarget
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    public FieldVariant Variant { get => (FieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyFieldVariant Variant { get => (KlyFieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the field, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }

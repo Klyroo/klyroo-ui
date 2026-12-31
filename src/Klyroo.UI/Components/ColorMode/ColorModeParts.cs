@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components.Rendering;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of <see cref="KlyColorModeSwitch"/> slots.</summary>
-public sealed record ColorModeSwitchUi : ISlotOverrides
+public sealed record ColorModeSwitchUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyColorModeSwitch"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -24,7 +24,7 @@ public sealed record ColorModeSwitchUi : ISlotOverrides
     /// <summary>Classes merged into the <c>label</c> slot of <see cref="KlyColorModeSwitch"/>, after the theme and the app configuration.</summary>
     public string? Label { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "container" => Container,
@@ -39,7 +39,7 @@ public sealed record ColorModeSwitchUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyColorModeSelect"/> slots.</summary>
-public sealed record ColorModeSelectUi : ISlotOverrides
+public sealed record ColorModeSelectUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyColorModeSelect"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -48,7 +48,7 @@ public sealed record ColorModeSelectUi : ISlotOverrides
     /// <summary>Classes merged into the <c>trailingIcon</c> slot of <see cref="KlyColorModeSelect"/>, after the theme and the app configuration.</summary>
     public string? TrailingIcon { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "base" => Base,

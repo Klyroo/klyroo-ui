@@ -9,7 +9,7 @@ A multi-line text field that can grow with its content.
 ```razor demo="TextareaExample"
 <div class="flex w-full max-w-sm flex-col gap-3">
     <KlyTextarea Placeholder="Write a message…" aria-label="Message" />
-    <KlyTextarea Placeholder="Grows with its content" AutoResize Variant="FieldVariant.Subtle" Rows="2" aria-label="Notes" />
+    <KlyTextarea Placeholder="Grows with its content" AutoResize Variant="KlyFieldVariant.Subtle" Rows="2" aria-label="Notes" />
 </div>
 ```
 
@@ -25,7 +25,7 @@ Multi-line text input that binds to a string and can resize itself to its conten
 | :--- | :--- | :--- | :--- |
 | `AutoResize` | `bool` | `false` | Grow with the content (CSS field-sizing, where the browser supports it). |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Immediate` | `bool` | `false` | Update the bound value on every keystroke instead of on change. Costs a round trip per key in Server mode. |
@@ -37,7 +37,7 @@ Multi-line text input that binds to a string and can resize itself to its conten
 | `Ui` | `TextareaUi` |  | Per-instance class overrides of the slots of the textarea, see TextareaUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `string` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<string>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Ui slots
 

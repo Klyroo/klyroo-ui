@@ -68,13 +68,13 @@ Navigation tree of a documentation site, with collapsible groups and the current
 
 #### Parameters
 
-| Name | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `AriaLabel` | `string` |  | Accessible name of the navigation landmark. Needed when the page has several. |
-| `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | The color of the mark on the current page. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
-| `Items` (required) | `IReadOnlyList<KlyContentNavigationItem>` |  | The entries. A top-level entry with children is a section heading with its pages below it. |
-| `Ui` | `ContentNavigationUi` |  | Per-instance class overrides of the slots of the content navigation, see ContentNavigationUi . They are merged after the theme and the Class parameter wins on the root slot. |
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `AriaLabel` | `string` | Accessible name of the navigation landmark. Needed when the page has several. |
+| `Class` | `string` | Classes added to the root element, merged last so they win over the theme. |
+| `Color` | `KlyColor?` | The color of the mark on the current page. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Items` (required) | `IReadOnlyList<KlyContentNavigationItem>` | The entries. A top-level entry with children is a section heading with its pages below it. |
+| `Ui` | `ContentNavigationUi` | Per-instance class overrides of the slots of the content navigation, see ContentNavigationUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Ui slots
 

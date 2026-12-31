@@ -28,7 +28,7 @@ The area is two native sliders (saturation and brightness), so the keyboard work
     <KlyFormField Label="Accent color" Description="Posted as #rrggbb." Field="FieldIdentifier.Create(() => Model!.Accent)">
         <KlyColorPicker @bind-Value="Model!.Accent" />
     </KlyFormField>
-    <KlyButton Type="ButtonType.Submit" Label="Save theme" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Save theme" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="theme-saved">Saved: @Model!.Accent</p>
@@ -64,7 +64,7 @@ Color picker with a saturation and brightness area, a hue slider and a hex field
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the picker when it is not inside a KlyFormField with a label. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Name` | `string` |  | Form field name outside an EditForm . Inside one, the name comes from the bound expression. |
@@ -73,7 +73,7 @@ Color picker with a saturation and brightness area, a hue slider and a hex field
 | `Ui` | `ColorPickerUi` |  | Per-instance class overrides of the slots of the color picker, see ColorPickerUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `string` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<string>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the hex field, as a FieldVariant . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the hex field, as a KlyFieldVariant . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Ui slots
 

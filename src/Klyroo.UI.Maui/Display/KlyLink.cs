@@ -72,7 +72,7 @@ public class KlyLink : Label
         DisplayLaunch.Open(Href, Target, Opener);
     }
 
-    private void ApplyStyle() => this.SetThemeColor(TextColorProperty, Active ? DisplayParts.PrimaryText : KlyTheme.TextMuted);
+    private void ApplyStyle() => this.SetThemeColor(TextColorProperty, Active ? DisplayParts.PrimaryText : KlyMauiTheme.TextMuted);
 
     private void ApplyHint() =>
         SemanticProperties.SetHint(this, Href is not null && Target is { IsBlank: true } ? OpensInNewTabLabel : null);

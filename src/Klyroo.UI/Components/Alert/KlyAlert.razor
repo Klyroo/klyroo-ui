@@ -4,7 +4,7 @@
 
 @if (!_dismissed)
 {
-    <div data-color="@Color.Value" role="@(Live switch { KlyAlertLive.Polite => "status", KlyAlertLive.Assertive => "alert", _ => null })" class="@_slots["root"]" @attributes="AdditionalAttributes">
+    <div data-color="@EffectiveColor.Value" role="@(Live switch { KlyAlertLive.Polite => "status", KlyAlertLive.Assertive => "alert", _ => null })" class="@_slots["root"]" @attributes="AdditionalAttributes">
         @if (Icon is not null)
         {
             <span class="@_slots["icon"]" aria-hidden="true">@Icon</span>
@@ -94,8 +94,8 @@
     /// <summary>
     /// Semantic color of the alert: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Look of the alert: <c>Solid</c>, <c>Outline</c>, <c>Soft</c> or <c>Subtle</c>.</summary>
     [Parameter] public KlyVariant Variant { get; set; } = KlyVariant.Solid;
 
@@ -120,7 +120,7 @@
             _detailsInitialized = true;
             _detailsOpen = DefaultOpen;
         }
-        _slots = ResolveSlots(Options.Alert, new Dictionary<string, string?> { ["variant"] = VariantValue.Of(Variant) }, Ui, "root");
+        _slots = ResolveSlots(Options.Alert, Ui, "root", ("variant", VariantValue.Of(Variant)));
     }
 
     private async Task Dismiss()

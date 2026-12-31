@@ -33,7 +33,7 @@ public class KlyInfiniteScroll : Grid
     public static readonly BindableProperty LoadMoreCommandProperty = BindableProperty.Create(nameof(LoadMoreCommand), typeof(ICommand), typeof(KlyInfiniteScroll), null);
 
     private readonly Button _more;
-    private readonly Label _end = DisplayParts.NewLabel(14, KlyTheme.TextMuted);
+    private readonly Label _end = DisplayParts.NewLabel(14, KlyMauiTheme.TextMuted);
     private readonly ActivityIndicator _spinner = new() { HorizontalOptions = LayoutOptions.Center, WidthRequest = 20, HeightRequest = 20 };
     private readonly VerticalStackLayout _footer = new() { Spacing = 8, Padding = new Thickness(0, 8), HorizontalOptions = LayoutOptions.Center };
     private ScrollView? _wrapper;
@@ -48,13 +48,13 @@ public class KlyInfiniteScroll : Grid
         RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         _end.Text = EndLabel;
         _end.HorizontalTextAlignment = TextAlignment.Center;
-        _spinner.SetThemeColor(ActivityIndicator.ColorProperty, KlyTheme.Resolve(KlyColor.Primary).Text);
-        _more = DisplayParts.TextButton(Label, KlyTheme.Resolve(KlyColor.Neutral).Text, 14, RequestMore);
+        _spinner.SetThemeColor(ActivityIndicator.ColorProperty, KlyMauiTheme.Resolve(KlyColor.Primary).Text);
+        _more = DisplayParts.TextButton(Label, KlyMauiTheme.Resolve(KlyColor.Neutral).Text, 14, RequestMore);
         _more.HorizontalOptions = LayoutOptions.Center;
         _more.Padding = new Thickness(16, 0);
         _more.BorderWidth = 1;
-        _more.CornerRadius = (int)KlyTheme.RadiusOf(1);
-        _more.SetThemeColor(Button.BorderColorProperty, KlyTheme.BorderAccented);
+        _more.CornerRadius = (int)KlyMauiTheme.RadiusOf(1);
+        _more.SetThemeColor(Button.BorderColorProperty, KlyMauiTheme.BorderAccented);
         _footer.Add(_spinner);
         _footer.Add(_more);
         _footer.Add(_end);

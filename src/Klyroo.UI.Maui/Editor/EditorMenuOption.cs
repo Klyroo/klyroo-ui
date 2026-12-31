@@ -6,7 +6,7 @@ internal sealed record EditorMenuOption(
     string Label,
     string? Description = null,
     string? Keywords = null,
-    EditorAction? Action = null,
+    KlyEditorAction? Action = null,
     int Level = 0,
     bool Disabled = false,
     string? IconName = null,

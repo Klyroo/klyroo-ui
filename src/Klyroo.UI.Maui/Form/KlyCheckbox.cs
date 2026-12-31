@@ -79,8 +79,8 @@ public class KlyCheckbox : Grid
     private void ApplyStyle()
     {
         // The text color, not the fill: a light fill such as the lime primary has no contrast against the page, the border of the box must.
-        _box.SetThemeColor(CheckBox.ColorProperty, KlyTheme.Resolve(Color).Text);
-        _label.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
-        _description.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        _box.SetThemeColor(CheckBox.ColorProperty, KlyMauiTheme.Resolve(Color).Text);
+        _label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
+        _description.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
     }
 }

@@ -162,14 +162,14 @@ public class KlySplitter : Grid
     private View Handle(int index, bool horizontal)
     {
         var handle = new Grid { BackgroundColor = Colors.Transparent };
-        var line = NavigationLayout.Line(KlyTheme.BorderAccented, width: horizontal ? 1 : null, height: horizontal ? null : 1);
+        var line = NavigationLayout.Line(KlyMauiTheme.BorderAccented, width: horizontal ? 1 : null, height: horizontal ? null : 1);
         line.HorizontalOptions = horizontal ? LayoutOptions.Center : LayoutOptions.Fill;
         line.VerticalOptions = horizontal ? LayoutOptions.Fill : LayoutOptions.Center;
         handle.Children.Add(line);
         _handleLines.Add(line);
 
         // A grip on the line says it can be dragged; it lies across the line of a horizontal handle.
-        var grip = NavigationLayout.Icon(KlyIconNames.Drag, KlySize.Sm, KlyTheme.TextMuted);
+        var grip = NavigationLayout.Icon(KlyIconNames.Drag, KlySize.Sm, KlyMauiTheme.TextMuted);
         grip.Rotation = horizontal ? 0 : 90;
         handle.Children.Add(grip);
 
@@ -189,14 +189,14 @@ public class KlySplitter : Grid
         {
             case GestureStatus.Started:
                 _dragStart = (double[])_sizes.Clone();
-                _handleLines[index].SetThemeColor(BoxView.ColorProperty, KlyTheme.Resolve(Color).Fill);
+                _handleLines[index].SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Resolve(Color).Fill);
                 break;
             case GestureStatus.Running when _dragStart.Length == _sizes.Length:
                 Drag(index, horizontal ? e.TotalX : e.TotalY, horizontal ? Width : Height);
                 break;
             case GestureStatus.Completed:
             case GestureStatus.Canceled:
-                _handleLines[index].SetThemeColor(BoxView.ColorProperty, KlyTheme.BorderAccented);
+                _handleLines[index].SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.BorderAccented);
                 if (_dragStart.Length == _sizes.Length) Sizes = (double[])_sizes.Clone();
                 _dragStart = [];
                 break;

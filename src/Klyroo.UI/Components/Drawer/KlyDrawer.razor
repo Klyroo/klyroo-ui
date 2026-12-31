@@ -80,7 +80,7 @@
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
 
     /// <summary>The edge the drawer is docked to.</summary>
-    [Parameter] public DrawerDirection Direction { get; set; } = DrawerDirection.Bottom;
+    [Parameter] public KlyDrawerDirection Direction { get; set; } = KlyDrawerDirection.Bottom;
 
     /// <summary>The grab handle shown on top and bottom drawers. It is decorative: the drawer closes with Escape, the backdrop or a close button.</summary>
     [Parameter] public bool Handle { get; set; } = true;
@@ -106,11 +106,9 @@
     {
         _id ??= NewId("drawer");
         _direction = Direction.ToString().ToLowerInvariant();
-        _slots = ResolveSlots(Options.Drawer, new Dictionary<string, string?>
-        {
-            ["direction"] = _direction,
-            ["inset"] = VariantValue.Of(Inset),
-        }, Ui, "content");
+        _slots = ResolveSlots(Options.Drawer, Ui, "content",
+            ("direction", _direction),
+            ("inset", VariantValue.Of(Inset)));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

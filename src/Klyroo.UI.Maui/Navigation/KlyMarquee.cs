@@ -166,7 +166,7 @@ public class KlyMarquee : Grid
             // From the page background at the edge to transparent inside; each theme has its own background.
             var from = atStart ? new Point(0, 0) : vertical ? new Point(0, 1) : new Point(1, 0);
             var to = atStart ? (vertical ? new Point(0, 1) : new Point(1, 0)) : new Point(0, 0);
-            fade.SetAppTheme<Brush>(BackgroundProperty, Gradient(KlyTheme.Background.Light, from, to), Gradient(KlyTheme.Background.Dark, from, to));
+            fade.SetAppTheme<Brush>(BackgroundProperty, Gradient(KlyMauiTheme.Background.Light, from, to), Gradient(KlyMauiTheme.Background.Dark, from, to));
         }
     }
 

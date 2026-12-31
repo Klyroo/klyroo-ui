@@ -2,15 +2,6 @@ using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI;
 
-/// <summary>The alignment of a column of a <see cref="KlyTable{TItem}"/>.</summary>
-public enum KlyColumnAlign
-{
-    /// <summary>At the start of the cell.</summary>
-    Start,
-    /// <summary>At the end of the cell.</summary>
-    End,
-}
-
 /// <summary>
 /// What every column of a <see cref="KlyTable{TItem}"/> has: a title, cell classes, and the registration with its table.
 /// Columns render nothing themselves. Use <see cref="KlyColumn{TItem, TValue}"/> to show a value of the item or <see cref="KlyTemplateColumn{TItem}"/> for custom cells.

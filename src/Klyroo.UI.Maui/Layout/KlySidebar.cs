@@ -77,7 +77,7 @@ public class KlySidebar : Grid
         _scrim.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => IsOpen = false) });
         AutomationProperties.SetIsInAccessibleTree(_scrim, false);
 
-        _mobileTitle.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
+        _mobileTitle.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
         _close.Clicked += (_, _) => IsOpen = false;
         _mobileHeader.ColumnDefinitions = [new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto)];
         _mobileHeader.Add(_mobileTitle, 0);
@@ -99,7 +99,7 @@ public class KlySidebar : Grid
             new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto),
             new RowDefinition(GridLength.Star), new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto),
         ];
-        _frame.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        _frame.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         _frame.Add(_mobileHeader, 0, 0);
         _frame.Add(_mobileLine, 0, 1);
         _frame.Add(_header, 0, 2);

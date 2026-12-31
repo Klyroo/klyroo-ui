@@ -12,14 +12,14 @@ public class RemoteInputMenuTests : KlyrooTestContext
         public List<KlyOptionsRequest> Requests { get; } = [];
         public bool Fail { get; set; }
 
-        public ValueTask<KlyOptionsResult> Load(KlyOptionsRequest request, CancellationToken ct)
+        public ValueTask<KlyOptionsResult<string>> Load(KlyOptionsRequest request, CancellationToken ct)
         {
             Requests.Add(request);
             if (Fail) throw new InvalidOperationException("boom");
             var matches = Enumerable.Range(1, 30).Select(i => $"City {i}")
                 .Where(l => request.Search.Length == 0 || l.Contains(request.Search, StringComparison.OrdinalIgnoreCase)).ToList();
             var page = matches.Skip(request.Skip).Take(request.Take).Select(l => new KlySelectItem("c" + l[5..], l)).ToList();
-            return new ValueTask<KlyOptionsResult>(new KlyOptionsResult(page, HasMore: request.Skip + page.Count < matches.Count));
+            return new ValueTask<KlyOptionsResult<string>>(new KlyOptionsResult<string>(page, HasMore: request.Skip + page.Count < matches.Count));
         }
     }
 
@@ -135,7 +135,7 @@ public class RemoteInputMenuTests : KlyrooTestContext
             .Add(s => s.ResolveSelected, (values, _) =>
             {
                 asked.Add([.. values]);
-                return new ValueTask<IReadOnlyList<KlySelectItem>>([new KlySelectItem("c7", "City seven")]);
+                return new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([new KlySelectItem("c7", "City seven")]);
             }));
 
         cut.WaitForAssertion(() => Assert.Equal("City seven", cut.Find("[data-slot=input]").GetAttribute("value")));
@@ -152,7 +152,7 @@ public class RemoteInputMenuTests : KlyrooTestContext
             .Add(s => s.ResolveSelected, (_, _) =>
             {
                 called = true;
-                return new ValueTask<IReadOnlyList<KlySelectItem>>([]);
+                return new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([]);
             }));
 
         Assert.Equal("typed text", cut.Find("[data-slot=input]").GetAttribute("value"));
@@ -250,10 +250,10 @@ public class RemoteInputMenuTests : KlyrooTestContext
         await Search(cut, "");
         Assert.Equal(25, Labels(cut).Length);
 
-        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider(fake.Load)).Add(s => s.OptionsKey, "a"));
+        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider<string>(fake.Load)).Add(s => s.OptionsKey, "a"));
         Assert.Equal(25, Labels(cut).Length);
 
-        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider(fake.Load)).Add(s => s.OptionsKey, "b"));
+        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider<string>(fake.Load)).Add(s => s.OptionsKey, "b"));
         Assert.Empty(Labels(cut));
         var requests = fake.Requests.Count;
 

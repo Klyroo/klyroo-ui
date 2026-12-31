@@ -21,9 +21,9 @@ public class KlyChatAttachment : Border
     /// <summary>Identifies <see cref="Description"/>.</summary>
     public static readonly BindableProperty DescriptionProperty = BindableProperty.Create(nameof(Description), typeof(string), typeof(KlyChatAttachment), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Status"/>.</summary>
-    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(ChatAttachmentStatus), typeof(KlyChatAttachment), ChatAttachmentStatus.Idle, propertyChanged: Restyle);
+    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(KlyChatAttachmentStatus), typeof(KlyChatAttachment), KlyChatAttachmentStatus.Idle, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ChatAttachmentVariant), typeof(KlyChatAttachment), ChatAttachmentVariant.Card, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyChatAttachmentVariant), typeof(KlyChatAttachment), KlyChatAttachmentVariant.Card, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Orientation"/>.</summary>
     public static readonly BindableProperty OrientationProperty = BindableProperty.Create(nameof(Orientation), typeof(StackOrientation), typeof(KlyChatAttachment), StackOrientation.Horizontal, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Size"/>.</summary>
@@ -89,10 +89,10 @@ public class KlyChatAttachment : Border
     public string? Description { get => (string?)GetValue(DescriptionProperty); set => SetValue(DescriptionProperty, value); }
 
     /// <summary>Whether the file is idle, uploading or failed.</summary>
-    public ChatAttachmentStatus Status { get => (ChatAttachmentStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
+    public KlyChatAttachmentStatus Status { get => (KlyChatAttachmentStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
 
     /// <summary>Look of the attachment: a <c>Card</c> or a <c>Thumbnail</c>.</summary>
-    public ChatAttachmentVariant Variant { get => (ChatAttachmentVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyChatAttachmentVariant Variant { get => (KlyChatAttachmentVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Card only: a vertical card gives an image a large preview.</summary>
     public StackOrientation Orientation { get => (StackOrientation)GetValue(OrientationProperty); set => SetValue(OrientationProperty, value); }
@@ -161,18 +161,18 @@ public class KlyChatAttachment : Border
 
     private void ApplyStyle()
     {
-        var thumbnail = Variant == ChatAttachmentVariant.Thumbnail;
+        var thumbnail = Variant == KlyChatAttachmentVariant.Thumbnail;
         var vertical = !thumbnail && Orientation == StackOrientation.Vertical;
-        var error = Status == ChatAttachmentStatus.Error;
-        var uploading = Status == ChatAttachmentStatus.Uploading;
+        var error = Status == KlyChatAttachmentStatus.Error;
+        var uploading = Status == KlyChatAttachmentStatus.Uploading;
         var (box, thumbBox, font, iconSize) = Metrics(Size);
         _preview = !string.IsNullOrEmpty(Url) && Type?.StartsWith("image/", StringComparison.OrdinalIgnoreCase) == true;
-        var errorSet = KlyTheme.Resolve(KlyColor.Error);
+        var errorSet = KlyMauiTheme.Resolve(KlyColor.Error);
 
         // The root: a bordered chip, or the picture alone.
-        this.SetRadius(KlyTheme.RadiusOf(1));
-        this.SetThemeColor(BackgroundColorProperty, error ? errorSet.Fill.WithAlpha(0.1f) : thumbnail ? KlyThemeColor.Transparent : KlyTheme.BackgroundElevated);
-        this.SetStroke(error ? errorSet.Fill.WithAlpha(0.5f) : KlyTheme.BorderAccented);
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
+        this.SetThemeColor(BackgroundColorProperty, error ? errorSet.Fill.WithAlpha(0.1f) : thumbnail ? KlyThemeColor.Transparent : KlyMauiTheme.BackgroundElevated);
+        this.SetStroke(error ? errorSet.Fill.WithAlpha(0.5f) : KlyMauiTheme.BorderAccented);
         StrokeThickness = 1;
         Padding = thumbnail ? new Thickness(0) : new Thickness(6);
         HorizontalOptions = vertical ? LayoutOptions.Fill : LayoutOptions.Start;
@@ -181,8 +181,8 @@ public class KlyChatAttachment : Border
 
         // The leading box: an icon, or a preview that fills it.
         var previewHeight = vertical && _preview ? 128d : box;
-        _leading.SetRadius(thumbnail ? 0 : KlyTheme.RadiusOf(1) - 2);
-        _leading.SetThemeColor(BackgroundColorProperty, error ? errorSet.Fill.WithAlpha(0.15f) : KlyTheme.BackgroundAccented);
+        _leading.SetRadius(thumbnail ? 0 : KlyMauiTheme.RadiusOf(1) - 2);
+        _leading.SetThemeColor(BackgroundColorProperty, error ? errorSet.Fill.WithAlpha(0.15f) : KlyMauiTheme.BackgroundAccented);
         (_leading.WidthRequest, _leading.HeightRequest) = thumbnail ? (-1d, -1d) : (vertical && _preview ? -1d : box, previewHeight);
         _leading.HorizontalOptions = thumbnail || (vertical && _preview) ? LayoutOptions.Fill : LayoutOptions.Start;
         _leading.VerticalOptions = thumbnail ? LayoutOptions.Fill : LayoutOptions.Center;
@@ -199,7 +199,7 @@ public class KlyChatAttachment : Border
         _glyph.IsVisible = !_preview && !custom;
         _glyph.Name = uploading ? KlyIconNames.Loading : error ? KlyIconNames.Caution : KlyIconNames.File;
         _glyph.Size = iconSize;
-        _glyph.IconColor = error ? errorSet.Text : KlyTheme.TextMuted;
+        _glyph.IconColor = error ? errorSet.Text : KlyMauiTheme.TextMuted;
 
         // The text.
         var extension = Path.GetExtension(Name ?? string.Empty).TrimStart('.').ToUpperInvariant();
@@ -207,14 +207,14 @@ public class KlyChatAttachment : Border
         var description = Description ?? (computed.Length > 0 ? computed : null);
         _name.Text = Name;
         _name.FontSize = font;
-        _name.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
+        _name.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
         _nameShimmer.Text = Name ?? string.Empty;
         _nameShimmer.FontSize = font;
         _name.IsVisible = !uploading;
         _nameShimmer.IsVisible = uploading;
         _description.Text = description;
         _description.IsVisible = description is not null;
-        _description.SetThemeColor(Label.TextColorProperty, error ? errorSet.Text : KlyTheme.TextMuted);
+        _description.SetThemeColor(Label.TextColorProperty, error ? errorSet.Text : KlyMauiTheme.TextMuted);
         var statusText = uploading ? UploadingLabel : error ? FailedLabel : null;
         var spoken = statusText is null ? null : $"{Name} ({statusText})";
         SemanticProperties.SetDescription(_name, spoken);
@@ -225,7 +225,7 @@ public class KlyChatAttachment : Border
         var overlay = thumbnail || vertical;
         _remove.IsVisible = Removable;
         _remove.Description = string.Format(CultureInfo.CurrentCulture, RemoveLabel, Name);
-        _remove.Variant = overlay && _preview ? ButtonVariant.Solid : ButtonVariant.Ghost;
+        _remove.Variant = overlay && _preview ? KlyButtonVariant.Solid : KlyButtonVariant.Ghost;
         _remove.Margin = overlay ? new Thickness(4) : new Thickness(0, -8);
         _remove.HorizontalOptions = overlay ? LayoutOptions.End : LayoutOptions.Center;
         _remove.VerticalOptions = overlay ? LayoutOptions.Start : LayoutOptions.Center;
@@ -282,7 +282,7 @@ public class KlyChatAttachment : Border
     {
         ChatDataMotion.Stop(_glyph, SpinnerName);
         _glyph.Rotation = 0;
-        if (Handler is not null && Status == ChatAttachmentStatus.Uploading && !_preview)
+        if (Handler is not null && Status == KlyChatAttachmentStatus.Uploading && !_preview)
         {
             ChatDataMotion.Loop(_glyph, SpinnerName, value => _glyph.Rotation = value * 360, 1000);
         }

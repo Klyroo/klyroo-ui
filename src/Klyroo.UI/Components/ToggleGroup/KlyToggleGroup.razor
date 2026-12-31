@@ -22,7 +22,7 @@ else
     /// <summary>Direction of the layout: <c>Horizontal</c> or <c>Vertical</c>.</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Horizontal;
     /// <summary>Look of the toggle: <c>Outline</c>, <c>Soft</c> or <c>Ghost</c>.</summary>
-    [Parameter] public ToggleVariant Variant { get; set; } = ToggleVariant.Outline;
+    [Parameter] public KlyToggleVariant Variant { get; set; } = KlyToggleVariant.Outline;
 
     /// <summary>Accessible name of the group when no <see cref="KlyFormField"/> label is around.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -32,12 +32,10 @@ else
     [Parameter] public ToggleGroupUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ToggleGroup, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant.ToString().ToLowerInvariant(),
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ToggleGroup, Ui, "root",
+            ("variant", Variant.ToString().ToLowerInvariant()),
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"));
 
     private RenderFragment Markup(EditBinding binding) =>
         @<kly-toggle-group data-kly-seq="@SequenceAttribute"
@@ -52,7 +50,7 @@ else
                           aria-describedby="@Field?.DescribedBy"
                           disabled="@Disabled"
                           class="@binding.WithFieldClass(_slots["root"])"
-                          data-color="@Color.Value"
+                          data-color="@EffectiveColor.Value"
                           @onklychange="ChangeHandler"
                           @onklychange:stopPropagation="true"
                           @attributes="AdditionalAttributes">

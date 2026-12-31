@@ -16,7 +16,7 @@ public class KlyChatPrompt : Border
     /// <summary>Identifies <see cref="Label"/>.</summary>
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(KlyChatPrompt), null, propertyChanged: (b, _, _) => ((KlyChatPrompt)b).ApplyStyle());
     /// <summary>Identifies <see cref="Status"/>.</summary>
-    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(ChatStatus), typeof(KlyChatPrompt), ChatStatus.Idle, propertyChanged: (b, _, _) => ((KlyChatPrompt)b).ApplyStyle());
+    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(KlyChatStatus), typeof(KlyChatPrompt), KlyChatStatus.Idle, propertyChanged: (b, _, _) => ((KlyChatPrompt)b).ApplyStyle());
     /// <summary>Identifies <see cref="SubmitOnEnter"/>.</summary>
     public static readonly BindableProperty SubmitOnEnterProperty = BindableProperty.Create(nameof(SubmitOnEnter), typeof(bool), typeof(KlyChatPrompt), true);
     /// <summary>Identifies <see cref="Rows"/>.</summary>
@@ -26,7 +26,7 @@ public class KlyChatPrompt : Border
     /// <summary>Identifies <see cref="Autofocus"/>.</summary>
     public static readonly BindableProperty AutofocusProperty = BindableProperty.Create(nameof(Autofocus), typeof(bool), typeof(KlyChatPrompt), false);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(FieldVariant), typeof(KlyChatPrompt), FieldVariant.Outline, propertyChanged: (b, _, _) => ((KlyChatPrompt)b).ApplyStyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyFieldVariant), typeof(KlyChatPrompt), KlyFieldVariant.Outline, propertyChanged: (b, _, _) => ((KlyChatPrompt)b).ApplyStyle());
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyChatPrompt), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyChatPrompt)b).ApplyStyle());
     /// <summary>Identifies <see cref="Attachments"/>.</summary>
@@ -115,7 +115,7 @@ public class KlyChatPrompt : Border
     public string? Label { get => (string?)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
 
     /// <summary>Where the conversation is. While <c>Submitted</c> or <c>Streaming</c> a message cannot be sent (the send button becomes a stop button); the field stays editable so the next message can be drafted.</summary>
-    public ChatStatus Status { get => (ChatStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
+    public KlyChatStatus Status { get => (KlyChatStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
 
     /// <summary>Enter sends and Shift+Enter adds a line. Set it to false and Ctrl or Cmd plus Enter sends instead. Only a hardware keyboard on Android is intercepted: the other keyboards add a line, and the send button sends.</summary>
     public bool SubmitOnEnter { get => (bool)GetValue(SubmitOnEnterProperty); set => SetValue(SubmitOnEnterProperty, value); }
@@ -130,7 +130,7 @@ public class KlyChatPrompt : Border
     public bool Autofocus { get => (bool)GetValue(AutofocusProperty); set => SetValue(AutofocusProperty, value); }
 
     /// <summary>Look of the prompt: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    public FieldVariant Variant { get => (FieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyFieldVariant Variant { get => (KlyFieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color of the focus ring.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
@@ -157,7 +157,7 @@ public class KlyChatPrompt : Border
     /// <summary>Sends the message, unless the answer is on its way, the prompt is disabled, or there is neither text nor attachments.</summary>
     internal bool Submit()
     {
-        var busy = Status is ChatStatus.Submitted or ChatStatus.Streaming;
+        var busy = Status is KlyChatStatus.Submitted or KlyChatStatus.Streaming;
         var empty = string.IsNullOrWhiteSpace(Text) && Attachments is null;
         if (busy || !IsEnabled || empty) return false;
         var text = Text ?? string.Empty;
@@ -200,19 +200,19 @@ public class KlyChatPrompt : Border
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var (background, ring) = Variant switch
         {
-            FieldVariant.Outline => (KlyTheme.Background, KlyTheme.BorderAccented),
-            FieldVariant.Soft => (KlyTheme.BackgroundElevated.WithAlpha(0.5f), KlyThemeColor.Transparent),
-            FieldVariant.Subtle => (KlyTheme.BackgroundElevated, KlyTheme.BorderAccented),
-            FieldVariant.Ghost or FieldVariant.None => (KlyThemeColor.Transparent, KlyThemeColor.Transparent),
+            KlyFieldVariant.Outline => (KlyMauiTheme.Background, KlyMauiTheme.BorderAccented),
+            KlyFieldVariant.Soft => (KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f), KlyThemeColor.Transparent),
+            KlyFieldVariant.Subtle => (KlyMauiTheme.BackgroundElevated, KlyMauiTheme.BorderAccented),
+            KlyFieldVariant.Ghost or KlyFieldVariant.None => (KlyThemeColor.Transparent, KlyThemeColor.Transparent),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         };
         // A focused field gets a ring of the semantic color, and a tinted background where it has no border: all but the variant that asks for no ring.
-        if (_focused && Variant != FieldVariant.None)
+        if (_focused && Variant != KlyFieldVariant.None)
         {
-            if (Variant is FieldVariant.Soft or FieldVariant.Ghost) background = KlyTheme.BackgroundElevated;
+            if (Variant is KlyFieldVariant.Soft or KlyFieldVariant.Ghost) background = KlyMauiTheme.BackgroundElevated;
             this.SetStroke(set.Text);
             StrokeThickness = 2;
         }
@@ -223,8 +223,8 @@ public class KlyChatPrompt : Border
         }
         this.SetThemeColor(BackgroundColorProperty, background);
 
-        _editor.SetThemeColor(InputView.TextColorProperty, KlyTheme.Text);
-        _editor.SetThemeColor(InputView.PlaceholderColorProperty, KlyTheme.TextDimmed);
+        _editor.SetThemeColor(InputView.TextColorProperty, KlyMauiTheme.Text);
+        _editor.SetThemeColor(InputView.PlaceholderColorProperty, KlyMauiTheme.TextDimmed);
         _editor.FontSize = 14;
         _editor.Placeholder = Placeholder ?? "Type a message...";
         SemanticProperties.SetDescription(_editor, Label ?? "Message");

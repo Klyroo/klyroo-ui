@@ -32,7 +32,7 @@ Without a binding the browser keeps the typed time, even when other parameters c
     <KlyFormField Label="Pickup time">
         <KlyInputTime Value="@(new TimeOnly(9, 0))" Hour12="_hour12" Name="pickup" data-testid="unbound-time" />
     </KlyFormField>
-    <KlyButton Variant="ButtonVariant.Outline" Label="Switch the clock" OnClick="Switch" />
+    <KlyButton Variant="KlyButtonVariant.Outline" Label="Switch the clock" OnClick="Switch" />
 </div>
 
 @code {
@@ -51,7 +51,7 @@ Type digits, use the arrow keys, or Backspace to clear a segment.
     <KlyFormField Label="Meeting starts" Description="Posted as HH:mm." Field="FieldIdentifier.Create(() => Model!.Start)" class="w-full">
         <KlyInputTime @bind-Value="Model!.Start" Hour12="false" data-testid="meeting" />
     </KlyFormField>
-    <KlyButton Type="ButtonType.Submit" Label="Schedule" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Schedule" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="meeting-saved">Scheduled: @Model!.Start?.ToString("HH:mm")</p>
@@ -87,7 +87,7 @@ Time field with hour and minute segments, bindable to a TimeOnly? , in 12 or 24 
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the field when it is not inside a KlyFormField with a label. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Hour12` | `bool?` |  | Show an AM/PM segment. Defaults to what the culture's short time pattern uses. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
@@ -98,7 +98,7 @@ Time field with hour and minute segments, bindable to a TimeOnly? , in 12 or 24 
 | `Ui` | `InputTimeUi` |  | Per-instance class overrides of the slots of the input time, see InputTimeUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `TimeOnly?` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<TimeOnly?>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Ui slots
 

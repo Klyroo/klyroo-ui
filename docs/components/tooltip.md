@@ -11,7 +11,7 @@ A short hint shown on hover and keyboard focus.
     @foreach (var placement in new[] { KlyPlacement.Top, KlyPlacement.Right, KlyPlacement.Bottom, KlyPlacement.Left })
     {
         <KlyTooltip Text="@($"Tooltip on the {PlacementName(placement)}")" Placement="@placement">
-            <KlyButton Label="@PlacementName(placement)" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" />
+            <KlyButton Label="@PlacementName(placement)" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" />
         </KlyTooltip>
     }
 </div>

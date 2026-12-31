@@ -4,7 +4,7 @@ Page-level patterns, each built from components that exist in the library. Fetch
 
 ## App shell
 
-`KlyApp` wraps the app once, in the main layout: it sets the language and direction, hosts the toaster that `IToastService` writes to, and takes global slot overrides. Do not also render a `KlyToaster`.
+`KlyApp` wraps the app once, in the main layout: it sets the language and direction, hosts the toaster that `IKlyToastService` writes to, and takes global slot overrides. Do not also render a `KlyToaster`.
 
 ```razor
 @inherits LayoutComponentBase
@@ -12,7 +12,7 @@ Page-level patterns, each built from components that exist in the library. Fetch
 <KlyApp Lang="en">
     <KlyHeader Title="Acme" Items="_items" AriaLabel="Site" MenuTitle="Site menu">
         <Right>
-            <KlyButton Label="Sign in" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Href="/sign-in" />
+            <KlyButton Label="Sign in" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Href="/sign-in" />
         </Right>
     </KlyHeader>
     <KlyMain>@Body</KlyMain>
@@ -58,7 +58,7 @@ Page-level patterns, each built from components that exist in the library. Fetch
             </KlyDashboardNavbar>
             <KlyDashboardToolbar>
                 <Left>
-                    <KlyButton Label="All" Size="KlySize.Sm" Variant="ButtonVariant.Soft" Color="KlyColor.Neutral" />
+                    <KlyButton Label="All" Size="KlySize.Sm" Variant="KlyButtonVariant.Soft" Color="KlyColor.Neutral" />
                 </Left>
             </KlyDashboardToolbar>
         </Header>
@@ -68,7 +68,7 @@ Page-level patterns, each built from components that exist in the library. Fetch
     <KlyDashboardPanel>
         <Header>
             <KlyDashboardNavbar Title="Message" Toggle="false">
-                <Right><KlyButton Label="Reply" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" /></Right>
+                <Right><KlyButton Label="Reply" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" /></Right>
             </KlyDashboardNavbar>
         </Header>
         <Body>@* detail *@</Body>

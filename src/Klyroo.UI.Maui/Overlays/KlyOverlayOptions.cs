@@ -19,7 +19,7 @@ public sealed record KlyOverlayOptions
     public KlySize Size { get; init; } = KlySize.Md;
 
     /// <summary>Edge a slideover comes from. Ignored for a modal.</summary>
-    public SlideoverSide Side { get; init; } = SlideoverSide.Right;
+    public KlySlideoverSide Side { get; init; } = KlySlideoverSide.Right;
 
     /// <summary>A tap on the backdrop and the back button cancel the dialog. Turn it off to force an explicit answer.</summary>
     public bool Dismissible { get; init; } = true;

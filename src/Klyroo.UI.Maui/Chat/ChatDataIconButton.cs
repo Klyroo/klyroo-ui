@@ -7,7 +7,7 @@ internal sealed class ChatDataIconButton : Grid
     private readonly KlyIcon _icon = new() { InputTransparent = true, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
     private string _name = string.Empty;
     private KlyColor _color = KlyColor.Neutral;
-    private ButtonVariant _variant = ButtonVariant.Ghost;
+    private KlyButtonVariant _variant = KlyButtonVariant.Ghost;
     private KlySize _iconSize = KlySize.Xs;
 
     public ChatDataIconButton()
@@ -31,7 +31,7 @@ internal sealed class ChatDataIconButton : Grid
     public KlyColor Color { get => _color; set { _color = value; Refresh(); } }
 
     /// <summary>The look of the button.</summary>
-    public ButtonVariant Variant { get => _variant; set { _variant = value; Refresh(); } }
+    public KlyButtonVariant Variant { get => _variant; set { _variant = value; Refresh(); } }
 
     /// <summary>The size of the icon.</summary>
     public KlySize IconSize { get => _iconSize; set { _iconSize = value; Refresh(); } }
@@ -80,6 +80,6 @@ internal sealed class ChatDataIconButton : Grid
         _button.Variant = _variant;
         _icon.Name = _name;
         _icon.Size = _iconSize;
-        _icon.IconColor = Surface.For(_variant, KlyTheme.Resolve(_color)).Text;
+        _icon.IconColor = Surface.For(_variant, KlyMauiTheme.Resolve(_color)).Text;
     }
 }

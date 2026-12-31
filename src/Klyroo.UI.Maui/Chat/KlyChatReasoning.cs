@@ -21,7 +21,7 @@ public class KlyChatReasoning : VerticalStackLayout
     /// <summary>Identifies <see cref="Icon"/>.</summary>
     public static readonly BindableProperty IconProperty = BindableProperty.Create(nameof(Icon), typeof(View), typeof(KlyChatReasoning), null, propertyChanged: (b, _, _) => ((KlyChatReasoning)b).Refresh());
     /// <summary>Identifies <see cref="Chevron"/>.</summary>
-    public static readonly BindableProperty ChevronProperty = BindableProperty.Create(nameof(Chevron), typeof(ChatChevron), typeof(KlyChatReasoning), ChatChevron.Trailing, propertyChanged: (b, _, _) => ((KlyChatReasoning)b).Refresh());
+    public static readonly BindableProperty ChevronProperty = BindableProperty.Create(nameof(Chevron), typeof(KlyChatChevron), typeof(KlyChatReasoning), KlyChatChevron.Trailing, propertyChanged: (b, _, _) => ((KlyChatReasoning)b).Refresh());
     /// <summary>Identifies <see cref="AutoOpen"/>.</summary>
     public static readonly BindableProperty AutoOpenProperty = BindableProperty.Create(nameof(AutoOpen), typeof(bool), typeof(KlyChatReasoning), true);
     /// <summary>Identifies <see cref="AutoCloseDelay"/>.</summary>
@@ -73,7 +73,7 @@ public class KlyChatReasoning : VerticalStackLayout
         _body.Children.Add(_bar);
         _body.Children.Add(_scroll);
         ChatDataGrid.Column(_scroll, 1);
-        _bar.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+        _bar.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
 
         Children.Add(_trigger);
         Children.Add(_body);
@@ -99,7 +99,7 @@ public class KlyChatReasoning : VerticalStackLayout
     public View? Icon { get => (View?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
 
     /// <summary>Side of the chevron that shows the state: <c>Trailing</c> or <c>Leading</c>.</summary>
-    public ChatChevron Chevron { get => (ChatChevron)GetValue(ChevronProperty); set => SetValue(ChevronProperty, value); }
+    public KlyChatChevron Chevron { get => (KlyChatChevron)GetValue(ChevronProperty); set => SetValue(ChevronProperty, value); }
 
     /// <summary>Opens when streaming starts. The user's own toggle in the meantime wins over the automatic close.</summary>
     public bool AutoOpen { get => (bool)GetValue(AutoOpenProperty); set => SetValue(AutoOpenProperty, value); }
@@ -188,18 +188,18 @@ public class KlyChatReasoning : VerticalStackLayout
             : seconds is { } s ? string.Format(CultureInfo.CurrentCulture, ThoughtForFormat, s)
             : Text ?? ThoughtText;
         _label.Text = label;
-        _label.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        _label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
         _shimmer.Text = label;
         _label.IsVisible = !Streaming;
         _shimmer.IsVisible = Streaming;
         _trigger.Description = label;
-        _chevron.IconColor = KlyTheme.TextMuted;
+        _chevron.IconColor = KlyMauiTheme.TextMuted;
 
         _iconHost.Content = Icon;
         _iconHost.IsVisible = Icon is not null;
 
         // The chevron before or after the label; the gaps are margins so a part that is not there leaves none.
-        var leading = Chevron == ChatChevron.Leading;
+        var leading = Chevron == KlyChatChevron.Leading;
         ChatDataGrid.Column(_chevron, leading ? 0 : 3);
         ChatDataGrid.Column(_iconHost, 1);
         ChatDataGrid.Column(_label, 2);

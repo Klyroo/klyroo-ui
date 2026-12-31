@@ -13,7 +13,7 @@ The side columns show from the lg breakpoint and stack in reading order below it
 <div class="w-full overflow-hidden rounded-lg border border-(--klyroo-border) bg-(--klyroo-bg) px-6">
     <KlyPage>
         <Left>
-            <KlyPageAside As="PageAsideElement.Div" Class="static">
+            <KlyPageAside As="KlyPageAsideElement.Div" Class="static">
                 <KlyPageLinks Title="Guides" Links="_guides" />
             </KlyPageAside>
         </Left>
@@ -25,7 +25,7 @@ The side columns show from the lg breakpoint and stack in reading order below it
             </KlyPageBody>
         </ChildContent>
         <Right>
-            <KlyPageAside As="PageAsideElement.Div" Class="static">
+            <KlyPageAside As="KlyPageAsideElement.Div" Class="static">
                 <KlyPageAnchors Links="_anchors" />
             </KlyPageAside>
         </Right>

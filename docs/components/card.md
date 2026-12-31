@@ -8,12 +8,12 @@ A surface grouping a header, a body and a footer.
 
 ```razor demo="CardExample"
 <div class="grid w-full gap-4 md:grid-cols-3">
-    @foreach (var variant in Enum.GetValues<CardVariant>())
+    @foreach (var variant in Enum.GetValues<KlyCardVariant>())
     {
         <KlyCard Variant="variant">
             <Header><h3 class="font-semibold">@variant card</h3></Header>
             <ChildContent><p class="text-sm text-(--klyroo-text-muted)">Header, body and footer are each optional.</p></ChildContent>
-            <Footer><KlyButton Label="Action" Size="KlySize.Sm" Variant="ButtonVariant.Outline" /></Footer>
+            <Footer><KlyButton Label="Action" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" /></Footer>
         </KlyCard>
     }
 </div>
@@ -31,7 +31,7 @@ Container with optional header and footer areas, in outline, soft or subtle vari
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Ui` | `CardUi` |  | Per-instance class overrides of the slots of the card, see CardUi . They are merged after the theme and the Class parameter wins on the root slot. |
-| `Variant` | `CardVariant` | `CardVariant.Outline` | Look of the card: Outline , Soft or Subtle . Values: `Outline`, `Soft`, `Subtle`. |
+| `Variant` | `KlyCardVariant` | `KlyCardVariant.Outline` | Look of the card: Outline , Soft or Subtle . Values: `Outline`, `Soft`, `Subtle`. |
 
 #### Slots
 

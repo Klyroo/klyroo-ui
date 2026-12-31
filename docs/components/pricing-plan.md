@@ -39,9 +39,9 @@ Card of one pricing plan, with its price, features and call to action.
 | `ButtonColor` | `KlyColor?` |  | Color of the call to action button. Defaults to neutral for a solid plan, else to the color of the plan. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `ButtonHref` | `string` |  | Makes the button a link. |
 | `ButtonLabel` | `string` |  | Label of the button at the bottom. |
-| `ButtonVariant` | `ButtonVariant?` |  | Look of the call to action button. Defaults to solid for a highlighted or solid plan, else to outline. Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |
+| `ButtonVariant` | `KlyButtonVariant?` |  | Look of the call to action button. Defaults to solid for a highlighted or solid plan, else to outline. Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the pricing plan: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the pricing plan: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Secondary text of the pricing plan, shown under or next to its title. |
 | `Discount` | `string` |  | The discounted price, shown instead of Price . |
 | `Features` | `IReadOnlyList<KlyPricingFeature>` |  | The included features. A string converts to a feature. |

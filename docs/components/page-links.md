@@ -78,4 +78,4 @@ A link of the page family. KlyPageHeader , KlyPageHero , KlyPageSection and KlyP
 | `Label` | `string` | Text of the link. |
 | `Target` | `KlyLinkTarget?` | The target attribute of the link, such as Blank . |
 | `TrailingIcon` | `string` | Name of a built-in icon shown after the label (buttons only). |
-| `Variant` | `ButtonVariant` | Look of the button when the link is rendered as one. Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |
+| `Variant` | `KlyButtonVariant` | Look of the button when the link is rendered as one. Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |

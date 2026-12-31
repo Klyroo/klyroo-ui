@@ -7,15 +7,15 @@ internal sealed class OverlaysMenuRow : Border
     {
         Item = item;
         HasSubmenu = hasSubmenu;
-        this.SetRadius(KlyTheme.RadiusOf(1) - 2);
+        this.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
         StrokeThickness = 0;
         Padding = new Thickness(8, 6);
         MinimumHeightRequest = 40;
         BackgroundColor = Colors.Transparent;
 
         var error = item.Color == KlyColor.Error;
-        var tint = error ? KlyTheme.Resolve(KlyColor.Error).Text : KlyTheme.Text;
-        var muted = error ? tint : KlyTheme.TextMuted;
+        var tint = error ? KlyMauiTheme.Resolve(KlyColor.Error).Text : KlyMauiTheme.Text;
+        var muted = error ? tint : KlyMauiTheme.TextMuted;
         var grid = new Grid { ColumnSpacing = 6, VerticalOptions = LayoutOptions.Center };
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
@@ -28,7 +28,7 @@ internal sealed class OverlaysMenuRow : Border
         if (!string.IsNullOrEmpty(item.Shortcut))
         {
             var shortcut = new Label { Text = item.Shortcut, FontSize = 12, Margin = new Thickness(16, 0, 0, 0), VerticalOptions = LayoutOptions.Center };
-            shortcut.SetThemeColor(Label.TextColorProperty, KlyTheme.TextDimmed);
+            shortcut.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextDimmed);
             grid.Add(shortcut, 2);
         }
         if (hasSubmenu) grid.Add(new KlyIcon { Name = KlyIconNames.ChevronRight, Size = KlySize.Sm, IconColor = muted }, 3);
@@ -48,7 +48,7 @@ internal sealed class OverlaysMenuRow : Border
         var pointer = new PointerGestureRecognizer();
         pointer.PointerEntered += (_, _) =>
         {
-            if (item.IsEnabled) this.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
+            if (item.IsEnabled) this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
         };
         pointer.PointerExited += (_, _) => BackgroundColor = Colors.Transparent;
         GestureRecognizers.Add(pointer);
@@ -78,7 +78,7 @@ internal sealed class OverlaysMenu : Border
     {
         Padding = new Thickness(4);
         MinimumWidthRequest = 176;
-        this.ApplySurface(KlyTheme.RadiusOf(1));
+        this.ApplySurface(KlyMauiTheme.RadiusOf(1));
         SemanticProperties.SetDescription(this, label);
 
         var stack = new VerticalStackLayout { Spacing = 0 };
@@ -88,13 +88,13 @@ internal sealed class OverlaysMenu : Border
             {
                 case KlyMenuItemKind.Separator:
                     var line = new BoxView { HeightRequest = 1, Margin = new Thickness(-4, 4) };
-                    line.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+                    line.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
                     AutomationProperties.SetIsInAccessibleTree(line, false);
                     stack.Add(line);
                     break;
                 case KlyMenuItemKind.Heading:
                     var heading = new Label { Text = item.Label, FontSize = 12, FontAttributes = FontAttributes.Bold, Padding = new Thickness(8, 6) };
-                    heading.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+                    heading.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
                     SemanticProperties.SetHeadingLevel(heading, SemanticHeadingLevel.Level3);
                     stack.Add(heading);
                     break;

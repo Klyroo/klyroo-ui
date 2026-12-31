@@ -2,7 +2,7 @@
 @inherits KlyComponentBase
 
 @*
-    The root wrapper of an app, placed once in the layout around @Body. It renders the toaster (so IToastService
+    The root wrapper of an app, placed once in the layout around @Body. It renders the toaster (so IKlyToastService
     works) and the overlay host (so IKlyOverlayService works), sets the language and text direction of the tree, and cascades global class overrides to every component
     through a KlyTheme. It also resolves the locale (its Locale parameter, else the one of AddKlyrooUi, else the one matching
     the current UI culture), cascades it to every component and writes it as lang and dir. The locale is cascaded as a
@@ -82,7 +82,7 @@
     [Parameter] public bool ApplyStoredCulture { get; set; } = true;
 
     /// <summary>Class overrides for every component below, by component type. See <see cref="KlyTheme"/>.</summary>
-    [Parameter] public IReadOnlyDictionary<Type, Klyroo.UI.Theming.ISlotOverrides>? Overrides { get; set; }
+    [Parameter] public IReadOnlyDictionary<Type, Klyroo.UI.Theming.IKlySlotOverrides>? Overrides { get; set; }
     /// <summary>
     /// Per-instance class overrides of the slots of the app, see <see cref="AppUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -121,6 +121,6 @@
             _locale = locale;
             _localeKey++;
         }
-        _slots = ResolveSlots(Options.App, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.App, Ui, "root");
     }
 }

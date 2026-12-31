@@ -33,5 +33,5 @@
     [Parameter] public DashboardToolbarUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.DashboardToolbar, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.DashboardToolbar, Ui, "root");
 }

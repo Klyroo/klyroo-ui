@@ -19,14 +19,14 @@ public class KlyEmpty : Border
     /// <summary>Identifies <see cref="HeadingLevel"/>.</summary>
     public static readonly BindableProperty HeadingLevelProperty = BindableProperty.Create(nameof(HeadingLevel), typeof(int?), typeof(KlyEmpty), null, propertyChanged: (b, _, _) => ((KlyEmpty)b).Refresh());
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(EmptyVariant), typeof(KlyEmpty), EmptyVariant.Outline, propertyChanged: (b, _, _) => ((KlyEmpty)b).ApplyStyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyEmptyVariant), typeof(KlyEmpty), KlyEmptyVariant.Outline, propertyChanged: (b, _, _) => ((KlyEmpty)b).ApplyStyle());
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyEmpty), KlySize.Md, propertyChanged: (b, _, _) => ((KlyEmpty)b).ApplyStyle());
 
     private readonly VerticalStackLayout _root = new() { HorizontalOptions = LayoutOptions.Center };
     private readonly VerticalStackLayout _header = new() { HorizontalOptions = LayoutOptions.Center, MaximumWidthRequest = 448 };
-    private readonly Label _title = DisplayParts.NewLabel(16, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = DisplayParts.NewLabel(14, KlyTheme.TextMuted);
+    private readonly Label _title = DisplayParts.NewLabel(16, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = DisplayParts.NewLabel(14, KlyMauiTheme.TextMuted);
     private readonly FlexLayout _actions = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, JustifyContent = Microsoft.Maui.Layouts.FlexJustify.Center, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Center };
 
     /// <summary>Creates a placeholder.</summary>
@@ -62,7 +62,7 @@ public class KlyEmpty : Border
     public int? HeadingLevel { get => (int?)GetValue(HeadingLevelProperty); set => SetValue(HeadingLevelProperty, value); }
 
     /// <summary>Look of the placeholder: <c>Outline</c> (dashed border), <c>Soft</c>, <c>Subtle</c> or <c>Naked</c>.</summary>
-    public EmptyVariant Variant { get => (EmptyVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyEmptyVariant Variant { get => (KlyEmptyVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the placeholder, from <c>Xs</c> to <c>Xl</c>: the space around and between the parts, and the size of the texts.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -123,17 +123,17 @@ public class KlyEmpty : Border
         _title.FontSize = titleSize;
         _description.FontSize = descriptionSize;
 
-        this.SetRadius(KlyTheme.RadiusOf(1));
-        var tint = KlyTheme.BackgroundElevated.WithAlpha(0.5f);
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
+        var tint = KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f);
         var transparent = KlyThemeColor.Transparent;
         this.Apply(Variant switch
         {
-            EmptyVariant.Outline => new Surface(transparent, KlyTheme.BorderAccented, 1, KlyTheme.Text),
-            EmptyVariant.Soft => new Surface(tint, transparent, 0, KlyTheme.Text),
-            EmptyVariant.Subtle => new Surface(tint, KlyTheme.Border, 1, KlyTheme.Text),
-            EmptyVariant.Naked => new Surface(transparent, transparent, 0, KlyTheme.Text),
+            KlyEmptyVariant.Outline => new Surface(transparent, KlyMauiTheme.BorderAccented, 1, KlyMauiTheme.Text),
+            KlyEmptyVariant.Soft => new Surface(tint, transparent, 0, KlyMauiTheme.Text),
+            KlyEmptyVariant.Subtle => new Surface(tint, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
+            KlyEmptyVariant.Naked => new Surface(transparent, transparent, 0, KlyMauiTheme.Text),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         });
-        StrokeDashArray = Variant == EmptyVariant.Outline ? new DoubleCollection { 4, 4 } : new DoubleCollection();
+        StrokeDashArray = Variant == KlyEmptyVariant.Outline ? new DoubleCollection { 4, 4 } : new DoubleCollection();
     }
 }

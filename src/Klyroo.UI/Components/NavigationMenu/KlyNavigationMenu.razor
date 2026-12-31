@@ -8,7 +8,7 @@
     Horizontal: sub-items open in a <KlyPopover> panel. Vertical: they form a <KlyCollapsible> group.
     The active link carries aria-current="page", computed from the current address, so it is right in static rendering too.
 *@
-<nav aria-label="@AriaLabel" data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<nav aria-label="@AriaLabel" data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <ul class="@_slots["list"]">
         @foreach (var item in Items)
         {
@@ -31,8 +31,8 @@
     /// <summary>
     /// Semantic color of the navigation menu: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Accessible name of the navigation landmark. Needed when the page has several.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -51,10 +51,7 @@
     protected override void OnParametersSet()
     {
         _horizontal = Orientation == KlyOrientation.Horizontal;
-        _slots = ResolveSlots(Options.NavigationMenu, new Dictionary<string, string?>
-        {
-            ["orientation"] = _horizontal ? "horizontal" : "vertical",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.NavigationMenu, Ui, "root", ("orientation", _horizontal ? "horizontal" : "vertical"));
     }
 
     private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) =>

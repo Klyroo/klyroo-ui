@@ -59,7 +59,7 @@ OptionsProvider loads the suggestions from a source (simulated here, 400 ms per 
 ```razor demo="InputMenuRemoteExample"
 <div class="flex w-full max-w-xs flex-col gap-4">
     <KlyFormField Label="City or country (free text)">
-        <KlyInputMenu OptionsProvider="_free.ByPage" PageSize="20" Placeholder="Type to search" @bind-Value="_text" data-testid="remote-free" />
+        <KlyInputMenu TValue="string" OptionsProvider="_free.ByPage" PageSize="20" Placeholder="Type to search" Value="@_text" ValueChanged="@(v => _text = v)" data-testid="remote-free" />
     </KlyFormField>
     <KlyFormField Label="Country from the source (suggestion required)">
         <KlyInputMenu TValue="string" OptionsProvider="_strict.ByCursor" ResolveSelected="_strict.Resolve" Strict PageSize="20" Debounce="150" Placeholder="Pick a country"
@@ -96,7 +96,7 @@ MinLength keeps a text shorter than two letters from being searched. When the pr
 <div class="flex w-full max-w-xs flex-col gap-3">
     <KlySwitch @bind-Value="_failing" Label="The source is down" data-testid="remote-input-fail" />
     <KlyFormField Label="Look up a country">
-        <KlyInputMenu OptionsProvider="_source.ByPage" PageSize="20" MinLength="2" Placeholder="Type two letters" @bind-Value="_text" data-testid="remote-input-error" />
+        <KlyInputMenu TValue="string" OptionsProvider="_source.ByPage" PageSize="20" MinLength="2" Placeholder="Type two letters" Value="@_text" ValueChanged="@(v => _text = v)" data-testid="remote-input-error" />
     </KlyFormField>
     <p class="text-sm text-(--klyroo-text-muted)" data-testid="remote-input-error-state">Text: @(_text ?? "none")</p>
     <p class="text-sm text-(--klyroo-text-muted)" data-testid="remote-input-error-requests">Source calls: @_source.Requests</p>
@@ -149,25 +149,25 @@ Text input with a list of suggestions that filters as the user types, bound to t
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Debounce` | `int` | `250` | With OptionsProvider : the quiet time in milliseconds after typing before the source is searched. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Items` | `IReadOnlyList<IKlySelectItem<TValue>>` |  | The suggestions, filtered by what is typed. Not needed when OptionsProvider loads them; given together with it, these items are not listed but their labels are known (the label of a Strict value the provider has not returned yet). The parameter must be passed when there is no provider, and a null value ( Items="@_list" while the list is still loading) is an empty list, before and after it loads. |
 | `MinLength` | `int` | `0` | With OptionsProvider : the shortest text that is searched. A shorter, non-empty text shows a hint and lists nothing. |
 | `Name` | `string` |  | Form field name outside an EditForm . Inside one, the name comes from the bound expression. |
-| `OptionsKey` | `string` |  | With OptionsProvider : what the suggestions depend on besides the typed text (the country whose cities are suggested). When it changes (compared ordinally), the loaded pages, the search text, the cursor and the resolved label are forgotten, a Strict value is resolved again, and the list loads again the next time it opens. A new delegate with the same key keeps what was loaded. Without a key the source is assumed not to change. |
-| `OptionsProvider` | `KlyOptionsProvider` |  | Loads the suggestions from a remote source, one page at a time, instead of listing Items . The browser stops filtering and the field searches the source with what is typed: the text is trimmed, sent after Debounce milliseconds of quiet and only when it has at least MinLength characters (an empty text lists the unfiltered suggestions; a Strict field searches the empty text when it opens, as it always lists everything); an older request is cancelled and an older answer never replaces a newer one. The next page loads as the list scrolls, a bit before its end, and by a "Load more" button. While loading the list is aria-busy and a polite status says so; when the provider throws, the list shows a translated error with a Retry button (Enter in the field also retries). Interactive only: a statically rendered page (and the prerender before the page becomes interactive) never calls the provider. A free text field then works as a plain text field with no suggestions; a field shows its value as it was given (read only, since no suggestion can be chosen) and still posts it. A parent that renders again with an equal or a new delegate keeps the loaded state; give the component a @key to start from scratch. |
+| `OptionsKey` | `string` |  | With OptionsProvider : what the suggestions depend on besides the typed text (the country whose cities are suggested). |
+| `OptionsProvider` | `KlyOptionsProvider<TValue>` |  | Loads the suggestions from a remote source, one page at a time, instead of listing Items . |
 | `PageSize` | `int` | `25` | With OptionsProvider : the number of suggestions requested per page. |
 | `Placeholder` | `string` |  | Hint shown while the field is empty. |
 | `Required` | `bool` | `false` | Marks the control as required, for the browser and for assistive technology. |
-| `ResolveSelected` | `KlySelectedOptionsResolver` |  | With OptionsProvider and Strict : returns the option of the value when the loaded pages do not contain it (a value restored from the address or a saved form), so the field shows its label. Called once for that value, as soon as the component is interactive. Without it the field shows the raw value. |
+| `ResolveSelected` | `KlySelectedOptionsResolver<TValue>` |  | With OptionsProvider and Strict : returns the option of the value when the loaded pages do not contain it. |
 | `Size` | `KlySize?` |  | Defaults to the size of the enclosing KlyFormField , or medium. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Strict` | `bool` | `false` | Only a suggestion is a valid value: Value is the chosen item's value and the field shows its label. Otherwise (the default) the typed text is the value and suggestions only complete it. Only a string can be typed: when is not String the field is always strict, whatever this parameter says. |
 | `Ui` | `InputMenuUi` |  | Per-instance class overrides of the slots of the input menu, see InputMenuUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `TValue` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<TValue>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Ui slots
 

@@ -44,7 +44,7 @@ data-kly-hotkey opens the modal from the keyboard, without .NET.
 <div class="flex flex-col items-center gap-3">
     <KlyModal AriaLabel="Command palette" Close="false" Ui="@(new ModalUi { Body = "p-0 sm:p-0" })">
         <ChildContent>
-            <KlyButton Label="Search" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-kly-hotkey="mod+k" data-testid="palette-modal-trigger">
+            <KlyButton Label="Search" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" data-kly-hotkey="mod+k" data-testid="palette-modal-trigger">
                 <TrailingIcon><kbd class="text-xs">Ctrl K</kbd></TrailingIcon>
             </KlyButton>
         </ChildContent>

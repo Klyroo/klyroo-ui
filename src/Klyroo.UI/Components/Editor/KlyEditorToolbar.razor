@@ -7,7 +7,7 @@
                    data-layout="@(Bubble ? "bubble" : "fixed")"
                    popover="@(Bubble ? "manual" : null)"
                    class="@_slots["root"]"
-                   data-color="@Color.Value"
+                   data-color="@EffectiveColor.Value"
                    data-kly-tight
                    data-schemes-message="@Messages.EditorSchemesOnly"
                    data-refused-message="@Messages.EditorAddressRefused"
@@ -26,7 +26,7 @@
         <button type="button"
                 class="@_slots["button"]"
                 data-action="@EditorActions.Name(item.Action)"
-                data-level="@(item.Action == EditorAction.Heading ? item.Level : null)"
+                data-level="@(item.Action == KlyEditorAction.Heading ? item.Level : null)"
                 data-toggle="@(EditorActions.IsToggle(item.Action) ? "" : null)"
                 aria-pressed="@(EditorActions.IsToggle(item.Action) ? "false" : null)"
                 aria-label="@label"
@@ -66,11 +66,11 @@
     /// Fixed (always visible, above the text) or Bubble (floats above a selection). Buttons are enabled once the editor is
     /// ready; before that, in static pages, they are disabled.
     /// </summary>
-    [Parameter] public EditorToolbarLayout Layout { get; set; }
+    [Parameter] public KlyEditorToolbarLayout Layout { get; set; }
 
     /// <summary>Color of pressed buttons.</summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the toolbar buttons, from <c>Xs</c> to <c>Xl</c>.</summary>
     [Parameter] public KlySize Size { get; set; } = KlySize.Sm;
 
@@ -81,19 +81,17 @@
     /// </summary>
     [Parameter] public EditorToolbarUi? Ui { get; set; }
 
-    private bool Bubble => Layout == EditorToolbarLayout.Bubble;
+    private bool Bubble => Layout == KlyEditorToolbarLayout.Bubble;
 
     private IReadOnlyList<EditorToolbarItem> EffectiveItems => Items ?? (Bubble ? EditorToolbarItem.BubbleDefaults : EditorToolbarItem.Defaults);
 
-    private bool HasImage => EffectiveItems.Any(i => !i.IsSeparator && i.Action == EditorAction.Image);
+    private bool HasImage => EffectiveItems.Any(i => !i.IsSeparator && i.Action == KlyEditorAction.Image);
 
-    private bool HasLink => EffectiveItems.Any(i => !i.IsSeparator && i.Action == EditorAction.Link);
+    private bool HasLink => EffectiveItems.Any(i => !i.IsSeparator && i.Action == KlyEditorAction.Link);
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.EditorToolbar, new Dictionary<string, string?>
-        {
-            ["layout"] = Bubble ? "bubble" : "fixed",
-            ["size"] = VariantValue.Of(Size),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.EditorToolbar, Ui, "root",
+            ("layout", Bubble ? "bubble" : "fixed"),
+            ("size", VariantValue.Of(Size)));
 }

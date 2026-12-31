@@ -227,15 +227,15 @@ public class GenericInputsTests : KlyrooTestContext
         Assert.Equal("model.Status", cut.Find("input[type=hidden]").GetAttribute("name"));
     }
 
-    // ---- KlySelectMenu
+    // ---- KlySelectMenu & KlyMultiSelectMenu
 
     [Fact]
-    public void SelectMenu_binds_a_list_of_ints()
+    public void MultiSelectMenu_binds_a_list_of_ints()
     {
         IReadOnlyList<int> ids = [1, 2];
-        var cut = Render<KlySelectMenu<int>>(p => p
+        var cut = Render<KlyMultiSelectMenu<int>>(p => p
             .Add(s => s.Items, KlySelectItems.From(Categories, c => c.Id, c => c.Name))
-            .Add(s => s.Multiple, true).Add(s => s.Value, ids).Add(s => s.ValueChanged, (IReadOnlyList<int>? v) => ids = v!));
+            .Add(s => s.Value, ids).Add(s => s.ValueChanged, (IReadOnlyList<int>? v) => ids = v!));
 
         Assert.Equal("1\u001f2", cut.Find("kly-select-menu").GetAttribute("data-values"));
         Assert.Equal("Books, Games", cut.Find("[data-slot=label]").GetAttribute("data-label"));
@@ -258,11 +258,11 @@ public class GenericInputsTests : KlyrooTestContext
     [Fact]
     public async Task SelectMenu_loads_int_options_from_a_provider_and_reports_the_chosen_int()
     {
-        IReadOnlyList<int> ids = [];
-        var cut = Render<KlySelectMenu<int>>(p => p
+        int? id = null;
+        var cut = Render<KlySelectMenu<int?>>(p => p
             .Add(s => s.OptionsProvider, (KlyOptionsRequest _, CancellationToken _) =>
-                new ValueTask<KlyOptionsResult>(new KlyOptionsResult([.. Categories.Select(c => new KlySelectItem<int>(c.Id, c.Name))])))
-            .Add(s => s.Value, ids).Add(s => s.ValueChanged, (IReadOnlyList<int>? v) => ids = v!));
+                new ValueTask<KlyOptionsResult<int?>>(new KlyOptionsResult<int?>([.. Categories.Select(c => new KlySelectItem<int?>(c.Id, c.Name))])))
+            .Add(s => s.Value, id).Add(s => s.ValueChanged, (int? v) => id = v));
 
         await cut.Find("kly-select-menu").TriggerEventAsync("onklysearch", new KlySearchEventArgs { Value = "", Sequence = 1 });
 
@@ -270,7 +270,7 @@ public class GenericInputsTests : KlyrooTestContext
 
         await cut.Find("kly-select-menu").TriggerEventAsync("onklychange", new KlyChangeEventArgs { Value = "3", Sequence = 1 });
 
-        Assert.Equal([3], ids);
+        Assert.Equal(3, id);
     }
 
     private sealed class CustomItem(int id, string label) : IKlySelectItem<int>
@@ -287,6 +287,7 @@ public class GenericInputsTests : KlyrooTestContext
     public void The_non_generic_select_item_interface_exposes_no_object_value()
     {
         Assert.Null(typeof(IKlySelectItem).GetProperty("Value"));
+        Assert.Null(typeof(IKlySelectItem).GetProperty("BoxedValue", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance));
         Assert.DoesNotContain(typeof(IKlySelectItem).GetProperties(), p => p.PropertyType == typeof(object));
         Assert.Equal(typeof(int), typeof(IKlySelectItem<int>).GetProperty("Value")!.PropertyType);
     }
@@ -294,42 +295,29 @@ public class GenericInputsTests : KlyrooTestContext
     [Fact]
     public async Task SelectMenu_takes_remote_options_from_an_own_IKlySelectItem_implementation()
     {
-        IReadOnlyList<int> ids = [];
+        var id = 0;
         var cut = Render<KlySelectMenu<int>>(p => p
             .Add(s => s.OptionsProvider, (KlyOptionsRequest _, CancellationToken _) =>
-                new ValueTask<KlyOptionsResult>(new KlyOptionsResult([new CustomItem(7, "Seven"), new CustomItem(9, "Nine")])))
-            .Add(s => s.Value, ids).Add(s => s.ValueChanged, (IReadOnlyList<int>? v) => ids = v!));
+                new ValueTask<KlyOptionsResult<int>>(new KlyOptionsResult<int>([new CustomItem(7, "Seven"), new CustomItem(9, "Nine")])))
+            .Add(s => s.Value, id).Add(s => s.ValueChanged, (int v) => id = v));
         await cut.Find("kly-select-menu").TriggerEventAsync("onklysearch", new KlySearchEventArgs { Value = "", Sequence = 1 });
 
         Assert.Equal(["7", "9"], cut.FindAll("[role=option]").Select(o => o.GetAttribute("data-value")!));
         await cut.Find("kly-select-menu").TriggerEventAsync("onklychange", new KlyChangeEventArgs { Value = "9", Sequence = 1 });
 
-        Assert.Equal([9], ids);
+        Assert.Equal(9, id);
     }
 
     [Fact]
     public async Task SelectMenu_resolves_the_label_of_an_int_that_was_never_listed()
     {
         var cut = Render<KlySelectMenu<int>>(p => p
-            .Add(s => s.OptionsProvider, (KlyOptionsRequest _, CancellationToken _) => new ValueTask<KlyOptionsResult>(new KlyOptionsResult([])))
-            .Add(s => s.ResolveSelected, (IReadOnlyList<string> keys, CancellationToken _) =>
-                new ValueTask<IReadOnlyList<KlySelectItem>>(keys.Select(k => new KlySelectItem(k, "Category " + k)).ToList()))
-            .Add(s => s.Value, [42]).Add(s => s.ValueChanged, (IReadOnlyList<int>? _) => { }));
+            .Add(s => s.OptionsProvider, (KlyOptionsRequest _, CancellationToken _) => new ValueTask<KlyOptionsResult<int>>(new KlyOptionsResult<int>([])))
+            .Add(s => s.ResolveSelected, (IReadOnlyList<int> keys, CancellationToken _) =>
+                new ValueTask<IReadOnlyList<IKlySelectItem<int>>>(keys.Select(k => new KlySelectItem<int>(k, "Category " + k)).ToList()))
+            .Add(s => s.Value, 42).Add(s => s.ValueChanged, (int _) => { }));
 
         await cut.WaitForAssertionAsync(() => Assert.Equal("Category 42", cut.Find("[data-slot=label]").GetAttribute("data-label")));
-    }
-
-    [Fact]
-    public async Task A_remote_option_of_the_wrong_type_is_said_plainly()
-    {
-        var cut = Render<KlySelectMenu<int>>(p => p
-            .Add(s => s.OptionsProvider, (KlyOptionsRequest _, CancellationToken _) => new ValueTask<KlyOptionsResult>(new KlyOptionsResult([new KlySelectItem("a", "A")])))
-            .Add(s => s.Value, []).Add(s => s.ValueChanged, (IReadOnlyList<int>? _) => { }));
-        await cut.Find("kly-select-menu").TriggerEventAsync("onklysearch", new KlySearchEventArgs { Value = "", Sequence = 1 });
-
-        var error = await Assert.ThrowsAnyAsync<Exception>(() => cut.Find("kly-select-menu").TriggerEventAsync("onklychange", new KlyChangeEventArgs { Value = "a", Sequence = 1 }));
-
-        Assert.Contains("KlySelectItem<Int32>", error.ToString());
     }
 
     // ---- KlyListbox
@@ -715,12 +703,12 @@ public class GenericInputsTests : KlyrooTestContext
     }
 
     [Fact]
-    public void SelectMenu_lists_equal_values_once_and_never_selects_twice()
+    public void MultiSelectMenu_lists_equal_values_once_and_never_selects_twice()
     {
         IReadOnlyList<decimal> prices = [1m, 1.00m];
-        var cut = Render<KlySelectMenu<decimal>>(p => p
+        var cut = Render<KlyMultiSelectMenu<decimal>>(p => p
             .Add(s => s.Items, [new KlySelectItem<decimal>(1.0m, "One"), new KlySelectItem<decimal>(2m, "Two")])
-            .Add(s => s.Multiple, true).Add(s => s.Value, prices).Add(s => s.ValueChanged, (IReadOnlyList<decimal>? v) => prices = v!));
+            .Add(s => s.Value, prices).Add(s => s.ValueChanged, (IReadOnlyList<decimal>? v) => prices = v!));
 
         Assert.Equal("1", cut.Find("kly-select-menu").GetAttribute("data-values"));
         Assert.Equal(["true", "false"], cut.FindAll("[role=option]").Select(o => o.GetAttribute("aria-selected")!));
@@ -733,19 +721,18 @@ public class GenericInputsTests : KlyrooTestContext
     // ---- Remote options
 
     [Fact]
-    public async Task A_resolved_label_names_the_value_and_is_never_read_as_an_option()
+    public async Task A_resolved_label_names_the_value_and_keeps_the_typed_selection()
     {
         IReadOnlyList<int> ids = [42];
-        var cut = Render<KlySelectMenu<int>>(p => p
+        var cut = Render<KlyMultiSelectMenu<int>>(p => p
             .Add(s => s.OptionsProvider, (KlyOptionsRequest _, CancellationToken _) =>
-                new ValueTask<KlyOptionsResult>(new KlyOptionsResult([new KlySelectItem<int>(3, "Music")])))
-            .Add(s => s.ResolveSelected, (IReadOnlyList<string> keys, CancellationToken _) =>
-                new ValueTask<IReadOnlyList<KlySelectItem>>(keys.Select(k => new KlySelectItem(k, "Category " + k)).ToList()))
-            .Add(s => s.Multiple, true).Add(s => s.Value, ids).Add(s => s.ValueChanged, (IReadOnlyList<int>? v) => ids = v!));
+                new ValueTask<KlyOptionsResult<int>>(new KlyOptionsResult<int>([new KlySelectItem<int>(3, "Music")])))
+            .Add(s => s.ResolveSelected, (IReadOnlyList<int> keys, CancellationToken _) =>
+                new ValueTask<IReadOnlyList<IKlySelectItem<int>>>(keys.Select(k => new KlySelectItem<int>(k, "Category " + k)).ToList()))
+            .Add(s => s.Value, ids).Add(s => s.ValueChanged, (IReadOnlyList<int>? v) => ids = v!));
         await cut.WaitForAssertionAsync(() => Assert.Equal("Category 42", cut.Find("[data-slot=label]").GetAttribute("data-label")));
         await cut.Find("kly-select-menu").TriggerEventAsync("onklysearch", new KlySearchEventArgs { Value = "", Sequence = 1 });
 
-        // The value that was resolved stays when another one is added: its string item is a label, not an int.
         await cut.Find("kly-select-menu").TriggerEventAsync("onklychange", new KlyChangeEventArgs { Value = "42\u001f3", Sequence = 1 });
 
         Assert.Equal([42, 3], ids);

@@ -135,7 +135,7 @@ public class KlyNavigationMenu : VerticalStackLayout
         var host = new Grid { Margin = new Thickness(12, 4, 0, 0), IsVisible = open };
         _groups.Add(host);
         host.Children.Add(group);
-        var line = NavigationLayout.Line(KlyTheme.Border, width: 1);
+        var line = NavigationLayout.Line(KlyMauiTheme.Border, width: 1);
         line.HorizontalOptions = LayoutOptions.Start;
         host.Children.Add(line);
         return new VerticalStackLayout { Spacing = 0, Children = { trigger, host } };
@@ -146,8 +146,8 @@ public class KlyNavigationMenu : VerticalStackLayout
         var list = new VerticalStackLayout { Spacing = 4 };
         foreach (var child in item.Children!) list.Children.Add(Link(child, vertical: true));
         var panel = new Border { Padding = new Thickness(6), MinimumWidthRequest = 192, HorizontalOptions = LayoutOptions.Start, Content = list };
-        panel.SetRadius(KlyTheme.RadiusOf(1));
-        panel.Apply(new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text));
+        panel.SetRadius(KlyMauiTheme.RadiusOf(1));
+        panel.Apply(new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text));
         return panel;
     }
 
@@ -155,7 +155,7 @@ public class KlyNavigationMenu : VerticalStackLayout
     {
         var button = new NavigationButton { IsEnabled = !item.Disabled };
         button.Face.Padding = new Thickness(10, 6);
-        button.Face.SetRadius(KlyTheme.RadiusOf(1));
+        button.Face.SetRadius(KlyMauiTheme.RadiusOf(1));
         button.Face.HorizontalOptions = vertical ? LayoutOptions.Fill : LayoutOptions.Center;
         if (vertical) button.HorizontalOptions = LayoutOptions.Fill;
         SemanticProperties.SetDescription(button, item.Label);
@@ -175,9 +175,9 @@ public class KlyNavigationMenu : VerticalStackLayout
     private NavigationButton Link(KlyNavigationItem item, bool vertical)
     {
         var button = NewButton(item, vertical);
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var active = IsActive(item);
-        var text = active ? set.Text : KlyTheme.TextMuted;
+        var text = active ? set.Text : KlyMauiTheme.TextMuted;
         // aria-current="page": a tint of the color, its text color and an inset ring.
         button.Face.Apply(active
             ? new Surface(set.Fill.WithAlpha(0.10f), set.Text.WithAlpha(0.75f), 1, text)
@@ -191,11 +191,11 @@ public class KlyNavigationMenu : VerticalStackLayout
     private NavigationButton Trigger(KlyNavigationItem item, bool open, bool vertical)
     {
         var button = NewButton(item, vertical);
-        var inner = Inner(item, KlyTheme.TextMuted);
-        var chevron = NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Sm, KlyTheme.TextMuted);
+        var inner = Inner(item, KlyMauiTheme.TextMuted);
+        var chevron = NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Sm, KlyMauiTheme.TextMuted);
         chevron.Rotation = open ? 180 : 0;
         inner.Children.Add(chevron);
-        button.Face.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.TextMuted));
+        button.Face.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.TextMuted));
         button.Face.Content = inner;
         button.Clicked += (_, _) => Toggle(item);
         _triggers.Add(button);

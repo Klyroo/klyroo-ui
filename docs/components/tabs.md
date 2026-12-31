@@ -28,7 +28,7 @@ WAI-ARIA tabs with automatic activation.
 
 ```razor demo="TabsLinkExample"
 <div class="w-full max-w-md">
-    <KlyTabs Variant="TabsVariant.Link" AriaLabel="Project" Items="Items" />
+    <KlyTabs Variant="KlyTabsVariant.Link" AriaLabel="Project" Items="Items" />
 </div>
 
 @code {
@@ -53,12 +53,12 @@ Tabs that switch between content panels, following the WAI-ARIA tabs pattern. Se
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the tab list. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the tabs: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the tabs: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Items` (required) | `IReadOnlyList<KlyTabItem>` |  | The tabs, as KlyTabItem . |
 | `Orientation` | `KlyOrientation` | `KlyOrientation.Horizontal` | Direction of the layout: Horizontal or Vertical . Values: `Horizontal`, `Vertical`. |
 | `Ui` | `TabsUi` |  | Per-instance class overrides of the slots of the tabs, see TabsUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `string` |  | Value of the selected tab. Defaults to the first enabled one. |
-| `Variant` | `TabsVariant` | `TabsVariant.Pill` | Look of the tabs: Pill or Link . Values: `Pill`, `Link`. |
+| `Variant` | `KlyTabsVariant` | `KlyTabsVariant.Pill` | Look of the tabs: Pill or Link . Values: `Pill`, `Link`. |
 
 #### Ui slots
 

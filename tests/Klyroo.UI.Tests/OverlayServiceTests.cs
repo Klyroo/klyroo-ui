@@ -237,7 +237,7 @@ public class OverlayServiceTests : KlyrooTestContext
     public void A_slideover_is_available_through_the_options()
     {
         var cut = Render<KlyOverlayHost>();
-        _ = Overlays.ShowAsync<OverlayPicker, string>(Name("Ada"), new KlyOverlayOptions { Title = "Panel", Kind = KlyOverlayKind.Slideover, Side = SlideoverSide.Left }, cancellationToken: Xunit.TestContext.Current.CancellationToken);
+        _ = Overlays.ShowAsync<OverlayPicker, string>(Name("Ada"), new KlyOverlayOptions { Title = "Panel", Kind = KlyOverlayKind.Slideover, Side = KlySlideoverSide.Left }, cancellationToken: Xunit.TestContext.Current.CancellationToken);
         cut.WaitForAssertion(() => Assert.Single(cut.FindAll("kly-modal")));
 
         Assert.Equal("left", cut.Find("dialog").GetAttribute("data-side"));

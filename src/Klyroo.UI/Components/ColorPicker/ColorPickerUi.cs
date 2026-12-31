@@ -5,7 +5,7 @@ namespace Klyroo.UI;
 /// <summary>
 /// Per-instance class overrides of the slots of <see cref="KlyColorPicker"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.
 /// </summary>
-public sealed record ColorPickerUi : ISlotOverrides
+public sealed record ColorPickerUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyColorPicker"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -22,7 +22,7 @@ public sealed record ColorPickerUi : ISlotOverrides
     /// <summary>Classes merged into the <c>hex</c> slot of <see cref="KlyColorPicker"/>, after the theme and the app configuration.</summary>
     public string? Hex { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "area" => Area,

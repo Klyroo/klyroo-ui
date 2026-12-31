@@ -18,7 +18,7 @@ public sealed record PageLinkItem(string Label, string? Href = null)
     /// <summary>Defaults to <see cref="KlyDefaults.Color"/>, or primary.</summary>
     public KlyColor? Color { get; init; }
     /// <summary>Look of the button when the link is rendered as one.</summary>
-    public ButtonVariant Variant { get; init; } = ButtonVariant.Solid;
+    public KlyButtonVariant Variant { get; init; } = KlyButtonVariant.Solid;
     /// <summary>Disables the link.</summary>
     public bool Disabled { get; init; }
 

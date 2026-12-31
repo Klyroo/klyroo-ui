@@ -24,7 +24,7 @@ public sealed record KlyTreeItem(string Label)
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyTree"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record TreeUi : ISlotOverrides
+public sealed record TreeUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyTree"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -45,7 +45,7 @@ public sealed record TreeUi : ISlotOverrides
     /// <summary>Classes merged into the <c>group</c> slot of <see cref="KlyTree"/>, after the theme and the app configuration.</summary>
     public string? Group { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "list" => List,

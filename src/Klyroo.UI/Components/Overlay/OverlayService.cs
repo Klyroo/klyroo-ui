@@ -5,15 +5,6 @@ using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Klyroo.UI;
 
-/// <summary>How <see cref="IKlyOverlayService"/> presents the component it opens.</summary>
-public enum KlyOverlayKind
-{
-    /// <summary>A centered modal dialog (<see cref="KlyModal"/>).</summary>
-    Modal,
-    /// <summary>A panel on an edge of the screen (<see cref="KlySlideover"/>).</summary>
-    Slideover,
-}
-
 /// <summary>Presentation of a dialog opened with <see cref="IKlyOverlayService"/>.</summary>
 public sealed record KlyOverlayOptions
 {
@@ -28,7 +19,7 @@ public sealed record KlyOverlayOptions
     /// <summary>Size of a modal, from <c>Xs</c> to <c>Xl</c>. Ignored for a slideover.</summary>
     public KlySize Size { get; init; } = KlySize.Md;
     /// <summary>Edge a slideover comes from. Ignored for a modal.</summary>
-    public SlideoverSide Side { get; init; } = SlideoverSide.Right;
+    public KlySlideoverSide Side { get; init; } = KlySlideoverSide.Right;
     /// <summary>Escape and a click on the backdrop cancel the dialog. Turn it off to force an explicit answer.</summary>
     public bool Dismissible { get; init; } = true;
     /// <summary>Shows the close button of the header, which cancels the dialog.</summary>
@@ -94,7 +85,7 @@ public sealed class KlyOverlayContext<TResult>
 
 /// <summary>
 /// Opens dialogs from code and awaits how they end. Needs an interactive render mode and a <see cref="KlyOverlayHost"/>
-/// (<see cref="KlyApp"/> renders one), like <see cref="IToastService"/> needs a toaster. Call it from an event handler or <c>OnAfterRenderAsync</c>, never from <c>OnInitialized</c> or while prerendering.
+/// (<see cref="KlyApp"/> renders one), like <see cref="IKlyToastService"/> needs a toaster. Call it from an event handler or <c>OnAfterRenderAsync</c>, never from <c>OnInitialized</c> or while prerendering.
 /// </summary>
 public interface IKlyOverlayService
 {

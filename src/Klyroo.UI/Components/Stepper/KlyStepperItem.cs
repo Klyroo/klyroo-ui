@@ -21,7 +21,7 @@ public sealed record KlyStepperItem(string Title)
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyStepper"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record StepperUi : ISlotOverrides
+public sealed record StepperUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyStepper"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -48,7 +48,7 @@ public sealed record StepperUi : ISlotOverrides
     /// <summary>Classes merged into the <c>content</c> slot of <see cref="KlyStepper"/>, after the theme and the app configuration.</summary>
     public string? Content { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "list" => List,

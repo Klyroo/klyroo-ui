@@ -28,8 +28,8 @@ public class KlyPageCta : ContentView
     /// <summary>Identifies <see cref="HeadingLevel"/>.</summary>
     public static readonly BindableProperty HeadingLevelProperty = BindableProperty.Create(nameof(HeadingLevel), typeof(int), typeof(KlyPageCta), 2, propertyChanged: (b, _, v) => PagesUi.Heading(((KlyPageCta)b)._title, (int)v));
 
-    private readonly Label _title = PagesUi.Text(30, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(16, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(30, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(16, KlyMauiTheme.TextMuted);
     private readonly FlexLayout _links = PagesUi.Row();
     private readonly ContentView _body = PagesUi.Slot();
     private readonly VerticalStackLayout _text;
@@ -43,7 +43,7 @@ public class KlyPageCta : ContentView
         _title.LineHeight = 1.15;
         _description.Margin = new Thickness(0, 16, 0, 0);
         _text = new VerticalStackLayout { MaximumWidthRequest = 672, Children = { _title, _description, _body } };
-        _box.SetRadius(KlyTheme.RadiusOf(3));
+        _box.SetRadius(KlyMauiTheme.RadiusOf(3));
         _box.Content = _layout;
         PagesUi.Heading(_title, HeadingLevel);
         MaximumWidthRequest = 1280;
@@ -146,10 +146,10 @@ public class KlyPageCta : ContentView
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(Variant, KlyTheme.Resolve(Color));
+        var surface = Surface.For(Variant, KlyMauiTheme.Resolve(Color));
         _box.Apply(surface);
         var solid = Variant == KlyVariant.Solid;
-        _title.SetThemeColor(Label.TextColorProperty, solid ? surface.Text : KlyTheme.TextHighlighted);
-        _description.SetThemeColor(Label.TextColorProperty, solid ? surface.Text : KlyTheme.TextMuted);
+        _title.SetThemeColor(Label.TextColorProperty, solid ? surface.Text : KlyMauiTheme.TextHighlighted);
+        _description.SetThemeColor(Label.TextColorProperty, solid ? surface.Text : KlyMauiTheme.TextMuted);
     }
 }

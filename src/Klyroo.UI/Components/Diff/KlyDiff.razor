@@ -80,8 +80,5 @@
     [Parameter] public DiffUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Diff, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Diff, Ui, "root", ("surface", Surface is { } surface ? Wire.Of(surface) : null));
 }

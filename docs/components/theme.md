@@ -39,7 +39,7 @@ Instance Ui and Class still win over the theme. A theme does not cross a render 
 </KlyTheme>
 
 @code {
-    private readonly Dictionary<Type, ISlotOverrides> _outer = new()
+    private readonly Dictionary<Type, IKlySlotOverrides> _outer = new()
     {
         [typeof(KlyButton)] = new ButtonUi { Base = "rounded-full" },
         [typeof(KlyBadge)] = new BadgeUi { Base = "rounded-full" },
@@ -58,8 +58,8 @@ Cascades class overrides to every component of a given type below it, merged aft
 | Name | Type | Description |
 | :--- | :--- | :--- |
 | `For` | `Type` | The component type the Ui applies to: typeof(KlyButton) , or typeof(KlyTable&lt;>) for a generic one. |
-| `Overrides` | `IReadOnlyDictionary<Type, ISlotOverrides>` | Overrides for several component types at once. They win over For and Ui on a clash. |
-| `Ui` | `ISlotOverrides` | The overrides for For : any *Ui record, such as new ButtonUi { Base = "font-bold" } . Slots the component does not have are ignored. |
+| `Overrides` | `IReadOnlyDictionary<Type, IKlySlotOverrides>` | Overrides for several component types at once. They win over For and Ui on a clash. |
+| `Ui` | `IKlySlotOverrides` | The overrides for For : any *Ui record, such as new ButtonUi { Base = "font-bold" } . Slots the component does not have are ignored. |
 
 #### Slots
 

@@ -2,7 +2,7 @@
 @using Klyroo.UI.Internal
 @inherits KlyFieldBase<string>
 
-<div class="@_slots["root"]" data-color="@Color.Value">
+<div class="@_slots["root"]" data-color="@EffectiveColor.Value">
     @if (LeadingIcon is not null)
     {
         <span class="@_slots["leading"]"><span class="@_slots["leadingIcon"]" aria-hidden="true">@LeadingIcon</span></span>
@@ -43,8 +43,8 @@
 @code {
     private SlotSet _slots = default!;
 
-    /// <summary>The <c>type</c> attribute: <see cref="InputType.Text"/> (the default), <see cref="InputType.Email"/>, <see cref="InputType.Password"/>, <see cref="InputType.Search"/>…</summary>
-    [Parameter] public InputType Type { get; set; } = InputType.Text;
+    /// <summary>The <c>type</c> attribute: <see cref="KlyInputType.Text"/> (the default), <see cref="KlyInputType.Email"/>, <see cref="KlyInputType.Password"/>, <see cref="KlyInputType.Search"/>…</summary>
+    [Parameter] public KlyInputType Type { get; set; } = KlyInputType.Text;
     /// <summary>Hint shown while the field is empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
 
@@ -77,7 +77,7 @@
     /// </summary>
     [Parameter] public bool ClearOnEscape { get; set; }
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>Icon at the start of the field, as markup such as a <see cref="KlyIcon"/>.</summary>
     [Parameter] public RenderFragment? LeadingIcon { get; set; }
     /// <summary>Icon at the end of the field, as markup such as a <see cref="KlyIcon"/>.</summary>
@@ -102,13 +102,11 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Input, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["leading"] = VariantValue.Of(LeadingIcon is not null),
-            ["trailing"] = VariantValue.Of(TrailingIcon is not null),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Input, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("leading", VariantValue.Of(LeadingIcon is not null)),
+            ("trailing", VariantValue.Of(TrailingIcon is not null)));
 
     /// <summary>
     /// Replaces the text of the field on purpose, in the browser, even text still waiting for its pause: the pending text

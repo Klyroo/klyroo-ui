@@ -9,7 +9,7 @@
       interactively posts nothing, not even while it prerenders: Enter then does nothing until the page is live.
     The sink is a separate element so a nested component's kly-change (a model select in the footer) is never read as a message.
 *@
-<kly-chat-prompt data-color="@Color.Value"
+<kly-chat-prompt data-color="@EffectiveColor.Value"
                 data-status="@_status"
                 data-busy="@(Busy ? "" : null)"
                 data-disabled="@(Disabled ? "" : null)"
@@ -46,7 +46,7 @@
     private const string TextKey = "prompt";
 
     private SlotSet _slots = default!;
-    private ChatPromptContext _context = new(ChatStatus.Idle, false);
+    private ChatPromptContext _context = new(KlyChatStatus.Idle, false);
     private string _status = "idle";
     private int _sequence;
 
@@ -70,7 +70,7 @@
     /// Where the conversation is. While Submitted or Streaming a message cannot be sent (the submit button becomes a stop
     /// button); the field stays editable so the next message can be drafted.
     /// </summary>
-    [Parameter] public ChatStatus Status { get; set; }
+    [Parameter] public KlyChatStatus Status { get; set; }
 
     /// <summary>Text the field starts with: a draft, or the message to show again after a post.</summary>
     [Parameter] public string? Value { get; set; }
@@ -93,13 +93,13 @@
 
     /// <summary>Focuses the field when the page loads.</summary>
     [Parameter] public bool Autofocus { get; set; }
-    /// <summary>Look of the prompt, as a <see cref="FieldVariant"/>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    /// <summary>Look of the prompt, as a <see cref="KlyFieldVariant"/>.</summary>
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Semantic color of the chat prompt: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Above the field: <see cref="KlyChatAttachment"/> items. A message may be sent with no text while this is set.</summary>
     [Parameter] public RenderFragment? Attachments { get; set; }
@@ -123,7 +123,7 @@
     /// </summary>
     [Parameter] public ChatPromptUi? Ui { get; set; }
 
-    private bool Busy => Status is ChatStatus.Submitted or ChatStatus.Streaming;
+    private bool Busy => Status is KlyChatStatus.Submitted or KlyChatStatus.Streaming;
 
     // The form posts only when no render mode is assigned: an interactive page, prerendered or not, never posts.
     private bool Posts => FormName is not null && AssignedRenderMode is null && !RendererInfo.IsInteractive;
@@ -138,7 +138,7 @@
     protected override void OnParametersSet()
     {
         _status = ChatValue.Of(Status);
-        _slots = ResolveSlots(Options.ChatPrompt, new Dictionary<string, string?> { ["variant"] = VariantValue.Of(Variant) }, Ui, "root");
+        _slots = ResolveSlots(Options.ChatPrompt, Ui, "root", ("variant", VariantValue.Of(Variant)));
         if (_context.Status != Status || _context.Disabled != Disabled)
         {
             _context = new ChatPromptContext(Status, Disabled);

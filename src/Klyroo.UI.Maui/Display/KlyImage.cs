@@ -24,7 +24,7 @@ public class KlyImage : VerticalStackLayout
     private readonly Image _fallback = new() { Aspect = Aspect.AspectFit };
     private readonly Image _picture = new() { Aspect = Aspect.AspectFit };
     private readonly Grid _frame = new();
-    private readonly Label _caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+    private readonly Label _caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
 
     /// <summary>Creates an empty image: set <see cref="Source"/>.</summary>
     public KlyImage()

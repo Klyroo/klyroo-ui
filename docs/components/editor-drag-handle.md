@@ -26,12 +26,12 @@ Handle that drags a block of the editor, or moves it with Alt and the arrow keys
 
 #### Parameters
 
-| Name | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the handle: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
-| `Label` | `string` |  | Accessible name of the handle. Defaults to EditorDragHandle . The handle shows beside the block under the pointer or holding the cursor, and drags it. The keyboard alternative is Alt and the up or down arrow in the text (or the arrows on the focused handle), and the MoveUp and MoveDown toolbar buttons. |
-| `Ui` | `EditorDragHandleUi` |  | Per-instance class overrides of the slots of the editor drag handle, see EditorDragHandleUi . They are merged after the theme and the Class parameter wins on the root slot. |
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `Class` | `string` | Classes added to the root element, merged last so they win over the theme. |
+| `Color` | `KlyColor?` | Semantic color of the handle: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Label` | `string` | Accessible name of the handle. Defaults to EditorDragHandle . The handle shows beside the block under the pointer or holding the cursor, and drags it. The keyboard alternative is Alt and the up or down arrow in the text (or the arrows on the focused handle), and the MoveUp and MoveDown toolbar buttons. |
+| `Ui` | `EditorDragHandleUi` | Per-instance class overrides of the slots of the editor drag handle, see EditorDragHandleUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Ui slots
 

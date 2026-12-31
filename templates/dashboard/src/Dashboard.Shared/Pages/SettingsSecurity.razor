@@ -1,6 +1,6 @@
 @page "/settings/security"
 @using System.ComponentModel.DataAnnotations
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <PageTitle>Security · Settings</PageTitle>
 
@@ -13,17 +13,17 @@
         <ChildContent>
             <KlyForm Model="Model" FormName="password" OnValidSubmit="ChangePasswordAsync" class="flex flex-col gap-4" data-testid="password-form">
                 <KlyFormField Label="Current password" Required Field="FieldIdentifier.Create(() => Model!.Current)">
-                    <KlyInput @bind-Value="Model!.Current" Type="InputType.Password" autocomplete="current-password" data-testid="password-current" />
+                    <KlyInput @bind-Value="Model!.Current" Type="KlyInputType.Password" autocomplete="current-password" data-testid="password-current" />
                 </KlyFormField>
                 <KlyFormField Label="New password" Required Field="FieldIdentifier.Create(() => Model!.New)">
-                    <KlyInput @bind-Value="Model!.New" Type="InputType.Password" autocomplete="new-password" data-testid="password-new" />
+                    <KlyInput @bind-Value="Model!.New" Type="KlyInputType.Password" autocomplete="new-password" data-testid="password-new" />
                 </KlyFormField>
                 <KlyFormField Label="Confirm the new password" Required Field="FieldIdentifier.Create(() => Model!.Confirm)">
-                    <KlyInput @bind-Value="Model!.Confirm" Type="InputType.Password" autocomplete="new-password" data-testid="password-confirm" />
+                    <KlyInput @bind-Value="Model!.Confirm" Type="KlyInputType.Password" autocomplete="new-password" data-testid="password-confirm" />
                 </KlyFormField>
                 <div class="flex items-center justify-end gap-3">
                     <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="password-status">@_status</p>
-                    <KlyButton Label="Update password" Type="ButtonType.Submit" data-testid="password-save" />
+                    <KlyButton Label="Update password" Type="KlyButtonType.Submit" data-testid="password-save" />
                 </div>
             </KlyForm>
         </ChildContent>
@@ -64,7 +64,7 @@
                         </div>
                         @if (!session.Current)
                         {
-                            <KlyButton Label="Sign out" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="@(() => SignOut(session))" aria-label="@($"Sign out {session.Device}")" />
+                            <KlyButton Label="Sign out" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="@(() => SignOut(session))" aria-label="@($"Sign out {session.Device}")" />
                         }
                     </li>
                 }

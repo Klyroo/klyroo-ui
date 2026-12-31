@@ -30,7 +30,7 @@ internal sealed class EditorAddressForm : VerticalStackLayout
         RemoveButton.Clicked += (_, _) => Removed?.Invoke(this, EventArgs.Empty);
         WithRemove = withRemove;
 
-        _frame.SetRadius(KlyTheme.RadiusOf(1) - 2);
+        _frame.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
         _frame.Padding = new Thickness(8, 0);
         _frame.Content = Input;
 
@@ -81,24 +81,24 @@ internal sealed class EditorAddressForm : VerticalStackLayout
         SemanticProperties.SetDescription(_message, text);
         if (!string.IsNullOrEmpty(text))
         {
-            _frame.SetStroke(KlyTheme.Resolve(KlyColor.Error).Fill);
+            _frame.SetStroke(KlyMauiTheme.Resolve(KlyColor.Error).Fill);
             _frame.StrokeThickness = 2;
         }
         else
         {
-            _frame.SetStroke(KlyTheme.BorderAccented);
+            _frame.SetStroke(KlyMauiTheme.BorderAccented);
             _frame.StrokeThickness = 1;
         }
     }
 
     internal void ApplyStyle(KlyColor color)
     {
-        var set = KlyTheme.Resolve(color);
-        _frame.SetThemeColor(VisualElement.BackgroundColorProperty, KlyTheme.Background);
-        if (!_message.IsVisible) _frame.SetStroke(KlyTheme.BorderAccented);
-        Input.SetThemeColor(InputView.TextColorProperty, KlyTheme.Text);
-        Input.SetThemeColor(InputView.PlaceholderColorProperty, KlyTheme.TextDimmed);
-        _message.SetThemeColor(Label.TextColorProperty, KlyTheme.Resolve(KlyColor.Error).Text);
+        var set = KlyMauiTheme.Resolve(color);
+        _frame.SetThemeColor(VisualElement.BackgroundColorProperty, KlyMauiTheme.Background);
+        if (!_message.IsVisible) _frame.SetStroke(KlyMauiTheme.BorderAccented);
+        Input.SetThemeColor(InputView.TextColorProperty, KlyMauiTheme.Text);
+        Input.SetThemeColor(InputView.PlaceholderColorProperty, KlyMauiTheme.TextDimmed);
+        _message.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Resolve(KlyColor.Error).Text);
         ApplyButton.SetThemeColor(Button.TextColorProperty, set.Text);
         RemoveButton.SetThemeColor(Button.TextColorProperty, set.Text);
     }
@@ -112,6 +112,6 @@ internal sealed class EditorAddressForm : VerticalStackLayout
         BorderWidth = 0,
         Padding = new Thickness(8, 4),
         MinimumHeightRequest = EditorToolbarButton.TouchTarget,
-        CornerRadius = (int)(KlyTheme.RadiusOf(1) - 2),
+        CornerRadius = (int)(KlyMauiTheme.RadiusOf(1) - 2),
     };
 }

@@ -30,7 +30,7 @@ Feature block with an icon, a title and a description, optionally linked.
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the page feature: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the page feature: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Secondary text of the page feature, shown under or next to its title. |
 | `HeadingLevel` | `int?` |  | Renders the title as a heading of this level (1 to 6) instead of a paragraph. |
 | `Href` | `string` |  | Makes the whole feature a link, carried by the title. |

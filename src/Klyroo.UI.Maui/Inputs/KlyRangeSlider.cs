@@ -111,7 +111,7 @@ public class KlyRangeSlider : ThemedGraphicsView, IInputsFieldTarget
     /// <inheritdoc />
     public override void Draw(ICanvas canvas, RectF dirtyRect)
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var horizontal = Orientation == StackOrientation.Horizontal;
         var length = horizontal ? dirtyRect.Width : dirtyRect.Height;
         var cross = (horizontal ? dirtyRect.Height : dirtyRect.Width) / 2;
@@ -124,7 +124,7 @@ public class KlyRangeSlider : ThemedGraphicsView, IInputsFieldTarget
             : new RectF(cross - (thickness / 2), length - to, thickness, to - from);
         PointF Centre(float along) => horizontal ? new PointF(along, cross) : new PointF(cross, length - along);
 
-        canvas.FillColor = KlyTheme.BackgroundAccented.Resolve();
+        canvas.FillColor = KlyMauiTheme.BackgroundAccented.Resolve();
         canvas.FillRoundedRectangle(Along(radius, length - radius, 6), 3);
 
         var low = PositionOf(Low);
@@ -138,7 +138,7 @@ public class KlyRangeSlider : ThemedGraphicsView, IInputsFieldTarget
         foreach (var along in new[] { low, high })
         {
             var centre = Centre(along);
-            canvas.FillColor = KlyTheme.Background.Resolve();
+            canvas.FillColor = KlyMauiTheme.Background.Resolve();
             canvas.FillCircle(centre, radius - 1);
             canvas.StrokeColor = set.Text.Resolve();
             canvas.StrokeSize = 2;

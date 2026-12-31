@@ -2,30 +2,6 @@ using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI;
 
-/// <summary>The surface treatment of a read-only block such as <see cref="KlyFacts"/> or <see cref="KlyStat{TValue}"/>: border, background and padding.</summary>
-public enum KlySurface
-{
-    /// <summary>No border, background or padding.</summary>
-    Plain,
-    /// <summary>A muted background with padding.</summary>
-    Muted,
-    /// <summary>A border and padding.</summary>
-    Bordered,
-    /// <summary>A border, an elevated background, padding and a shadow.</summary>
-    Elevated,
-}
-
-/// <summary>The direction of the change shown beside a <see cref="KlyStat{TValue}"/> value. It only chooses the color of the badge.</summary>
-public enum KlyDeltaDirection
-{
-    /// <summary>Success color.</summary>
-    Up,
-    /// <summary>Error color.</summary>
-    Down,
-    /// <summary>Neutral color.</summary>
-    Flat,
-}
-
 /// <summary>A small badge shown in a read-only block, drawn as a subtle small <see cref="KlyBadge"/>.</summary>
 /// <param name="Label">The badge text.</param>
 public sealed record KlyBadgeItem(string Label)
@@ -57,5 +33,5 @@ public sealed record KlyActionItem(string Label)
     public KlyColor Color { get; init; } = KlyColor.Neutral;
 
     /// <summary>The button look (outline by default).</summary>
-    public ButtonVariant Variant { get; init; } = ButtonVariant.Outline;
+    public KlyButtonVariant Variant { get; init; } = KlyButtonVariant.Outline;
 }

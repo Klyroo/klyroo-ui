@@ -10,13 +10,13 @@ public class KlyPinInput : HorizontalStackLayout, IInputsFieldTarget
     /// <summary>Identifies <see cref="Length"/>.</summary>
     public static readonly BindableProperty LengthProperty = BindableProperty.Create(nameof(Length), typeof(int), typeof(KlyPinInput), 5, validateValue: (_, v) => (int)v >= 1, propertyChanged: (b, _, _) => ((KlyPinInput)b).Rebuild());
     /// <summary>Identifies <see cref="Type"/>.</summary>
-    public static readonly BindableProperty TypeProperty = BindableProperty.Create(nameof(Type), typeof(PinInputType), typeof(KlyPinInput), PinInputType.Numeric, propertyChanged: (b, _, _) => ((KlyPinInput)b).Rebuild());
+    public static readonly BindableProperty TypeProperty = BindableProperty.Create(nameof(Type), typeof(KlyPinInputType), typeof(KlyPinInput), KlyPinInputType.Numeric, propertyChanged: (b, _, _) => ((KlyPinInput)b).Rebuild());
     /// <summary>Identifies <see cref="Mask"/>.</summary>
     public static readonly BindableProperty MaskProperty = BindableProperty.Create(nameof(Mask), typeof(bool), typeof(KlyPinInput), false, propertyChanged: (b, _, _) => ((KlyPinInput)b).Rebuild());
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyPinInput), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyPinInput)b).Restyle());
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(FieldVariant), typeof(KlyPinInput), FieldVariant.Outline, propertyChanged: (b, _, _) => ((KlyPinInput)b).Restyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyFieldVariant), typeof(KlyPinInput), KlyFieldVariant.Outline, propertyChanged: (b, _, _) => ((KlyPinInput)b).Restyle());
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyPinInput), KlySize.Md, propertyChanged: (b, _, _) => ((KlyPinInput)b).Restyle());
     /// <summary>Identifies <see cref="Invalid"/>.</summary>
@@ -44,7 +44,7 @@ public class KlyPinInput : HorizontalStackLayout, IInputsFieldTarget
     public int Length { get => (int)GetValue(LengthProperty); set => SetValue(LengthProperty, value); }
 
     /// <summary>Characters the boxes accept: <c>Numeric</c> or <c>Alphanumeric</c>. Defaults to numeric.</summary>
-    public PinInputType Type { get => (PinInputType)GetValue(TypeProperty); set => SetValue(TypeProperty, value); }
+    public KlyPinInputType Type { get => (KlyPinInputType)GetValue(TypeProperty); set => SetValue(TypeProperty, value); }
 
     /// <summary>Hides the characters, as in a password field.</summary>
     public bool Mask { get => (bool)GetValue(MaskProperty); set => SetValue(MaskProperty, value); }
@@ -53,7 +53,7 @@ public class KlyPinInput : HorizontalStackLayout, IInputsFieldTarget
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
     /// <summary>Look of the boxes: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    public FieldVariant Variant { get => (FieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyFieldVariant Variant { get => (KlyFieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the boxes, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -67,8 +67,8 @@ public class KlyPinInput : HorizontalStackLayout, IInputsFieldTarget
     internal IReadOnlyList<InputsPinCell> Cells => _cells;
 
     /// <summary>The characters the type accepts, from a typed or pasted text.</summary>
-    internal static List<char> Clean(string? text, PinInputType type) =>
-        [.. (text ?? string.Empty).Where(c => type == PinInputType.Numeric ? c is >= '0' and <= '9' : char.IsAsciiLetterOrDigit(c))];
+    internal static List<char> Clean(string? text, KlyPinInputType type) =>
+        [.. (text ?? string.Empty).Where(c => type == KlyPinInputType.Numeric ? c is >= '0' and <= '9' : char.IsAsciiLetterOrDigit(c))];
 
     /// <inheritdoc />
     protected override void OnPropertyChanged(string? propertyName = null)
@@ -167,7 +167,7 @@ public class KlyPinInput : HorizontalStackLayout, IInputsFieldTarget
             var index = i;
             var cell = new InputsPinCell { Color = Color, Variant = Variant, Size = Size, Invalid = Invalid, IsEnabled = IsEnabled };
             cell.AccessibleName = $"Character {i + 1} of {Length}";
-            cell.Entry.Keyboard = Type == PinInputType.Numeric ? Keyboard.Numeric : Keyboard.Default;
+            cell.Entry.Keyboard = Type == KlyPinInputType.Numeric ? Keyboard.Numeric : Keyboard.Default;
             cell.Entry.IsPassword = Mask;
             cell.Entry.TextChanged += (_, e) => OnCellChanged(index, e.OldTextValue, e.NewTextValue);
             _cells.Add(cell);

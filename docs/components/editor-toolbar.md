@@ -20,13 +20,13 @@ A WAI-ARIA toolbar: one tab stop, arrow keys, Home and End move between buttons;
 @code {
     private static readonly EditorToolbarItem[] Items =
     [
-        new(EditorAction.Bold), new(EditorAction.Italic), new(EditorAction.Underline),
+        new(KlyEditorAction.Bold), new(KlyEditorAction.Italic), new(KlyEditorAction.Underline),
         EditorToolbarItem.Separator,
-        new(EditorAction.Paragraph), EditorToolbarItem.Heading(2), new(EditorAction.BulletList),
+        new(KlyEditorAction.Paragraph), EditorToolbarItem.Heading(2), new(KlyEditorAction.BulletList),
         EditorToolbarItem.Separator,
-        new(EditorAction.MoveUp), new(EditorAction.MoveDown),
+        new(KlyEditorAction.MoveUp), new(KlyEditorAction.MoveDown),
         EditorToolbarItem.Separator,
-        new(EditorAction.ClearFormatting), new(EditorAction.Undo), new(EditorAction.Redo),
+        new(KlyEditorAction.ClearFormatting), new(KlyEditorAction.Undo), new(KlyEditorAction.Redo),
     ];
 }
 ```
@@ -37,7 +37,7 @@ A WAI-ARIA toolbar: one tab stop, arrow keys, Home and End move between buttons;
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Summary" Help="Select some text to format it.">
         <KlyEditor Value="@("<p>Select a few of these words, then use the floating toolbar or press Ctrl+B.</p>")" Name="summary" data-testid="editor-bubble">
-            <KlyEditorToolbar Layout="EditorToolbarLayout.Bubble" />
+            <KlyEditorToolbar Layout="KlyEditorToolbarLayout.Bubble" />
         </KlyEditor>
     </KlyFormField>
     <KlyFormField Label="Read only">
@@ -58,16 +58,16 @@ Replacing Items while the editor is open: each button shows the pressed and disa
         </KlyEditor>
     </KlyFormField>
     <div>
-        <KlyButton Variant="ButtonVariant.Outline" OnClick="Next" data-testid="editor-changing-next">Use other buttons</KlyButton>
+        <KlyButton Variant="KlyButtonVariant.Outline" OnClick="Next" data-testid="editor-changing-next">Use other buttons</KlyButton>
     </div>
 </div>
 
 @code {
     private static readonly EditorToolbarItem[][] Sets =
     [
-        [new(EditorAction.Bold), new(EditorAction.Italic)],
-        [new(EditorAction.Bold), new(EditorAction.Code)],
-        [new(EditorAction.Bold), new(EditorAction.Redo)],
+        [new(KlyEditorAction.Bold), new(KlyEditorAction.Italic)],
+        [new(KlyEditorAction.Bold), new(KlyEditorAction.Code)],
+        [new(KlyEditorAction.Bold), new(KlyEditorAction.Redo)],
     ];
 
     private int _set;
@@ -89,10 +89,10 @@ Formatting toolbar of a KlyEditor .
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Color of pressed buttons. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Color of pressed buttons. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Items` | `IReadOnlyList<EditorToolbarItem>` |  | The buttons, in order. Defaults to Defaults , or BubbleDefaults for a bubble toolbar. |
 | `Label` | `string` |  | Accessible name of the toolbar. Defaults to EditorToolbar . |
-| `Layout` | `EditorToolbarLayout` | `EditorToolbarLayout.Fixed` | Fixed (always visible, above the text) or Bubble (floats above a selection). Buttons are enabled once the editor is ready; before that, in static pages, they are disabled. Values: `Fixed`, `Bubble`. |
+| `Layout` | `KlyEditorToolbarLayout` | `KlyEditorToolbarLayout.Fixed` | Fixed (always visible, above the text) or Bubble (floats above a selection). Buttons are enabled once the editor is ready; before that, in static pages, they are disabled. Values: `Fixed`, `Bubble`. |
 | `Size` | `KlySize` | `KlySize.Sm` | Size of the toolbar buttons, from Xs to Xl . Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Ui` | `EditorToolbarUi` |  | Per-instance class overrides of the slots of the editor toolbar, see EditorToolbarUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
@@ -119,15 +119,13 @@ A button of KlyEditorToolbar , or a separator between groups of buttons.
 
 | Name | Type | Description |
 | :--- | :--- | :--- |
-| `Action` | `EditorAction` | What the button does. Values: `Bold`, `Italic`, `Strike`, `Underline`, `Code`, `Paragraph`, `Heading`, `BulletList`, `OrderedList`, `TaskList`, `Blockquote`, `CodeBlock`, `HorizontalRule`, `Link`, `Image`, `ClearFormatting`, `Undo`, `Redo`, `MoveUp`, `MoveDown`. |
+| `Action` | `KlyEditorAction` | What the button does. Values: `Bold`, `Italic`, `Strike`, `Underline`, `Code`, `Paragraph`, `Heading`, `BulletList`, `OrderedList`, `TaskList`, `Blockquote`, `CodeBlock`, `HorizontalRule`, `Link`, `Image`, `ClearFormatting`, `Undo`, `Redo`, `MoveUp`, `MoveDown`. |
 | `IsSeparator` | `bool` | True for Separator , which is a line between groups and not a button. |
 | `Label` | `string` | Accessible name and tooltip. Defaults to the text of KlyMessages for the action. |
 | `Level` | `int` | Heading level for Heading . |
 
-### `EditorAction`
+### `KlyEditorAction`
 
-What a toolbar button or a slash-menu item does to the editor.
 
-### `EditorToolbarLayout`
+### `KlyEditorToolbarLayout`
 
-Where the toolbar shows.

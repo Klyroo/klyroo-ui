@@ -73,8 +73,5 @@
     [Parameter] public DateTileUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.DateTile, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.DateTile, Ui, "root", ("surface", Surface is { } surface ? Wire.Of(surface) : null));
 }

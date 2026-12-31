@@ -65,7 +65,7 @@ public class MisuseWarningsTests
         await using var _ = context;
         context.Render<KlyButton>(p => p.Add(b => b.Label, "Plain"));
         context.Render<KlyButton>(p => p.Add(b => b.Href, "/x").Add(b => b.OnClick, Handler));
-        context.Render<KlyButton>(p => p.Add(b => b.Type, ButtonType.Submit).Add(b => b.OnClick, Handler));
+        context.Render<KlyButton>(p => p.Add(b => b.Type, KlyButtonType.Submit).Add(b => b.OnClick, Handler));
         Assert.Empty(log.Lines);
     }
 

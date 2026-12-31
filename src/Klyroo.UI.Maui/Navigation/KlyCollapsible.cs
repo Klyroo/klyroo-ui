@@ -18,8 +18,8 @@ public class KlyCollapsible : VerticalStackLayout
     private readonly NavigationButton _trigger = new();
     private readonly Grid _row = new() { ColumnSpacing = 8, ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) } };
     private readonly ContentView _triggerHost = new() { VerticalOptions = LayoutOptions.Center };
-    private readonly Label _label = NavigationLayout.TextLabel(14, KlyTheme.Text);
-    private readonly KlyIcon _chevron = NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Sm, KlyTheme.TextMuted);
+    private readonly Label _label = NavigationLayout.TextLabel(14, KlyMauiTheme.Text);
+    private readonly KlyIcon _chevron = NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Sm, KlyMauiTheme.TextMuted);
     private readonly ContentView _body = new() { IsVisible = false };
 
     /// <summary>Creates a collapsible.</summary>

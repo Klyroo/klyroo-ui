@@ -14,7 +14,7 @@ internal sealed class InputsMenuField : KlyFieldBase
     {
         _entry = entry;
         _entry.VerticalOptions = LayoutOptions.Center;
-        _chevron.IconColor = KlyTheme.TextDimmed;
+        _chevron.IconColor = KlyMauiTheme.TextDimmed;
         Content = null;
         var grid = new Grid { ColumnSpacing = 4 };
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));

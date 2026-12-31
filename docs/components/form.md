@@ -16,7 +16,7 @@ A thin wrapper over EditForm: validation summary and a busy state while submitti
     <KlyFormField Label="Seats" Field="FieldIdentifier.Create(() => Model!.Seats)">
         <KlyInputNumber @bind-Value="Model!.Seats" Min="1" Max="50" />
     </KlyFormField>
-    <KlyButton Type="ButtonType.Submit" Label="Create workspace" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Create workspace" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="form-saved">Workspace @Model!.Name created.</p>
@@ -58,7 +58,7 @@ Static rendering with Enhance: the post updates the page in place, and what the 
 
 <KlyForm Model="Model" FormName="enhanced-form" Enhance OnValidSubmit="Save" class="flex w-full max-w-sm flex-col">
     <KlyFormField Label="Stack" Field="FieldIdentifier.Create(() => Model!.Stack)">
-        <KlySelectMenu Items="Stack" Multiple @bind-Value="Model!.Stack" Placeholder="Pick technologies" />
+        <KlyMultiSelectMenu Items="Stack" @bind-Value="Model!.Stack" Placeholder="Pick technologies" />
     </KlyFormField>
     <KlyFormField Label="Marks" Field="FieldIdentifier.Create(() => Model!.Marks)">
         <KlyToggleGroup Items="Marks" AriaLabel="Marks" Multiple @bind-Value="Model!.Marks" />
@@ -72,7 +72,7 @@ Static rendering with Enhance: the post updates the page in place, and what the 
     <KlyFormField Label="Visit" Field="FieldIdentifier.Create(() => Model!.Visit)">
         <KlyCalendar @bind-Value="Model!.Visit" AriaLabel="Visit date" />
     </KlyFormField>
-    <KlyButton Type="ButtonType.Submit" Label="Save enhanced" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Save enhanced" />
     @if (_posted is not null)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="enhanced-saved">Posted: @_posted</p>

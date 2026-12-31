@@ -1,7 +1,7 @@
 @page "/settings/members"
 @implements IDisposable
 @inject MemberStore Members
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <PageTitle>Members · Settings</PageTitle>
 
@@ -20,7 +20,7 @@
         </Header>
         <ChildContent>
             <div class="flex flex-col gap-4">
-                <KlyInput @bind-Value="_search" Immediate Type="InputType.Search" Placeholder="Filter members" aria-label="Filter members" data-testid="member-filter">
+                <KlyInput @bind-Value="_search" Immediate Type="KlyInputType.Search" Placeholder="Filter members" aria-label="Filter members" data-testid="member-filter">
                     <LeadingIcon>@KlyIcons.Named("search")</LeadingIcon>
                 </KlyInput>
                 <ul class="flex flex-col divide-y divide-(--klyroo-border)" aria-label="Members" data-testid="member-list">
@@ -40,7 +40,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <KlySelect TValue="string" Items="_roles" Value="@member.Role" ValueChanged="@(role => SetRole(member, role))" Disabled="@(member.Role == "Owner")" aria-label="@($"Role of {member.Name}")" Size="KlySize.Sm" />
-                                <KlyButton Square Size="KlySize.Sm" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Disabled="@(member.Role == "Owner")" OnClick="@(() => Remove(member))" aria-label="@($"Remove {member.Name}")">
+                                <KlyButton Square Size="KlySize.Sm" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" Disabled="@(member.Role == "Owner")" OnClick="@(() => Remove(member))" aria-label="@($"Remove {member.Name}")">
                                     <LeadingIcon>@KlyIcons.Named("trash")</LeadingIcon>
                                 </KlyButton>
                             </div>
@@ -61,8 +61,8 @@
     <Body>
         <div class="flex flex-col gap-4">
             <KlyFormField Label="People">
-                <KlySelectMenu TValue="string" OptionsProvider="PeopleDirectory.Search" ResolveSelected="PeopleDirectory.Resolve" PageSize="8" Multiple Placeholder="Search the directory"
-                              Value="_invited" ValueChanged="@(v => _invited = v ?? [])" data-testid="invite-people" />
+                <KlyMultiSelectMenu TValue="string" OptionsProvider="PeopleDirectory.Search" ResolveSelected="PeopleDirectory.Resolve" PageSize="8" Placeholder="Search the directory"
+                                   Value="_invited" ValueChanged="@(v => _invited = v ?? [])" data-testid="invite-people" />
             </KlyFormField>
             <KlyFormField Label="Role">
                 <KlySelect Items="_inviteRoles" @bind-Value="_inviteRole" />
@@ -70,7 +70,7 @@
         </div>
     </Body>
     <Footer>
-        <KlyButton Label="Cancel" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" data-kly-close />
+        <KlyButton Label="Cancel" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" data-kly-close />
         <KlyButton Label="@(_invited.Count == 0 ? "Send invitations" : $"Invite {_invited.Count}")" Disabled="@(_invited.Count == 0)" OnClick="InviteAsync" data-kly-close data-testid="invite-send" />
     </Footer>
 </KlyModal>

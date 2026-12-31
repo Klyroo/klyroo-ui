@@ -40,9 +40,9 @@ One entry of a changelog: version, date, description, authors and image, on a ti
 | :--- | :--- | :--- | :--- |
 | `Authors` | `IReadOnlyList<KlyPostAuthor>` |  | The people behind the version, as KlyPostAuthor items. |
 | `Badge` | `string` |  | Text of a badge next to the title, such as "Latest". |
-| `BadgeColor` | `KlyColor` | `"primary"` | Semantic color of the badge. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `BadgeColor` | `KlyColor?` |  | Semantic color of the badge. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the changelog version: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the changelog version: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Culture` | `CultureInfo` |  | The culture of the date. By default the format culture of the locale in effect (the regional current culture when it has the same language), so the prerender and a WebAssembly render agree as long as they pick the same locale. |
 | `Date` | `DateTimeOffset?` |  | Release date, shown in the format culture of the locale in effect (the regional current culture when it has the same language), or in Culture in a time element. |
 | `DateFormat` | `string` |  |  |

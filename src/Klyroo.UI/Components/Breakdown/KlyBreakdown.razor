@@ -118,10 +118,8 @@
         }
         // The comparison layout lines the amounts up in two columns: Amount under First, CompareAmount under Second.
         _compare = CompareColumns is not null || Lines?.Any(l => l.CompareAmount is not null) == true || Total?.CompareAmount is not null;
-        _slots = ResolveSlots(Options.Breakdown, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-            ["compare"] = VariantValue.Of(_compare),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Breakdown, Ui, "root",
+            ("surface", Surface is { } surface ? Wire.Of(surface) : null),
+            ("compare", VariantValue.Of(_compare)));
     }
 }

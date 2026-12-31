@@ -16,15 +16,15 @@ public class KlyChatMessages : Grid
     private const double PinThreshold = 24;
 
     /// <summary>Identifies <see cref="Status"/>.</summary>
-    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(ChatStatus), typeof(KlyChatMessages), ChatStatus.Idle, propertyChanged: (b, o, v) => ((KlyChatMessages)b).ShowStatus((ChatStatus)o, (ChatStatus)v));
+    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(KlyChatStatus), typeof(KlyChatMessages), KlyChatStatus.Idle, propertyChanged: (b, o, v) => ((KlyChatMessages)b).ShowStatus((KlyChatStatus)o, (KlyChatStatus)v));
     /// <summary>Identifies <see cref="Label"/>.</summary>
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(KlyChatMessages), "Conversation", propertyChanged: (b, _, v) => SemanticProperties.SetDescription(((KlyChatMessages)b)._scroll, (string?)v));
     /// <summary>Identifies <see cref="AutoScroll"/>.</summary>
     public static readonly BindableProperty AutoScrollProperty = BindableProperty.Create(nameof(AutoScroll), typeof(bool), typeof(KlyChatMessages), true, propertyChanged: (b, _, _) => ((KlyChatMessages)b).ShowJump());
     /// <summary>Identifies <see cref="Indicator"/>.</summary>
-    public static readonly BindableProperty IndicatorProperty = BindableProperty.Create(nameof(Indicator), typeof(View), typeof(KlyChatMessages), null, propertyChanged: (b, _, _) => ((KlyChatMessages)b).ShowStatus(ChatStatus.Idle, ((KlyChatMessages)b).Status));
+    public static readonly BindableProperty IndicatorProperty = BindableProperty.Create(nameof(Indicator), typeof(View), typeof(KlyChatMessages), null, propertyChanged: (b, _, _) => ((KlyChatMessages)b).ShowStatus(KlyChatStatus.Idle, ((KlyChatMessages)b).Status));
     /// <summary>Identifies <see cref="Error"/>.</summary>
-    public static readonly BindableProperty ErrorProperty = BindableProperty.Create(nameof(Error), typeof(View), typeof(KlyChatMessages), null, propertyChanged: (b, _, _) => ((KlyChatMessages)b).ShowStatus(ChatStatus.Idle, ((KlyChatMessages)b).Status));
+    public static readonly BindableProperty ErrorProperty = BindableProperty.Create(nameof(Error), typeof(View), typeof(KlyChatMessages), null, propertyChanged: (b, _, _) => ((KlyChatMessages)b).ShowStatus(KlyChatStatus.Idle, ((KlyChatMessages)b).Status));
     /// <summary>Identifies <see cref="ErrorText"/>.</summary>
     public static readonly BindableProperty ErrorTextProperty = BindableProperty.Create(nameof(ErrorText), typeof(string), typeof(KlyChatMessages), "Something went wrong. Try again.", propertyChanged: (b, _, v) => ((KlyChatMessages)b)._errorLabel.Text = (string?)v);
     /// <summary>Identifies <see cref="JumpToLatestLabel"/>.</summary>
@@ -52,9 +52,9 @@ public class KlyChatMessages : Grid
         foreach (var dot in _dotViews) _dots.Children.Add(dot);
         _indicatorHost.Content = _dots;
         _errorBox.Content = _errorLabel;
-        _errorBox.SetRadius(KlyTheme.RadiusOf(1));
-        _errorBox.SetThemeColor(BackgroundColorProperty, KlyTheme.Resolve(KlyColor.Error).Fill.WithAlpha(0.1f));
-        _errorLabel.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.Resolve(KlyColor.Error).Text);
+        _errorBox.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _errorBox.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Resolve(KlyColor.Error).Fill.WithAlpha(0.1f));
+        _errorLabel.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.Resolve(KlyColor.Error).Text);
 
         _content.Children.Add(_messages);
         _content.Children.Add(_indicatorHost);
@@ -66,13 +66,13 @@ public class KlyChatMessages : Grid
         var row = new HorizontalStackLayout { Spacing = 6, Padding = new Thickness(12, 0), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         row.Children.Add(new KlyIcon { Name = KlyIconNames.ArrowDown, Size = KlySize.Xs });
         row.Children.Add(_jumpLabel);
-        _jumpLabel.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.Text);
+        _jumpLabel.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.Text);
         _jumpTap = new ChatDataTapArea(row) { Description = "Jump to latest" };
         _jumpTap.Tapped += (_, _) => JumpToLatest();
         _jump.Content = _jumpTap;
         _jump.StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(20) };
-        _jump.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
-        _jump.SetStroke(KlyTheme.BorderAccented);
+        _jump.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
+        _jump.SetStroke(KlyMauiTheme.BorderAccented);
 
         Children.Add(_scroll);
         Children.Add(_jump);
@@ -83,7 +83,7 @@ public class KlyChatMessages : Grid
         {
             if (e.Element is KlyChatMessage message) message.PropertyChanged -= OnMessageChanged;
         };
-        ShowStatus(ChatStatus.Idle, Status);
+        ShowStatus(KlyChatStatus.Idle, Status);
     }
 
     /// <summary>The messages: <see cref="KlyChatMessage"/> items, in order.</summary>
@@ -93,7 +93,7 @@ public class KlyChatMessages : Grid
     /// Where the conversation is. <c>Submitted</c> and <c>Streaming</c> show the typing indicator, <c>Error</c> shows <see cref="Error"/>.
     /// Update it as the request progresses.
     /// </summary>
-    public ChatStatus Status { get => (ChatStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
+    public KlyChatStatus Status { get => (KlyChatStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
 
     /// <summary>Accessible name of the list, in the language of the app.</summary>
     public string Label { get => (string)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
@@ -211,22 +211,22 @@ public class KlyChatMessages : Grid
 
     private void AnnounceIfComplete(KlyChatMessage message)
     {
-        if (message.Role == ChatRole.Assistant && !message.Streaming && !string.IsNullOrWhiteSpace(message.Text)) Announce(message.Text);
+        if (message.Role == KlyChatRole.Assistant && !message.Streaming && !string.IsNullOrWhiteSpace(message.Text)) Announce(message.Text);
     }
 
-    private void ShowStatus(ChatStatus previous, ChatStatus status)
+    private void ShowStatus(KlyChatStatus previous, KlyChatStatus status)
     {
-        var busy = status is ChatStatus.Submitted or ChatStatus.Streaming;
+        var busy = status is KlyChatStatus.Submitted or KlyChatStatus.Streaming;
         _indicatorHost.Content = Indicator ?? _dots;
         _indicatorHost.IsVisible = busy;
-        foreach (var dot in _dotViews) dot.SetThemeColor(BackgroundColorProperty, KlyTheme.TextMuted);
+        foreach (var dot in _dotViews) dot.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.TextMuted);
         _errorBox.Content = Error ?? _errorLabel;
-        _errorBox.IsVisible = status == ChatStatus.Error;
+        _errorBox.IsVisible = status == KlyChatStatus.Error;
         _errorBox.Padding = Error is null ? new Thickness(12, 8) : new Thickness(0);
         if (_ready && previous != status)
         {
-            if (status == ChatStatus.Submitted) Announce(RespondingLabel);
-            else if (status == ChatStatus.Error && Error is null) Announce(ErrorText);
+            if (status == KlyChatStatus.Submitted) Announce(RespondingLabel);
+            else if (status == KlyChatStatus.Error && Error is null) Announce(ErrorText);
         }
         SyncMotion();
     }

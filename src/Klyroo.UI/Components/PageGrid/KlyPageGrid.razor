@@ -17,8 +17,5 @@
     [Parameter] public PageGridUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageGrid, new Dictionary<string, string?>
-        {
-            ["columns"] = Math.Clamp(Columns, 2, 4).ToString(System.Globalization.CultureInfo.InvariantCulture),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PageGrid, Ui, "root", ("columns", Math.Clamp(Columns, 2, 4).ToString(System.Globalization.CultureInfo.InvariantCulture)));
 }

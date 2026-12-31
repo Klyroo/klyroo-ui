@@ -3,7 +3,7 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyHeading"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record HeadingUi : ISlotOverrides
+public sealed record HeadingUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyHeading"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -24,7 +24,7 @@ public sealed record HeadingUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyHeading"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "lead" => Lead,
@@ -40,7 +40,7 @@ public sealed record HeadingUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyText"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record TextUi : ISlotOverrides
+public sealed record TextUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyText"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -57,7 +57,7 @@ public sealed record TextUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyText"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "title" => Title,
@@ -71,7 +71,7 @@ public sealed record TextUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyStat{TValue}"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record StatUi : ISlotOverrides
+public sealed record StatUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyStat{TValue}"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -94,7 +94,7 @@ public sealed record StatUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyStat{TValue}"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "label" => Label,
@@ -111,7 +111,7 @@ public sealed record StatUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyStatGroup{TValue}"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record StatGroupUi : ISlotOverrides
+public sealed record StatGroupUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyStatGroup{TValue}"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -130,7 +130,7 @@ public sealed record StatGroupUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyStatGroup{TValue}"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "title" => Title,
@@ -145,7 +145,7 @@ public sealed record StatGroupUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyFacts"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record FactsUi : ISlotOverrides
+public sealed record FactsUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyFacts"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -194,7 +194,7 @@ public sealed record FactsUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyFacts"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "group" => Group,
@@ -224,7 +224,7 @@ public sealed record FactsUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyBreakdown"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record BreakdownUi : ISlotOverrides
+public sealed record BreakdownUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyBreakdown"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -263,7 +263,7 @@ public sealed record BreakdownUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyBreakdown"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "title" => Title,
@@ -288,7 +288,7 @@ public sealed record BreakdownUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyDiff"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record DiffUi : ISlotOverrides
+public sealed record DiffUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDiff"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -313,7 +313,7 @@ public sealed record DiffUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyDiff"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "title" => Title,
@@ -331,7 +331,7 @@ public sealed record DiffUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyRecordList"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record RecordListUi : ISlotOverrides
+public sealed record RecordListUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyRecordList"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -380,7 +380,7 @@ public sealed record RecordListUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyRecordList"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "header" => Header,
@@ -410,7 +410,7 @@ public sealed record RecordListUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyList"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record ListUi : ISlotOverrides
+public sealed record ListUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyList"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -447,7 +447,7 @@ public sealed record ListUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyList"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "title" => Title,
@@ -471,7 +471,7 @@ public sealed record ListUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyDateTile"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record DateTileUi : ISlotOverrides
+public sealed record DateTileUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDateTile"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -492,7 +492,7 @@ public sealed record DateTileUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyDateTile"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "tile" => Tile,
@@ -508,7 +508,7 @@ public sealed record DateTileUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyMeter"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record MeterUi : ISlotOverrides
+public sealed record MeterUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyMeter"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -559,7 +559,7 @@ public sealed record MeterUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyMeter"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "header" => Header,
@@ -590,7 +590,7 @@ public sealed record MeterUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyImageGallery"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record ImageGalleryUi : ISlotOverrides
+public sealed record ImageGalleryUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyImageGallery"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -607,7 +607,7 @@ public sealed record ImageGalleryUi : ISlotOverrides
     /// <summary>Classes merged into the <c>skeleton</c> slot of <see cref="KlyImageGallery"/>, after the theme and the app configuration.</summary>
     public string? Skeleton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "grid" => Grid,

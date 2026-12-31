@@ -62,7 +62,7 @@ Without a binding the browser keeps the number, even when other parameters chang
     <KlyFormField Label="Seats">
         <KlyInputNumber Value="2m" Min="0" Max="@_max" Name="seats" />
     </KlyFormField>
-    <KlyButton Variant="ButtonVariant.Outline" Label="Raise the maximum" OnClick="Raise" />
+    <KlyButton Variant="KlyButtonVariant.Outline" Label="Raise the maximum" OnClick="Raise" />
 </div>
 
 @code {
@@ -83,7 +83,7 @@ Number field with increment and decrement buttons, limits and localized formatti
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Culture` | `CultureInfo` |  | Culture used to show and read the number, such as fr-FR . Defaults to the format culture of the locale in effect (the regional current culture when it has the same language). The posted value is always invariant. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
@@ -98,7 +98,7 @@ Number field with increment and decrement buttons, limits and localized formatti
 | `Ui` | `InputNumberUi` |  | Per-instance class overrides of the slots of the input number, see InputNumberUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `TNumber` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<TNumber>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Ui slots
 

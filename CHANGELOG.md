@@ -6,8 +6,16 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Breaking
+
+- Color and size inputs are nullable and inherit defaults at render time. Use `IKlyToastService`, `IKlySlotOverrides` and the `Kly`-prefixed enum names. Theme extensions now expose their themes through `IKlyThemeExtension`.
+- Use `KlyMultiSelectMenu<TValue>` for multiple values and specify the type of remote options. The single-select menu binds one value.
+- Import `Klyroo.Charts` for chart presets. The shared UI and MAUI tokens now ship in `Klyroo.UI.Tokens`. In a native MAUI app, add `using Klyroo.UI;` where the code names `KlyColor`, `KlySize`, `KlyVariant` or another of these types: they were in `Klyroo.UI.Maui`. `KlyTheme` of `Klyroo.UI.Maui` is now `KlyMauiTheme`.
+- The browser script loads the calendar, the color picker and the agent runtime when they are used. Call `await Klyroo.loadAgent()` before `Klyroo.agent`, `createAgent`, `agentTools`, `registerWebMcp`, `observe`, `behaviors`, `definePrimitive`, `announce` or `createUndoStack`.
+
 ### Added
 
+- `KlyrooTailwindTheme`: a package built on Klyroo.UI adds an item with the name of the theme it copies to `obj/klyroo/`, and the Tailwind entry of `KlyrooTailwind` imports it. Klyroo.Form uses it.
 - `KlySpinner`: a spinning icon for a short wait of unknown length, with an optional `Label`, five sizes and the semantic colors. It is announced to screen readers in the language of the app (`KlyMessages.Loading`). `Klyroo.UI.Maui` has the native one.
 - A versioning policy, [Versioning and migration](https://github.com/Klyroo/klyroo-stack/blob/main/docs/versioning.md): what the version number promises from `1.0.0`, how an API is removed, and what to change when you upgrade.
 - Guides for the types that had none: write a component that follows the theme, load the options of a select from a server, put a control of your own in a form field, read the Klyroo cookies in a static render, and show read-only information. Every public type now has a place in a guide or a component page.
@@ -23,6 +31,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
+- The border of a `KlyChatTool` or `KlyChatReasoning` that opens goes around its line. The element was inline, so its background was shorter than its text.
+- On a phone, the actions of a `KlyAlert` go under its text. Beside it, two buttons left the text one word wide.
 - `Klyroo.UI.Maui` on iOS and Mac Catalyst: text fields, pickers and number fields no longer draw the border of the native control inside their own, and the text of a `KlyTextarea` lines up with that of the other fields.
 - `Klyroo.UI.Maui`: the backdrop of a modal covers the screen up to its edges instead of stopping above the home indicator of an iPhone.
 - Editor and Chat templates: when the browser refuses to store a document or a conversation (storage full or blocked), the app says so again. In every preview so far it showed "Saved" while the text was lost, and could remove older documents to make room for one that was never written. An app made from one of these templates needs the same change in `LocalStorageDocumentStore.cs` or `LocalStorageConversationStore.cs`: remove the `try`/`catch` blocks around the calls to the browser.

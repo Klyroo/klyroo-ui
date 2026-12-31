@@ -53,7 +53,7 @@ public class KlyPageAnchors : ContentView
 
     private Border Row(PageLinkItem link)
     {
-        var label = PagesUi.Text(14, KlyTheme.TextMuted, FontAttributes.Bold);
+        var label = PagesUi.Text(14, KlyMauiTheme.TextMuted, FontAttributes.Bold);
         label.Text = link.Label;
         label.IsVisible = true;
         label.LineBreakMode = LineBreakMode.TailTruncation;
@@ -66,15 +66,15 @@ public class KlyPageAnchors : ContentView
         };
         if (link.Icon is not null)
         {
-            var leading = new Border { WidthRequest = 24, HeightRequest = 24, StrokeThickness = 0, VerticalOptions = LayoutOptions.Center, Content = PagesUi.Icon(link.Icon, KlySize.Xs, KlyTheme.TextMuted) };
-            leading.SetRadius(KlyTheme.RadiusOf(0.5));
-            leading.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
+            var leading = new Border { WidthRequest = 24, HeightRequest = 24, StrokeThickness = 0, VerticalOptions = LayoutOptions.Center, Content = PagesUi.Icon(link.Icon, KlySize.Xs, KlyMauiTheme.TextMuted) };
+            leading.SetRadius(KlyMauiTheme.RadiusOf(0.5));
+            leading.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
             if (leading.Content is View icon) icon.HorizontalOptions = LayoutOptions.Center;
             AutomationProperties.SetIsInAccessibleTree(leading, false);
             grid.Add(leading, 0, 0);
         }
         grid.Add(label, 1, 0);
-        if (PagesLinks.IsExternal(link.Href, out _)) grid.Add(PagesUi.Icon(KlyIconNames.External, KlySize.Xs, KlyTheme.TextMuted), 2, 0);
+        if (PagesLinks.IsExternal(link.Href, out _)) grid.Add(PagesUi.Icon(KlyIconNames.External, KlySize.Xs, KlyMauiTheme.TextMuted), 2, 0);
 
         var row = new Border
         {
@@ -86,7 +86,7 @@ public class KlyPageAnchors : ContentView
             Opacity = link.Disabled ? 0.6 : 1,
             Content = grid,
         };
-        row.SetRadius(KlyTheme.RadiusOf(1));
+        row.SetRadius(KlyMauiTheme.RadiusOf(1));
         SemanticProperties.SetDescription(row, link.Label);
         PagesUi.Tappable(row, () =>
         {

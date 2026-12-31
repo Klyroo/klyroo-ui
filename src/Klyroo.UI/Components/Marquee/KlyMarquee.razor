@@ -52,6 +52,6 @@
     protected override void OnParametersSet()
     {
         _orientation = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal";
-        _slots = ResolveSlots(Options.Marquee, new Dictionary<string, string?> { ["orientation"] = _orientation }, Ui, "root");
+        _slots = ResolveSlots(Options.Marquee, Ui, "root", ("orientation", _orientation));
     }
 }

@@ -14,7 +14,7 @@ internal sealed class InputsOptionRow : Border
         Selected = selected;
         StrokeThickness = 0;
         BackgroundColor = Colors.Transparent;
-        this.SetRadius(KlyTheme.RadiusOf(1) - 2);
+        this.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
         Padding = new Thickness(8, 6);
         MinimumHeightRequest = 40;
 
@@ -26,22 +26,22 @@ internal sealed class InputsOptionRow : Border
 
         if (option.Icon is { } icon)
         {
-            grid.Add(new KlyIcon { Name = icon, Size = KlySize.Sm, IconColor = KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
+            grid.Add(new KlyIcon { Name = icon, Size = KlySize.Sm, IconColor = KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
         }
 
         _label = new Label { Text = option.Label, FontSize = fontSize, LineBreakMode = LineBreakMode.TailTruncation, VerticalOptions = LayoutOptions.Center };
-        _label.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
+        _label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
         grid.Add(_label, 1);
 
         if (option.Count is { } count)
         {
             var countLabel = new Label { Text = count.ToString("N0", CultureInfo.CurrentCulture), FontSize = 12, VerticalOptions = LayoutOptions.Center };
-            countLabel.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+            countLabel.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
             grid.Add(countLabel, 2);
         }
 
         // The check keeps its place when hidden, so the labels do not move when an option is selected.
-        _check = new KlyIcon { Name = KlyIconNames.Check, Size = KlySize.Sm, IconColor = KlyTheme.Resolve(color).Text, VerticalOptions = LayoutOptions.Center, Opacity = selected ? 1 : 0 };
+        _check = new KlyIcon { Name = KlyIconNames.Check, Size = KlySize.Sm, IconColor = KlyMauiTheme.Resolve(color).Text, VerticalOptions = LayoutOptions.Center, Opacity = selected ? 1 : 0 };
         grid.Add(_check, 3);
         Content = grid;
 
@@ -103,7 +103,7 @@ internal sealed class InputsOptionList : VerticalStackLayout
             if (heading is not null)
             {
                 var title = new Label { Text = heading, FontSize = 12, FontAttributes = FontAttributes.Bold, Padding = new Thickness(8, 6) };
-                title.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+                title.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
                 SemanticProperties.SetHeadingLevel(title, SemanticHeadingLevel.Level2);
                 Children.Add(title);
             }

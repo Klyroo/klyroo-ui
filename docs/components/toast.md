@@ -1,17 +1,17 @@
 # Toast
 
-Brief notifications, raised from .NET through IToastService.
+Brief notifications, raised from .NET through IKlyToastService.
 
 ## Examples
 
 ### Toasts
 
 ```razor demo="ToastExample"
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <div class="flex flex-wrap gap-2">
     <KlyButton Label="Show toast" OnClick="Saved" data-testid="toast-trigger" />
-    <KlyButton Label="Show error" Color="KlyColor.Error" Variant="ButtonVariant.Soft" OnClick="Failed" />
+    <KlyButton Label="Show error" Color="KlyColor.Error" Variant="KlyButtonVariant.Soft" OnClick="Failed" />
 </div>
 
 @code {
@@ -36,7 +36,7 @@ Brief notifications, raised from .NET through IToastService.
 
 ### `KlyToaster`
 
-Container that shows the toasts added through IToastService . KlyApp renders one for you.
+Container that shows the toasts added through IKlyToastService . KlyApp renders one for you.
 
 #### Parameters
 

@@ -84,7 +84,7 @@ public class KlyText : KlyBlockBase
 
         if (!string.IsNullOrEmpty(Title))
         {
-            var title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold | attributes);
+            var title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold | attributes);
             title.Text = Title;
             _stack.Children.Add(title);
         }
@@ -93,14 +93,14 @@ public class KlyText : KlyBlockBase
         {
             foreach (var paragraph in paragraphs)
             {
-                var label = DisplayParts.NewLabel(14, KlyTheme.Text, attributes);
+                var label = DisplayParts.NewLabel(14, KlyMauiTheme.Text, attributes);
                 label.Text = paragraph;
                 _stack.Children.Add(label);
             }
         }
         else if (!string.IsNullOrEmpty(Value))
         {
-            _body = DisplayParts.NewLabel(14, KlyTheme.Text, attributes, Clamped ? LineBreakMode.TailTruncation : LineBreakMode.WordWrap);
+            _body = DisplayParts.NewLabel(14, KlyMauiTheme.Text, attributes, Clamped ? LineBreakMode.TailTruncation : LineBreakMode.WordWrap);
             _body.Text = Value;
             if (Clamped) _body.MaxLines = MaxLines!.Value;
             _stack.Children.Add(_body);
@@ -115,7 +115,7 @@ public class KlyText : KlyBlockBase
         var footer = string.Join(" · ", new[] { Author, Meta }.Where(s => !string.IsNullOrWhiteSpace(s)));
         if (footer.Length > 0)
         {
-            var label = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var label = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             label.Text = footer;
             _stack.Children.Add(label);
         }

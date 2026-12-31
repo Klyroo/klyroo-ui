@@ -14,8 +14,8 @@ public class App : Microsoft.Maui.Controls.Application
         UserAppTheme = SampleStart.Theme;
         // The bar in the colors of the theme, in light and dark mode, instead of the color of the MAUI template.
         var navigation = new NavigationPage(SampleStart.CreatePage());
-        navigation.SetAppThemeColor(NavigationPage.BarBackgroundColorProperty, KlyTheme.Background.Light, KlyTheme.Background.Dark);
-        navigation.SetAppThemeColor(NavigationPage.BarTextColorProperty, KlyTheme.TextHighlighted.Light, KlyTheme.TextHighlighted.Dark);
+        navigation.SetAppThemeColor(NavigationPage.BarBackgroundColorProperty, KlyMauiTheme.Background.Light, KlyMauiTheme.Background.Dark);
+        navigation.SetAppThemeColor(NavigationPage.BarTextColorProperty, KlyMauiTheme.TextHighlighted.Light, KlyMauiTheme.TextHighlighted.Dark);
         return new Window(navigation) { Title = "Klyroo.UI.Maui" };
     }
 }

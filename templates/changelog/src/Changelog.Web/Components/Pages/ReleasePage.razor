@@ -52,7 +52,7 @@ else if (_release is not null && _list is not null)
                 <Footer>
                     @if (_release.Url is { } url)
                     {
-                        <KlyButton Label="View on GitHub" Href="@url" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Size="KlySize.Sm" />
+                        <KlyButton Label="View on GitHub" Href="@url" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Size="KlySize.Sm" />
                     }
                 </Footer>
             </KlyChangelogVersion>
@@ -61,7 +61,7 @@ else if (_release is not null && _list is not null)
         <nav aria-label="Other releases" class="mt-10 flex items-center justify-between gap-4 border-t border-(--klyroo-border) pt-6 max-w-[46rem]" data-testid="neighbours">
             @if (_newer is not null)
             {
-                <KlyButton Label="@_newer.Title" Href="@($"releases/{_newer.Slug}")" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" rel="prev" Class="max-w-[45%]">
+                <KlyButton Label="@_newer.Title" Href="@($"releases/{_newer.Slug}")" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" rel="prev" Class="max-w-[45%]">
                     <LeadingIcon><KlyIcon Name="ph:arrow-left" Class="size-4" /></LeadingIcon>
                 </KlyButton>
             }
@@ -71,7 +71,7 @@ else if (_release is not null && _list is not null)
             }
             @if (_older is not null)
             {
-                <KlyButton Label="@_older.Title" Href="@($"releases/{_older.Slug}")" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" rel="next" Class="max-w-[45%]">
+                <KlyButton Label="@_older.Title" Href="@($"releases/{_older.Slug}")" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" rel="next" Class="max-w-[45%]">
                     <TrailingIcon><KlyIcon Name="ph:arrow-right" Class="size-4" /></TrailingIcon>
                 </KlyButton>
             }

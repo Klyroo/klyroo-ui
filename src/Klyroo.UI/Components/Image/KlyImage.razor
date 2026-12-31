@@ -139,7 +139,7 @@ else
             throw new InvalidOperationException("KlyImage needs Alt: describe the image, or pass an empty string when it is decorative.");
         }
 
-        _figureSlots = ResolveSlots(Options.ImageFigure, new Dictionary<string, string?>(), Ui, "");
+        _figureSlots = ResolveSlots(Options.ImageFigure, Ui, "");
 
         var options = new KlyImageOptions
         {

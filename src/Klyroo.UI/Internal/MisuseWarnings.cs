@@ -31,7 +31,7 @@ internal sealed class MisuseWarnings(ILoggerFactory? loggers, Func<string?> envi
         var name = NameOf(component);
         Say($"static|{name}|{handler}|{label}",
             $"{name}{(label is null ? "" : $" \"{label}\"")} has {handler} but stays disabled: its page is rendered statically, so no click can reach .NET. "
-            + "Add @rendermode InteractiveServer (or InteractiveWebAssembly, InteractiveAuto) to the page, or use Href for a link and Type=\"ButtonType.Submit\" for a form.");
+            + "Add @rendermode InteractiveServer (or InteractiveWebAssembly, InteractiveAuto) to the page, or use Href for a link and Type=\"KlyButtonType.Submit\" for a form.");
     }
 
     /// <summary>The attributes no parameter took. HTML names are lower case, so a name that starts with a capital was meant as a parameter.</summary>

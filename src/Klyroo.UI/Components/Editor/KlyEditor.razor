@@ -29,8 +29,8 @@ else
 
     /// <summary>Accessible name of the editable area when there is no enclosing <see cref="KlyFormField"/> label. Defaults to <see cref="KlyMessages.EditorLabel"/>.</summary>
     [Parameter] public string? Label { get; set; }
-    /// <summary>Look of the editor frame, as a <see cref="FieldVariant"/>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    /// <summary>Look of the editor frame, as a <see cref="KlyFieldVariant"/>.</summary>
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the editor, see <see cref="EditorUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -78,11 +78,9 @@ else
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Editor, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Editor, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)));
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
         System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties,
@@ -117,7 +115,7 @@ else
                     data-editor-id="@ControlId"
                     disabled="@Disabled"
                     class="@binding.WithFieldClass(_slots["root"])"
-                    data-color="@Color.Value"
+                    data-color="@EffectiveColor.Value"
                     @onklychange="ChangeHandler"
                     @onklychange:stopPropagation="true"
                     @onklylimit="LimitHandler"

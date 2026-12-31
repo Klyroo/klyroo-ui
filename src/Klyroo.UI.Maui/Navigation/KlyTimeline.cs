@@ -177,12 +177,12 @@ public class KlyTimeline : VerticalStackLayout
 
     private (KlyThemeColor Border, KlyThemeColor Fill, KlyThemeColor Text) MarkerColors(KlyTimelineItem item, string state)
     {
-        var set = KlyTheme.Resolve(item.Color ?? Color);
+        var set = KlyMauiTheme.Resolve(item.Color ?? Color);
         return state switch
         {
             "active" or "done" => (set.Text, set.Fill, set.Contrast),
-            "current" => (set.Text, KlyTheme.Background, set.Text),
-            _ => (KlyTheme.BorderAccented, KlyTheme.Background, KlyTheme.TextMuted),
+            "current" => (set.Text, KlyMauiTheme.Background, set.Text),
+            _ => (KlyMauiTheme.BorderAccented, KlyMauiTheme.Background, KlyMauiTheme.TextMuted),
         };
     }
 
@@ -216,22 +216,22 @@ public class KlyTimeline : VerticalStackLayout
         var stack = new VerticalStackLayout { Spacing = 2 };
         if (TimeText(item) is { Length: > 0 } time)
         {
-            var date = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var date = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             date.Text = time;
             stack.Children.Add(date);
         }
-        var title = NavigationLayout.TextLabel(14, KlyTheme.Text, lineBreak: LineBreakMode.WordWrap);
+        var title = NavigationLayout.TextLabel(14, KlyMauiTheme.Text, lineBreak: LineBreakMode.WordWrap);
         title.Text = item.Title;
         stack.Children.Add(title);
         if (item.Description is not null)
         {
-            var description = NavigationLayout.TextLabel(14, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var description = NavigationLayout.TextLabel(14, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             description.Text = item.Description;
             stack.Children.Add(description);
         }
         if (!string.IsNullOrEmpty(item.Actor))
         {
-            var actor = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var actor = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             actor.Text = item.Actor;
             stack.Children.Add(actor);
         }
@@ -246,8 +246,8 @@ public class KlyTimeline : VerticalStackLayout
         {
             var item = visible[i];
             var state = StateOf(item, i);
-            var set = KlyTheme.Resolve(item.Color ?? Color);
-            var line = state is "active" or "done" ? set.Text : KlyTheme.BorderAccented;
+            var set = KlyMauiTheme.Resolve(item.Color ?? Color);
+            var line = state is "active" or "done" ? set.Text : KlyMauiTheme.BorderAccented;
             entries.Add(new NavigationTrackEntry(Marker(item, state, i), line, Text(item)));
         }
         if (entries.Count > 0) Children.Add(NavigationTrack.Build(entries, Layout == KlyTimelineLayout.Default && Orientation == StackOrientation.Vertical));
@@ -291,8 +291,8 @@ public class KlyTimeline : VerticalStackLayout
         for (var i = 0; i < visible.Count; i++)
         {
             var item = visible[i];
-            var set = item.Color is { } color ? KlyTheme.Resolve(color) : (KlyColorSet?)null;
-            var markerColor = set?.Text ?? KlyTheme.TextMuted;
+            var set = item.Color is { } color ? KlyMauiTheme.Resolve(color) : (KlyColorSet?)null;
+            var markerColor = set?.Text ?? KlyMauiTheme.TextMuted;
 
             var row = new Grid
             {
@@ -300,7 +300,7 @@ public class KlyTimeline : VerticalStackLayout
                 Padding = new Thickness(0, 6),
                 ColumnDefinitions = { new ColumnDefinition(new GridLength(128)), new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) },
             };
-            var timestamp = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
+            var timestamp = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
             timestamp.Text = LogTimestamp(item);
             row.Add(timestamp, 0);
 
@@ -320,26 +320,26 @@ public class KlyTimeline : VerticalStackLayout
             row.Add(marker, 1);
 
             var body = new FlexLayout { Direction = FlexDirection.Row, Wrap = FlexWrap.Wrap, AlignItems = FlexAlignItems.Center };
-            var title = NavigationLayout.TextLabel(12, KlyTheme.TextHighlighted, lineBreak: LineBreakMode.WordWrap);
+            var title = NavigationLayout.TextLabel(12, KlyMauiTheme.TextHighlighted, lineBreak: LineBreakMode.WordWrap);
             title.Text = item.Title;
             title.Margin = new Thickness(0, 0, 8, 0);
             body.Children.Add(title);
             if (!string.IsNullOrEmpty(item.Description))
             {
-                var description = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+                var description = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
                 description.Text = item.Description;
                 description.Margin = new Thickness(0, 0, 8, 0);
                 body.Children.Add(description);
             }
             if (!string.IsNullOrEmpty(item.Actor))
             {
-                var actor = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+                var actor = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
                 actor.Text = item.Actor;
                 body.Children.Add(actor);
             }
             row.Add(body, 2);
 
-            if (i > 0) list.Children.Add(NavigationLayout.Line(KlyTheme.Border, height: 1));
+            if (i > 0) list.Children.Add(NavigationLayout.Line(KlyMauiTheme.Border, height: 1));
             list.Children.Add(row);
         }
         if (visible.Count > 0) Children.Add(list);
@@ -391,11 +391,11 @@ public class KlyTimeline : VerticalStackLayout
             var section = new VerticalStackLayout { Spacing = 6 };
             if (day.Day is not null)
             {
-                section.Children.Add(DayTitleLabel(DayTitle(day, reference), KlyTheme.TextHighlighted));
+                section.Children.Add(DayTitleLabel(DayTitle(day, reference), KlyMauiTheme.TextHighlighted));
             }
             else if (hasDatedDays)
             {
-                section.Children.Add(DayTitleLabel(UnscheduledLabel, KlyTheme.TextMuted));
+                section.Children.Add(DayTitleLabel(UnscheduledLabel, KlyMauiTheme.TextMuted));
             }
             var list = new VerticalStackLayout { Spacing = 4 };
             foreach (var e in day.Events) list.Children.Add(ScheduleEvent(e));
@@ -419,16 +419,16 @@ public class KlyTimeline : VerticalStackLayout
         var item = e.Item;
         var state = item.State;
         var toned = item.Color is not null;
-        var set = KlyTheme.Resolve(item.Color ?? Color);
+        var set = KlyMauiTheme.Resolve(item.Color ?? Color);
 
         // The left edge says where the event stands: the primary color for the current one, the border colors for the others, the color of the event when it has one.
         var (edge, background, opacity) = (state, toned) switch
         {
-            (KlyTimelineState.Current, false) => (KlyTheme.Resolve(KlyColor.Primary).Text, (KlyThemeColor?)KlyTheme.BackgroundMuted, 1d),
-            (KlyTimelineState.Current, true) => (set.Text, KlyTheme.BackgroundMuted, 1d),
-            (KlyTimelineState.Done, false) => (KlyTheme.Border, null, 1d),
+            (KlyTimelineState.Current, false) => (KlyMauiTheme.Resolve(KlyColor.Primary).Text, (KlyThemeColor?)KlyMauiTheme.BackgroundMuted, 1d),
+            (KlyTimelineState.Current, true) => (set.Text, KlyMauiTheme.BackgroundMuted, 1d),
+            (KlyTimelineState.Done, false) => (KlyMauiTheme.Border, null, 1d),
             (KlyTimelineState.Done, true) => (set.Text, null, 0.7),
-            (_, false) => (KlyTheme.BorderAccented, null, 1d),
+            (_, false) => (KlyMauiTheme.BorderAccented, null, 1d),
             _ => (set.Text, null, 1d),
         };
 
@@ -442,7 +442,7 @@ public class KlyTimeline : VerticalStackLayout
         var timeText = ScheduleTimeText(e);
         if (!string.IsNullOrEmpty(timeText))
         {
-            var time = NavigationLayout.TextLabel(12, KlyTheme.Text, lineBreak: LineBreakMode.WordWrap);
+            var time = NavigationLayout.TextLabel(12, KlyMauiTheme.Text, lineBreak: LineBreakMode.WordWrap);
             time.Text = timeText;
             time.Margin = new Thickness(0, 0, 8, 0);
             times.Children.Add(time);
@@ -450,15 +450,15 @@ public class KlyTimeline : VerticalStackLayout
         var durationText = ScheduleDurationText(e);
         if (!string.IsNullOrEmpty(durationText))
         {
-            var duration = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var duration = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             duration.Text = durationText;
             times.Children.Add(duration);
         }
         if (times.Children.Count > 0) content.Children.Add(times);
 
         var header = new HorizontalStackLayout { Spacing = 6 };
-        if (item.Icon is { } icon) header.Children.Add(NavigationLayout.Icon(icon, KlySize.Sm, toned ? set.Text : KlyTheme.TextMuted));
-        var titleColor = state == KlyTimelineState.Done ? KlyTheme.TextMuted : KlyTheme.TextHighlighted;
+        if (item.Icon is { } icon) header.Children.Add(NavigationLayout.Icon(icon, KlySize.Sm, toned ? set.Text : KlyMauiTheme.TextMuted));
+        var titleColor = state == KlyTimelineState.Done ? KlyMauiTheme.TextMuted : KlyMauiTheme.TextHighlighted;
         var title = NavigationLayout.TextLabel(14, titleColor, state == KlyTimelineState.Current ? FontAttributes.Bold : FontAttributes.None, LineBreakMode.WordWrap);
         title.Text = item.Title;
         header.Children.Add(title);
@@ -466,13 +466,13 @@ public class KlyTimeline : VerticalStackLayout
 
         if (!string.IsNullOrEmpty(item.Description))
         {
-            var description = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var description = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             description.Text = item.Description;
             content.Children.Add(description);
         }
         if (!string.IsNullOrEmpty(item.Actor))
         {
-            var actor = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var actor = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             actor.Text = item.Actor;
             content.Children.Add(actor);
         }
@@ -487,13 +487,13 @@ public class KlyTimeline : VerticalStackLayout
         if (remaining <= 0) return;
         var button = new NavigationButton { HorizontalOptions = LayoutOptions.Start };
         var row = new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center };
-        var label = NavigationLayout.TextLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
+        var label = NavigationLayout.TextLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
         label.Text = string.Format(CultureInfo.CurrentCulture, ShowMoreLabel, remaining);
         row.Children.Add(label);
-        row.Children.Add(NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Sm, KlyTheme.TextMuted));
+        row.Children.Add(NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Sm, KlyMauiTheme.TextMuted));
         button.Face.Content = row;
         button.Face.Padding = new Thickness(8, 4);
-        button.Face.SetRadius(KlyTheme.RadiusOf(1));
+        button.Face.SetRadius(KlyMauiTheme.RadiusOf(1));
         SemanticProperties.SetDescription(button, label.Text);
         button.Clicked += (_, _) =>
         {

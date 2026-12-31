@@ -16,7 +16,7 @@ public sealed record KlyBreadcrumbItem(string Label)
 /// <summary>
 /// Per-instance class overrides of the slots of <see cref="KlyBreadcrumb"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.
 /// </summary>
-public sealed record BreadcrumbUi : ISlotOverrides
+public sealed record BreadcrumbUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyBreadcrumb"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -35,7 +35,7 @@ public sealed record BreadcrumbUi : ISlotOverrides
     /// <summary>Classes merged into the <c>separatorIcon</c> slot of <see cref="KlyBreadcrumb"/>, after the theme and the app configuration.</summary>
     public string? SeparatorIcon { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "list" => List,

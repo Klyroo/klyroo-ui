@@ -9,11 +9,15 @@ namespace Klyroo.UI.Tests;
 /// </summary>
 public class SlotResolutionCostTests : KlyrooTestContext
 {
+    private sealed class UnstyledContext() : KlyrooTestContext(o => o.Unstyled = true);
+
     private sealed class Probe : KlyComponentBase
     {
         private static readonly Dictionary<string, string?> Selection = new() { ["variant"] = "soft", ["size"] = "md" };
 
         public SlotSet Resolve() => ResolveSlots(Options.Badge, Selection, null, "base");
+
+        public SlotSet ResolveSpan() => ResolveSlots(Options.Badge, null, "base", ("variant", "soft"), ("size", "md"));
     }
 
     private static long BytesPerCall(Func<SlotSet> resolve)
@@ -32,6 +36,17 @@ public class SlotResolutionCostTests : KlyrooTestContext
         var bytes = BytesPerCall(probe.Resolve);
 
         Xunit.TestContext.Current.TestOutputHelper?.WriteLine($"no instance classes: {bytes} B per call");
+        Assert.True(bytes == 0, $"{bytes} B per call");
+    }
+
+    [Fact]
+    public void Resolving_the_slots_with_the_span_overload_allocates_nothing()
+    {
+        var probe = Render<Probe>().Instance;
+
+        var bytes = BytesPerCall(probe.ResolveSpan);
+
+        Xunit.TestContext.Current.TestOutputHelper?.WriteLine($"span overload: {bytes} B per call");
         Assert.True(bytes == 0, $"{bytes} B per call");
     }
 
@@ -57,5 +72,29 @@ public class SlotResolutionCostTests : KlyrooTestContext
         Assert.Contains("mt-2", first.Split(' '));
         Assert.Contains("mt-4", second.Split(' '));
         Assert.DoesNotContain("mt-2", second.Split(' '));
+    }
+
+    [Fact]
+    public void Unstyled_mode_omits_theme_classes_while_keeping_Ui_and_Class_overrides()
+    {
+        using var ctx = new UnstyledContext();
+
+        var plain = ctx.Render<KlyBadge>(p => p.Add(b => b.Label, "Tag"));
+        Assert.Equal("", plain.Find("span").ClassName);
+
+        var custom = ctx.Render<KlyBadge>(p => p.Add(b => b.Label, "Tag").Add(b => b.Class, "my-badge").Add(b => b.Ui, new BadgeUi { Base = "px-3" }));
+        Assert.Contains("px-3", custom.Find("span").ClassList);
+        Assert.Contains("my-badge", custom.Find("span").ClassList);
+        Assert.DoesNotContain("inline-flex", custom.Find("span").ClassList);
+    }
+
+    [Fact]
+    public void Default_KlyColor_resolves_to_primary()
+    {
+        KlyColor d = default;
+        Assert.Equal("primary", d.Value);
+        Assert.Equal("primary", d.ToString());
+        Assert.Equal(KlyColor.Primary, d);
+        Assert.Equal(KlyColor.Primary.GetHashCode(), d.GetHashCode());
     }
 }

@@ -13,24 +13,24 @@ internal sealed class OverlaysToastView : Border
     public OverlaysToastView(KlyToast toast, TimeSpan duration, string closeLabel, Func<TimeSpan, CancellationToken, Task>? delay = null)
     {
         Toast = toast;
-        this.ApplySurface(KlyTheme.RadiusOf(1));
+        this.ApplySurface(KlyMauiTheme.RadiusOf(1));
         Padding = 0;
 
         var strip = new BoxView { WidthRequest = 4 };
-        strip.SetThemeColor(BoxView.ColorProperty, KlyTheme.Resolve(toast.Color).Fill);
+        strip.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Resolve(toast.Color).Fill);
         AutomationProperties.SetIsInAccessibleTree(strip, false);
 
         var texts = new VerticalStackLayout { Spacing = 4, VerticalOptions = LayoutOptions.Center };
         if (!string.IsNullOrEmpty(toast.Title))
         {
             var title = new Label { Text = toast.Title, FontSize = 14, FontAttributes = FontAttributes.Bold };
-            title.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
+            title.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
             texts.Add(title);
         }
         if (!string.IsNullOrEmpty(toast.Description))
         {
             var description = new Label { Text = toast.Description, FontSize = 14 };
-            description.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+            description.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
             texts.Add(description);
         }
 

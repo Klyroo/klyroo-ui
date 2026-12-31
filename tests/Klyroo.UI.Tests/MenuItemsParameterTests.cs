@@ -48,7 +48,7 @@ public class MenuItemsParameterTests : KlyrooTestContext
     [Fact]
     public void SelectMenu_with_a_null_Items_and_a_value_shows_the_raw_value()
     {
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, null!).Add(s => s.Value, ["p"]));
+        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, null!).Add(s => s.Value, "p"));
 
         Assert.Equal("p", cut.Find("[data-slot=label]").GetAttribute("data-label"));
     }
@@ -56,7 +56,7 @@ public class MenuItemsParameterTests : KlyrooTestContext
     [Fact]
     public void SelectMenu_with_a_provider_does_not_need_Items()
     {
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, (_, _) => new ValueTask<KlyOptionsResult>(new KlyOptionsResult([]))));
+        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, (_, _) => new ValueTask<KlyOptionsResult<string>>(new KlyOptionsResult<string>([]))));
 
         Assert.Empty(SelectLabels(cut));
     }
@@ -97,7 +97,7 @@ public class MenuItemsParameterTests : KlyrooTestContext
     [Fact]
     public void InputMenu_with_a_provider_does_not_need_Items()
     {
-        var cut = Render<KlyInputMenu<string>>(p => p.Add(s => s.OptionsProvider, (_, _) => new ValueTask<KlyOptionsResult>(new KlyOptionsResult([]))));
+        var cut = Render<KlyInputMenu<string>>(p => p.Add(s => s.OptionsProvider, (_, _) => new ValueTask<KlyOptionsResult<string>>(new KlyOptionsResult<string>([]))));
 
         Assert.Empty(InputLabels(cut));
     }

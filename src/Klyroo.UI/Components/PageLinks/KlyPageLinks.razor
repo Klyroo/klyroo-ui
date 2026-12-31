@@ -60,5 +60,5 @@
     [Parameter] public PageLinksUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageLinks, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.PageLinks, Ui, "root");
 }

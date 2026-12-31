@@ -2,9 +2,9 @@ namespace Klyroo.UI.Maui;
 
 /// <summary>
 /// Shows toasts in the newest <see cref="KlyToaster"/> that is in a page. Register it as a singleton for dependency injection
-/// (<c>builder.Services.AddSingleton&lt;IToastService, KlyToastService&gt;()</c>), or use <see cref="Default"/>, which every <see cref="KlyToaster"/> serves unless it is given another service.
+/// (<c>builder.Services.AddSingleton&lt;IKlyToastService, KlyToastService&gt;()</c>), or use <see cref="Default"/>, which every <see cref="KlyToaster"/> serves unless it is given another service.
 /// </summary>
-public sealed class KlyToastService : IToastService
+public sealed class KlyToastService : IKlyToastService
 {
     private readonly List<KlyToaster> _toasters = [];
     private readonly object _lock = new();

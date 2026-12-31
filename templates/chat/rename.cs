@@ -70,7 +70,7 @@ if (!File.Exists(Path.Combine(root, "rename.cs")) || (!resuming && !File.Exists(
 }
 
 // One pass over the three spellings, so a new name that contains the template name is never replaced again. What Klyroo.UI names with "Chat" is not the template
-// name and is left alone: the components (KlyChatMessages, KlyChatPrompt...), their types (ChatRole, ChatStatus, ChatMessagesUi...) and the attributes of their
+// name and is left alone: the components (KlyChatMessages, KlyChatPrompt...), their types (KlyChatRole, KlyChatStatus, ChatMessagesUi...) and the attributes of their
 // elements (data-kly-chat-input, kly-chat-messages).
 const string KlyrooChat = "(?:Role|Status|Side|Message|Messages|Prompt|Chevron|Tool|Attachment|Palette|Reasoning|Shimmer)";
 var spellings = new Dictionary<string, string>

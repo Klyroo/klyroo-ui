@@ -3,41 +3,6 @@ using Microsoft.AspNetCore.Components;
 
 namespace Klyroo.UI;
 
-/// <summary>The kind of control of a <see cref="KlyAuthField"/>.</summary>
-public enum KlyAuthFieldType
-{
-    /// <summary>A text input (the default).</summary>
-    Text,
-    /// <summary>An email address; the form checks its shape.</summary>
-    Email,
-    /// <summary>A secret with a button that shows it.</summary>
-    Password,
-    /// <summary>A search term.</summary>
-    Search,
-    /// <summary>A telephone number.</summary>
-    Tel,
-    /// <summary>A web address.</summary>
-    Url,
-    /// <summary>A number.</summary>
-    Number,
-    /// <summary>A date.</summary>
-    Date,
-    /// <summary>A time of day.</summary>
-    Time,
-    /// <summary>A date and a time without a time zone.</summary>
-    DateTimeLocal,
-    /// <summary>A month of a year.</summary>
-    Month,
-    /// <summary>A week of a year.</summary>
-    Week,
-    /// <summary>A checkbox; its value is <c>"true"</c> or <c>"false"</c>.</summary>
-    Checkbox,
-    /// <summary>A select over <see cref="KlyAuthField.Items"/>.</summary>
-    Select,
-    /// <summary>A one-time code of <see cref="KlyAuthField.Length"/> characters.</summary>
-    Otp,
-}
-
 /// <summary>
 /// A field of a <see cref="KlyAuthForm"/>. <see cref="Type"/> is <see cref="KlyAuthFieldType.Checkbox"/>, <see cref="KlyAuthFieldType.Select"/> (give <see cref="Items"/>),
 /// <see cref="KlyAuthFieldType.Otp"/> (a one-time code, see <see cref="Length"/>), <see cref="KlyAuthFieldType.Password"/> (with a button that shows it) or one of the
@@ -86,7 +51,7 @@ public sealed record KlyAuthProvider(string Label, string Href)
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyAuthForm"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record AuthFormUi : ISlotOverrides
+public sealed record AuthFormUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyAuthForm"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -113,7 +78,7 @@ public sealed record AuthFormUi : ISlotOverrides
     /// <summary>Classes merged into the <c>passwordButton</c> slot of <see cref="KlyAuthForm"/>, after the theme and the app configuration.</summary>
     public string? PasswordButton { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "header" => Header,

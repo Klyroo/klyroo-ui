@@ -17,13 +17,13 @@ public class KlyContentSearchButton : Grid
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyContentSearchButton), KlyColor.Neutral, propertyChanged: (b, _, v) => ((KlyContentSearchButton)b).Restyle());
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ButtonVariant), typeof(KlyContentSearchButton), ButtonVariant.Outline, propertyChanged: (b, _, v) => ((KlyContentSearchButton)b).Restyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyButtonVariant), typeof(KlyContentSearchButton), KlyButtonVariant.Outline, propertyChanged: (b, _, v) => ((KlyContentSearchButton)b).Restyle());
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyContentSearchButton), KlySize.Md, propertyChanged: (b, _, v) => ((KlyContentSearchButton)b).Restyle());
 
-    private readonly KlyButton _button = new() { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline, HorizontalOptions = LayoutOptions.Fill };
+    private readonly KlyButton _button = new() { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline, HorizontalOptions = LayoutOptions.Fill };
     private readonly KlyIcon _icon = new() { Name = KlyIconNames.Search, Size = KlySize.Md, InputTransparent = true };
-    private readonly Label _label = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _label = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly HorizontalStackLayout _keys = new() { Spacing = 2, InputTransparent = true, VerticalOptions = LayoutOptions.Center };
     private readonly Grid _overlay = new() { ColumnSpacing = 8, InputTransparent = true, VerticalOptions = LayoutOptions.Center, ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) } };
 
@@ -70,7 +70,7 @@ public class KlyContentSearchButton : Grid
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Link</c>. Outline by default.</summary>
-    public ButtonVariant Variant { get => (ButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyButtonVariant Variant { get => (KlyButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the button, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -114,7 +114,7 @@ public class KlyContentSearchButton : Grid
         _button.Color = Color;
         _button.Variant = Variant;
         _button.Size = Size;
-        _icon.IconColor = KlyTheme.TextMuted;
+        _icon.IconColor = KlyMauiTheme.TextMuted;
         Arrange();
     }
 
@@ -144,12 +144,12 @@ public class KlyContentSearchButton : Grid
 
     private static Border KeyCap(string text)
     {
-        var label = PagesUi.Text(10, KlyTheme.TextMuted);
+        var label = PagesUi.Text(10, KlyMauiTheme.TextMuted);
         PagesUi.Show(label, text);
         var cap = new Border { StrokeThickness = 1, Padding = new Thickness(4, 2), Content = label };
-        cap.SetRadius(KlyTheme.RadiusOf(0.5));
-        cap.SetStroke(KlyTheme.Border);
-        cap.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        cap.SetRadius(KlyMauiTheme.RadiusOf(0.5));
+        cap.SetStroke(KlyMauiTheme.Border);
+        cap.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         AutomationProperties.SetIsInAccessibleTree(cap, false);
         return cap;
     }

@@ -25,7 +25,7 @@ else
     /// <summary>Accessible name of the field when it is not inside a <see cref="KlyFormField"/> with a label.</summary>
     [Parameter] public string? AriaLabel { get; set; }
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the input time, see <see cref="InputTimeUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -44,11 +44,9 @@ else
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.InputTime, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.InputTime, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)));
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
         System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties,
@@ -109,7 +107,7 @@ else
                         aria-labelledby="@Field?.LabelId"
                         aria-describedby="@FormFieldContext.Join(Field?.DescribedBy)"
                         class="@binding.WithFieldClass(_slots["root"])"
-                        data-color="@Color.Value"
+                        data-color="@EffectiveColor.Value"
                         data-disabled="@(Disabled ? "" : null)"
                         data-invalid="@(binding.Invalid ? "" : null)"
                         @onklychange="ChangeHandler"

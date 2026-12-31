@@ -80,7 +80,7 @@ try {
   const nupkg = readZip(join(feed, nupkgName));
   const names = [...nupkg.keys()];
   for (const n of ["lib/net10.0/Klyroo.UI.dll", "lib/net10.0/Klyroo.UI.xml", "lib/net11.0/Klyroo.UI.dll", "lib/net11.0/Klyroo.UI.xml", "staticwebassets/klyroo.css", "staticwebassets/klyroo.preflight.css",
-    "staticwebassets/klyroo-editor.js", "staticwebassets/klyroo.theme.css",
+    "staticwebassets/klyroo-editor.js", "staticwebassets/klyroo-calendar.js", "staticwebassets/klyroo-color-picker.js", "staticwebassets/klyroo-agent.js", "staticwebassets/klyroo.theme.css",
     "buildTransitive/Klyroo.UI.targets", "build/Klyroo.UI.targets", "README.md",
     "buildTransitive/Klyroo.UI.Tasks.targets", "buildTransitive/Klyroo.UI.Fonts.targets", "buildTransitive/Klyroo.UI.Icons.targets", "buildTransitive/Klyroo.UI.Tailwind.targets", "buildTransitive/tasks/Klyroo.UI.Build.Tasks.dll",
     "build/Klyroo.UI.Tasks.targets", "build/Klyroo.UI.Fonts.targets", "build/Klyroo.UI.Icons.targets", "build/Klyroo.UI.Tailwind.targets", "build/tasks/Klyroo.UI.Build.Tasks.dll", "CHANGELOG.md", "icon.png", "Klyroo.UI.nuspec"]) {
@@ -200,7 +200,7 @@ try {
   build("precompiled mode");
   const manifestFile = join(server, "obj", "Release", "net10.0", "staticwebassets.build.json");
   const manifest = existsSync(manifestFile) ? readFileSync(manifestFile, "utf8") : "";
-  for (const f of ["klyroo.css", "klyroo.preflight.css", "Klyroo.UI.lib.module.js", "klyroo-editor.js"]) {
+  for (const f of ["klyroo.css", "klyroo.preflight.css", "Klyroo.UI.lib.module.js", "klyroo-editor.js", "klyroo-calendar.js", "klyroo-color-picker.js", "klyroo-agent.js"]) {
     check(manifest.includes(`_content/Klyroo.UI/${f}`), `precompiled mode: static web asset _content/Klyroo.UI/${f}`);
   }
 

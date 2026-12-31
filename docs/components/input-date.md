@@ -28,7 +28,7 @@ Posts in static rendering too: the input is the browser's own date input.
     <KlyFormField Label="Appointment date" Description="Posted as yyyy-MM-dd." Field="FieldIdentifier.Create(() => Model!.Date)" class="w-full">
         <KlyInputDate @bind-Value="Model!.Date" data-testid="appointment" />
     </KlyFormField>
-    <KlyButton Type="ButtonType.Submit" Label="Book" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Book" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="appointment-saved">Booked: @Model!.Date?.ToString("yyyy-MM-dd")</p>
@@ -87,7 +87,7 @@ Date field with a calendar popup, with localized formatting. It binds to a DateO
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Culture` | `CultureInfo` |  | Source of the calendar's month and day names. Defaults to the format culture of the locale in effect (the regional current culture when it has the same language). |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
@@ -99,7 +99,7 @@ Date field with a calendar popup, with localized formatting. It binds to a DateO
 | `Ui` | `InputDateUi` |  | Per-instance class overrides of the slots of the input date, see InputDateUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `TValue` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<TValue>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 | `WeekStart` | `DayOfWeek?` |  | First column of the calendar. Defaults to the culture's first day of the week. Values: `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`. |
 
 #### Ui slots

@@ -88,14 +88,14 @@ Page navigation. With an address template every page is a link, so it works in s
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the landmark. Defaults to Pagination . |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the pagination: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the pagination: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `HrefTemplate` | `string` |  | Turns pages into links. {page} is replaced by the page number, for example /items?page={page} . The owner of the page reads the number from the URL and passes it as Page . |
 | `Page` (`@bind-Page`) | `int` | `1` | Current page, starting at 1. |
 | `PageSize` | `int` | `10` | Number of items on a page. With Total it gives the number of pages. Defaults to 10. |
 | `ShowControls` | `bool` | `true` | Previous and next buttons. |
 | `ShowFirstLast` | `bool` | `false` | Buttons jumping to the first and the last page. |
 | `SiblingCount` | `int` | `1` | Pages shown on each side of the current one. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the pagination, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size of the pagination, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Total` | `int` | `0` | Total number of items. The page count is ceil(Total / PageSize) , at least 1. |
 | `Ui` | `PaginationUi` |  | Per-instance class overrides of the slots of the pagination, see PaginationUi . They are merged after the theme and the Class parameter wins on the root slot. |
 

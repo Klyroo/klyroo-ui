@@ -58,7 +58,7 @@
 
     protected override void OnParametersSet()
     {
-        _previous = ResolveSlots(Options.ContentSurround, new Dictionary<string, string?> { ["direction"] = "previous" }, Ui, "root");
-        _next = ResolveSlots(Options.ContentSurround, new Dictionary<string, string?> { ["direction"] = "next" }, Ui, "root");
+        _previous = ResolveSlots(Options.ContentSurround, Ui, "root", ("direction", "previous"));
+        _next = ResolveSlots(Options.ContentSurround, Ui, "root", ("direction", "next"));
     }
 }

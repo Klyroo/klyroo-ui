@@ -18,8 +18,8 @@ public class KlyPageHeader : ContentView
     public static readonly BindableProperty HeadingLevelProperty = BindableProperty.Create(nameof(HeadingLevel), typeof(int), typeof(KlyPageHeader), 1, propertyChanged: (b, _, v) => PagesUi.Heading(((KlyPageHeader)b)._title, (int)v));
 
     private readonly Label _headline = PagesUi.Eyebrow();
-    private readonly Label _title = PagesUi.Text(30, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(16, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(30, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(16, KlyMauiTheme.TextMuted);
     private readonly FlexLayout _links = PagesUi.Row();
     private readonly ContentView _body = PagesUi.Slot();
 
@@ -37,7 +37,7 @@ public class KlyPageHeader : ContentView
 
         var root = new Grid { RowDefinitions = { new RowDefinition(GridLength.Auto), new RowDefinition(1) } };
         root.Add(new VerticalStackLayout { Padding = new Thickness(0, 32), Children = { _headline, _title, _description, _links, _body } }, 0, 0);
-        root.Add(PagesUi.Line(KlyTheme.Border), 0, 1);
+        root.Add(PagesUi.Line(KlyMauiTheme.Border), 0, 1);
         Content = root;
 
         SizeChanged += (_, _) => Relayout(Width);

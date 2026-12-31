@@ -65,8 +65,8 @@
     /// <summary>Id of the control inside. Defaults to a generated one.</summary>
     [Parameter] public string? Id { get; set; }
     /// <summary>Size passed to the controls inside, from <c>Xs</c> to <c>Xl</c>.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>The control, such as a <see cref="KlyInput"/>.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>
@@ -95,11 +95,9 @@
             if (_subscribed is not null) _subscribed.OnValidationStateChanged += OnValidationStateChanged;
         }
 
-        _slots = ResolveSlots(Options.FormField, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(Size),
-            ["required"] = VariantValue.Of(Required),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.FormField, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("required", VariantValue.Of(Required)));
 
         var error = ErrorText;
         _context = new FormFieldContext
@@ -109,7 +107,7 @@
             DescribedBy = FormFieldContext.Join(DescriptionId, HintId, error is null ? HelpId : ErrorId),
             Invalid = error is not null,
             Required = Required,
-            Size = Size,
+            Size = EffectiveSize,
         };
     }
 

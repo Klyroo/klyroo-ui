@@ -58,8 +58,5 @@
     private string Text(TValue value) => NumberCodec<TValue>.Instance.Display(value, Format, Culture ?? FormatCulture) ?? "—";
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.StatGroup, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.StatGroup, Ui, "root", ("surface", Surface is { } surface ? Wire.Of(surface) : null));
 }

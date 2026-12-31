@@ -131,7 +131,6 @@ nav:
     pages:
       - components/table
       - components/carousel
-      - components/chart
   - group: Blocks
     pages:
       - components/heading

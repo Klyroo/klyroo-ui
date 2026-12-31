@@ -10,7 +10,7 @@ public class KlyDashboardSearchButton : Border, ILayoutSidebarPart
     /// <summary>Identifies <see cref="Label"/>.</summary>
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(KlyDashboardSearchButton), "Search", propertyChanged: (b, _, v) => ((KlyDashboardSearchButton)b).ShowLabel((string)v));
 
-    private readonly KlyIcon _icon = new() { Name = KlyIconNames.Search, IconColor = KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
+    private readonly KlyIcon _icon = new() { Name = KlyIconNames.Search, IconColor = KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
     private readonly TextLabel _text = new() { Text = "Search", FontSize = 14, LineBreakMode = LineBreakMode.TailTruncation, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
     private readonly Button _button = new()
     {
@@ -29,11 +29,11 @@ public class KlyDashboardSearchButton : Border, ILayoutSidebarPart
     /// <summary>Creates a search button.</summary>
     public KlyDashboardSearchButton()
     {
-        this.Apply(new Surface(KlyTheme.Background, KlyTheme.BorderAccented, 1, KlyTheme.TextMuted));
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.Apply(new Surface(KlyMauiTheme.Background, KlyMauiTheme.BorderAccented, 1, KlyMauiTheme.TextMuted));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         MinimumHeightRequest = 40;
-        _text.SetThemeColor(TextLabel.TextColorProperty, KlyTheme.TextMuted);
-        _button.SetThemeColor(Button.TextColorProperty, KlyTheme.TextMuted);
+        _text.SetThemeColor(TextLabel.TextColorProperty, KlyMauiTheme.TextMuted);
+        _button.SetThemeColor(Button.TextColorProperty, KlyMauiTheme.TextMuted);
         _button.Clicked += (_, _) => Activate();
         _row.Add(_icon, 0);
         _row.Add(_text, 1);

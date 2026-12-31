@@ -12,7 +12,7 @@ public sealed record KlyCarouselItem(RenderFragment? Content)
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyCarousel"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record CarouselUi : ISlotOverrides
+public sealed record CarouselUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyCarousel"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -29,7 +29,7 @@ public sealed record CarouselUi : ISlotOverrides
     /// <summary>Classes merged into the <c>dot</c> slot of <see cref="KlyCarousel"/>, after the theme and the app configuration.</summary>
     public string? Dot { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "viewport" => Viewport,

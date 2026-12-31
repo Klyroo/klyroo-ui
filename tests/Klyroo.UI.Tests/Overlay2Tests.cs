@@ -21,10 +21,10 @@ public class Overlay2Tests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(DrawerDirection.Top, "top", "-translate-y-full")]
-    [InlineData(DrawerDirection.Left, "left", "-translate-x-full")]
-    [InlineData(DrawerDirection.Right, "right", "translate-x-full")]
-    public void Drawer_direction_picks_the_edge_classes(DrawerDirection direction, string name, string cssClass)
+    [InlineData(KlyDrawerDirection.Top, "top", "-translate-y-full")]
+    [InlineData(KlyDrawerDirection.Left, "left", "-translate-x-full")]
+    [InlineData(KlyDrawerDirection.Right, "right", "translate-x-full")]
+    public void Drawer_direction_picks_the_edge_classes(KlyDrawerDirection direction, string name, string cssClass)
     {
         var cut = Render<KlyDrawer>(p => p.Add(d => d.Direction, direction).Add(d => d.AriaLabel, "Panel"));
 
@@ -73,7 +73,7 @@ public class Overlay2Tests : KlyrooTestContext
     [Fact]
     public void Slideover_side_inset_and_ui_are_applied()
     {
-        var cut = Render<KlySlideover>(p => p.Add(s => s.Side, SlideoverSide.Left).Add(s => s.Inset, true)
+        var cut = Render<KlySlideover>(p => p.Add(s => s.Side, KlySlideoverSide.Left).Add(s => s.Inset, true)
             .Add(s => s.AriaLabel, "Nav").Add(s => s.Ui, new SlideoverUi { Content = "max-w-sm" }));
 
         var dialog = cut.Find("dialog");

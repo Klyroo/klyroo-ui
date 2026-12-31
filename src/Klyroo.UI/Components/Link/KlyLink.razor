@@ -84,11 +84,9 @@
         {
             return Resolver.Merge(Class, state);
         }
-        var themed = ResolveSlots(Options.Link, new Dictionary<string, string?>
-        {
-            ["active"] = VariantValue.Of(isActive),
-            ["disabled"] = VariantValue.Of(Disabled),
-        }, Ui, "base")["base"];
+        var themed = ResolveSlots(Options.Link, Ui, "base",
+            ("active", VariantValue.Of(isActive)),
+            ("disabled", VariantValue.Of(Disabled)))["base"];
         return state is null ? themed : Resolver.Merge(themed, state);
     }
 

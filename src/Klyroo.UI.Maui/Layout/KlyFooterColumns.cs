@@ -115,7 +115,7 @@ public class KlyFooterColumns : Grid
     private View BuildColumn(KlyFooterColumn column)
     {
         var heading = new Label { Text = column.Label, FontSize = 14, FontAttributes = FontAttributes.Bold };
-        heading.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
+        heading.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
         SemanticProperties.SetHeadingLevel(heading, LayoutParts.Heading(HeadingLevel));
 
         // Each link is a 40 unit touch target, which also spaces them (the web has 16 between lines of text).
@@ -127,9 +127,9 @@ public class KlyFooterColumns : Grid
     private View BuildLink(KlyFooterLink link)
     {
         var text = new Label { Text = link.Label, FontSize = 14, VerticalOptions = LayoutOptions.Center };
-        text.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        text.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
         var row = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Start, MinimumHeightRequest = 40 };
-        if (!string.IsNullOrEmpty(link.Icon)) row.Add(new KlyIcon { Name = link.Icon, Size = KlySize.Sm, IconColor = KlyTheme.TextMuted });
+        if (!string.IsNullOrEmpty(link.Icon)) row.Add(new KlyIcon { Name = link.Icon, Size = KlySize.Sm, IconColor = KlyMauiTheme.TextMuted });
         row.Add(text);
         row.IsEnabled = !link.Disabled;
         if (!link.Disabled) row.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Tap(link)) });

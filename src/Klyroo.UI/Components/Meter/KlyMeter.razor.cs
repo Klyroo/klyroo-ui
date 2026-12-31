@@ -1,16 +1,5 @@
 namespace Klyroo.UI;
 
-/// <summary>The drawing of a <see cref="KlyMeter"/>.</summary>
-public enum KlyMeterLayout
-{
-    /// <summary>A horizontal bar.</summary>
-    Bar,
-    /// <summary>A ring with the value in its center.</summary>
-    Ring,
-    /// <summary>Discrete levels, the ones up to <see cref="KlyMeter.CurrentLevel"/> highlighted.</summary>
-    Scale,
-}
-
 /// <summary>One segment of a <see cref="KlyMeter"/>.</summary>
 /// <param name="Label">The segment label, shown as a tooltip and in the legend.</param>
 /// <param name="Value">The segment size, in the same unit as <see cref="KlyMeter.Max"/>.</param>

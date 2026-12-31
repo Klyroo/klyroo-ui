@@ -10,7 +10,7 @@ public class KlyPageLinks : ContentView
     /// <summary>Identifies <see cref="HeadingLevel"/>.</summary>
     public static readonly BindableProperty HeadingLevelProperty = BindableProperty.Create(nameof(HeadingLevel), typeof(int?), typeof(KlyPageLinks), null, propertyChanged: (b, _, v) => PagesUi.Heading(((KlyPageLinks)b)._title, (int?)v));
 
-    private readonly Label _title = PagesUi.Text(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _title = PagesUi.Text(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
     private readonly VerticalStackLayout _list = new();
 
     /// <summary>Creates a list of links.</summary>
@@ -45,7 +45,7 @@ public class KlyPageLinks : ContentView
 
     private Grid Row(PageLinkItem link)
     {
-        var color = link.Active ? KlyTheme.Resolve(KlyColor.Primary).Text : KlyTheme.TextMuted;
+        var color = link.Active ? KlyMauiTheme.Resolve(KlyColor.Primary).Text : KlyMauiTheme.TextMuted;
         var label = PagesUi.Text(14, color, link.Active ? FontAttributes.Bold : FontAttributes.None);
         label.Text = link.Label;
         label.IsVisible = true;

@@ -89,7 +89,7 @@ else
     protected override void OnParametersSet()
     {
         _culture = Culture ?? FormatCulture;
-        _slots = ResolveSlots(Options.Calendar, new Dictionary<string, string?> { ["size"] = VariantValue.Of(EffectiveSize) }, Ui, "root");
+        _slots = ResolveSlots(Options.Calendar, Ui, "root", ("size", VariantValue.Of(EffectiveSize)));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
@@ -148,7 +148,7 @@ else
                       data-icon-next="@IconRender.Svg(Options.Icons, Options.Icons.ChevronRight, "size-4")"
                       disabled="@(Disabled ? "" : null)"
                       class="@binding.WithFieldClass(_slots["root"])"
-                      data-color="@Color.Value"
+                      data-color="@EffectiveColor.Value"
                       data-cls-header="@_slots["header"]"
                       data-cls-heading="@_slots["heading"]"
                       data-cls-nav="@_slots["nav"]"

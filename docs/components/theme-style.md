@@ -20,7 +20,7 @@ Normally KlyThemeStyle goes in &lt;head> without parameters and renders nothing 
         {
             var current = palette;
             <KlyButton Label="@current.Name" Size="KlySize.Sm" Color="KlyColor.Neutral"
-                      Variant="@(current == _primary ? ButtonVariant.Solid : ButtonVariant.Outline)"
+                      Variant="@(current == _primary ? KlyButtonVariant.Solid : KlyButtonVariant.Outline)"
                       aria-pressed="@(current == _primary ? "true" : "false")"
                       data-testid="@($"palette-{current.Name}")"
                       OnClick="@(() => Select(current))" />
@@ -29,8 +29,8 @@ Normally KlyThemeStyle goes in &lt;head> without parameters and renders nothing 
 
     <div class="flex flex-wrap items-center gap-3">
         <KlyButton Label="Primary" data-testid="palette-primary" />
-        <KlyButton Label="Soft" Variant="ButtonVariant.Soft" />
-        <KlyButton Label="Outline" Variant="ButtonVariant.Outline" />
+        <KlyButton Label="Soft" Variant="KlyButtonVariant.Soft" />
+        <KlyButton Label="Outline" Variant="KlyButtonVariant.Outline" />
         <KlyBadge Label="Primary" Variant="KlyVariant.Subtle" />
         <KlyBadge Label="tertiary" Color="@("tertiary")" Variant="KlyVariant.Solid" data-testid="palette-tertiary" />
     </div>

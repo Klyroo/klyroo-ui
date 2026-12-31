@@ -30,7 +30,7 @@ public class KlyProgress : VerticalStackLayout
     /// <summary>Identifies <see cref="Animation"/>.</summary>
     public static readonly BindableProperty AnimationProperty = BindableProperty.Create(nameof(Animation), typeof(KlyProgressAnimation), typeof(KlyProgress), KlyProgressAnimation.Carousel, propertyChanged: (b, _, _) => ((KlyProgress)b).RestartSlide());
 
-    private readonly Label _status = DisplayParts.NewLabel(14, KlyTheme.TextMuted);
+    private readonly Label _status = DisplayParts.NewLabel(14, KlyMauiTheme.TextMuted);
     private readonly Border _track = new() { StrokeThickness = 1, Padding = 0 };
     private readonly AbsoluteLayout _plot = new();
     private readonly Border _indicator = new() { StrokeThickness = 1, Padding = 0 };
@@ -43,8 +43,8 @@ public class KlyProgress : VerticalStackLayout
         Spacing = 8;
         HorizontalOptions = LayoutOptions.Fill;
         _status.HorizontalTextAlignment = TextAlignment.End;
-        _track.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
-        _track.SetStroke(KlyTheme.BorderAccented);
+        _track.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
+        _track.SetStroke(KlyMauiTheme.BorderAccented);
         _track.SetRadius(9999);
         _indicator.SetRadius(9999);
         AbsoluteLayout.SetLayoutFlags(_indicator, AbsoluteLayoutFlags.SizeProportional);
@@ -113,7 +113,7 @@ public class KlyProgress : VerticalStackLayout
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         _indicator.SetThemeColor(BackgroundColorProperty, set.Fill);
         _indicator.SetStroke(set.Text);
         var (height, statusSize) = Size switch
@@ -147,7 +147,7 @@ public class KlyProgress : VerticalStackLayout
             {
                 _steps.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
                 var state = StepState(i);
-                var label = DisplayParts.NewLabel(14, state == "active" ? KlyTheme.Resolve(Color).Text : state == "completed" ? KlyTheme.Text : KlyTheme.TextMuted, state == "active" ? FontAttributes.Bold : FontAttributes.None);
+                var label = DisplayParts.NewLabel(14, state == "active" ? KlyMauiTheme.Resolve(Color).Text : state == "completed" ? KlyMauiTheme.Text : KlyMauiTheme.TextMuted, state == "active" ? FontAttributes.Bold : FontAttributes.None);
                 label.Text = steps[i];
                 label.HorizontalOptions = i == 0 ? LayoutOptions.Start : i == steps.Count - 1 ? LayoutOptions.End : LayoutOptions.Center;
                 _steps.Add(label, i);

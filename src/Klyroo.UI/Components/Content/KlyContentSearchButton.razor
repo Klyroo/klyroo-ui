@@ -6,7 +6,7 @@
     variant and size. A click is handled in the browser (js/content.js), which opens the search by clicking the hidden
     trigger of its modal, so it works in static rendering and focus returns to the button when the search closes.
 *@
-<KlyButton Color="Color" Variant="Variant" Size="Size" Square="Collapsed" Class="@_slots["root"]" Ui="_buttonUi"
+<KlyButton Color="Color" Variant="Variant" Size="EffectiveSize" Square="Collapsed" Class="@_slots["root"]" Ui="_buttonUi"
           aria-haspopup="dialog" aria-keyshortcuts="@(Keys is null ? "Control+K Meta+K" : null)" aria-label="@(Collapsed ? ButtonLabel : null)" data-kly-content-search-open="@For"
           @attributes="AdditionalAttributes">
     <LeadingIcon>@RenderIcon(Options.Icons.Search, "size-5")</LeadingIcon>
@@ -61,10 +61,10 @@
     /// <summary>Semantic color of the content search button: a built-in <see cref="KlyColor"/> or the name of a color you defined.</summary>
     [Parameter] public KlyColor Color { get; set; } = KlyColor.Neutral;
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Link</c>.</summary>
-    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Outline;
+    [Parameter] public KlyButtonVariant Variant { get; set; } = KlyButtonVariant.Outline;
     /// <summary>Size of the content search button, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>
     /// Per-instance class overrides of the slots of the content search button, see <see cref="ContentSearchButtonUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -72,10 +72,7 @@
 
     protected override void OnParametersSet()
     {
-        _slots = ResolveSlots(Options.ContentSearchButton, new Dictionary<string, string?>
-        {
-            ["collapsed"] = VariantValue.Of(Collapsed),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ContentSearchButton, Ui, "root", ("collapsed", VariantValue.Of(Collapsed)));
         // The label of the button holds the text and the keys side by side.
         _buttonUi = new ButtonUi { Label = _slots["buttonLabel"] };
     }

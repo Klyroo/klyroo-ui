@@ -20,7 +20,7 @@ public sealed record KlySplitterPanel
 }
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlySplitter"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record SplitterUi : ISlotOverrides
+public sealed record SplitterUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlySplitter"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -29,7 +29,7 @@ public sealed record SplitterUi : ISlotOverrides
     /// <summary>Classes merged into the <c>handle</c> slot of <see cref="KlySplitter"/>, after the theme and the app configuration.</summary>
     public string? Handle { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "panel" => Panel,

@@ -2,7 +2,7 @@
 @inherits KlyComponentBase
 @using System.Globalization
 
-<div data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<div data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     @if (Status && !Indeterminate)
     {
         @* The value is already exposed by the progressbar: the visible copy is hidden to avoid reading it twice. *@
@@ -52,11 +52,11 @@
     /// <summary>
     /// Semantic color of the progress: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the progress, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <summary>Motion of the indeterminate bar. It stops, leaving a full faded bar, when the user prefers reduced motion.</summary>
     [Parameter] public KlyProgressAnimation Animation { get; set; } = KlyProgressAnimation.Carousel;
@@ -85,9 +85,7 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Progress, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(Size),
-            ["animation"] = !Indeterminate ? "none" : Animation == KlyProgressAnimation.Swing ? "swing" : "carousel",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Progress, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("animation", !Indeterminate ? "none" : Animation == KlyProgressAnimation.Swing ? "swing" : "carousel"));
 }

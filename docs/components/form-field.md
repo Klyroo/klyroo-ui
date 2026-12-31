@@ -12,7 +12,7 @@ Label, description, hint and validation message wired to the control inside.
 <EditForm Model="Model" FormName="signup" OnValidSubmit="Submit" class="flex w-full max-w-sm flex-col gap-4" novalidate>
     <DataAnnotationsValidator />
     <KlyFormField Label="Email" Required Field="FieldIdentifier.Create(() => Model!.Email)" Description="We never share it.">
-        <KlyInput Type="InputType.Email" @bind-Value="Model!.Email" Placeholder="you@example.com" />
+        <KlyInput Type="KlyInputType.Email" @bind-Value="Model!.Email" Placeholder="you@example.com" />
     </KlyFormField>
     <KlyFormField Label="Role" Hint="Optional">
         <KlySelect @bind-Value="Model!.Role" Items="Roles" Placeholder="Pick one" />
@@ -21,7 +21,7 @@ Label, description, hint and validation message wired to the control inside.
         <KlyTextarea @bind-Value="Model!.Bio" Rows="3" />
     </KlyFormField>
     <KlyCheckbox @bind-Value="Model!.Newsletter" Label="Send me the newsletter" />
-    <KlyButton Type="ButtonType.Submit" Label="Create account" Block />
+    <KlyButton Type="KlyButtonType.Submit" Label="Create account" Block />
     @if (_done)
     {
         <KlyAlert Title="Account created" Color="KlyColor.Success" Variant="KlyVariant.Soft" Icon='KlyIcons.Named("circle-check")' />
@@ -74,7 +74,7 @@ Wrapper that gives a control its label, description, hint and error, and ties th
 | `Id` | `string` |  | Id of the control inside. Defaults to a generated one. |
 | `Label` | `string` |  | Label of the control, tied to it with for . |
 | `Required` | `bool` | `false` | Marks the label and the control as required. |
-| `Size` | `KlySize` | `KlySize.Md` | Size passed to the controls inside, from Xs to Xl . Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size passed to the controls inside, from Xs to Xl . Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Ui` | `FormFieldUi` |  | Per-instance class overrides of the slots of the form field, see FormFieldUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Slots

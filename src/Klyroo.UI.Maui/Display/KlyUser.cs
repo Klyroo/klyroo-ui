@@ -94,7 +94,7 @@ public class KlyUser : VerticalStackLayout
         if (Contacts is { Count: > 0 } contacts)
         {
             var list = new VerticalStackLayout { Spacing = 6, Padding = new Thickness(0, 8, 0, 0) };
-            var top = DisplayParts.Divider(KlyTheme.Border);
+            var top = DisplayParts.Divider(KlyMauiTheme.Border);
             Children.Add(top);
             foreach (var contact in contacts) list.Children.Add(BuildContact(contact));
             Children.Add(list);
@@ -122,9 +122,9 @@ public class KlyUser : VerticalStackLayout
         };
         var vertical = Orientation == KlyOrientation.Vertical;
 
-        var name = DisplayParts.NewLabel(nameSize, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.TailTruncation);
+        var name = DisplayParts.NewLabel(nameSize, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.TailTruncation);
         DisplayParts.Show(name, Name);
-        var description = DisplayParts.NewLabel(descriptionSize, KlyTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
+        var description = DisplayParts.NewLabel(descriptionSize, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
         DisplayParts.Show(description, Description);
         if (vertical)
         {
@@ -160,7 +160,7 @@ public class KlyUser : VerticalStackLayout
         }
 
         // The whole user is one tap target when it goes somewhere, and one thing for a screen reader: name, then description.
-        root.SetRadius(KlyTheme.RadiusOf(1));
+        root.SetRadius(KlyMauiTheme.RadiusOf(1));
         DisplayParts.Tap(root, Tap);
         if (Href is not null)
         {
@@ -178,12 +178,12 @@ public class KlyUser : VerticalStackLayout
         if (AvatarIcon is not null || empty)
         {
             var diameter = KlyAvatarGroup.DiameterOf(Size);
-            var tile = DisplayParts.Tile(diameter, diameter / 2, AvatarColor is { } c ? KlyTheme.Resolve(c).Fill.WithAlpha(0.15f) : KlyTheme.BackgroundAccented);
+            var tile = DisplayParts.Tile(diameter, diameter / 2, AvatarColor is { } c ? KlyMauiTheme.Resolve(c).Fill.WithAlpha(0.15f) : KlyMauiTheme.BackgroundAccented);
             tile.Content = AvatarIcon ?? new KlyIcon
             {
                 Name = "user",
                 Size = Size is KlySize.Xs or KlySize.Sm ? KlySize.Sm : KlySize.Md,
-                IconColor = AvatarColor is { } color ? KlyTheme.Resolve(color).Text : KlyTheme.Text,
+                IconColor = AvatarColor is { } color ? KlyMauiTheme.Resolve(color).Text : KlyMauiTheme.Text,
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center,
             };
@@ -205,7 +205,7 @@ public class KlyUser : VerticalStackLayout
         row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         if (!string.IsNullOrEmpty(contact.Icon))
         {
-            row.Add(DisplayParts.SmallIcon(contact.Icon, KlyTheme.TextMuted), 0);
+            row.Add(DisplayParts.SmallIcon(contact.Icon, KlyMauiTheme.TextMuted), 0);
         }
 
         View value;
@@ -215,7 +215,7 @@ public class KlyUser : VerticalStackLayout
         }
         else
         {
-            var text = DisplayParts.NewLabel(12, KlyTheme.Text, lineBreak: LineBreakMode.TailTruncation);
+            var text = DisplayParts.NewLabel(12, KlyMauiTheme.Text, lineBreak: LineBreakMode.TailTruncation);
             text.Text = contact.Value;
             text.VerticalTextAlignment = TextAlignment.Center;
             value = text;

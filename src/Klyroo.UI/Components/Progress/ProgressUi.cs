@@ -3,7 +3,7 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of <see cref="KlyProgress"/> slots.</summary>
-public sealed record ProgressUi : ISlotOverrides
+public sealed record ProgressUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyProgress"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -18,7 +18,7 @@ public sealed record ProgressUi : ISlotOverrides
     /// <summary>Classes merged into the <c>step</c> slot of <see cref="KlyProgress"/>, after the theme and the app configuration.</summary>
     public string? Step { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "status" => Status,

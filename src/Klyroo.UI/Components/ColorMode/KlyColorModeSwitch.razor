@@ -5,7 +5,7 @@
     A switch that is on in dark mode. Its look follows the "dark" class of the page through CSS; the browser script keeps
     the checkbox in sync and writes the choice. Nothing goes through .NET, so it works on static pages.
 *@
-<div class="@_slots["root"]" data-color="@Color.Value" @attributes="AdditionalAttributes">
+<div class="@_slots["root"]" data-color="@EffectiveColor.Value" @attributes="AdditionalAttributes">
     @* A label, like KlySwitch: on a touch screen its ::after is the 44px hit area, and a tap there toggles the input. *@
     <label class="@_slots["container"]">
         <input type="checkbox" role="switch" id="@_id" class="@_slots["input"]" data-kly-color-mode="switch"
@@ -30,11 +30,11 @@
     /// <summary>
     /// Semantic color of the color mode switch: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the color mode switch, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <summary>Visible label. Without it the switch needs <see cref="AriaLabel"/>.</summary>
     [Parameter] public string? Label { get; set; }
@@ -49,6 +49,6 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("colormode");
-        _slots = ResolveSlots(Options.ColorModeSwitch, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "root");
+        _slots = ResolveSlots(Options.ColorModeSwitch, Ui, "root", ("size", VariantValue.Of(EffectiveSize)));
     }
 }

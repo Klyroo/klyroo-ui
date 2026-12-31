@@ -14,7 +14,7 @@ public class ControlTests
 
         Assert.Equal(fontSize, button.FontSize);
         Assert.Equal(minHeight, button.MinimumHeightRequest);
-        Assert.Equal((int)KlyTheme.Radius, button.CornerRadius);
+        Assert.Equal((int)KlyMauiTheme.Radius, button.CornerRadius);
     }
 
     [Fact]
@@ -38,7 +38,7 @@ public class ControlTests
         var button = new KlyButton { Text = "Go" };
         Assert.Equal(1, button.BorderWidth);
 
-        button.Variant = ButtonVariant.Ghost;
+        button.Variant = KlyButtonVariant.Ghost;
         Assert.Equal(0, button.BorderWidth);
     }
 
@@ -50,10 +50,10 @@ public class ControlTests
         var label = Assert.IsType<Label>(badge.Content);
         Assert.Equal("New", label.Text);
         Assert.Equal(10, label.FontSize);
-        Assert.Equal(KlyTheme.Radius * 0.5, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)badge.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius * 0.5, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)badge.StrokeShape!).CornerRadius.TopLeft);
 
         badge.Size = KlySize.Md;
-        Assert.Equal(KlyTheme.Radius, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)badge.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)badge.StrokeShape!).CornerRadius.TopLeft);
     }
 
     [Theory]
@@ -149,7 +149,7 @@ public class ControlTests
         Assert.Equal(2, input.StrokeThickness);
 
         input.Invalid = false;
-        input.Variant = FieldVariant.Soft;
+        input.Variant = KlyFieldVariant.Soft;
         Assert.Equal(0, input.StrokeThickness);
     }
 

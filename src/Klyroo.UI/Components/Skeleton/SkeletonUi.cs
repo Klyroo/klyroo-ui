@@ -3,12 +3,12 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of <see cref="KlySkeleton"/> slots.</summary>
-public sealed record SkeletonUi : ISlotOverrides
+public sealed record SkeletonUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>base</c> slot of <see cref="KlySkeleton"/>, after the theme and the app configuration.</summary>
     public string? Base { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "base" => Base,
         _ => null,

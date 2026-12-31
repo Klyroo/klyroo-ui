@@ -67,7 +67,7 @@ public class KlyFacts : KlyBlockBase
             _stack.Children.Add(BuildList(visible));
             if (remaining > 0)
             {
-                _stack.Children.Add(DisplayParts.TextButton(string.Format(ShowMoreFormat, remaining), KlyTheme.TextMuted, 12, () =>
+                _stack.Children.Add(DisplayParts.TextButton(string.Format(ShowMoreFormat, remaining), KlyMauiTheme.TextMuted, 12, () =>
                 {
                     _reveal.More(items.Count, Max, Step);
                     Rebuild();
@@ -76,7 +76,7 @@ public class KlyFacts : KlyBlockBase
         }
         else
         {
-            var none = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var none = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             none.Text = "—";
             _stack.Children.Add(none);
         }
@@ -90,17 +90,17 @@ public class KlyFacts : KlyBlockBase
             var header = new Grid { ColumnSpacing = 8 };
             header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
             header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-            var title = DisplayParts.NewLabel(12, KlyTheme.TextHighlighted, FontAttributes.Bold);
+            var title = DisplayParts.NewLabel(12, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
             title.Text = group.Title;
             header.Add(title, 0);
             if (!string.IsNullOrEmpty(group.Aside))
             {
-                var aside = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+                var aside = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
                 aside.Text = group.Aside;
                 header.Add(aside, 1);
             }
             box.Children.Add(header);
-            box.Children.Add(DisplayParts.Divider(KlyTheme.Border));
+            box.Children.Add(DisplayParts.Divider(KlyMauiTheme.Border));
         }
         box.Children.Add(BuildList(group.Items));
         return box;
@@ -111,7 +111,7 @@ public class KlyFacts : KlyBlockBase
         var list = new VerticalStackLayout { Spacing = 8 };
         for (var i = 0; i < facts.Count; i++)
         {
-            if (i > 0) list.Children.Add(DisplayParts.Divider(KlyTheme.Border));
+            if (i > 0) list.Children.Add(DisplayParts.Divider(KlyMauiTheme.Border));
             list.Children.Add(BuildRow(facts[i]));
         }
         return list;
@@ -127,17 +127,17 @@ public class KlyFacts : KlyBlockBase
         var labelRow = new HorizontalStackLayout { Spacing = 6 };
         if (!string.IsNullOrEmpty(fact.Icon))
         {
-            var icon = DisplayParts.SmallIcon(fact.Icon, KlyTheme.TextMuted);
+            var icon = DisplayParts.SmallIcon(fact.Icon, KlyMauiTheme.TextMuted);
             AutomationProperties.SetIsInAccessibleTree(icon, false);
             labelRow.Children.Add(icon);
         }
-        var label = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+        var label = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
         label.Text = fact.Label;
         labelRow.Children.Add(label);
         var term = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center, Children = { labelRow } };
         if (!string.IsNullOrEmpty(fact.Hint))
         {
-            var hint = DisplayParts.NewLabel(12, KlyTheme.TextDimmed);
+            var hint = DisplayParts.NewLabel(12, KlyMauiTheme.TextDimmed);
             hint.Text = fact.Hint;
             term.Children.Add(hint);
         }
@@ -156,7 +156,7 @@ public class KlyFacts : KlyBlockBase
         }
         else if (isEmpty)
         {
-            var empty = DisplayParts.NewLabel(14, KlyTheme.TextDimmed);
+            var empty = DisplayParts.NewLabel(14, KlyMauiTheme.TextDimmed);
             empty.Text = "—";
             value.Children.Add(empty);
         }
@@ -166,7 +166,7 @@ public class KlyFacts : KlyBlockBase
         }
         else
         {
-            var text = fact.Emphasis ? KlyTheme.TextHighlighted : fact.Color is { } color ? KlyTheme.Resolve(color).Text : KlyTheme.Text;
+            var text = fact.Emphasis ? KlyMauiTheme.TextHighlighted : fact.Color is { } color ? KlyMauiTheme.Resolve(color).Text : KlyMauiTheme.Text;
             var label2 = DisplayParts.NewLabel(14, text, fact.Emphasis ? FontAttributes.Bold : FontAttributes.None);
             label2.Text = fact.Value;
             label2.HorizontalTextAlignment = TextAlignment.End;

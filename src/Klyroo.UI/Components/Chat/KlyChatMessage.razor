@@ -69,7 +69,7 @@
     private bool _hasLeading;
 
     /// <summary>Who wrote it: tints nothing, but sets the default side and look, and the accessible name of the message.</summary>
-    [Parameter] public ChatRole Role { get; set; } = ChatRole.Assistant;
+    [Parameter] public KlyChatRole Role { get; set; } = KlyChatRole.Assistant;
 
     /// <summary>The message, as markup. Rendering markdown is the app's job; nothing here parses it.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -81,10 +81,10 @@
     [Parameter] public bool Streaming { get; set; }
 
     /// <summary>The side of the conversation. A user message sits on the right, the others on the left.</summary>
-    [Parameter] public ChatSide? Side { get; set; }
+    [Parameter] public KlyChatSide? Side { get; set; }
 
     /// <summary>The surface of the message. A user message is soft, the others have none.</summary>
-    [Parameter] public ChatMessageVariant? Variant { get; set; }
+    [Parameter] public KlyChatMessageVariant? Variant { get; set; }
     /// <summary>Semantic color of the chat message: a built-in <see cref="KlyColor"/> or the name of a color you defined.</summary>
     [Parameter] public KlyColor Color { get; set; } = KlyColor.Neutral;
 
@@ -123,20 +123,18 @@
         _role = ChatValue.Of(Role);
         _author = Role switch
         {
-            ChatRole.User => Messages.ChatUser,
-            ChatRole.System => Messages.ChatSystem,
+            KlyChatRole.User => Messages.ChatUser,
+            KlyChatRole.System => Messages.ChatSystem,
             _ => Messages.ChatAssistant,
         };
         _hasLeading = Leading is not null || Icon is not null || AvatarSrc is not null || AvatarAlt is not null || AvatarText is not null;
-        var side = Side ?? (Role == ChatRole.User ? ChatSide.Right : ChatSide.Left);
-        var variant = Variant ?? (Role == ChatRole.User ? ChatMessageVariant.Soft : ChatMessageVariant.Naked);
-        _slots = ResolveSlots(Options.ChatMessage, new Dictionary<string, string?>
-        {
-            ["side"] = ChatValue.Of(side),
-            ["variant"] = ChatValue.Of(variant),
-            ["role"] = _role,
-            ["compact"] = VariantValue.Of(Compact),
-            ["streaming"] = VariantValue.Of(Streaming),
-        }, Ui, "root");
+        var side = Side ?? (Role == KlyChatRole.User ? KlyChatSide.Right : KlyChatSide.Left);
+        var variant = Variant ?? (Role == KlyChatRole.User ? KlyChatMessageVariant.Soft : KlyChatMessageVariant.Naked);
+        _slots = ResolveSlots(Options.ChatMessage, Ui, "root",
+            ("side", ChatValue.Of(side)),
+            ("variant", ChatValue.Of(variant)),
+            ("role", _role),
+            ("compact", VariantValue.Of(Compact)),
+            ("streaming", VariantValue.Of(Streaming)));
     }
 }

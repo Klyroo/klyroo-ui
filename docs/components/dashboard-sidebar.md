@@ -73,8 +73,8 @@ The collapse button and the mobile toggle are separate components, placed in the
                 </KlyDashboardNavbar>
                 <KlyDashboardToolbar>
                     <Left>
-                        <KlyButton Label="All" Size="KlySize.Sm" Variant="ButtonVariant.Soft" Color="KlyColor.Neutral" />
-                        <KlyButton Label="Unread" Size="KlySize.Sm" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" />
+                        <KlyButton Label="All" Size="KlySize.Sm" Variant="KlyButtonVariant.Soft" Color="KlyColor.Neutral" />
+                        <KlyButton Label="Unread" Size="KlySize.Sm" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" />
                     </Left>
                 </KlyDashboardToolbar>
             </Header>
@@ -92,7 +92,7 @@ The collapse button and the mobile toggle are separate components, placed in the
             <Header>
                 <KlyDashboardNavbar Title="Message" Toggle="false">
                     <Right>
-                        <KlyButton Label="Reply" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
+                        <KlyButton Label="Reply" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
                     </Right>
                 </KlyDashboardNavbar>
             </Header>

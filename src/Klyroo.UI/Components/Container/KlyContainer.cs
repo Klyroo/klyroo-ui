@@ -23,7 +23,7 @@ public sealed class KlyContainer : KlyComponentBase
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Container, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "base");
+        _slots = ResolveSlots(Options.Container, Ui, "base", ("size", VariantValue.Of(Size)));
 
     /// <inheritdoc />
     protected override void BuildRenderTree(RenderTreeBuilder builder)

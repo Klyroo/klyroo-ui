@@ -39,18 +39,18 @@ public class KlyBadge : Border
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(Variant, KlyTheme.Resolve(Color));
+        var surface = Surface.For(Variant, KlyMauiTheme.Resolve(Color));
         this.Apply(surface);
         _label.SetThemeColor(Label.TextColorProperty, surface.Text);
 
         // Padding, font and radius follow the web theme: small badges have the small radius, the others the base one.
         var (padding, fontSize, radius) = Size switch
         {
-            KlySize.Xs => (new Thickness(4, 2), 10d, KlyTheme.RadiusOf(0.5)),
-            KlySize.Sm => (new Thickness(6, 4), 11d, KlyTheme.RadiusOf(0.5)),
-            KlySize.Md => (new Thickness(8, 4), 12d, KlyTheme.RadiusOf(1)),
-            KlySize.Lg => (new Thickness(8, 4), 14d, KlyTheme.RadiusOf(1)),
-            KlySize.Xl => (new Thickness(10, 4), 16d, KlyTheme.RadiusOf(1)),
+            KlySize.Xs => (new Thickness(4, 2), 10d, KlyMauiTheme.RadiusOf(0.5)),
+            KlySize.Sm => (new Thickness(6, 4), 11d, KlyMauiTheme.RadiusOf(0.5)),
+            KlySize.Md => (new Thickness(8, 4), 12d, KlyMauiTheme.RadiusOf(1)),
+            KlySize.Lg => (new Thickness(8, 4), 14d, KlyMauiTheme.RadiusOf(1)),
+            KlySize.Xl => (new Thickness(10, 4), 16d, KlyMauiTheme.RadiusOf(1)),
             _ => throw new ArgumentOutOfRangeException(nameof(Size), Size, null),
         };
         Padding = padding;

@@ -43,14 +43,14 @@ internal sealed class InputsColorArea : ThemedGraphicsView
 
     public override void Draw(ICanvas canvas, RectF dirtyRect)
     {
-        var radius = (float)KlyTheme.RadiusOf(1);
+        var radius = (float)KlyMauiTheme.RadiusOf(1);
         canvas.FillColor = InputsColor.ToColor(_hue, 1, 1);
         canvas.FillRoundedRectangle(dirtyRect, radius);
         canvas.SetFillPaint(Gradient(Colors.White, Colors.White.WithAlpha(0), new Point(0, 0), new Point(1, 0)), dirtyRect);
         canvas.FillRoundedRectangle(dirtyRect, radius);
         canvas.SetFillPaint(Gradient(Colors.Black.WithAlpha(0), Colors.Black, new Point(0, 0), new Point(0, 1)), dirtyRect);
         canvas.FillRoundedRectangle(dirtyRect, radius);
-        canvas.StrokeColor = KlyTheme.BorderAccented.Resolve();
+        canvas.StrokeColor = KlyMauiTheme.BorderAccented.Resolve();
         canvas.StrokeSize = 1;
         canvas.DrawRoundedRectangle(dirtyRect.Inflate(-0.5f, -0.5f), radius);
 

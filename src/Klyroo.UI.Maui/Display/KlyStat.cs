@@ -33,12 +33,12 @@ public class KlyStat<TValue> : KlyBlockBase
     /// <summary>Identifies <see cref="Caption"/>.</summary>
     public static readonly BindableProperty CaptionProperty = BindableProperty.Create(nameof(Caption), typeof(string), typeof(KlyStat<TValue>), null, propertyChanged: Update);
 
-    private readonly Label _title = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
-    private readonly Label _value = DisplayParts.NewLabel(24, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
-    private readonly Label _unit = DisplayParts.NewLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
+    private readonly Label _title = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
+    private readonly Label _value = DisplayParts.NewLabel(24, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
+    private readonly Label _unit = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
     private readonly KlyBadge _delta = new() { Variant = KlyVariant.Subtle, Size = KlySize.Sm, VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.End, IsVisible = false };
     private readonly DisplaySparkline _sparkline = new() { IsVisible = false };
-    private readonly Label _caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+    private readonly Label _caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
 
     /// <summary>Creates a stat.</summary>
     public KlyStat() : base(KlySurface.Muted, 8)

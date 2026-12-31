@@ -14,11 +14,11 @@ internal sealed class InputsCalendarDay : Border
         HeightRequest = dimension;
 
         // A day in the range has square corners so that the range reads as one band.
-        this.SetRadius(inRange ? 0 : KlyTheme.RadiusOf(1));
+        this.SetRadius(inRange ? 0 : KlyMauiTheme.RadiusOf(1));
         KlyThemeColor background = KlyThemeColor.Transparent;
         KlyThemeColor stroke = KlyThemeColor.Transparent;
         var thickness = 0d;
-        var textColor = KlyTheme.Text;
+        var textColor = KlyMauiTheme.Text;
         if (selected)
         {
             background = set.Fill;
@@ -35,7 +35,7 @@ internal sealed class InputsCalendarDay : Border
             stroke = set.Text;
             thickness = 1;
         }
-        if (disabled) textColor = KlyTheme.TextDimmed;
+        if (disabled) textColor = KlyMauiTheme.TextDimmed;
         this.SetThemeColor(BackgroundColorProperty, background);
         this.SetStroke(stroke);
         StrokeThickness = thickness;

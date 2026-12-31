@@ -25,10 +25,10 @@ internal static partial class PagesPost
     public static View Author(KlyPostAuthor author, KlySize size)
     {
         var avatar = new KlyAvatar { Source = author.AvatarSource, Text = author.Name, Alt = author.Name, Size = size, VerticalOptions = LayoutOptions.Center };
-        var name = PagesUi.Text(14, KlyTheme.TextHighlighted);
+        var name = PagesUi.Text(14, KlyMauiTheme.TextHighlighted);
         name.Text = author.Name;
         name.IsVisible = true;
-        var description = PagesUi.Text(12, KlyTheme.TextMuted);
+        var description = PagesUi.Text(12, KlyMauiTheme.TextMuted);
         PagesUi.Show(description, author.Description);
         var grid = new Grid
         {

@@ -9,7 +9,7 @@ public class KlyColorPicker : VerticalStackLayout, IInputsFieldTarget
     /// <summary>Identifies <see cref="Value"/>.</summary>
     public static readonly BindableProperty ValueProperty = BindableProperty.Create(nameof(Value), typeof(string), typeof(KlyColorPicker), null, BindingMode.TwoWay, propertyChanged: (b, o, v) => ((KlyColorPicker)b).ShowValue((string?)o, (string?)v));
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(FieldVariant), typeof(KlyColorPicker), FieldVariant.Outline, propertyChanged: (b, _, v) => ((KlyColorPicker)b)._hex.Variant = (FieldVariant)v);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyFieldVariant), typeof(KlyColorPicker), KlyFieldVariant.Outline, propertyChanged: (b, _, v) => ((KlyColorPicker)b)._hex.Variant = (KlyFieldVariant)v);
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyColorPicker), KlyColor.Primary, propertyChanged: (b, _, v) => ((KlyColorPicker)b)._hex.Color = (KlyColor)v);
     /// <summary>Identifies <see cref="Size"/>.</summary>
@@ -35,8 +35,8 @@ public class KlyColorPicker : VerticalStackLayout, IInputsFieldTarget
         Spacing = 12;
         MaximumWidthRequest = 256;
         HorizontalOptions = LayoutOptions.Fill;
-        _swatch.SetRadius(KlyTheme.RadiusOf(1));
-        _swatch.SetStroke(KlyTheme.BorderAccented);
+        _swatch.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _swatch.SetStroke(KlyMauiTheme.BorderAccented);
         SemanticProperties.SetDescription(_area, "Saturation and brightness");
         SemanticProperties.SetDescription(_hue, "Hue");
         SemanticProperties.SetDescription(_swatch, "Selected color");
@@ -64,8 +64,8 @@ public class KlyColorPicker : VerticalStackLayout, IInputsFieldTarget
     /// <summary>The color as <c>#rrggbb</c> (a <c>#rgb</c> value is accepted and read as <c>#rrggbb</c>), or <c>null</c> while none is chosen. Two-way bindable.</summary>
     public string? Value { get => (string?)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
 
-    /// <summary>Look of the hex field, as a <see cref="FieldVariant"/>.</summary>
-    public FieldVariant Variant { get => (FieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    /// <summary>Look of the hex field, as a <see cref="KlyFieldVariant"/>.</summary>
+    public KlyFieldVariant Variant { get => (KlyFieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color of the focus ring of the hex field.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }

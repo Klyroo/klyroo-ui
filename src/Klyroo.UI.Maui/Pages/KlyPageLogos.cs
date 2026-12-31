@@ -22,7 +22,7 @@ public class KlyPageLogos : ContentView
 
     private const string AnimationName = "klyroo-marquee";
 
-    private readonly Label _title = PagesUi.Text(18, KlyTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _title = PagesUi.Text(18, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
     private readonly System.Collections.ObjectModel.ObservableCollection<View> _logos = [];
     private readonly FlexLayout _wrap = new() { Wrap = FlexWrap.Wrap, JustifyContent = FlexJustify.Center, AlignItems = FlexAlignItems.Center };
     private readonly HorizontalStackLayout _strip = new() { HorizontalOptions = LayoutOptions.Start };
@@ -97,7 +97,7 @@ public class KlyPageLogos : ContentView
             if (logo.Icon is not null)
             {
                 // A 24 unit icon drawn at 40: scaled, with the margin that gives the layout the 40 it needs.
-                yield return new KlyIcon { Name = logo.Icon, Size = KlySize.Xl, IconColor = KlyTheme.TextMuted, Label = logo.Alt, Scale = 40d / 24, Margin = new Thickness(8) };
+                yield return new KlyIcon { Name = logo.Icon, Size = KlySize.Xl, IconColor = KlyMauiTheme.TextMuted, Label = logo.Alt, Scale = 40d / 24, Margin = new Thickness(8) };
             }
             else if (logo.Source is not null)
             {

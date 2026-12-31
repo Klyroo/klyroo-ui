@@ -5,7 +5,7 @@
 @inject ICompletionProvider Provider
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 @inject ILogger<Home> Logger
 
 <PageTitle>@(_conversation is null ? "Chat" : $"{_conversation.Title} · Chat")</PageTitle>
@@ -22,7 +22,7 @@
                 @if (_conversation is not null && Conversations.Items.Contains(_conversation))
                 {
                     <KlyDropdownMenu Items="_menu" OnSelect="OnMenu" Placement="KlyPlacement.BottomEnd">
-                        <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Conversation options" data-testid="conversation-options">
+                        <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Conversation options" data-testid="conversation-options">
                             <LeadingIcon>@KlyIcons.Named("lucide:ellipsis")</LeadingIcon>
                         </KlyButton>
                     </KlyDropdownMenu>
@@ -69,7 +69,7 @@
                     <Footer>
                         @if (_modelItems.Count > 0)
                         {
-                            <KlySelect TValue="string" Items="_modelItems" Value="@_model" ValueChanged="OnModel" Size="KlySize.Xs" Variant="FieldVariant.Ghost" aria-label="Model" data-testid="model" />
+                            <KlySelect TValue="string" Items="_modelItems" Value="@_model" ValueChanged="OnModel" Size="KlySize.Xs" Variant="KlyFieldVariant.Ghost" aria-label="Model" data-testid="model" />
                         }
                     </Footer>
                 </KlyChatPrompt>
@@ -90,7 +90,7 @@
     private static readonly ChatMessagesUi _messagesUi = new() { Content = "mx-auto w-full max-w-3xl gap-6 p-4 sm:p-6" };
 
     private Conversation? _conversation;
-    private ChatStatus _status;
+    private KlyChatStatus _status;
     private string? _error;
     private string? _notice;
     private IReadOnlyList<KlySelectItem> _modelItems = [];
@@ -109,7 +109,7 @@
     /// <summary>The id of the conversation (the address c/{id}), or null for a new one.</summary>
     [Parameter] public string? Id { get; set; }
 
-    private bool Busy => _status is ChatStatus.Submitted or ChatStatus.Streaming;
+    private bool Busy => _status is KlyChatStatus.Submitted or KlyChatStatus.Streaming;
 
     private string Title => _conversation?.Title ?? (Id is not null && !_ready ? "Conversation" : "New conversation");
 
@@ -207,7 +207,7 @@
         _conversation = null;
         _streaming = null;
         _error = null;
-        _status = ChatStatus.Idle;
+        _status = KlyChatStatus.Idle;
         _model = ChooseModel(Conversations.Model);
     }
 
@@ -235,7 +235,7 @@
         _conversation = conversation;
         _creating = isNew;
         _error = null;
-        _status = ChatStatus.Submitted;
+        _status = KlyChatStatus.Submitted;
         await KeepAsync(conversation);
         if (isNew)
         {
@@ -256,7 +256,7 @@
         }
         if (conversation.Messages.Count == 0) return;
         _error = null;
-        _status = ChatStatus.Submitted;
+        _status = KlyChatStatus.Submitted;
         await GenerateAsync(conversation);
     }
 
@@ -275,7 +275,7 @@
         long? thinkingStarted = null;
         var flush = System.Diagnostics.Stopwatch.StartNew();
         string? error = null;
-        _status = ChatStatus.Submitted;
+        _status = KlyChatStatus.Submitted;
         await InvokeAsync(StateHasChanged);
 
         try
@@ -290,7 +290,7 @@
                     if (_conversation == conversation)
                     {
                         _streaming = answer;
-                        _status = ChatStatus.Streaming;
+                        _status = KlyChatStatus.Streaming;
                     }
                 }
                 if (chunk.Part == CompletionPart.Reasoning)
@@ -350,7 +350,7 @@
         if (_disposed || _conversation != conversation) return;
         _streaming = null;
         _error = error;
-        _status = error is null ? ChatStatus.Idle : ChatStatus.Error;
+        _status = error is null ? KlyChatStatus.Idle : KlyChatStatus.Error;
         await InvokeAsync(StateHasChanged);
     }
 

@@ -18,7 +18,7 @@ else
     /// <summary>Number of boxes.</summary>
     [Parameter] public int Length { get; set; } = 5;
     /// <summary>Characters the cells accept: <c>Numeric</c> or <c>Alphanumeric</c>. Defaults to numeric.</summary>
-    [Parameter] public PinInputType Type { get; set; } = PinInputType.Numeric;
+    [Parameter] public KlyPinInputType Type { get; set; } = KlyPinInputType.Numeric;
 
     /// <summary>Hides the characters, as in a password field.</summary>
     [Parameter] public bool Mask { get; set; }
@@ -26,7 +26,7 @@ else
     /// <summary>Accessible name of the group when no <see cref="KlyFormField"/> label is around.</summary>
     [Parameter] public string? AriaLabel { get; set; }
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the pin input, see <see cref="PinInputUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -37,11 +37,9 @@ else
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PinInput, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PinInput, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)));
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
         System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties,
@@ -68,7 +66,7 @@ else
             ["class"] = _slots["cell"],
             ["data-slot"] = "cell",
             ["type"] = Mask ? "password" : "text",
-            ["inputmode"] = Type == PinInputType.Numeric ? "numeric" : "text",
+            ["inputmode"] = Type == KlyPinInputType.Numeric ? "numeric" : "text",
             ["maxlength"] = "1",
             ["autocomplete"] = index == 0 ? "one-time-code" : "off",
             ["aria-label"] = string.Format(FormatCulture, Messages.PinInputCharacter, index + 1, Length),
@@ -85,12 +83,12 @@ else
     private RenderFragment Markup(EditBinding binding) =>
         @<kly-pin-input data-kly-seq="@(ValueChanged.HasDelegate ? _sequence : null)"
                        value="@(Value ?? "")"
-                       data-type="@(Type == PinInputType.Numeric ? "numeric" : "alphanumeric")"
+                       data-type="@(Type == KlyPinInputType.Numeric ? "numeric" : "alphanumeric")"
                        role="group"
                        aria-label="@AriaLabel"
                        aria-labelledby="@(AriaLabel is null ? Field?.LabelId : null)"
                        class="@_slots["root"]"
-                       data-color="@Color.Value"
+                       data-color="@EffectiveColor.Value"
                        @onklychange="ChangeHandler"
                        @onklychange:stopPropagation="true"
                        @attributes="AdditionalAttributes">

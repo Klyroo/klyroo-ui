@@ -63,14 +63,14 @@ Tree view with expandable nodes, selection and arrow key navigation.
 
 #### Parameters
 
-| Name | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `AriaLabel` | `string` |  | Accessible name of the tree. |
-| `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the tree: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
-| `Items` (required) | `IReadOnlyList<KlyTreeItem>` |  | The nodes of the tree, as KlyTreeItem . |
-| `Ui` | `TreeUi` |  | Per-instance class overrides of the slots of the tree, see TreeUi . They are merged after the theme and the Class parameter wins on the root slot. |
-| `Value` (`@bind-Value`) | `string` |  | Value of the selected item. Selection also works unbound: the browser keeps it. |
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `AriaLabel` | `string` | Accessible name of the tree. |
+| `Class` | `string` | Classes added to the root element, merged last so they win over the theme. |
+| `Color` | `KlyColor?` | Semantic color of the tree: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Items` (required) | `IReadOnlyList<KlyTreeItem>` | The nodes of the tree, as KlyTreeItem . |
+| `Ui` | `TreeUi` | Per-instance class overrides of the slots of the tree, see TreeUi . They are merged after the theme and the Class parameter wins on the root slot. |
+| `Value` (`@bind-Value`) | `string` | Value of the selected item. Selection also works unbound: the browser keeps it. |
 
 #### Ui slots
 

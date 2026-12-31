@@ -5,7 +5,7 @@ namespace Klyroo.UI;
 /// <summary>
 /// Per-instance class overrides of the slots of <see cref="KlyChangelogVersion"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.
 /// </summary>
-public sealed record ChangelogVersionUi : ISlotOverrides
+public sealed record ChangelogVersionUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyChangelogVersion"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -40,7 +40,7 @@ public sealed record ChangelogVersionUi : ISlotOverrides
     /// <summary>Classes merged into the <c>footer</c> slot of <see cref="KlyChangelogVersion"/>, after the theme and the app configuration.</summary>
     public string? Footer { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "indicator" => Indicator,
