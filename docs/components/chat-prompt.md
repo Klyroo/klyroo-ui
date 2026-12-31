@@ -15,8 +15,8 @@ The same code runs in every mode: interactive modes report the text through the 
 <div class="flex w-full max-w-xl flex-col gap-3" data-testid="chat-prompt-example">
     @foreach (var (text, reply) in _exchanges)
     {
-        <KlyChatMessage Role="ChatRole.User" Text="@text" data-testid="chat-prompt-sent" />
-        <KlyChatMessage Role="ChatRole.Assistant" Text="@reply" data-testid="chat-prompt-reply" />
+        <KlyChatMessage Role="KlyChatRole.User" Text="@text" data-testid="chat-prompt-sent" />
+        <KlyChatMessage Role="KlyChatRole.Assistant" Text="@reply" data-testid="chat-prompt-reply" />
     }
     <KlyChatPrompt FormName="chat-prompt-ssr" OnSubmit="Send" Placeholder="Write a message..." data-testid="chat-prompt" />
 </div>
@@ -36,7 +36,7 @@ Attachments above the field; a message may be sent with no text while some are a
 @* Attachments are yours to manage: show a chip per file and take it out of the list when it is removed. A message with
    attachments may be sent with no text. Removing needs interactivity. *@
 <div class="w-full max-w-xl" data-testid="chat-prompt-attachments-example">
-    <KlyChatPrompt OnSubmit="Send" Placeholder="Add a note..." Variant="FieldVariant.Subtle" data-testid="chat-prompt-attachments">
+    <KlyChatPrompt OnSubmit="Send" Placeholder="Add a note..." Variant="KlyFieldVariant.Subtle" data-testid="chat-prompt-attachments">
         <Attachments>
             @foreach (var file in _files)
             {
@@ -78,7 +78,7 @@ Chat message form with a growing textarea that submits on Enter, plus slots for 
 | :--- | :--- | :--- | :--- |
 | `Autofocus` | `bool` | `false` | Focuses the field when the page loads. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the chat prompt: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the chat prompt: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the text area and the submit button. |
 | `Enhance` | `bool` | `false` | Enhanced form handling in static server rendering: the post updates the page without a reload. |
 | `FormName` | `string` |  | Name of the form. Required to send in static server rendering, where the page receives the form post and calls OnSubmit ; one prompt per page and name. Posting is for static rendering only: under an interactive render mode (prerendering included) the form never posts, and Enter does nothing until the page is interactive. |
@@ -86,11 +86,11 @@ Chat message form with a growing textarea that submits on Enter, plus slots for 
 | `MaxRows` | `int` | `6` | The field grows with its text up to this many rows, then scrolls. |
 | `Placeholder` | `string` |  | Hint shown in the text area while it is empty. Defaults to the built-in text. |
 | `Rows` | `int` | `1` | Rows of an empty field. |
-| `Status` | `ChatStatus` | `ChatStatus.Idle` | Where the conversation is. While Submitted or Streaming a message cannot be sent (the submit button becomes a stop button); the field stays editable so the next message can be drafted. Values: `Idle`, `Submitted`, `Streaming`, `Error`. |
+| `Status` | `KlyChatStatus` | `KlyChatStatus.Idle` | Where the conversation is. While Submitted or Streaming a message cannot be sent (the submit button becomes a stop button); the field stays editable so the next message can be drafted. Values: `Idle`, `Submitted`, `Streaming`, `Error`. |
 | `SubmitOnEnter` | `bool` | `true` | Enter sends and Shift+Enter adds a line. Set it to false and Ctrl or Cmd plus Enter sends instead. |
 | `Ui` | `ChatPromptUi` |  | Per-instance class overrides of the slots of the chat prompt, see ChatPromptUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` | `string` |  | Text the field starts with: a draft, or the message to show again after a post. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the prompt, as a FieldVariant . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the prompt, as a KlyFieldVariant . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Events
 

@@ -58,5 +58,5 @@ Button that collapses the dashboard sidebar to icons and expands it again.
 | `Color` | `KlyColor` | `"neutral"` | Semantic color of the dashboard sidebar collapse: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `For` | `string` |  | The storage id of the sidebar to collapse. Defaults to the one of the enclosing group, or the sidebar of the same dashboard. |
 | `Label` | `string` |  | Accessible name. Defaults to the built-in text. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the dashboard sidebar collapse, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
-| `Variant` | `ButtonVariant` | `ButtonVariant.Ghost` | Look of the button: Solid , Outline , Soft , Subtle , Ghost or Link . Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |
+| `Size` | `KlySize?` |  | Size of the dashboard sidebar collapse, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Variant` | `KlyButtonVariant` | `KlyButtonVariant.Ghost` | Look of the button: Solid , Outline , Soft , Subtle , Ghost or Link . Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Ghost`, `Link`. |

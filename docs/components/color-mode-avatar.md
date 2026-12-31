@@ -28,16 +28,16 @@ Avatar with one picture for light mode and one for dark mode. CSS shows the matc
 
 #### Parameters
 
-| Name | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `Alt` | `string` |  | Alternative text of the picture. Both pictures carry it. |
-| `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Dark` | `string` |  | Image in dark mode. Defaults to Light . |
-| `ImageOptions` | `KlyImageOptions` |  | Image settings forwarded to both avatars, see ImageOptions . |
-| `Light` | `string` |  | Image in light mode. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the color mode avatar, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
-| `Text` | `string` |  | Initials shown when there is no picture. |
-| `Ui` | `AvatarUi` |  | Per-instance class overrides of the slots of the color mode avatar, see AvatarUi . They are merged after the theme and the Class parameter wins on the root slot. |
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `Alt` | `string` | Alternative text of the picture. Both pictures carry it. |
+| `Class` | `string` | Classes added to the root element, merged last so they win over the theme. |
+| `Dark` | `string` | Image in dark mode. Defaults to Light . |
+| `ImageOptions` | `KlyImageOptions` | Image settings forwarded to both avatars, see ImageOptions . |
+| `Light` | `string` | Image in light mode. |
+| `Size` | `KlySize?` | Size of the color mode avatar, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Text` | `string` | Initials shown when there is no picture. |
+| `Ui` | `AvatarUi` | Per-instance class overrides of the slots of the color mode avatar, see AvatarUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Slots
 

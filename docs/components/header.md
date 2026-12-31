@@ -12,7 +12,7 @@ The mobile menu is a native dialog handled in the browser: it works in static re
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
     <KlyHeader Title="Acme" Items="_items" Sticky="false" AriaLabel="Site" MenuTitle="Site menu" data-testid="header">
         <Right>
-            <KlyButton Label="Sign in" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
+            <KlyButton Label="Sign in" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
         </Right>
     </KlyHeader>
     <p class="p-6 text-sm text-(--klyroo-text-muted)">Page content. Narrow the window below the lg breakpoint to get the menu button.</p>
@@ -42,7 +42,7 @@ Left, center, right and the mobile body are all replaceable.
 
 ```razor demo="HeaderCustomExample"
 <div class="w-full overflow-hidden rounded-xl border border-(--klyroo-border)">
-    <KlyHeader Sticky="false" MenuTitle="Product menu" MenuSide="SlideoverSide.Left" data-testid="header-custom">
+    <KlyHeader Sticky="false" MenuTitle="Product menu" MenuSide="KlySlideoverSide.Left" data-testid="header-custom">
         <Left>
             <a href="/" class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-(--klyroo-text-highlighted)">
                 <Logo Class="size-6" />
@@ -86,7 +86,7 @@ Site header with a title or logo, links and actions. On small screens the links 
 | `Href` | `string` | `"./"` | Where the title link goes. The default "./" is the home of the app: relative to &lt;base href> , so it is right below a path base too. |
 | `Items` | `IReadOnlyList<KlyNavigationItem>` |  | Site links: a horizontal navigation in the middle, and a vertical one in the mobile menu. Set ChildContent or Body to replace either. |
 | `Menu` | `bool` | `true` | Shows the mobile menu button below the lg breakpoint, when there is something to put in the menu. |
-| `MenuSide` | `SlideoverSide` | `SlideoverSide.Right` | The edge the mobile menu slides in from. Values: `Right`, `Left`, `Top`, `Bottom`. |
+| `MenuSide` | `KlySlideoverSide` | `KlySlideoverSide.Right` | The edge the mobile menu slides in from. Values: `Right`, `Left`, `Top`, `Bottom`. |
 | `MenuTitle` | `string` |  | Title of the mobile menu panel. Defaults to the built-in text. |
 | `Sticky` | `bool` | `true` | Keeps the header at the top of the screen while the page scrolls. |
 | `Title` | `string` |  | The title link on the left, used when Left is not set. |

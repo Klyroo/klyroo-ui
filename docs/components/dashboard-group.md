@@ -35,8 +35,8 @@ Sidebar, navbar, toolbar, panels and search. Ctrl+K opens the search; the sideba
                 </KlyDashboardNavbar>
                 <KlyDashboardToolbar>
                     <Left>
-                        <KlyButton Label="All" Size="KlySize.Sm" Variant="ButtonVariant.Soft" Color="KlyColor.Neutral" />
-                        <KlyButton Label="Unread" Size="KlySize.Sm" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" />
+                        <KlyButton Label="All" Size="KlySize.Sm" Variant="KlyButtonVariant.Soft" Color="KlyColor.Neutral" />
+                        <KlyButton Label="Unread" Size="KlySize.Sm" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" />
                     </Left>
                 </KlyDashboardToolbar>
             </Header>
@@ -54,7 +54,7 @@ Sidebar, navbar, toolbar, panels and search. Ctrl+K opens the search; the sideba
             <Header>
                 <KlyDashboardNavbar Title="Message" Toggle="false">
                     <Right>
-                        <KlyButton Label="Reply" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
+                        <KlyButton Label="Reply" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
                     </Right>
                 </KlyDashboardNavbar>
             </Header>
@@ -130,7 +130,7 @@ Sidebar, navbar, toolbar, panels and search. Ctrl+K opens the search; the sideba
     <div class="flex flex-wrap items-center gap-3 text-sm text-(--klyroo-text-muted)">
         <p data-testid="dashboard-bound-sizes">Sizes: @string.Join(",", _sizes.Select(s => Math.Round(s)))</p>
         <p data-testid="dashboard-bound-collapsed">Collapsed: @(_collapsed ? "true" : "false")</p>
-        <KlyButton Label="Set 25 / 75" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="() => _sizes = [25, 75]" data-testid="dashboard-bound-set" />
+        <KlyButton Label="Set 25 / 75" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="() => _sizes = [25, 75]" data-testid="dashboard-bound-set" />
     </div>
 </div>
 

@@ -56,7 +56,7 @@ Slider with one thumb, bound to a number of any built-in numeric type ( double ,
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name when no KlyFormField label is around. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Immediate` | `bool` | `false` | Report every move to .NET instead of the final value. Costs a round trip per step in Server mode. |
@@ -92,7 +92,7 @@ Slider with two thumbs that binds to a list of two numbers.
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the group when no KlyFormField label is around. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Immediate` | `bool` | `false` | Report every move to .NET instead of the final values. Costs a round trip per step in Server mode. |

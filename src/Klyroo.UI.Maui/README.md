@@ -28,7 +28,7 @@ Not applicable on a device (they act on the HTML page): `KlyHead`, `KlyFonts`, `
 ```csharp
 using Klyroo.UI.Maui;
 
-var save = new KlyButton { Text = "Save", Variant = ButtonVariant.Solid, Color = KlyColor.Primary };
+var save = new KlyButton { Text = "Save", Variant = KlyButtonVariant.Solid, Color = KlyColor.Primary };
 var email = new KlyInput { Placeholder = "Email", Keyboard = Keyboard.Email, AccessibleName = "Email" };
 ```
 

@@ -54,7 +54,7 @@ Resizable panels separated by focusable handles.
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the splitter: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the splitter: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Orientation` | `KlyOrientation` | `KlyOrientation.Horizontal` | Horizontal places the panels side by side (the handles are vertical); Vertical stacks them. Values: `Horizontal`, `Vertical`. |
 | `Panels` (required) | `IReadOnlyList<KlySplitterPanel>` |  | The panels, in order, as KlySplitterPanel . A handle sits between two neighbors. |
 | `Sizes` (`@bind-Sizes`) | `IReadOnlyList<Double>` |  | Sizes in percent, one per panel. Bind it to follow resizing; unbound, resizing stays in the browser. |

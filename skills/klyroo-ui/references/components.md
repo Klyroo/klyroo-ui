@@ -300,7 +300,10 @@
 `/components/select-menu`. A select with a filter field inside its list, for one or several values. Each value posts through a hidden input.
 
 - `<KlySelectMenu>`
-  - Parameters: `Class`, `Color`, `Create`, `Debounce`, `Disabled`, `Id`, `Items`, `MinLength`, `Multiple`, `Name`, `OptionsKey`, `OptionsProvider`, `PageSize`, `Placeholder`, `Required`, `ResolveSelected`, `SearchLabel`, `Size`, `Ui`, `Value` (@bind), `ValueExpression`, `Variant`
+  - Parameters: `Class`, `Color`, `Create`, `Debounce`, `Disabled`, `Id`, `Items`, `MinLength`, `Name`, `OptionsKey`, `OptionsProvider`, `PageSize`, `Placeholder`, `Required`, `ResolveSelected`, `SearchLabel`, `Size`, `Ui`, `Value` (@bind), `ValueExpression`, `Variant`
+  - `Ui` (`SelectMenuUi`): `Root`, `Base`, `Label`, `TrailingIcon`, `Content`, `SearchWrapper`, `Search`, `Listbox`, `Item`, `ItemLabel`, `ItemIcon`, `ItemLeadingIcon`, `ItemCount`, `Group`, `GroupLabel`, `LeadingIcon`, `Empty`, `Create`, `Scroller`, `Loading`, `Spinner`, `Error`, `Announcer`
+- `<KlyMultiSelectMenu>`
+  - Parameters: `Class`, `Color`, `Create`, `Debounce`, `Disabled`, `Id`, `Items`, `MinLength`, `Name`, `OptionsKey`, `OptionsProvider`, `PageSize`, `Placeholder`, `Required`, `ResolveSelected`, `SearchLabel`, `Size`, `Ui`, `Value` (@bind), `ValueExpression`, `Variant`
   - `Ui` (`SelectMenuUi`): `Root`, `Base`, `Label`, `TrailingIcon`, `Content`, `SearchWrapper`, `Search`, `Listbox`, `Item`, `ItemLabel`, `ItemIcon`, `ItemLeadingIcon`, `ItemCount`, `Group`, `GroupLabel`, `LeadingIcon`, `Empty`, `Create`, `Scroller`, `Loading`, `Spinner`, `Error`, `Announcer`
 
 ### InputMenu
@@ -438,7 +441,7 @@
 
 ### Toast
 
-`/components/toast`. Brief notifications, raised from .NET through IToastService.
+`/components/toast`. Brief notifications, raised from .NET through IKlyToastService.
 
 - `<KlyToaster>`
   - Parameters: `Class`, `Duration`, `Ui`
@@ -850,13 +853,17 @@
 
 ### Chart
 
-`/components/chart`. A line, area, bar, scatter or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table, on a category, time or number axis, with reference lines and bands.
+`/components/chart`. A line, area, bar, scatter or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table, on a category, time or number axis, with reference lines and bands. Package Klyroo.Charts, not part of Klyroo.UI: `dotnet add package Klyroo.Charts --prerelease`.
 
 - `<KlyChart>`
-  - Parameters: `AriaDescription`, `AriaLabel`, `Categories` (required), `Class`, `Colors`, `Culture`, `Curve`, `Data` (required), `Format`, `Grid`, `Height`, `Horizontal`, `Index` (required), `IndexFormat`, `IndexReferences`, `IndexScale`, `Legend`, `Points`, `References`, `Responsive`, `Stacked`, `Table`, `Thickness`, `TimeGap`, `Tooltip`, `Type`, `Ui`, `Width`, `XAxis`, `XLabel`, `YAxis`, `YLabel`
+  - Parameters: `AriaLabel`, `Categories` (required), `Class`, `Colors`, `Culture`, `Curve`, `Data` (required), `Format`, `Height`, `Horizontal`, `Index` (required), `IndexReferences`, `IndexScale`, `Legend`, `Points`, `References`, `ShowLabels`, `Stacked`, `Table`, `Thickness`, `TimeGap`, `Type`, `Width`, `XLabel`, `YLabel`
   - Events: `OnSelect`
   - Slots: `Center`
-  - `Ui` (`ChartUi`): `Root`, `Plot`, `Svg`, `Grid`, `AxisLine`, `Tick`, `AxisTitle`, `Line`, `Bar`, `Marker`, `Reference`, `ReferenceBand`, `ReferenceLabel`, `Point`, `Hit`, `HitArea`, `Slice`, `Tooltip`, `TooltipTitle`, `TooltipRow`, `TooltipIndicator`, `TooltipLabel`, `TooltipValue`, `Center`, `Legend`, `LegendItem`, `LegendSwatch`, `LegendLabel`, `LegendValue`, `Details`, `Summary`, `TableWrapper`, `Table`, `Th`, `Td`, `Funnel`, `FunnelStep`, `FunnelHeader`, `FunnelLabel`, `FunnelValue`, `FunnelBar`, `FunnelEmpty`
+- `<KlyPlot>`
+  - Parameters: `Animate`, `AriaDescription`, `AriaLabel`, `Class`, `Culture`, `Definition` (required), `Height`, `LegendToggle`, `Responsive`, `Table`, `Ui`, `Width`
+  - Events: `OnSelect`
+  - Slots: `Empty`
+  - `Ui` (`KlyPlotUi`): `Root`, `Plot`, `Svg`, `Crosshair`, `Halo`, `Marker`, `Empty`, `Tooltip`, `TooltipTitle`, `TooltipRow`, `TooltipIndicator`, `TooltipLabel`, `TooltipValue`, `Legend`, `LegendItem`, `LegendButton`, `LegendSwatch`, `LegendLabel`, `Scale`, `ScaleLabel`, `ScaleSteps`, `Details`, `Summary`, `TableWrapper`, `Table`, `Caption`, `Tr`, `Th`, `Td`
 
 ## Blocks
 
@@ -1468,8 +1475,8 @@
   - `Ui` (`EditorToolbarUi`): `Root`, `Button`, `Icon`, `Separator`, `LinkForm`, `LinkInput`, `LinkButton`, `LinkMessage`
 - `<EditorToolbarItem>`
   - Parameters: `Action`, `IsSeparator`, `Label`, `Level`
-- `<EditorAction>`
-- `<EditorToolbarLayout>`
+- `<KlyEditorAction>`
+- `<KlyEditorToolbarLayout>`
 
 ### EditorDragHandle
 

@@ -65,7 +65,7 @@ Site navigation of links with optional sub-items, horizontal or vertical, with t
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the navigation landmark. Needed when the page has several. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the navigation menu: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the navigation menu: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Items` (required) | `IReadOnlyList<KlyNavigationItem>` |  | The links, with optional sub-items, as KlyNavigationItem . |
 | `Orientation` | `KlyOrientation` | `KlyOrientation.Horizontal` | Horizontal opens sub-items in a popover; Vertical shows them as collapsible groups. Values: `Horizontal`, `Vertical`. |
 | `Ui` | `NavigationMenuUi` |  | Per-instance class overrides of the slots of the navigation menu, see NavigationMenuUi . They are merged after the theme and the Class parameter wins on the root slot. |

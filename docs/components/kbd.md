@@ -38,7 +38,7 @@ Keyboard key cap, to show a shortcut.
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Color` | `KlyColor` | `"neutral"` | Semantic color of the kbd: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the kbd, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size of the kbd, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Ui` | `KbdUi` |  | Per-instance class overrides of the slots of the kbd, see KbdUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` | `string` |  | The key to show, "Ctrl" or "K" for example. ChildContent wins when both are set. |
 | `Variant` | `KlyVariant` | `KlyVariant.Outline` | Look of the key cap: Solid , Outline , Soft or Subtle . Values: `Solid`, `Outline`, `Soft`, `Subtle`. |

@@ -14,7 +14,7 @@ Start with `search-components` (it understands alternate names: dialog finds Mod
 | A list of actions or links | `KlyDropdownMenu` | Keyboard navigable. Items are `KlyMenuItem` records. |
 | Actions on right click or long press | `KlyContextMenu` | Opens at the pointer, also with Shift+F10. |
 | Search commands or pages | `KlyCommandPalette` | Filtered in the browser as you type. |
-| A short message after an action | `KlyToast` through `IToastService` | Raised from .NET: `await Toasts.Add(new KlyToast { Title = ... })`. |
+| A short message after an action | `KlyToast` through `IKlyToastService` | Raised from .NET: `await Toasts.Add(new KlyToast { Title = ... })`. |
 
 ## Feedback
 
@@ -41,7 +41,7 @@ Start with `search-components` (it understands alternate names: dialog finds Mod
 | A date as a calendar tile, a countdown or a range | `KlyDateTile` |
 | A measure in a known range (quota, disk), with thresholds or stacked parts | `KlyMeter` as a bar, a ring or a scale; a task that is running is `KlyProgress` |
 | Several pictures with a +N tile | `KlyImageGallery`; one picture is `KlyImage`, with a `Caption` it is a figure |
-| A conversion funnel | `KlyChart` with `Type="KlyChartType.Funnel"` |
+| A conversion funnel | `KlyChart` with `Type="KlyChartType.Funnel"`, from the package `Klyroo.Charts` |
 | A history, a pipeline, a log or an agenda by day | `KlyTimeline` with `Layout` `Default`, `Pipeline`, `Log` or `Schedule` |
 | A person with contacts, a badge, or a stack of people with tooltips | `KlyUser` with `Contacts` and `Badge`; `KlyAvatarGroup` |
 
@@ -91,7 +91,7 @@ Start with `search-components` (it understands alternate names: dialog finds Mod
 | Sign-in, sign-up, verification | `KlyAuthForm` |
 | Site chrome | `KlyApp`, `KlyHeader`, `KlyMain`, `KlyFooter`, `KlyFooterColumns`, `KlySidebar` |
 | Application shell | `KlyDashboardGroup` with `KlyDashboardSidebar` and `KlyDashboardPanel` |
-| Data | `KlyTable` (footer, alignment, Show more), `KlyChart`, `KlyCarousel`; read-only figures and facts are in Read-only information |
+| Data | `KlyTable` (footer, alignment, Show more), `KlyCarousel`, and `KlyChart` from the package `Klyroo.Charts`; read-only figures and facts are in Read-only information |
 | Chat | `KlyChatMessages`, `KlyChatMessage`, `KlyChatPrompt`, or `KlyChatPalette` for a whole panel |
 
 ## Rules of thumb

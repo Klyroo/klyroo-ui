@@ -1,6 +1,6 @@
 # Components
 
-150 pages in 11 families, each with the live examples above their code, then the parameters, events and slots of its components. The [API reference](api-reference.md) lists every public type.
+149 pages in 11 families, each with the live examples above their code, then the parameters, events and slots of its components. The [API reference](api-reference.md) lists every public type.
 
 ## Elements
 
@@ -109,7 +109,7 @@
 - [DropdownMenu](components/dropdown-menu.md)\
   A menu of actions and links, navigable with the keyboard.
 - [Toast](components/toast.md)\
-  Brief notifications, raised from .NET through IToastService.
+  Brief notifications, raised from .NET through IKlyToastService.
 - [Drawer](components/drawer.md)\
   A sheet docked to the bottom, top, left or right edge, on the native modal dialog.
 - [Slideover](components/slideover.md)\
@@ -172,8 +172,6 @@
   A data table with sortable columns.
 - [Carousel](components/carousel.md)\
   Slides in a scroll-snap viewport with previous and next buttons, a slide picker and optional autoplay that can be paused.
-- [Chart](components/chart.md)\
-  A line, area, bar, scatter or donut chart drawn as SVG by the server, with a tooltip, a legend and a data table, on a category, time or number axis, with reference lines and bands.
 
 ## Blocks
 

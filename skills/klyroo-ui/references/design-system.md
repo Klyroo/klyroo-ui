@@ -93,7 +93,7 @@ Order of precedence, last wins: theme defaults, `AddKlyrooUi`, enclosing `KlyThe
 
 - `Class` adds classes to the root element.
 - `Ui` takes the component's record (`ButtonUi`, `CardUi`, ...), one property per slot. Its type and slot names are in `get-component-metadata`.
-- `KlyTheme` takes `For` and `Ui` for one component type, or `Overrides` (a dictionary of type to `ISlotOverrides`) for several. Themes nest and the innermost wins. `KlyApp` also takes `Overrides` for the whole app.
+- `KlyTheme` takes `For` and `Ui` for one component type, or `Overrides` (a dictionary of type to `IKlySlotOverrides`) for several. Themes nest and the innermost wins. `KlyApp` also takes `Overrides` for the whole app.
 
 ## Tailwind or not
 

@@ -30,14 +30,14 @@ Spinning icon for a short wait of unknown length, with an optional text. Prefer 
 
 #### Parameters
 
-| Name | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the icon: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
-| `Icon` | `string` |  | Icon that spins. Defaults to the Loading icon of the app, the one of loading buttons. |
-| `Label` | `string` |  | Text shown next to the icon, such as "Loading the orders". Without it only the icon shows, and Loading is there for screen readers. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the spinner, from Xs (16px) to Xl (40px). When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
-| `Ui` | `SpinnerUi` |  | Per-instance class overrides of the slots of the spinner, see SpinnerUi . They are merged after the theme and the Class parameter wins on the root slot. |
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `Class` | `string` | Classes added to the root element, merged last so they win over the theme. |
+| `Color` | `KlyColor?` | Semantic color of the icon: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Icon` | `string` | Icon that spins. Defaults to the Loading icon of the app, the one of loading buttons. |
+| `Label` | `string` | Text shown next to the icon, such as "Loading the orders". Without it only the icon shows, and Loading is there for screen readers. |
+| `Size` | `KlySize?` | Size of the spinner, from Xs (16px) to Xl (40px). When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Ui` | `SpinnerUi` | Per-instance class overrides of the slots of the spinner, see SpinnerUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Ui slots
 

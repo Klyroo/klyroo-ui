@@ -12,7 +12,7 @@ Items run down each column in reading order, then continue in the next.
 <KlyPageColumns Columns="3" Class="w-full gap-4 *:mb-4">
     @foreach (var (title, text) in _items)
     {
-        <KlyPageCard Variant="PageCardVariant.Subtle" Title="@title" Description="@text" />
+        <KlyPageCard Variant="KlyPageCardVariant.Subtle" Title="@title" Description="@text" />
     }
 </KlyPageColumns>
 

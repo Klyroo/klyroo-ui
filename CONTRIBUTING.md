@@ -145,7 +145,7 @@ An arrow goes from a project to the one that references it. `Klyroo.UI` holds ev
 | What | Where |
 |---|---|
 | Component | `src/Klyroo.UI/Components/<Name>/Kly<Name>.razor` (+ `.razor.cs`), item records next to it |
-| Slot overrides | `<Name>Ui` record implementing `ISlotOverrides`, in the component folder |
+| Slot overrides | `<Name>Ui` record implementing `IKlySlotOverrides`, in the component folder |
 | Theme | `src/Klyroo.UI/Theming/Themes.<Family>.cs`: `internal static partial class Themes` |
 | Options | `src/Klyroo.UI/Theming/KlyrooOptions.<Family>.cs`: `public sealed partial class KlyrooOptions` (theme properties) |
 | Texts | `src/Klyroo.UI/Localization/Messages/KlyMessages.<Family>.cs`: `public sealed partial record KlyMessages` (init-only strings, English defaults) |

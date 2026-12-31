@@ -19,7 +19,7 @@ Static rendering: the form posts the files (multipart) and they bind to a proper
         @* Interactive rendering: shows that .NET has the files, so Upload sends them. *@
         <p class="text-sm text-(--klyroo-text-muted)" data-testid="documents-chosen">Ready to send: @_chosen.Count file(s)</p>
     }
-    <KlyButton Type="ButtonType.Submit" Label="Upload" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Upload" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="documents-saved">Received: @(_received.Count == 0 ? "nothing" : string.Join(", ", _received))</p>
@@ -81,7 +81,7 @@ File input with a drop zone, a list of the chosen files with remove buttons, and
 | :--- | :--- | :--- | :--- |
 | `Accept` | `string` |  | The native accept attribute: comma separated extensions ( .png ) and MIME types ( image/* ). Also enforced on dropped files. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the drop zone: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the drop zone: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the input and the drop zone. |
 | `Hint` | `string` |  | Secondary text of the drop zone, such as the accepted formats. |
 | `Id` | `string` |  | The id of the file input, which a label can point at. |

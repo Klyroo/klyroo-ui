@@ -21,28 +21,28 @@ Interactive: tokens arrive one by one and Stop cancels. Static rendering: the pr
             @foreach (var message in _messages)
             {
                 <KlyChatMessage @key="message.Id" Role="message.Role" Compact Streaming="message.Streaming" Text="@message.Text"
-                               AvatarText="@(message.Role == ChatRole.Assistant ? "B" : null)" AvatarAlt="@(message.Role == ChatRole.Assistant ? "Klyroo assistant" : null)" />
+                               AvatarText="@(message.Role == KlyChatRole.Assistant ? "B" : null)" AvatarAlt="@(message.Role == KlyChatRole.Assistant ? "Klyroo assistant" : null)" />
             }
         </KlyChatMessages>
         </ChildContent>
         <Prompt>
-            <KlyChatPrompt FormName="chat-palette" Status="_status" OnSubmit="Send" OnStop="Stop" OnReload="Retry" Variant="FieldVariant.Subtle"
+            <KlyChatPrompt FormName="chat-palette" Status="_status" OnSubmit="Send" OnStop="Stop" OnReload="Retry" Variant="KlyFieldVariant.Subtle"
                           Placeholder="Ask something..." Label="Message to the assistant" data-testid="chat-palette-prompt" />
         </Prompt>
     </KlyChatPalette>
 </div>
 
 @code {
-    private sealed class Item(int id, ChatRole role, string text, bool streaming = false)
+    private sealed class Item(int id, KlyChatRole role, string text, bool streaming = false)
     {
         public int Id { get; } = id;
-        public ChatRole Role { get; } = role;
+        public KlyChatRole Role { get; } = role;
         public string Text { get; set; } = text;
         public bool Streaming { get; set; } = streaming;
     }
 
-    private readonly List<Item> _messages = [new(1, ChatRole.Assistant, "Hi! Ask me how streaming works. Press Enter to send, Shift+Enter for a new line.")];
-    private ChatStatus _status;
+    private readonly List<Item> _messages = [new(1, KlyChatRole.Assistant, "Hi! Ask me how streaming works. Press Enter to send, Shift+Enter for a new line.")];
+    private KlyChatStatus _status;
     private CancellationTokenSource? _cts;
     private string? _lastPrompt;
     private int _next = 2;
@@ -50,7 +50,7 @@ Interactive: tokens arrive one by one and Stop cancels. Static rendering: the pr
     private async Task Send(string text)
     {
         _lastPrompt = text;
-        _messages.Add(new Item(_next++, ChatRole.User, text));
+        _messages.Add(new Item(_next++, KlyChatRole.User, text));
         await Answer(text);
     }
 
@@ -66,26 +66,26 @@ Interactive: tokens arrive one by one and Stop cancels. Static rendering: the pr
         _cts?.Dispose();
         _cts = new CancellationTokenSource();
         var token = _cts.Token;
-        var reply = new Item(_next++, ChatRole.Assistant, "", streaming: true);
+        var reply = new Item(_next++, KlyChatRole.Assistant, "", streaming: true);
         _messages.Add(reply);
-        _status = ChatStatus.Submitted;
+        _status = KlyChatStatus.Submitted;
         Refresh();
         try
         {
             await Task.Delay(400, token);
-            _status = ChatStatus.Streaming;
+            _status = KlyChatStatus.Streaming;
             Refresh();
             await foreach (var chunk in ChatDemo.Tokens(ChatDemo.Reply(prompt), 50, token))
             {
                 reply.Text += chunk;
                 Refresh();
             }
-            _status = ChatStatus.Idle;
+            _status = KlyChatStatus.Idle;
         }
         catch (OperationCanceledException)
         {
             // Stopped by the user: what arrived stays.
-            _status = ChatStatus.Idle;
+            _status = KlyChatStatus.Idle;
         }
         finally
         {

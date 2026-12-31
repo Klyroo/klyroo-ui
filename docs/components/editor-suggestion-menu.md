@@ -20,11 +20,11 @@ Up and down move, Enter or Tab insert, Escape closes. The text field announces t
 @code {
     private static readonly EditorSuggestionItem[] Items =
     [
-        new(EditorAction.Heading, "Big title") { Level = 1, Description = "Heading 1", Keywords = "h1 heading" },
-        new(EditorAction.Heading, "Section") { Level = 2, Description = "Heading 2", Keywords = "h2 heading" },
-        new(EditorAction.BulletList, "Bullets") { Description = "A list of points" },
-        new(EditorAction.Blockquote, "Quote") { Description = "Quote a passage" },
-        new(EditorAction.HorizontalRule, "Divider") { Description = "A horizontal line" },
+        new(KlyEditorAction.Heading, "Big title") { Level = 1, Description = "Heading 1", Keywords = "h1 heading" },
+        new(KlyEditorAction.Heading, "Section") { Level = 2, Description = "Heading 2", Keywords = "h2 heading" },
+        new(KlyEditorAction.BulletList, "Bullets") { Description = "A list of points" },
+        new(KlyEditorAction.Blockquote, "Quote") { Description = "Quote a passage" },
+        new(KlyEditorAction.HorizontalRule, "Divider") { Description = "A horizontal line" },
     ];
 }
 ```
@@ -71,7 +71,7 @@ An entry of KlyEditorSuggestionMenu : a block or a format the user can insert.
 
 | Name | Type | Description |
 | :--- | :--- | :--- |
-| `Action` | `EditorAction` | What the entry inserts or applies. Values: `Bold`, `Italic`, `Strike`, `Underline`, `Code`, `Paragraph`, `Heading`, `BulletList`, `OrderedList`, `TaskList`, `Blockquote`, `CodeBlock`, `HorizontalRule`, `Link`, `Image`, `ClearFormatting`, `Undo`, `Redo`, `MoveUp`, `MoveDown`. |
+| `Action` | `KlyEditorAction` | What the entry inserts or applies. Values: `Bold`, `Italic`, `Strike`, `Underline`, `Code`, `Paragraph`, `Heading`, `BulletList`, `OrderedList`, `TaskList`, `Blockquote`, `CodeBlock`, `HorizontalRule`, `Link`, `Image`, `ClearFormatting`, `Undo`, `Redo`, `MoveUp`, `MoveDown`. |
 | `Description` | `string` | Text shown under the label. |
 | `Disabled` | `bool` | Disables the entry. |
 | `Keywords` | `string` | Extra words the typed text is matched against. |

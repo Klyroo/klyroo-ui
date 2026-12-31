@@ -11,12 +11,12 @@ Bound open state; the slide respects prefers-reduced-motion.
 ```razor demo="DrawerExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDrawer @bind-Open="_open" Title="Quick actions" Description="Pick something to do next.">
-        <ChildContent><KlyButton Label="Open drawer" Variant="ButtonVariant.Outline" data-testid="drawer-trigger" /></ChildContent>
+        <ChildContent><KlyButton Label="Open drawer" Variant="KlyButtonVariant.Outline" data-testid="drawer-trigger" /></ChildContent>
         <Body>
             <p class="text-sm text-(--klyroo-text-muted)">The drawer is a native modal dialog: the page behind it is inert and Escape closes it.</p>
         </Body>
         <Footer>
-            <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="ButtonVariant.Ghost" data-kly-close />
+            <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Ghost" data-kly-close />
             <KlyButton Label="Done" data-kly-close data-testid="drawer-done" />
         </Footer>
     </KlyDrawer>
@@ -33,16 +33,16 @@ Bound open state; the slide respects prefers-reduced-motion.
 The handle shows on top and bottom drawers; Inset floats the drawer.
 
 ```razor demo="DrawerDirectionExample"
-<KlyDrawer Direction="DrawerDirection.Top" Title="From the top" Close>
-    <ChildContent><KlyButton Label="Top" Variant="ButtonVariant.Outline" /></ChildContent>
+<KlyDrawer Direction="KlyDrawerDirection.Top" Title="From the top" Close>
+    <ChildContent><KlyButton Label="Top" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Body><p class="text-sm text-(--klyroo-text-muted)">Handle at the bottom edge.</p></Body>
 </KlyDrawer>
-<KlyDrawer Direction="DrawerDirection.Left" Title="From the left" Close>
-    <ChildContent><KlyButton Label="Left" Variant="ButtonVariant.Outline" /></ChildContent>
+<KlyDrawer Direction="KlyDrawerDirection.Left" Title="From the left" Close>
+    <ChildContent><KlyButton Label="Left" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Body><p class="text-sm text-(--klyroo-text-muted)">Side drawers have no handle.</p></Body>
 </KlyDrawer>
-<KlyDrawer Direction="DrawerDirection.Right" Inset Title="Inset, from the right" Close>
-    <ChildContent><KlyButton Label="Right, inset" Variant="ButtonVariant.Outline" /></ChildContent>
+<KlyDrawer Direction="KlyDrawerDirection.Right" Inset Title="Inset, from the right" Close>
+    <ChildContent><KlyButton Label="Right, inset" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Body><p class="text-sm text-(--klyroo-text-muted)">Inset floats the drawer away from the edges.</p></Body>
 </KlyDrawer>
 ```
@@ -61,7 +61,7 @@ Panel docked to one edge of the screen in a modal dialog, with a title, a descri
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Close` | `bool` | `false` | Shows a close button in the header (a title or a description also shows the header). |
 | `Description` | `string` |  | Text under the title of the drawer. |
-| `Direction` | `DrawerDirection` | `DrawerDirection.Bottom` | The edge the drawer is docked to. Values: `Bottom`, `Top`, `Left`, `Right`. |
+| `Direction` | `KlyDrawerDirection` | `KlyDrawerDirection.Bottom` | The edge the drawer is docked to. Values: `Bottom`, `Top`, `Left`, `Right`. |
 | `Dismissible` | `bool` | `true` | Escape and a click on the backdrop close the drawer. |
 | `Handle` | `bool` | `true` | The grab handle shown on top and bottom drawers. It is decorative: the drawer closes with Escape, the backdrop or a close button. |
 | `Inset` | `bool` | `false` | Floats the drawer away from the edges of the screen. |

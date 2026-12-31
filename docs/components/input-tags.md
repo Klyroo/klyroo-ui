@@ -42,7 +42,7 @@ Input that turns each entered text into a removable tag and binds to the list of
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Max` | `int` | `0` | Most tags allowed. Past it, typed text is ignored. Zero means no limit. |
@@ -53,7 +53,7 @@ Input that turns each entered text into a removable tag and binds to the list of
 | `Ui` | `InputTagsUi` |  | Per-instance class overrides of the slots of the input tags, see InputTagsUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `IReadOnlyList<string>` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<IReadOnlyList<string>>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the field: Outline , Soft , Subtle , Ghost or None . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Ui slots
 

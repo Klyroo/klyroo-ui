@@ -27,7 +27,7 @@ In the solid variant use a neutral button: a primary one would disappear into th
     private readonly PageLinkItem[] _soft =
     [
         new("Read the guides", "/docs/installation"),
-        new("Ask a question", "https://github.com/") { Target = KlyLinkTarget.Blank, Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Ask a question", "https://github.com/") { Target = KlyLinkTarget.Blank, Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 }
 ```
@@ -43,7 +43,7 @@ Call to action band with a title, a description and links.
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the page cta: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the page cta: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Secondary text of the page cta, shown under or next to its title. |
 | `HeadingLevel` | `int` | `2` | Level of the title heading, 1 to 6. |
 | `Links` | `IReadOnlyList<PageLinkItem>` |  | Links rendered as buttons beside (horizontal) or under (vertical) the text. |

@@ -34,7 +34,7 @@ Multiple posts one entry per date; a range posts name.Start and name.End.
         <KlyCalendar Mode="KlyCalendarMode.Multiple" @bind-Values="Model!.Days" AriaLabel="Days to book" data-testid="form-days" />
         <KlyCalendar Mode="KlyCalendarMode.Range" @bind-Range="Model!.Stay" AriaLabel="Stay dates" data-testid="form-stay" />
     </div>
-    <KlyButton Type="ButtonType.Submit" Label="Book dates" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Book dates" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="calendar-saved">Booked: @Text()</p>
@@ -70,7 +70,7 @@ Without a binding the browser keeps the selection, even when other parameters ch
 ```razor demo="CalendarUnboundExample"
 <div class="flex flex-col items-center gap-3">
     <KlyCalendar Value="@(new DateOnly(2026, 11, 10))" Min="_min" Name="visit" AriaLabel="Visit date" data-testid="unbound-calendar" />
-    <KlyButton Variant="ButtonVariant.Outline" Label="Move the minimum" OnClick="Move" />
+    <KlyButton Variant="KlyButtonVariant.Outline" Label="Move the minimum" OnClick="Move" />
 </div>
 
 @code {
@@ -117,7 +117,7 @@ Month calendar to pick a single date, several dates or a range, with keyboard na
 | :--- | :--- | :--- | :--- |
 | `AriaLabel` | `string` |  | Accessible name of the calendar. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Culture` | `CultureInfo` |  | Source of month and day names and of the first day of the week. Defaults to the format culture of the locale in effect (the regional current culture when it has the same language). |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `DisabledDates` | `IEnumerable<DateOnly>` |  | Dates that cannot be selected, besides those outside Min and Max . |

@@ -12,18 +12,18 @@ A user message sits on the right with a soft surface, the others on the left wit
 @* Rendering markdown is up to the app: render the text with Markdig (Markdown.ToHtml) and give the result as ChildContent
    with a MarkupString. Here the content is plain markup. *@
 <div class="flex w-full max-w-xl flex-col gap-4" data-testid="chat-message-example">
-    <KlyChatMessage Role="ChatRole.System" Text="Today, 9:41" />
-    <KlyChatMessage Role="ChatRole.User" Text="How do I stream a reply in Blazor?" data-testid="chat-message-user" />
-    <KlyChatMessage Role="ChatRole.Assistant" AvatarText="B" AvatarAlt="Klyroo assistant" data-testid="chat-message-assistant">
+    <KlyChatMessage Role="KlyChatRole.System" Text="Today, 9:41" />
+    <KlyChatMessage Role="KlyChatRole.User" Text="How do I stream a reply in Blazor?" data-testid="chat-message-user" />
+    <KlyChatMessage Role="KlyChatRole.Assistant" AvatarText="B" AvatarAlt="Klyroo assistant" data-testid="chat-message-assistant">
         <p>Await an <code>IAsyncEnumerable&lt;string&gt;</code> and append each token to the message.</p>
     </KlyChatMessage>
     <div class="flex flex-col gap-2">
-        @foreach (var variant in Enum.GetValues<ChatMessageVariant>())
+        @foreach (var variant in Enum.GetValues<KlyChatMessageVariant>())
         {
-            <KlyChatMessage Role="ChatRole.Assistant" Variant="variant" Text="@($"Variant {variant}")" />
+            <KlyChatMessage Role="KlyChatRole.Assistant" Variant="variant" Text="@($"Variant {variant}")" />
         }
     </div>
-    <KlyChatMessage Role="ChatRole.User" Side="ChatSide.Left" Variant="ChatMessageVariant.Solid" Color="KlyColor.Primary" Compact Text="A compact, solid message on the left." />
+    <KlyChatMessage Role="KlyChatRole.User" Side="KlyChatSide.Left" Variant="KlyChatMessageVariant.Solid" Color="KlyColor.Primary" Compact Text="A compact, solid message on the left." />
 </div>
 ```
 
@@ -34,18 +34,18 @@ Header and Files above the text, Actions below it.
 ```razor demo="ChatMessageActionsExample"
 @* Actions sit under the message, Files above it. Copying needs interactivity, so the buttons wait for it. *@
 <div class="flex w-full max-w-xl flex-col gap-4" data-testid="chat-message-actions-example">
-    <KlyChatMessage Role="ChatRole.User" Text="Can you summarize these?">
+    <KlyChatMessage Role="KlyChatRole.User" Text="Can you summarize these?">
         <Files>
             <KlyChatAttachment Name="report.pdf" Type="application/pdf" FileSize="248000" Size="KlySize.Sm" />
             <KlyChatAttachment Name="notes.txt" Type="text/plain" FileSize="1200" Size="KlySize.Sm" />
         </Files>
     </KlyChatMessage>
-    <KlyChatMessage Role="ChatRole.Assistant" Text="The report covers three themes: cost, speed and accessibility." AvatarText="B" AvatarAlt="Klyroo assistant">
+    <KlyChatMessage Role="KlyChatRole.Assistant" Text="The report covers three themes: cost, speed and accessibility." AvatarText="B" AvatarAlt="Klyroo assistant">
         <Header>Klyroo assistant · 9:42</Header>
         <Actions>
-            <KlyButton Square Size="KlySize.Xs" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Copy" OnClick="Copy"
+            <KlyButton Square Size="KlySize.Xs" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Copy" OnClick="Copy"
                       LeadingIcon="@KlyIcons.Named("copy", "size-4")" data-testid="chat-message-copy" />
-            <KlyButton Square Size="KlySize.Xs" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Regenerate" OnClick="Regenerate"
+            <KlyButton Square Size="KlySize.Xs" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Regenerate" OnClick="Regenerate"
                       LeadingIcon="@KlyIcons.Named("refresh-cw", "size-4")" data-testid="chat-message-regenerate" />
             @if (_note is not null)
             {
@@ -80,12 +80,12 @@ One message of a conversation, aligned by role, with an avatar, actions and a st
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Color` | `KlyColor` | `"neutral"` | Semantic color of the chat message: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Compact` | `bool` | `false` | Tighter spacing, for narrow panels such as KlyChatPalette . |
-| `Role` | `ChatRole` | `ChatRole.Assistant` | Who wrote it: tints nothing, but sets the default side and look, and the accessible name of the message. Values: `User`, `Assistant`, `System`. |
-| `Side` | `ChatSide?` |  | The side of the conversation. A user message sits on the right, the others on the left. Values: `Left`, `Right`. |
+| `Role` | `KlyChatRole` | `KlyChatRole.Assistant` | Who wrote it: tints nothing, but sets the default side and look, and the accessible name of the message. Values: `User`, `Assistant`, `System`. |
+| `Side` | `KlyChatSide?` |  | The side of the conversation. A user message sits on the right, the others on the left. Values: `Left`, `Right`. |
 | `Streaming` | `bool` | `false` | Marks the message as still arriving. Pair it with the changing content. |
 | `Text` | `string` |  | The message as plain text, line breaks kept. Ignored when ChildContent is set. |
 | `Ui` | `ChatMessageUi` |  | Per-instance class overrides of the slots of the chat message, see ChatMessageUi . They are merged after the theme and the Class parameter wins on the root slot. |
-| `Variant` | `ChatMessageVariant?` |  | The surface of the message. A user message is soft, the others have none. Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Naked`. |
+| `Variant` | `KlyChatMessageVariant?` |  | The surface of the message. A user message is soft, the others have none. Values: `Solid`, `Outline`, `Soft`, `Subtle`, `Naked`. |
 
 #### Slots
 

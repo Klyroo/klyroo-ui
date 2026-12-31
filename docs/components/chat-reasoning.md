@@ -16,7 +16,7 @@ Opening and closing run in the browser; toggling it yourself during the stream w
         The question is about streaming, so an <code>IAsyncEnumerable</code> fits. I will describe appending tokens, then rendering again.
     </KlyChatReasoning>
     <div class="flex flex-col items-start gap-2">
-        <KlyButton Label="Think out loud" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Loading="_thinking" OnClick="Think" data-testid="chat-reasoning-run" />
+        <KlyButton Label="Think out loud" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Loading="_thinking" OnClick="Think" data-testid="chat-reasoning-run" />
         <KlyChatReasoning Streaming="_thinking" AutoCloseDelay="800" data-testid="chat-reasoning-live">
             @_thought
         </KlyChatReasoning>
@@ -60,7 +60,7 @@ Collapsible block that shows the thinking of a model. It opens while streaming a
 | :--- | :--- | :--- | :--- |
 | `AutoCloseDelay` | `int` | `500` | Milliseconds after streaming ends before it closes by itself. 0 keeps it open. |
 | `AutoOpen` | `bool` | `true` | Opens when streaming starts. The user's own toggle in the meantime wins over the automatic close. |
-| `Chevron` | `ChatChevron` | `ChatChevron.Trailing` | Side of the chevron that shows the state: Trailing or Leading . Values: `Trailing`, `Leading`. |
+| `Chevron` | `KlyChatChevron` | `KlyChatChevron.Trailing` | Side of the chevron that shows the state: Trailing or Leading . Values: `Trailing`, `Leading`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Disabled` | `bool` | `false` | Prevents the user from opening or closing the block. |
 | `Duration` | `int?` |  | Seconds the thinking took, for the finished label. Without it the time between the start and the end of streaming is measured here (interactive rendering). |

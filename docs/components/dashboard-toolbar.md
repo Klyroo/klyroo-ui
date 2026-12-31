@@ -14,8 +14,8 @@ A secondary bar under a navbar, for filters and bulk actions.
                 <KlyDashboardNavbar Title="Orders" Toggle="false" />
                 <KlyDashboardToolbar data-testid="dashboard-toolbar">
                     <Left>
-                        <KlyButton Label="Filter" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" LeadingIcon="@(KlyIcons.Named("list", "size-4"))" />
-                        <KlyButton Label="Export" Size="KlySize.Sm" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" />
+                        <KlyButton Label="Filter" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" LeadingIcon="@(KlyIcons.Named("list", "size-4"))" />
+                        <KlyButton Label="Export" Size="KlySize.Sm" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" />
                     </Left>
                     <Right>
                         <span class="text-sm text-(--klyroo-text-muted)">24 orders</span>

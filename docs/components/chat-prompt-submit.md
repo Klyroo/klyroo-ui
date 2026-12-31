@@ -11,7 +11,7 @@ Send is a submit button and works in static rendering; stop and retry need inter
 ```razor demo="ChatPromptSubmitExample"
 @* Inside a KlyChatPrompt the button follows its Status. Standalone, give it one. Stop and retry need interactivity. *@
 <div class="flex flex-wrap items-center gap-6" data-testid="chat-prompt-submit-example">
-    @foreach (var status in Enum.GetValues<ChatStatus>())
+    @foreach (var status in Enum.GetValues<KlyChatStatus>())
     {
         <div class="flex flex-col items-center gap-2 text-xs text-(--klyroo-text-muted)">
             <KlyChatPromptSubmit Status="status" OnStop="Stop" OnReload="Retry"
@@ -45,8 +45,8 @@ Button of a chat prompt that sends, stops or retries according to the chat statu
 | `Color` | `KlyColor?` |  | The color of the send button. The stop and retry buttons keep their own. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the button. |
 | `Label` | `string` |  | Accessible name. Defaults to the built-in text for the status. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the button, from Xs to Xl . Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
-| `Status` | `ChatStatus?` |  | The status to show. Defaults to the one of the enclosing KlyChatPrompt . Values: `Idle`, `Submitted`, `Streaming`, `Error`. |
+| `Size` | `KlySize?` |  | Size of the button, from Xs to Xl . Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Status` | `KlyChatStatus?` |  | The status to show. Defaults to the one of the enclosing KlyChatPrompt . Values: `Idle`, `Submitted`, `Streaming`, `Error`. |
 | `Ui` | `ChatPromptSubmitUi` |  | Per-instance class overrides of the slots of the chat prompt submit, see ChatPromptSubmitUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Events

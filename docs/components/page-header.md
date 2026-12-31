@@ -19,7 +19,7 @@ The title is the main heading of the page by default; set HeadingLevel when it s
     private readonly PageLinkItem[] _links =
     [
         new("Subscribe", "/docs/installation") { Icon = "bell", Color = KlyColor.Neutral },
-        new("All releases", "/docs/installation") { Icon = "list", Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("All releases", "/docs/installation") { Icon = "list", Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 }
 ```

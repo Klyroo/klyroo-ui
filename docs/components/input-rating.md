@@ -36,7 +36,7 @@ Star rating input, bindable to a double , with half steps and a read-only mode.
 | `AllowHalf` | `bool` | `false` | Lets a star be chosen by halves (0.5, 1, 1.5…). |
 | `AriaLabel` | `string` |  | Accessible name of the group when no KlyFormField label is around. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `Max` | `int` | `5` | Number of stars. The value goes from 0 (nothing chosen) to this. |

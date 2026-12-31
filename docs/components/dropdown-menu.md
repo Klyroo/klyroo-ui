@@ -11,7 +11,7 @@ An item is an action or a link. KlyMenuItem.Heading titles a group and KlyMenuIt
 ```razor demo="DropdownMenuExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDropdownMenu Items="Items" OnSelect="item => _last = item.Label">
-        <KlyButton Label="Options" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-testid="menu-trigger">
+        <KlyButton Label="Options" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" data-testid="menu-trigger">
             <TrailingIcon>@KlyIcons.Named("chevron-down")</TrailingIcon>
         </KlyButton>
     </KlyDropdownMenu>
@@ -41,7 +41,7 @@ An item with Children opens a nested menu: right arrow, Enter, a click or a paus
 ```razor demo="DropdownMenuSubmenuExample"
 <div class="flex flex-col items-center gap-3">
     <KlyDropdownMenu Items="Items" OnSelect="item => _last = item.Label">
-        <KlyButton Label="Share" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-testid="submenu-trigger">
+        <KlyButton Label="Share" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" data-testid="submenu-trigger">
             <TrailingIcon>@KlyIcons.Named("chevron-down")</TrailingIcon>
         </KlyButton>
     </KlyDropdownMenu>

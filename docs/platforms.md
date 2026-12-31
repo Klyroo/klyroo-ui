@@ -10,7 +10,7 @@ the standard Blazor render mode attributes: nothing Klyroo-specific is needed.
 
 | Mode | What works | What does not |
 | :--- | :--- | :--- |
-| Static server rendering | Form controls render real fields and post. Overlays, tabs, accordions, popovers, tooltips, the color mode controls and `KlyLocaleSelect` work, because their behavior is in the browser. | Anything that changes the page from a .NET handler. A `KlyButton` with `OnClick` and the sort buttons of `KlyTable` are disabled until the page is interactive. `IToastService` needs JavaScript interop. |
+| Static server rendering | Form controls render real fields and post. Overlays, tabs, accordions, popovers, tooltips, the color mode controls and `KlyLocaleSelect` work, because their behavior is in the browser. | Anything that changes the page from a .NET handler. A `KlyButton` with `OnClick` and the sort buttons of `KlyTable` are disabled until the page is interactive. `IKlyToastService` needs JavaScript interop. |
 | Interactive Server | Everything. Bound values and handlers run on the server. | Cookies cannot be read after the prerender: there is no HTTP request in a circuit. |
 | WebAssembly | Everything. Handlers run in the browser. | `Klyroo.UI.Server` and `Klyroo.UI.Images.Local` are server packages and do not belong in a client project. |
 | Auto | Everything. The first render is on the server and later ones on WebAssembly. | Configuration that differs between the two projects changes the appearance when the runtime switches. |

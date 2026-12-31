@@ -22,26 +22,26 @@ Add messages and change the status. Scroll up in the list, add a message, then u
     </div>
     <div class="flex flex-wrap items-center gap-2">
         <KlyButton Label="Add a message" Size="KlySize.Sm" OnClick="AddUser" data-testid="chat-messages-add" />
-        <KlyButton Label="Add a reply" Size="KlySize.Sm" Variant="ButtonVariant.Outline" OnClick="AddAssistant" data-testid="chat-messages-reply" />
-        @foreach (var status in Enum.GetValues<ChatStatus>())
+        <KlyButton Label="Add a reply" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" OnClick="AddAssistant" data-testid="chat-messages-reply" />
+        @foreach (var status in Enum.GetValues<KlyChatStatus>())
         {
             var s = status;
-            <KlyButton Label="@s.ToString()" Size="KlySize.Sm" Variant="ButtonVariant.Soft" Color="KlyColor.Neutral" OnClick="() => _status = s"
+            <KlyButton Label="@s.ToString()" Size="KlySize.Sm" Variant="KlyButtonVariant.Soft" Color="KlyColor.Neutral" OnClick="() => _status = s"
                       data-testid="@($"chat-messages-status-{s.ToString().ToLowerInvariant()}")" />
         }
     </div>
 </div>
 
 @code {
-    private sealed record Item(int Id, ChatRole Role, string Text);
+    private sealed record Item(int Id, KlyChatRole Role, string Text);
 
-    private readonly List<Item> _messages = [.. Enumerable.Range(1, 12).Select(i => new Item(i, i % 2 == 1 ? ChatRole.User : ChatRole.Assistant, i % 2 == 1 ? $"Question {i / 2 + 1}: how does the list behave?" : $"Answer {i / 2}: it keeps the latest message in view while you are at the bottom."))];
-    private ChatStatus _status;
+    private readonly List<Item> _messages = [.. Enumerable.Range(1, 12).Select(i => new Item(i, i % 2 == 1 ? KlyChatRole.User : KlyChatRole.Assistant, i % 2 == 1 ? $"Question {i / 2 + 1}: how does the list behave?" : $"Answer {i / 2}: it keeps the latest message in view while you are at the bottom."))];
+    private KlyChatStatus _status;
     private int _next = 13;
 
-    private void AddUser() => _messages.Add(new Item(_next++, ChatRole.User, $"New question {_next}"));
+    private void AddUser() => _messages.Add(new Item(_next++, KlyChatRole.User, $"New question {_next}"));
 
-    private void AddAssistant() => _messages.Add(new Item(_next++, ChatRole.Assistant, $"New answer {_next}"));
+    private void AddAssistant() => _messages.Add(new Item(_next++, KlyChatRole.Assistant, $"New answer {_next}"));
 }
 ```
 
@@ -62,28 +62,28 @@ A chat panel streaming an IAsyncEnumerable of tokens, with a stop button.
             @foreach (var message in _messages)
             {
                 <KlyChatMessage @key="message.Id" Role="message.Role" Compact Streaming="message.Streaming" Text="@message.Text"
-                               AvatarText="@(message.Role == ChatRole.Assistant ? "B" : null)" AvatarAlt="@(message.Role == ChatRole.Assistant ? "Klyroo assistant" : null)" />
+                               AvatarText="@(message.Role == KlyChatRole.Assistant ? "B" : null)" AvatarAlt="@(message.Role == KlyChatRole.Assistant ? "Klyroo assistant" : null)" />
             }
         </KlyChatMessages>
         </ChildContent>
         <Prompt>
-            <KlyChatPrompt FormName="chat-palette" Status="_status" OnSubmit="Send" OnStop="Stop" OnReload="Retry" Variant="FieldVariant.Subtle"
+            <KlyChatPrompt FormName="chat-palette" Status="_status" OnSubmit="Send" OnStop="Stop" OnReload="Retry" Variant="KlyFieldVariant.Subtle"
                           Placeholder="Ask something..." Label="Message to the assistant" data-testid="chat-palette-prompt" />
         </Prompt>
     </KlyChatPalette>
 </div>
 
 @code {
-    private sealed class Item(int id, ChatRole role, string text, bool streaming = false)
+    private sealed class Item(int id, KlyChatRole role, string text, bool streaming = false)
     {
         public int Id { get; } = id;
-        public ChatRole Role { get; } = role;
+        public KlyChatRole Role { get; } = role;
         public string Text { get; set; } = text;
         public bool Streaming { get; set; } = streaming;
     }
 
-    private readonly List<Item> _messages = [new(1, ChatRole.Assistant, "Hi! Ask me how streaming works. Press Enter to send, Shift+Enter for a new line.")];
-    private ChatStatus _status;
+    private readonly List<Item> _messages = [new(1, KlyChatRole.Assistant, "Hi! Ask me how streaming works. Press Enter to send, Shift+Enter for a new line.")];
+    private KlyChatStatus _status;
     private CancellationTokenSource? _cts;
     private string? _lastPrompt;
     private int _next = 2;
@@ -91,7 +91,7 @@ A chat panel streaming an IAsyncEnumerable of tokens, with a stop button.
     private async Task Send(string text)
     {
         _lastPrompt = text;
-        _messages.Add(new Item(_next++, ChatRole.User, text));
+        _messages.Add(new Item(_next++, KlyChatRole.User, text));
         await Answer(text);
     }
 
@@ -107,26 +107,26 @@ A chat panel streaming an IAsyncEnumerable of tokens, with a stop button.
         _cts?.Dispose();
         _cts = new CancellationTokenSource();
         var token = _cts.Token;
-        var reply = new Item(_next++, ChatRole.Assistant, "", streaming: true);
+        var reply = new Item(_next++, KlyChatRole.Assistant, "", streaming: true);
         _messages.Add(reply);
-        _status = ChatStatus.Submitted;
+        _status = KlyChatStatus.Submitted;
         Refresh();
         try
         {
             await Task.Delay(400, token);
-            _status = ChatStatus.Streaming;
+            _status = KlyChatStatus.Streaming;
             Refresh();
             await foreach (var chunk in ChatDemo.Tokens(ChatDemo.Reply(prompt), 50, token))
             {
                 reply.Text += chunk;
                 Refresh();
             }
-            _status = ChatStatus.Idle;
+            _status = KlyChatStatus.Idle;
         }
         catch (OperationCanceledException)
         {
             // Stopped by the user: what arrived stays.
-            _status = ChatStatus.Idle;
+            _status = KlyChatStatus.Idle;
         }
         finally
         {
@@ -157,7 +157,7 @@ Scrolling list of chat messages that keeps the latest one in view, announces new
 | `AutoScroll` | `bool` | `true` | Follows the latest message while the user is at the bottom, and shows the "jump to latest" button once they scroll up. Without it the list never scrolls by itself. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Label` | `string` |  | Accessible name of the log. Defaults to the built-in text. |
-| `Status` | `ChatStatus` | `ChatStatus.Idle` | Where the conversation is. Submitted and Streaming show the typing indicator, Error shows Error . Update it from .NET as the request progresses. Values: `Idle`, `Submitted`, `Streaming`, `Error`. |
+| `Status` | `KlyChatStatus` | `KlyChatStatus.Idle` | Where the conversation is. Submitted and Streaming show the typing indicator, Error shows Error . Update it from .NET as the request progresses. Values: `Idle`, `Submitted`, `Streaming`, `Error`. |
 | `Ui` | `ChatMessagesUi` |  | Per-instance class overrides of the slots of the chat messages, see ChatMessagesUi . They are merged after the theme and the Class parameter wins on the root slot. |
 
 #### Slots

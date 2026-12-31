@@ -152,7 +152,7 @@ Sign-in, sign-up or password reset form built from a list of fields, with option
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the auth form: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the auth form: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Text under the title of the form. |
 | `Disabled` | `bool` | `false` | Disables every field and the submit button. |
 | `Enhance` | `bool` | `false` | Enhanced form handling in static server rendering: the post updates the page without a reload. |

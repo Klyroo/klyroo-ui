@@ -15,7 +15,7 @@ Without Href the card has no link, so its content can hold links of its own.
                 Href="/docs" Image="@Cover" ImageAlt="Abstract yellow and teal gradient"
                 Authors="@(new[] { new KlyPostAuthor("Ada Lovelace") { Description = "Maintainer" } })" />
     <KlyBlogPost Title="Why a card has one link" Description="The title carries the link and stretches over the card, so there is a single tab stop."
-                Date="@(new DateTimeOffset(2026, 11, 2, 0, 0, 0, TimeSpan.Zero))" Variant="BlogPostVariant.Soft" DateFormat="d MMM yyyy">
+                Date="@(new DateTimeOffset(2026, 11, 2, 0, 0, 0, TimeSpan.Zero))" Variant="KlyBlogPostVariant.Soft" DateFormat="d MMM yyyy">
         <div class="flex gap-2 text-sm">
             <a href="/docs" class="text-(--klyroo-primary-text) underline underline-offset-4">Read the article</a>
             <a href="/docs" class="text-(--klyroo-primary-text) underline underline-offset-4">Share</a>
@@ -41,9 +41,9 @@ Card for one blog post: image, date, title, description, badge and authors, with
 | :--- | :--- | :--- | :--- |
 | `Authors` | `IReadOnlyList<KlyPostAuthor>` |  | One author shows a KlyUser , several show a KlyAvatarGroup named after them. |
 | `Badge` | `string` |  | Text of a badge over the image, such as a category. |
-| `BadgeColor` | `KlyColor` | `"primary"` | Semantic color of the badge. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `BadgeColor` | `KlyColor?` |  | Semantic color of the badge. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the blog post: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the blog post: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Culture` | `CultureInfo` |  | The culture of the date. By default the format culture of the locale in effect (the regional current culture when it has the same language), so the prerender and a WebAssembly render agree as long as they pick the same locale. |
 | `Date` | `DateTimeOffset?` |  | Publication date, shown in the format culture of the locale in effect (the regional current culture when it has the same language), or in Culture (see DateFormat ) in a time element. |
 | `DateFormat` | `string` |  | A .NET date format. Without one, the long date of the culture without the day name. |
@@ -57,7 +57,7 @@ Card for one blog post: image, date, title, description, badge and authors, with
 | `Target` | `KlyLinkTarget?` |  | The target attribute of the link of the card, such as Blank . It applies when Href is set. |
 | `Title` | `string` |  | Title of the blog post. |
 | `Ui` | `BlogPostUi` |  | Per-instance class overrides of the slots of the blog post, see BlogPostUi . They are merged after the theme and the Class parameter wins on the root slot. |
-| `Variant` | `BlogPostVariant` | `BlogPostVariant.Outline` | Look of the card: Outline , Soft , Subtle , Ghost or Naked . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `Naked`. |
+| `Variant` | `KlyBlogPostVariant` | `KlyBlogPostVariant.Outline` | Look of the card: Outline , Soft , Subtle , Ghost or Naked . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `Naked`. |
 
 #### Slots
 

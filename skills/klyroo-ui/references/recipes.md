@@ -85,12 +85,12 @@ Modal, slideover and drawer share one shape: the default slot is the trigger, `B
 
 ```razor
 <KlyModal @bind-Open="_open" Title="Edit profile" Description="Changes are saved when you close the dialog.">
-    <ChildContent><KlyButton Label="Edit profile" Variant="ButtonVariant.Outline" /></ChildContent>
+    <ChildContent><KlyButton Label="Edit profile" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Body>
         <KlyFormField Label="Name"><KlyInput Value="Ada Lovelace" /></KlyFormField>
     </Body>
     <Footer>
-        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="ButtonVariant.Ghost" data-kly-close />
+        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Ghost" data-kly-close />
         <KlyButton Label="Save" data-kly-close />
     </Footer>
 </KlyModal>
@@ -100,9 +100,9 @@ Modal, slideover and drawer share one shape: the default slot is the trigger, `B
 
 ```razor
 <KlyModal Title="Delete project?" Description="This removes the project and its history. It cannot be undone." Dismissible="false" Close="false" Size="KlySize.Sm">
-    <ChildContent><KlyButton Label="Delete project" Color="KlyColor.Error" Variant="ButtonVariant.Soft" /></ChildContent>
+    <ChildContent><KlyButton Label="Delete project" Color="KlyColor.Error" Variant="KlyButtonVariant.Soft" /></ChildContent>
     <Footer>
-        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="ButtonVariant.Outline" data-kly-close />
+        <KlyButton Label="Cancel" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Outline" data-kly-close />
         <KlyButton Label="Delete" Color="KlyColor.Error" data-kly-close />
     </Footer>
 </KlyModal>
@@ -113,16 +113,16 @@ Modal, slideover and drawer share one shape: the default slot is the trigger, `B
 
 ```razor
 <KlyPopover Placement="KlyPlacement.BottomStart">
-    <ChildContent><KlyButton Label="Details" Variant="ButtonVariant.Outline" /></ChildContent>
+    <ChildContent><KlyButton Label="Details" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Content><p class="w-64 p-4 text-sm">Escape or a click outside closes me.</p></Content>
 </KlyPopover>
 ```
 
 - **Menu:** `KlyDropdownMenu` with `Items` (`KlyMenuItem` with `Label`, `Href`, `Shortcut`, `Color`, `Disabled`; `KlyMenuItem.Heading("...")` and `KlyMenuItem.Separator()`), `OnSelect` for the chosen item, the trigger as the default slot. `KlyContextMenu` takes the same items around the area that opens it.
-- **Toast:** inject `IToastService` and add a `KlyToast` (`Title`, `Description`, `Color`, `Duration`). It needs a toaster, which `KlyApp` provides.
+- **Toast:** inject `IKlyToastService` and add a `KlyToast` (`Title`, `Description`, `Color`, `Duration`). It needs a toaster, which `KlyApp` provides.
 
 ```razor
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <KlyButton Label="Save" OnClick="SavedAsync" />
 

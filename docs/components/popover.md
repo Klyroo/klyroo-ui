@@ -9,7 +9,7 @@ A non-modal panel anchored to a button.
 ```razor demo="PopoverExample"
 <div class="flex flex-wrap items-center gap-4">
     <KlyPopover @bind-Open="_open" Placement="KlyPlacement.BottomStart">
-        <ChildContent><KlyButton Label="Open bound" Variant="ButtonVariant.Outline" data-testid="bound-trigger" /></ChildContent>
+        <ChildContent><KlyButton Label="Open bound" Variant="KlyButtonVariant.Outline" data-testid="bound-trigger" /></ChildContent>
         <Content>
             <div class="flex w-64 flex-col items-start gap-2 p-4" data-testid="bound-panel">
                 <p class="text-sm">Escape or a click outside closes me.</p>
@@ -31,7 +31,7 @@ Opens and closes without leaving the browser.
 
 ```razor demo="PopoverUnboundExample"
 <KlyPopover Placement="KlyPlacement.Right">
-    <ChildContent><KlyButton Label="Open unbound" Color="KlyColor.Neutral" Variant="ButtonVariant.Subtle" data-testid="unbound-trigger" /></ChildContent>
+    <ChildContent><KlyButton Label="Open unbound" Color="KlyColor.Neutral" Variant="KlyButtonVariant.Subtle" data-testid="unbound-trigger" /></ChildContent>
     <Content>
         <div class="flex w-64 flex-col gap-2 p-4" data-testid="unbound-panel">
             <KlyFormField Label="Name" Id="pg-name">

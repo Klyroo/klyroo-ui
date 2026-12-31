@@ -36,7 +36,7 @@ Details sits behind a Show details toggle, ActionItems draws KlyActionItem recor
 <div class="w-full max-w-xl">
     <KlyAlert Color="KlyColor.Warning" Variant="KlyVariant.Soft" StatusIcon="true" Live="KlyAlertLive.Polite" Title="Quota warning"
               Description="Your plan is almost full." Details="85% of the monthly volume is used. The next 15% costs 0.002 EUR per call."
-              ActionItems="@(new[] { new KlyActionItem("Upgrade") { Href = "#", Variant = ButtonVariant.Solid, Color = KlyColor.Warning } })" />
+              ActionItems="@(new[] { new KlyActionItem("Upgrade") { Href = "#", Variant = KlyButtonVariant.Solid, Color = KlyColor.Warning } })" />
 </div>
 ```
 
@@ -53,7 +53,7 @@ Inline message with an optional icon, title, description, actions and close butt
 | `ActionItems` | `IReadOnlyList<KlyActionItem>` |  | Buttons or links under the description, from data ( KlyActionItem ). They are shown after Actions . |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `Close` | `bool` | `false` | Shows a close button that removes the alert. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the alert: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the alert: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `DefaultOpen` | `bool` | `false` | Whether Details starts open. It is read once, when the component first receives its parameters. |
 | `Description` | `string` |  | Text of the alert. Use ChildContent for markup. |
 | `Details` | `string` |  | Collapsible text under the description, opened with a Show details toggle. The toggle is disabled until the page is interactive. |

@@ -25,7 +25,7 @@ Every component works in Interactive Server, WebAssembly, Auto and static server
 ```razor
 <KlyTabs Items="_items" @bind-Value="_tab" AriaLabel="Settings" />
 <KlyPopover @bind-Open="_open">
-    <ChildContent><KlyButton Label="Details" Variant="ButtonVariant.Outline" /></ChildContent>
+    <ChildContent><KlyButton Label="Details" Variant="KlyButtonVariant.Outline" /></ChildContent>
     <Content><p class="p-3">Panel</p></Content>
 </KlyPopover>
 ```
@@ -45,14 +45,14 @@ Every component works in Interactive Server, WebAssembly, Auto and static server
 
 A `KlyButton` with `OnClick` renders disabled until the page is interactive, because its handler cannot run before that. The rules:
 
-- A link (`Href`) and a submit button (`Type="ButtonType.Submit"`) work without interactivity and are never inert.
+- A link (`Href`) and a submit button (`Type="KlyButtonType.Submit"`) work without interactivity and are never inert.
 - Do not put `OnClick` on a button that must work on a static page. Use a `KlyForm` or `EditForm` post, or `Href`.
 - Do not "fix" a disabled-looking button by removing `Disabled`; it enables itself once the circuit or the WebAssembly runtime is ready.
 
 ```razor
 <KlyButton Label="Save" OnClick="SaveAsync" />            @* disabled until interactive *@
 <KlyButton Label="Docs" Href="/docs" />                    @* a link, always works *@
-<KlyButton Type="ButtonType.Submit" Label="Create" />                 @* posts the enclosing form *@
+<KlyButton Type="KlyButtonType.Submit" Label="Create" />                 @* posts the enclosing form *@
 ```
 
 ## Events

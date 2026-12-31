@@ -95,7 +95,7 @@ List of events along a line, with the current one highlighted.
 | `Active` | `int?` |  | Index of the last highlighted item in the default layout. Null highlights none. An item with a State uses it instead. |
 | `AriaLabel` | `string` |  | Accessible name of the list. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the timeline: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the timeline: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else the default of the component. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `DayHeadingLevel` | `int?` | `4` | Heading level (1 to 6) of the day titles of the schedule layout, so they fit the outline of the page: a schedule under an h2 section takes 3. Null renders the day titles as plain text instead of headings. Defaults to 4. |
 | `Items` (required) | `IReadOnlyList<KlyTimelineItem>` |  | The events, as KlyTimelineItem . |
 | `Layout` | `KlyTimelineLayout` | `KlyTimelineLayout.Default` | The layout: Default (along a line), Pipeline , Log or Schedule . Values: `Default`, `Pipeline`, `Log`, `Schedule`. |
@@ -103,7 +103,7 @@ List of events along a line, with the current one highlighted.
 | `Now` | `DateTimeOffset?` |  | The reference time of the schedule layout, which names the days "Today" and "Tomorrow". UtcNow when not set. Pass it for tests and for stable server rendering. |
 | `Orientation` | `KlyOrientation` | `KlyOrientation.Vertical` | Direction of the default layout: Horizontal or Vertical . Values: `Horizontal`, `Vertical`. |
 | `ShowNumbers` | `bool` | `false` | Numbers the markers of the default and pipeline layouts (1, 2, 3...) when an event has no icon. |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the timeline, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size of the timeline, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Step` | `int?` |  | The number of events each click on Show more reveals (all the remaining ones when null ). |
 | `Ui` | `TimelineUi` |  | Per-instance class overrides of the slots of the timeline, see TimelineUi . They are merged after the theme and the Class parameter wins on the root slot. |
 

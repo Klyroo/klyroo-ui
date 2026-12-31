@@ -53,7 +53,7 @@ Avatar with a name and a description, optionally linked.
 | `Name` | `string` |  | Name of the person or entity. |
 | `Orientation` | `KlyOrientation` | `KlyOrientation.Horizontal` | Whether the name sits beside the avatar ( Horizontal ) or under it ( Vertical ). Values: `Horizontal`, `Vertical`. |
 | `ShowAvatar` | `bool` | `true` | Shows the avatar: the image, else the initials of Name . |
-| `Size` | `KlySize` | `KlySize.Md` | Size of the user, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
+| `Size` | `KlySize?` |  | Size of the user, from Xs to Xl . When not set, Size applies, else the default of the component. Values: `Xs`, `Sm`, `Md`, `Lg`, `Xl`. |
 | `Target` | `KlyLinkTarget?` |  | The target attribute of the link, such as Blank . It applies when Href is set. |
 | `Ui` | `UserUi` |  | Per-instance class overrides of the slots of the user, see UserUi . They are merged after the theme and the Class parameter wins on the root slot. |
 

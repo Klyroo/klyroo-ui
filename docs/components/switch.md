@@ -35,7 +35,7 @@ Posts in static rendering too.
     <DataAnnotationsValidator />
     <KlySwitch @bind-Value="Model!.AcceptTerms" Label="I accept the terms" data-testid="terms" />
     <ValidationMessage For="() => Model!.AcceptTerms" class="text-sm text-(--klyroo-error-text)" />
-    <KlyButton Type="ButtonType.Submit" Label="Save" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Save" />
     @if (_saved)
     {
         <p role="status" class="text-sm text-(--klyroo-success-text)" data-testid="saved">Saved, terms accepted.</p>
@@ -71,7 +71,7 @@ On/off switch, a native checkbox with role="switch" . Its look follows the nativ
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Description` | `string` |  | Text under the label of the switch. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |

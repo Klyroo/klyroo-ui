@@ -56,7 +56,7 @@ Comparison table of pricing tiers and their features. On small screens each tier
 | :--- | :--- | :--- | :--- |
 | `Caption` | `string` |  | Name of the table for assistive technology. It is not shown. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the accents of the table: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the accents of the table: a built-in KlyColor or the name of a color you defined. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Sections` (required) | `IReadOnlyList<KlyPricingSection>` |  | The groups of rows. |
 | `Sticky` | `bool` | `true` | Keeps the tier headers at the top of the viewport while the table scrolls, from the md breakpoint up. The distance from the top is the --kly-sticky-offset CSS variable (0 by default), for pages with a fixed header. |
 | `Tiers` (required) | `IReadOnlyList<KlyPricingTier>` |  | The columns. |

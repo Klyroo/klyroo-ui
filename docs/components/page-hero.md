@@ -32,7 +32,7 @@ The media sits beside the text from the lg breakpoint; Reverse puts it first.
     private readonly PageLinkItem[] _links =
     [
         new("Get started", "/docs/installation") { TrailingIcon = "arrow-right" },
-        new("View the source", "https://github.com/") { Target = KlyLinkTarget.Blank, Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("View the source", "https://github.com/") { Target = KlyLinkTarget.Blank, Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 }
 ```
@@ -56,7 +56,7 @@ The media sits beside the text from the lg breakpoint; Reverse puts it first.
     private readonly PageLinkItem[] _links =
     [
         new("Get started", "/docs/installation"),
-        new("Browse components", "/components/button") { Color = KlyColor.Neutral, Variant = ButtonVariant.Subtle },
+        new("Browse components", "/components/button") { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Subtle },
     ];
 }
 ```

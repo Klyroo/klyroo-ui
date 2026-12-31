@@ -26,7 +26,7 @@ Pass the exception from ErrorContent; the details are shown only on request.
     <KlyError Exception="_exception" ShowDetails HeadingLevel="3" Clear="false" data-testid="error-boundary">
         <Actions>
             <KlyButton Label="Try again" Href="/components/error" />
-            <KlyButton Label="Contact support" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Href="/docs" />
+            <KlyButton Label="Contact support" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Href="/docs" />
         </Actions>
     </KlyError>
 </div>

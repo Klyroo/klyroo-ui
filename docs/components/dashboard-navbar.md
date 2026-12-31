@@ -14,7 +14,7 @@ The top bar of a panel: sidebar toggle, title, and left, center and right areas.
                 <KlyDashboardNavbar Title="Customers" Toggle="false" data-testid="dashboard-navbar">
                     <Leading><span class="inline-flex size-8 items-center justify-center rounded-full bg-(--klyroo-bg-elevated) text-xs font-medium" aria-hidden="true">C</span></Leading>
                     <Right>
-                        <KlyButton Label="Invite" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
+                        <KlyButton Label="Invite" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
                         <KlyButton Label="New customer" Size="KlySize.Sm" />
                     </Right>
                 </KlyDashboardNavbar>
@@ -35,7 +35,7 @@ Top bar of a dashboard panel with the sidebar toggle, a title and left, center a
 
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `As` | `DashboardNavbarElement` | `DashboardNavbarElement.Header` | The element to render: Header (default) or Div . A header outside a sectioning element is the banner landmark and a page has one: use Div for the second navbar of a page, such as the one of a detail panel next to a list. Values: `Header`, `Div`. |
+| `As` | `KlyDashboardNavbarElement` | `KlyDashboardNavbarElement.Header` | The element to render: Header (default) or Div . A header outside a sectioning element is the banner landmark and a page has one: use Div for the second navbar of a page, such as the one of a detail panel next to a list. Values: `Header`, `Div`. |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
 | `HeadingLevel` | `int` | `1` | Level of the title heading, 1 to 6. A page has one h1: give the navbars after the first one a lower level, or no Title . |
 | `Title` | `string` |  | The title, a heading of HeadingLevel (1 by default). |

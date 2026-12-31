@@ -58,7 +58,7 @@ The collapsed state lives in the browser and is stored in a cookie named after t
     </KlySidebar>
     <div class="flex min-w-0 flex-1 flex-col items-start gap-3 p-6 text-sm text-(--klyroo-text-muted)">
         <p data-testid="sidebar-state">Collapsed: @(_collapsed ? "true" : "false")</p>
-        <KlyButton Label="Toggle from .NET" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="() => _collapsed = !_collapsed" data-testid="sidebar-bound-toggle" />
+        <KlyButton Label="Toggle from .NET" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="() => _collapsed = !_collapsed" data-testid="sidebar-bound-toggle" />
     </div>
 </div>
 
@@ -127,7 +127,7 @@ A search, a radio group with a Name and an input: one copy each, in the column a
                     </form>
                     <KlyModal Title="Inside the sidebar" Description="Declared in the sidebar: it opens in place and the panel stays open." data-testid="sidebar-inner-modal">
                         <ChildContent>
-                            <KlyButton Label="Open inner modal" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" data-testid="sidebar-inner-open" />
+                            <KlyButton Label="Open inner modal" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" data-testid="sidebar-inner-open" />
                         </ChildContent>
                         <Body>
                             <KlyInput Placeholder="Inner field" aria-label="Inner field" data-testid="sidebar-inner-field" />
@@ -136,8 +136,8 @@ A search, a radio group with a Name and an input: one copy each, in the column a
                             <KlyButton Label="Done" data-kly-close data-testid="sidebar-inner-done" />
                         </Footer>
                     </KlyModal>
-                    <KlyButton Label="Open outer modal" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="@(() => _outer = true)" data-testid="sidebar-outer-open" />
-                    <KlyButton Label="Go to the home page" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="@(() => Navigation.NavigateTo("/"))" data-testid="sidebar-navigate" />
+                    <KlyButton Label="Open outer modal" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="@(() => _outer = true)" data-testid="sidebar-outer-open" />
+                    <KlyButton Label="Go to the home page" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="@(() => Navigation.NavigateTo("/"))" data-testid="sidebar-navigate" />
                 </ChildContent>
             </KlySidebar>
             <div class="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-4">

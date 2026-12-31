@@ -50,7 +50,7 @@ Posts the HTML under the field name, with validation and aria-invalid, also in s
             <KlyEditorToolbar />
         </KlyEditor>
     </KlyFormField>
-    <KlyButton Type="ButtonType.Submit" Label="Save" />
+    <KlyButton Type="KlyButtonType.Submit" Label="Save" />
     @if (_saved is not null)
     {
         <p role="status" class="break-all font-mono text-xs text-(--klyroo-text-muted)" data-testid="saved">Saved: @_saved</p>
@@ -84,7 +84,7 @@ Unbound: the editor keeps its own state in the browser and posts through a hidde
 <div class="flex w-full max-w-2xl flex-col gap-3">
     <KlyFormField Label="Summary" Help="Select some text to format it.">
         <KlyEditor Value="@("<p>Select a few of these words, then use the floating toolbar or press Ctrl+B.</p>")" Name="summary" data-testid="editor-bubble">
-            <KlyEditorToolbar Layout="EditorToolbarLayout.Bubble" />
+            <KlyEditorToolbar Layout="KlyEditorToolbarLayout.Bubble" />
         </KlyEditor>
     </KlyFormField>
     <KlyFormField Label="Read only">
@@ -114,7 +114,7 @@ MaxLength stops a text that is too long from being sent (OnLimit says so); Image
 
     private static readonly IReadOnlyList<EditorToolbarItem> _items =
     [
-        new(EditorAction.Bold), new(EditorAction.TaskList), new(EditorAction.Link), new(EditorAction.Image), new(EditorAction.Undo),
+        new(KlyEditorAction.Bold), new(KlyEditorAction.TaskList), new(KlyEditorAction.Link), new(KlyEditorAction.Image), new(KlyEditorAction.Undo),
     ];
 
     private string? _html = "<p>Short.</p>";
@@ -137,7 +137,7 @@ Rich text editor that binds to an HTML string, with formatting commands, links, 
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `Class` | `string` |  | Classes added to the root element, merged last so they win over the theme. |
-| `Color` | `KlyColor` | `"primary"` | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
+| `Color` | `KlyColor?` |  | Semantic color of the control: a built-in KlyColor or the name of a color you defined. When not set, Color applies, else primary. Values: `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`. |
 | `Disabled` | `bool` | `false` | Disables the control: it cannot be focused or changed and is not submitted. |
 | `Id` | `string` |  | The id of the native control. Defaults to the one of the enclosing KlyFormField , else a generated one. |
 | `ImageSchemes` | `IReadOnlyList<string>` |  | The schemes an image address may have: http and https (the default, null ) or one of them. An address with another scheme, no host, a user name or longer than 2,048 characters is refused when it is entered, with a message that names the schemes, and is not an image when it is pasted or loaded. List what the server keeps: a server that keeps only https images should say so here. |
@@ -152,7 +152,7 @@ Rich text editor that binds to an HTML string, with formatting commands, links, 
 | `Ui` | `EditorUi` |  | Per-instance class overrides of the slots of the editor, see EditorUi . They are merged after the theme and the Class parameter wins on the root slot. |
 | `Value` (`@bind-Value`) | `string` |  | The value of the control. Bind it with @bind-Value . |
 | `ValueExpression` | `Expression<Func<string>>` |  | The expression of the bound field. The compiler sets it with @bind-Value , and validation uses it to find the field. |
-| `Variant` | `FieldVariant` | `FieldVariant.Outline` | Look of the editor frame, as a FieldVariant . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
+| `Variant` | `KlyFieldVariant` | `KlyFieldVariant.Outline` | Look of the editor frame, as a KlyFieldVariant . Values: `Outline`, `Soft`, `Subtle`, `Ghost`, `None`. |
 
 #### Events
 

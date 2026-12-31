@@ -15,12 +15,12 @@ Place it once in the layout, around the body, in place of a hand-placed toaster.
    The site's layout already has a toaster, so this one turns it off. *@
 <KlyApp Toaster="false" Lang="en" Dir="KlyDirection.Ltr" Overrides="_overrides" Class="flex flex-wrap items-center gap-3" data-testid="app">
     <KlyButton Label="Save" />
-    <KlyButton Label="Cancel" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" />
+    <KlyButton Label="Cancel" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" />
     <KlyBadge Label="Every button is rounded" Variant="KlyVariant.Subtle" />
 </KlyApp>
 
 @code {
-    private readonly Dictionary<Type, ISlotOverrides> _overrides = new()
+    private readonly Dictionary<Type, IKlySlotOverrides> _overrides = new()
     {
         [typeof(KlyButton)] = new ButtonUi { Base = "rounded-full" },
     };
@@ -43,7 +43,7 @@ Root wrapper of an app, placed once in the layout around the body. It renders th
 | `Lang` | `string` |  | Language of the content (the lang attribute), for example "fr". Defaults to the code of the locale. |
 | `Locale` | `KlyLocale` |  | The locale of every component below: texts, writing direction and the culture used to format dates and numbers. Defaults to the locale of an enclosing KlyApp , then Locale , then the one matching the current UI culture among Locales . |
 | `Overlays` | `bool` | `true` | Renders the KlyOverlayHost after the content, which shows the dialogs opened with IKlyOverlayService . Turn it off when the app places its own. |
-| `Overrides` | `IReadOnlyDictionary<Type, ISlotOverrides>` |  | Class overrides for every component below, by component type. See KlyTheme . |
+| `Overrides` | `IReadOnlyDictionary<Type, IKlySlotOverrides>` |  | Class overrides for every component below, by component type. See KlyTheme . |
 | `SpatialNavigation` | `bool` | `false` | Turns on the remote control mode for TV screens (experimental, opt in): the arrow keys move focus to the nearest focusable element in that direction, the focus ring is thick and the sizes are larger ( data-kly-tv on the html element). See docs/platforms.md in the repository. |
 | `ToastDuration` | `TimeSpan` | `00:00:05` | How long a toast stays on screen. |
 | `Toaster` | `bool` | `true` | Renders the KlyToaster after the content. Turn it off when the app places its own. |
