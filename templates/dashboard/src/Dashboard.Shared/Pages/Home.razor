@@ -40,7 +40,7 @@
                 </Header>
                 <ChildContent>
                     <div data-testid="revenue-chart" class="space-y-3" aria-label="@($"Revenue, {PeriodLabel}, compared with the period before")">
-                        <KlyStat Title="Total revenue" Value="@FormatMoney(_revenue.Sum(p => p.Current))" Trend="@_revenue.Select(p => p.Current).ToList()" Surface="KlySurface.Plain" />
+                        <KlyStat Title="Total revenue" Value="@_revenue.Sum(p => p.Current)" Format="$#,0" Trend="@_revenue.Select(p => p.Current).ToList()" Surface="KlySurface.Plain" />
                         <div class="grid grid-cols-2 gap-2 text-xs text-(--klyroo-text-muted) sm:grid-cols-4">
                             @foreach (var point in _revenue.TakeLast(4))
                             {
@@ -108,12 +108,12 @@
                 </Header>
                 <ChildContent>
                     <div data-testid="orders-chart" class="space-y-3">
-                        <KlyStat Title="Orders (14 days)" Value="@_ordersByDay.Sum(d => d.Orders).ToString("N0", CultureInfo.CurrentCulture)" Trend="@_ordersByDay.Select(d => (double)d.Orders).ToList()" Surface="KlySurface.Plain" />
+                        <KlyStat Title="Orders (14 days)" Value="@_ordersByDay.Sum(d => d.Orders)" Format="N0" Trend="@_ordersByDay.Select(d => (double)d.Orders).ToList()" Surface="KlySurface.Plain" />
                         <div class="space-y-1.5">
                             @foreach (var day in _ordersByDay.TakeLast(5))
                             {
                                 var max = Math.Max(1, _ordersByDay.Max(d => d.Orders));
-                                <KlyMeter Label="@day.Day" Value="@day.Orders" Max="@max" DisplayValue="@day.Orders.ToString("N0", CultureInfo.CurrentCulture)" />
+                                <KlyMeter Title="@day.Day" Value="@day.Orders" Max="@max" ValueText="@day.Orders.ToString("N0", CultureInfo.CurrentCulture)" />
                             }
                         </div>
                     </div>
