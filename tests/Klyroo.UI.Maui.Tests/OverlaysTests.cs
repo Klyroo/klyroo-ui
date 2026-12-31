@@ -899,6 +899,53 @@ public class OverlaysTests
         Assert.Equal(340, sheet.MaximumHeightRequest);
     }
 
+    [Theory]
+    [InlineData(DrawerDirection.Top)]
+    [InlineData(DrawerDirection.Bottom)]
+    public void A_top_or_bottom_drawer_has_no_width_of_its_own_so_it_fills_the_screen(DrawerDirection direction)
+    {
+        var drawer = new KlyDrawer { Direction = direction };
+        var (host, _) = Hosted(drawer);
+        Arrange(host, 0, 0, 390, 800);
+        drawer.IsOpen = true;
+        var panel = Assert.IsType<OverlaysPanel>(Assert.Single(host.Layers).Content);
+
+        Assert.Equal(-1, panel.WidthRequest);
+        AssertFills(390, 800);
+
+        Arrange(host, 0, 0, 1000, 400);
+        AssertFills(1000, 400);
+
+        // Where the layout of MAUI puts the panel: with a width of its own, Fill centers it at that width instead of filling the screen.
+        void AssertFills(double width, double height)
+        {
+            var view = (IView)panel;
+            view.Measure(width, height);
+            view.Arrange(new Rect(0, 0, width, height));
+            Assert.Equal((0, width), (panel.Frame.X, panel.Frame.Width));
+        }
+    }
+
+    [Fact]
+    public void A_panel_that_changes_side_while_open_leaves_the_size_of_the_old_side_behind()
+    {
+        var drawer = new KlyDrawer { Direction = DrawerDirection.Left };
+        var (host, _) = Hosted(drawer);
+        Arrange(host, 0, 0, 390, 800);
+        drawer.IsOpen = true;
+        var panel = Assert.IsType<OverlaysPanel>(Assert.Single(host.Layers).Content);
+        Assert.Equal(390, panel.WidthRequest);
+
+        drawer.Direction = DrawerDirection.Bottom;
+        Assert.Equal(-1, panel.WidthRequest);
+        Assert.Equal(680, panel.MaximumHeightRequest);
+
+        // A side panel is as tall as the screen: the 85% of a sheet no longer applies.
+        drawer.Direction = DrawerDirection.Right;
+        Assert.Equal(390, panel.WidthRequest);
+        Assert.Equal(double.PositiveInfinity, panel.MaximumHeightRequest);
+    }
+
     [Fact]
     public void Drawer_defaults_to_the_bottom_with_a_handle_and_no_close_button()
     {
