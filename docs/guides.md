@@ -671,7 +671,7 @@ The number field still shows and reads the number in the culture you give it; on
 `KlySelectItem` (strings) is `KlySelectItem<string>`: `new KlySelectItem("fr", "France")` and lists of it work as before. The generic controls take an `IReadOnlyList<IKlySelectItem<TValue>>`, an interface that is covariant in the value, so a list of `KlySelectItem` fits a control bound to a `string` or a `string?`.
 For a value type that is nullable on the property (`int?`), the items must be `KlySelectItem<int?>`: build them with `KlySelectItems.From(...).AsNullable()`, because a list of `KlySelectItem<int>` is not one.
 
-A remote source returns the same items: `KlyOptionsProvider` returns a `KlyOptionsResult` of `KlySelectItem<int>` for a `KlySelectMenu<int>`; the menu throws a clear error when an option has another type. `KlySelectedOptionsResolver` receives the text of the values (the strings, `"42"`, the name of an enum member) and returns the items that name them.
+A remote source returns the same items: `KlyOptionsProvider<int>` returns a `KlyOptionsResult<int>` of `KlySelectItem<int>` for a `KlySelectMenu<int>`; the menu throws a clear error when an option has another type. `KlySelectedOptionsResolver<TValue>` receives the text of the values (the strings, `"42"`, the name of an enum member) and returns the items that name them.
 
 Two things the compiler cannot infer for a generic component:
 
@@ -685,16 +685,16 @@ Goal: let the user pick from thousands of customers without sending them all to 
 `KlySelectMenu` and `KlyInputMenu` take an `OptionsProvider`: a method that receives a `KlyOptionsRequest` and returns one page of options:
 
 ```razor
-<KlySelectMenu TValue="string" @bind-Value="_customers" OptionsProvider="FindAsync" PageSize="20" Placeholder="Choose a customer" />
+<KlySelectMenu TValue="string" @bind-Value="_customer" OptionsProvider="FindAsync" PageSize="20" Placeholder="Choose a customer" />
 
 @code {
-    private IReadOnlyList<string>? _customers;
+    private string? _customer;
 
-    private async ValueTask<KlyOptionsResult> FindAsync(KlyOptionsRequest request, CancellationToken cancellationToken)
+    private async ValueTask<KlyOptionsResult<string>> FindAsync(KlyOptionsRequest request, CancellationToken cancellationToken)
     {
         var page = await CustomerApi.SearchAsync(request.Search, request.Skip, request.Take + 1, cancellationToken);
         var items = page.Take(request.Take).Select(c => new KlySelectItem(c.Id, c.Name)).ToList();
-        return new KlyOptionsResult(items, HasMore: page.Count > request.Take);
+        return new KlyOptionsResult<string>(items, HasMore: page.Count > request.Take);
     }
 }
 ```
@@ -704,7 +704,7 @@ Goal: let the user pick from thousands of customers without sending them all to 
 - The token is cancelled when a newer search replaces the request. A late answer is ignored.
 - An exception shows a translated error with a retry button. The component does not log it, so log it in the provider.
 
-For a list of your own, `KlyRemoteOptions` is the engine behind both controls: the pages loaded so far, the search and the errors, without any markup.
+For a list of your own, `KlyRemoteOptions<TValue>` is the engine behind both controls: the pages loaded so far, the search and the errors, without any markup.
 
 ```razor
 @implements IDisposable
@@ -730,13 +730,13 @@ For a list of your own, `KlyRemoteOptions` is the engine behind both controls: t
 }
 
 @code {
-    [Parameter, EditorRequired] public KlyOptionsProvider Provider { get; set; } = default!;
+    [Parameter, EditorRequired] public KlyOptionsProvider<int> Provider { get; set; } = default!;
 
-    private KlyRemoteOptions _options = default!;
+    private KlyRemoteOptions<int> _options = default!;
 
     protected override async Task OnInitializedAsync()
     {
-        _options = new KlyRemoteOptions(Provider, () => InvokeAsync(StateHasChanged));
+        _options = new KlyRemoteOptions<int>(Provider, () => InvokeAsync(StateHasChanged));
         await _options.SearchAsync("");
     }
 
