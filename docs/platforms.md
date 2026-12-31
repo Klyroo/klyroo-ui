@@ -58,6 +58,7 @@ the `MaximumReceiveMessageSize` of the hub.
 Blazor Hybrid draws the UI in a web view. For an app with real native views, [`Klyroo.UI.Maui`](../src/Klyroo.UI.Maui/README.md) provides MAUI controls
 (`KlyButton`, `KlyInput`, `KlySwitch`, ...) with the same design tokens, in plain C# with no WebView and no Blazor. It covers a subset of the components,
 and the sample is [`samples/Klyroo.Maui.Native`](../samples/Klyroo.Maui.Native). The project is separate from the Razor library and is available from source.
+For fields that stay above the keyboard of Android, see [The keyboard and the system bars](../src/Klyroo.UI.Maui/README.md#the-keyboard-and-the-system-bars).
 
 ## .NET MAUI Blazor Hybrid
 

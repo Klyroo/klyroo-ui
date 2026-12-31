@@ -33,7 +33,8 @@ public class ShowcasePage : ContentPage
                 Section("Form", Form()),
             },
         };
-        Content = new ScrollView { Content = stack };
+        // Clear of the system bars and, with the keyboard mode set in App, of the keyboard.
+        Content = new KlyApp { Content = new ScrollView { Content = stack } };
     }
 
     private static Label Heading(string text, double size = 18) =>

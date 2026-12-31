@@ -96,7 +96,8 @@ public class Showcase2Page : ContentPage
                 toaster,
             },
         };
-        Content = new KlyOverlayHost { Content = new ScrollView { Content = stack } };
+        // The host takes the safe area, not a KlyApp inside it: the dialogs are drawn in the host, and their fields must stay above the keyboard too.
+        Content = new KlyOverlayHost { SafeAreaEdges = SafeAreaEdges.All, Content = new ScrollView { Content = stack } };
         if (openModal) Loaded += (_, _) => modal.IsOpen = true;
     }
 

@@ -7,6 +7,7 @@ namespace Klyroo.UI.Maui;
 /// <code>&lt;kly:KlyOverlayHost&gt;&lt;VerticalStackLayout&gt;...&lt;kly:KlyModal IsOpen="{Binding Open}" /&gt;&lt;/VerticalStackLayout&gt;&lt;/kly:KlyOverlayHost&gt;</code>
 /// A modal layer has a backdrop that catches the touches outside the content, optionally dimmed and dismissing on tap, and hides the page from screen readers.
 /// On Android the back button dismisses the top layer; call <see cref="DismissTop"/> from your own back handling on other platforms.
+/// With the <c>Resize</c> keyboard mode of Android (see <see cref="KlyApp.SafeArea"/>), set <c>SafeAreaEdges</c> of the host to <c>All</c>: a <see cref="KlyApp"/> inside it does not keep the fields of a dialog above the keyboard.
 /// You can also use the host directly with <see cref="Show"/>, <see cref="ShowAsync{TResult}"/> and <see cref="ConfirmAsync"/>.
 /// </summary>
 [ContentProperty(nameof(Content))]

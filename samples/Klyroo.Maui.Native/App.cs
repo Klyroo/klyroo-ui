@@ -1,9 +1,14 @@
 using Klyroo.UI.Maui;
+using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
+using AndroidPlatform = Microsoft.Maui.Controls.PlatformConfiguration.Android;
 
 namespace Klyroo.Maui.Native;
 
-public class App : Application
+public class App : Microsoft.Maui.Controls.Application
 {
+    // On Android the pages get smaller when the keyboard opens, instead of moving up as a whole. MAUI replaces a WindowSoftInputMode set on MainActivity.
+    public App() => On<AndroidPlatform>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
+
     protected override Window CreateWindow(IActivationState? activationState)
     {
         UserAppTheme = SampleStart.Theme;
