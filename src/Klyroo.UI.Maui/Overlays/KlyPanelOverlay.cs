@@ -42,7 +42,10 @@ public abstract class KlyPanelOverlay : KlyOverlayBase
     /// <summary>What a screen reader says for the panel when there is no <see cref="Title"/>.</summary>
     public string? AccessibleName { get => (string?)GetValue(AccessibleNameProperty); set => SetValue(AccessibleNameProperty, value); }
 
-    /// <summary>The content of the panel. It scrolls when it is taller than the screen.</summary>
+    /// <summary>
+    /// The content of the panel, at its own height. It scrolls when it is taller than the screen. In a panel docked to the left or the right,
+    /// a body that sets its <see cref="View.VerticalOptions"/> has the height of the panel: <c>Fill</c> to take all of it, <c>End</c> to sit at the bottom.
+    /// </summary>
     public View? Body { get => (View?)GetValue(BodyProperty); set => SetValue(BodyProperty, value); }
 
     /// <summary>The actions at the bottom of the panel, such as a <c>HorizontalStackLayout</c> of buttons aligned to the end. Close the panel from a button with <see cref="KlyOverlayBase.Hide"/>.</summary>
