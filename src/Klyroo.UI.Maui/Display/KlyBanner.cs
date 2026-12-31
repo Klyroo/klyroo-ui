@@ -33,8 +33,8 @@ public class KlyBanner : Border
     /// <summary>Identifies <see cref="CloseLabel"/>.</summary>
     public static readonly BindableProperty CloseLabelProperty = BindableProperty.Create(nameof(CloseLabel), typeof(string), typeof(KlyBanner), "Close", propertyChanged: (b, _, v) => ((KlyBanner)b)._close.SetDescription((string)v));
 
-    private readonly Label _title = DisplayParts.NewLabel(14, KlyTheme.Text, FontAttributes.Bold);
-    private readonly Label _description = DisplayParts.NewLabel(14, KlyTheme.Text);
+    private readonly Label _title = DisplayParts.NewLabel(14, KlyMauiTheme.Text, FontAttributes.Bold);
+    private readonly Label _description = DisplayParts.NewLabel(14, KlyMauiTheme.Text);
     private readonly FlexLayout _content = new() { Wrap = FlexWrap.Wrap, JustifyContent = FlexJustify.Center, AlignItems = FlexAlignItems.Center };
     private readonly Grid _row = new() { ColumnSpacing = 12 };
     private readonly DisplayIconButton _close = new(KlyIconNames.Close, "Close") { IsVisible = false };
@@ -160,7 +160,7 @@ public class KlyBanner : Border
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         this.Apply(new Surface(set.Fill, set.Text, 1, set.Contrast));
         _title.SetThemeColor(Label.TextColorProperty, set.Contrast);
         _description.SetThemeColor(Label.TextColorProperty, set.Contrast);

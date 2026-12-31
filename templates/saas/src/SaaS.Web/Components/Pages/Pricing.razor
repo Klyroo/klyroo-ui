@@ -86,7 +86,7 @@
                                Features="@(plan.Features.Select(f => new KlyPricingFeature(f)).ToArray())"
                                ButtonLabel="@plan.ButtonLabel"
                                ButtonHref="@plan.ButtonHref"
-                               ButtonVariant="@(plan.Highlight ? ButtonVariant.Solid : ButtonVariant.Outline)"
+                               ButtonVariant="@(plan.Highlight ? KlyButtonVariant.Solid : KlyButtonVariant.Outline)"
                                ButtonColor="@(plan.Highlight ? KlyColor.Primary : KlyColor.Neutral)" />
             }
         </KlyPricingPlans>;

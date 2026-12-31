@@ -38,7 +38,7 @@ public class KlyBlogPost : Border
     /// <summary>Identifies <see cref="Orientation"/>.</summary>
     public static readonly BindableProperty OrientationProperty = BindableProperty.Create(nameof(Orientation), typeof(StackOrientation), typeof(KlyBlogPost), StackOrientation.Vertical, propertyChanged: (b, _, _) => ((KlyBlogPost)b).Relayout(((KlyBlogPost)b)._width));
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(BlogPostVariant), typeof(KlyBlogPost), BlogPostVariant.Outline, propertyChanged: (b, _, _) => ((KlyBlogPost)b).ApplyStyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyBlogPostVariant), typeof(KlyBlogPost), KlyBlogPostVariant.Outline, propertyChanged: (b, _, _) => ((KlyBlogPost)b).ApplyStyle());
     /// <summary>Identifies <see cref="Body"/>.</summary>
     public static readonly BindableProperty BodyProperty = BindableProperty.Create(nameof(Body), typeof(View), typeof(KlyBlogPost), null, propertyChanged: (b, _, v) => PagesUi.Put(((KlyBlogPost)b)._content, (View?)v));
     /// <summary>Identifies <see cref="Footer"/>.</summary>
@@ -46,11 +46,11 @@ public class KlyBlogPost : Border
 
     private readonly Border _header = new() { StrokeThickness = 0, IsVisible = false };
     private readonly Image _image = new() { Aspect = Aspect.AspectFill };
-    private readonly Label _date = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _date = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly KlyBadge _badge = new() { Variant = KlyVariant.Subtle, Size = KlySize.Sm, IsVisible = false };
     private readonly FlexLayout _meta = PagesUi.Row();
-    private readonly Label _title = PagesUi.Text(18, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(18, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly ContentView _content = PagesUi.Slot();
     private readonly ContentView _authors = PagesUi.Slot();
     private readonly ContentView _footer = PagesUi.Slot();
@@ -61,9 +61,9 @@ public class KlyBlogPost : Border
     /// <summary>Creates a blog post card.</summary>
     public KlyBlogPost()
     {
-        this.SetRadius(KlyTheme.RadiusOf(2));
+        this.SetRadius(KlyMauiTheme.RadiusOf(2));
         _header.Content = _image;
-        _header.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
+        _header.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
         _date.Margin = new Thickness(0, 0, 12, 4);
         _badge.Margin = new Thickness(0, 0, 0, 4);
         _meta.Children.Add(_date);
@@ -125,7 +125,7 @@ public class KlyBlogPost : Border
     public StackOrientation Orientation { get => (StackOrientation)GetValue(OrientationProperty); set => SetValue(OrientationProperty, value); }
 
     /// <summary>Look of the card: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Naked</c>.</summary>
-    public BlogPostVariant Variant { get => (BlogPostVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyBlogPostVariant Variant { get => (KlyBlogPostVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Extra content between the description and the authors.</summary>
     public View? Body { get => (View?)GetValue(BodyProperty); set => SetValue(BodyProperty, value); }
@@ -158,7 +158,7 @@ public class KlyBlogPost : Border
     {
         _width = width;
         var side = Orientation == StackOrientation.Horizontal && width >= PagesUi.Md;
-        var naked = Variant == BlogPostVariant.Naked;
+        var naked = Variant == KlyBlogPostVariant.Naked;
         var padding = width >= PagesUi.Sm ? 24d : 16d;
 
         _layout.Children.Clear();
@@ -231,17 +231,17 @@ public class KlyBlogPost : Border
 
     private void ApplyStyle()
     {
-        var tint = KlyTheme.BackgroundElevated.WithAlpha(0.5f);
+        var tint = KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f);
         this.Apply(Variant switch
         {
-            BlogPostVariant.Outline => new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text),
-            BlogPostVariant.Soft => new Surface(tint, KlyThemeColor.Transparent, 0, KlyTheme.Text),
-            BlogPostVariant.Subtle => new Surface(tint, KlyTheme.Border, 1, KlyTheme.Text),
-            BlogPostVariant.Ghost or BlogPostVariant.Naked => new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.Text),
+            KlyBlogPostVariant.Outline => new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
+            KlyBlogPostVariant.Soft => new Surface(tint, KlyThemeColor.Transparent, 0, KlyMauiTheme.Text),
+            KlyBlogPostVariant.Subtle => new Surface(tint, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
+            KlyBlogPostVariant.Ghost or KlyBlogPostVariant.Naked => new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.Text),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         });
         // A naked card has no frame to clip the cover: the cover rounds its own corners.
-        _header.SetRadius(Variant == BlogPostVariant.Naked ? KlyTheme.RadiusOf(2) : 0);
+        _header.SetRadius(Variant == KlyBlogPostVariant.Naked ? KlyMauiTheme.RadiusOf(2) : 0);
         Relayout(_width);
     }
 }

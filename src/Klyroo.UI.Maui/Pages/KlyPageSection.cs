@@ -35,8 +35,8 @@ public class KlyPageSection : ContentView
     private readonly Border _leading = new() { IsVisible = false, WidthRequest = 40, HeightRequest = 40, HorizontalOptions = LayoutOptions.Start, StrokeThickness = 0, Margin = new Thickness(0, 0, 0, 24) };
     private readonly KlyIcon _leadingIcon = new() { Size = KlySize.Xl, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
     private readonly Label _headline = PagesUi.Eyebrow();
-    private readonly Label _title = PagesUi.Text(30, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(16, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(30, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(16, KlyMauiTheme.TextMuted);
     private readonly FlexLayout _links = PagesUi.Row();
     private readonly Grid _features = new() { IsVisible = false, Margin = new Thickness(0, 40, 0, 0) };
     private readonly ContentView _body = PagesUi.Slot();
@@ -49,9 +49,9 @@ public class KlyPageSection : ContentView
     /// <summary>Creates a page section.</summary>
     public KlyPageSection()
     {
-        _leading.SetRadius(KlyTheme.RadiusOf(1));
-        _leading.SetThemeColor(BackgroundColorProperty, KlyTheme.Resolve(KlyColor.Primary).Fill.WithAlpha(0.10f));
-        _leadingIcon.IconColor = KlyTheme.Resolve(KlyColor.Primary).Text;
+        _leading.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _leading.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Resolve(KlyColor.Primary).Fill.WithAlpha(0.10f));
+        _leadingIcon.IconColor = KlyMauiTheme.Resolve(KlyColor.Primary).Text;
         _leading.Content = _leadingIcon;
         AutomationProperties.SetIsInAccessibleTree(_leading, false);
 

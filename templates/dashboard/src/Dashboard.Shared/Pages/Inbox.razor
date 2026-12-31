@@ -3,7 +3,7 @@
 @implements IDisposable
 @inject MailStore Mails
 @inject NavigationManager Navigation
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <PageTitle>@(_selected is null ? "Inbox" : $"{_selected.Subject} · Inbox")</PageTitle>
 
@@ -15,8 +15,8 @@
         <KlyDashboardToolbar>
             <Left>
                 <nav aria-label="Filter" class="flex items-center gap-1">
-                    <KlyButton Label="All" Size="KlySize.Sm" Color="KlyColor.Neutral" Href="inbox" Variant="@(_unreadOnly ? ButtonVariant.Ghost : ButtonVariant.Soft)" aria-current="@(_unreadOnly ? null : "true")" data-testid="filter-all" />
-                    <KlyButton Label="Unread" Size="KlySize.Sm" Color="KlyColor.Neutral" Href="inbox?filter=unread" Variant="@(_unreadOnly ? ButtonVariant.Soft : ButtonVariant.Ghost)" aria-current="@(_unreadOnly ? "true" : null)" data-testid="filter-unread" />
+                    <KlyButton Label="All" Size="KlySize.Sm" Color="KlyColor.Neutral" Href="inbox" Variant="@(_unreadOnly ? KlyButtonVariant.Ghost : KlyButtonVariant.Soft)" aria-current="@(_unreadOnly ? null : "true")" data-testid="filter-all" />
+                    <KlyButton Label="Unread" Size="KlySize.Sm" Color="KlyColor.Neutral" Href="inbox?filter=unread" Variant="@(_unreadOnly ? KlyButtonVariant.Soft : KlyButtonVariant.Ghost)" aria-current="@(_unreadOnly ? "true" : null)" data-testid="filter-unread" />
                 </nav>
             </Left>
             <Right>
@@ -62,9 +62,9 @@
 
 <KlyDashboardPanel Class="@(_selected is null ? "max-lg:hidden" : "")" data-testid="mail-detail">
     <Header>
-        <KlyDashboardNavbar As="DashboardNavbarElement.Div">
+        <KlyDashboardNavbar As="KlyDashboardNavbarElement.Div">
             <Leading>
-                <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Href="@Address()" aria-label="Back to the inbox" Class="lg:hidden" data-testid="mail-back">
+                <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" Href="@Address()" aria-label="Back to the inbox" Class="lg:hidden" data-testid="mail-back">
                     <LeadingIcon>@KlyIcons.Named("arrow-left")</LeadingIcon>
                 </KlyButton>
             </Leading>
@@ -74,7 +74,7 @@
             <Right>
                 @if (_selected is not null)
                 {
-                    <KlyButton Label="Archive" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="Archive" data-testid="mail-archive" />
+                    <KlyButton Label="Archive" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="Archive" data-testid="mail-archive" />
                 }
             </Right>
         </KlyDashboardNavbar>
@@ -109,7 +109,7 @@
                         <KlyTextarea @bind-Value="_reply" Rows="4" Immediate Placeholder="Write your reply" data-testid="mail-reply" />
                     </KlyFormField>
                     <div class="flex justify-end">
-                        <KlyButton Label="Send reply" Type="ButtonType.Submit" Disabled="@string.IsNullOrWhiteSpace(_reply)" data-testid="mail-send" />
+                        <KlyButton Label="Send reply" Type="KlyButtonType.Submit" Disabled="@string.IsNullOrWhiteSpace(_reply)" data-testid="mail-send" />
                     </div>
                 </form>
             </article>

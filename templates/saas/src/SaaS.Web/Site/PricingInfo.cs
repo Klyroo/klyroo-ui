@@ -125,6 +125,6 @@ public static class PricingInfo
     public static IReadOnlyList<PageLinkItem> CtaLinks { get; } =
     [
         new("Start free", SiteInfo.SignUpHref),
-        new("Talk to us", SiteInfo.ContactUrl) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Talk to us", SiteInfo.ContactUrl) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 }

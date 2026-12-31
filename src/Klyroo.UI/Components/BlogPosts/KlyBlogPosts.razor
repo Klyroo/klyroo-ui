@@ -17,8 +17,5 @@
     [Parameter] public BlogPostsUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.BlogPosts, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.BlogPosts, Ui, "root", ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"));
 }

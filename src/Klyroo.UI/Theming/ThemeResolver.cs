@@ -34,19 +34,25 @@ internal sealed class ThemeResolver(IClassMerger merger)
         public string[] Names { get; }
         public ConcurrentDictionary<string, SlotSet> Sets { get; } = new(StringComparer.Ordinal);
         public ConcurrentDictionary<string, SlotSet>.AlternateLookup<ReadOnlySpan<char>> Lookup { get; }
+        public SlotSet? UnstyledSet { get; set; }
     }
 
-    public IReadOnlyDictionary<string, string> Resolve(ComponentTheme theme, IReadOnlyDictionary<string, string?> selection) => ResolveSet(theme, selection).Classes;
+    public IReadOnlyDictionary<string, string> Resolve(ComponentTheme theme, IReadOnlyDictionary<string, string?> selection, bool unstyled = false) =>
+        ResolveSet(theme, selection, unstyled).Classes;
 
     /// <summary>
     /// The classes of every slot for <paramref name="selection"/>. A selection seen before returns the same <see cref="SlotSet"/> and allocates nothing:
     /// its key is written on the stack and looked up as a span.
     /// </summary>
-    public SlotSet ResolveSet(ComponentTheme theme, IReadOnlyDictionary<string, string?> selection)
+    public SlotSet ResolveSet(ComponentTheme theme, IReadOnlyDictionary<string, string?> selection, bool unstyled = false)
     {
         // From here the theme is read-only: the cache below would otherwise serve classes computed before a later change.
         theme.Freeze();
         var cache = _cache.GetValue(theme, static t => new ThemeCache(t));
+        if (unstyled)
+        {
+            return GetUnstyledSet(theme, cache);
+        }
 
         char[]? rented = null;
         Span<char> buffer = stackalloc char[256];
@@ -56,25 +62,7 @@ internal sealed class ThemeResolver(IClassMerger merger)
             foreach (var name in cache.Names)
             {
                 var value = selection.TryGetValue(name, out var chosen) && chosen is not null ? chosen : cache.Defaults.GetValueOrDefault(name);
-                var needed = (value?.Length ?? 1) + 1;
-                if (length + needed > buffer.Length)
-                {
-                    var larger = ArrayPool<char>.Shared.Rent(Math.Max(buffer.Length * 2, length + needed));
-                    buffer[..length].CopyTo(larger);
-                    if (rented is not null) ArrayPool<char>.Shared.Return(rented);
-                    rented = larger;
-                    buffer = larger;
-                }
-                if (value is null)
-                {
-                    buffer[length++] = Unset;
-                }
-                else
-                {
-                    value.CopyTo(buffer[length..]);
-                    length += value.Length;
-                }
-                buffer[length++] = Separator;
+                AppendKeyPart(ref buffer, ref rented, ref length, value);
             }
 
             var key = buffer[..length];
@@ -97,10 +85,114 @@ internal sealed class ThemeResolver(IClassMerger merger)
         }
     }
 
+    /// <summary>
+    /// Zero-allocation span overload: resolves the classes of every slot for <paramref name="selection"/> without allocating a dictionary on the caller side.
+    /// </summary>
+    public SlotSet ResolveSet(ComponentTheme theme, ReadOnlySpan<(string Variant, string? Value)> selection, bool unstyled = false)
+    {
+        theme.Freeze();
+        var cache = _cache.GetValue(theme, static t => new ThemeCache(t));
+        if (unstyled)
+        {
+            return GetUnstyledSet(theme, cache);
+        }
+
+        char[]? rented = null;
+        Span<char> buffer = stackalloc char[256];
+        var length = 0;
+        try
+        {
+            foreach (var name in cache.Names)
+            {
+                string? chosen = null;
+                for (var i = selection.Length - 1; i >= 0; i--)
+                {
+                    if (string.Equals(selection[i].Variant, name, StringComparison.Ordinal))
+                    {
+                        chosen = selection[i].Value;
+                        break;
+                    }
+                }
+                var value = chosen ?? cache.Defaults.GetValueOrDefault(name);
+                AppendKeyPart(ref buffer, ref rented, ref length, value);
+            }
+
+            var key = buffer[..length];
+            if (cache.Lookup.TryGetValue(key, out var cached))
+            {
+                return cached;
+            }
+
+            var resolved = new SlotSet(Compute(theme, Effective(cache.Defaults, selection)));
+            if (cache.Sets.Count < MaxCachedSelectionsPerTheme)
+            {
+                cache.Sets.TryAdd(key.ToString(), resolved);
+            }
+            return resolved;
+        }
+        finally
+        {
+            if (rented is not null) ArrayPool<char>.Shared.Return(rented);
+        }
+    }
+
+    private static SlotSet GetUnstyledSet(ComponentTheme theme, ThemeCache cache)
+    {
+        var empty = cache.UnstyledSet;
+        if (empty is not null)
+        {
+            return empty;
+        }
+        var dict = new Dictionary<string, string>(theme.Slots.Count, StringComparer.Ordinal);
+        foreach (var slot in theme.Slots.Keys)
+        {
+            dict[slot] = "";
+        }
+        empty = new SlotSet(dict);
+        cache.UnstyledSet = empty;
+        return empty;
+    }
+
+    private static void AppendKeyPart(ref Span<char> buffer, ref char[]? rented, ref int length, string? value)
+    {
+        var needed = (value?.Length ?? 1) + 1;
+        if (length + needed > buffer.Length)
+        {
+            var larger = ArrayPool<char>.Shared.Rent(Math.Max(buffer.Length * 2, length + needed));
+            buffer[..length].CopyTo(larger);
+            if (rented is not null) ArrayPool<char>.Shared.Return(rented);
+            rented = larger;
+            buffer = larger;
+        }
+        if (value is null)
+        {
+            buffer[length++] = Unset;
+        }
+        else
+        {
+            value.CopyTo(buffer[length..]);
+            length += value.Length;
+        }
+        buffer[length++] = Separator;
+    }
+
     /// <summary>Merges per-instance overrides on top of resolved theme classes.</summary>
     public string Merge(params string?[] classes) => merger.Merge(classes);
 
     private static Dictionary<string, string> Effective(Dictionary<string, string> defaults, IReadOnlyDictionary<string, string?> selection)
+    {
+        var effective = new Dictionary<string, string>(defaults, StringComparer.Ordinal);
+        foreach (var (variant, value) in selection)
+        {
+            if (value is not null)
+            {
+                effective[variant] = value;
+            }
+        }
+        return effective;
+    }
+
+    private static Dictionary<string, string> Effective(Dictionary<string, string> defaults, ReadOnlySpan<(string Variant, string? Value)> selection)
     {
         var effective = new Dictionary<string, string>(defaults, StringComparer.Ordinal);
         foreach (var (variant, value) in selection)

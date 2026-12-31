@@ -53,7 +53,7 @@
                 <nav aria-label="Pages of releases" class="mt-10 flex items-center justify-between gap-4 border-t border-(--klyroo-border) pt-6" data-testid="pagination">
                     @if (_page > 1)
                     {
-                        <KlyButton Label="Newer releases" Href="@PageHref(_page - 1)" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" rel="prev">
+                        <KlyButton Label="Newer releases" Href="@PageHref(_page - 1)" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" rel="prev">
                             <LeadingIcon><KlyIcon Name="ph:arrow-left" Class="size-4" /></LeadingIcon>
                         </KlyButton>
                     }
@@ -64,7 +64,7 @@
                     <p class="text-sm text-(--klyroo-text-muted)">Page @_page of @_pages</p>
                     @if (_page < _pages)
                     {
-                        <KlyButton Label="Older releases" Href="@PageHref(_page + 1)" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" rel="next">
+                        <KlyButton Label="Older releases" Href="@PageHref(_page + 1)" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" rel="next">
                             <TrailingIcon><KlyIcon Name="ph:arrow-right" Class="size-4" /></TrailingIcon>
                         </KlyButton>
                     }
@@ -129,7 +129,7 @@
         var links = new List<PageLinkItem> { new("Subscribe", "feed.xml") { Icon = "ph:rss" } };
         if (list.RepositoryUrl is { } repository)
         {
-            links.Add(new PageLinkItem("View on GitHub", repository) { Icon = "ph:github-logo", Color = KlyColor.Neutral, Variant = ButtonVariant.Outline });
+            links.Add(new PageLinkItem("View on GitHub", repository) { Icon = "ph:github-logo", Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline });
         }
         return links;
     }

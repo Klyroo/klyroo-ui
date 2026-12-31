@@ -6,7 +6,7 @@
     With Href the title is the one link of the feature and its box stretches over the whole feature, so there is a
     single focus stop and no nested interactive element.
 *@
-<div data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<div data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     @if (Icon is not null)
     {
         <span class="@_slots["leading"]" aria-hidden="true" data-slot="leading">
@@ -64,8 +64,8 @@
     /// <summary>
     /// Semantic color of the page feature: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Horizontal puts the icon before the text; vertical puts it above.</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Horizontal;
@@ -78,9 +78,7 @@
     [Parameter] public PageFeatureUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageFeature, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["link"] = VariantValue.Of(Href is not null),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PageFeature, Ui, "root",
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("link", VariantValue.Of(Href is not null)));
 }

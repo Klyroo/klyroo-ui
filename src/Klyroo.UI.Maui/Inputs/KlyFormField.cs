@@ -110,7 +110,7 @@ public class KlyFormField : VerticalStackLayout
             KlySize.Xl => 16d,
             _ => throw new ArgumentOutOfRangeException(nameof(Size), Size, null),
         };
-        var error = KlyTheme.Resolve(KlyColor.Error);
+        var error = KlyMauiTheme.Resolve(KlyColor.Error);
         var errorText = ErrorText;
 
         // The required marker is an asterisk after the label, in the error text color.
@@ -124,22 +124,22 @@ public class KlyFormField : VerticalStackLayout
         }
         _label.FormattedText = string.IsNullOrEmpty(Label) ? null : text;
         _label.FontSize = fontSize;
-        _label.SetThemeColor(LabelTextColor, KlyTheme.Text);
+        _label.SetThemeColor(LabelTextColor, KlyMauiTheme.Text);
         _hint.Text = Hint;
         _hint.FontSize = fontSize;
-        _hint.SetThemeColor(LabelTextColor, KlyTheme.TextMuted);
+        _hint.SetThemeColor(LabelTextColor, KlyMauiTheme.TextMuted);
         _labelWrapper.IsVisible = !string.IsNullOrEmpty(Label) || !string.IsNullOrEmpty(Hint);
 
         _description.Text = Description;
         _description.IsVisible = !string.IsNullOrEmpty(Description);
         _description.FontSize = fontSize;
-        _description.SetThemeColor(LabelTextColor, KlyTheme.TextMuted);
+        _description.SetThemeColor(LabelTextColor, KlyMauiTheme.TextMuted);
 
         // An error replaces the help text.
         _message.Text = errorText ?? Help;
         _message.IsVisible = !string.IsNullOrEmpty(_message.Text);
         _message.FontSize = fontSize;
-        _message.SetThemeColor(LabelTextColor, errorText is null ? KlyTheme.TextMuted : error.Text);
+        _message.SetThemeColor(LabelTextColor, errorText is null ? KlyMauiTheme.TextMuted : error.Text);
 
         var hint = string.Join(", ", new[] { Description, Hint, errorText ?? Help }.Where(t => !string.IsNullOrEmpty(t)));
         Apply(new InputsFieldState(errorText is not null, string.IsNullOrEmpty(Label) ? null : Label, hint.Length == 0 ? null : hint, IsSet(SizeProperty) ? Size : null));

@@ -26,7 +26,7 @@ internal sealed class EditorToolbarButton : Grid
     {
         Item = item;
         _icon.Name = EditorActionInfo.IconName(item.Action, item.Level);
-        _face.SetRadius(KlyTheme.RadiusOf(1) - 2);
+        _face.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
         _face.Content = _icon;
         _hit.Clicked += (_, _) => Clicked?.Invoke(this, EventArgs.Empty);
 
@@ -68,17 +68,17 @@ internal sealed class EditorToolbarButton : Grid
         // The web icons are 14 to 20: the closest native size.
         _icon.Size = size is KlySize.Lg or KlySize.Xl ? KlySize.Md : KlySize.Xs;
 
-        var set = KlyTheme.Resolve(color);
+        var set = KlyMauiTheme.Resolve(color);
         if (pressed)
         {
             // aria-pressed on the web: the tint and the ring of a subtle surface.
-            _face.Apply(Surface.For(ButtonVariant.Subtle, set));
+            _face.Apply(Surface.For(KlyButtonVariant.Subtle, set));
             _icon.IconColor = set.Text;
         }
         else
         {
-            _face.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.TextMuted));
-            _icon.IconColor = KlyTheme.TextMuted;
+            _face.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.TextMuted));
+            _icon.IconColor = KlyMauiTheme.TextMuted;
         }
 
         _hit.IsEnabled = enabled;

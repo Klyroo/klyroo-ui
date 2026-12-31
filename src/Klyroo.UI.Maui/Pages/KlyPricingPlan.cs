@@ -39,7 +39,7 @@ public class KlyPricingPlan : Border
     /// <summary>Identifies <see cref="ButtonColor"/>.</summary>
     public static readonly BindableProperty ButtonColorProperty = BindableProperty.Create(nameof(ButtonColor), typeof(KlyColor?), typeof(KlyPricingPlan), null, propertyChanged: (b, _, _) => ((KlyPricingPlan)b).ApplyStyle());
     /// <summary>Identifies <see cref="ButtonVariant"/>.</summary>
-    public static readonly BindableProperty ButtonVariantProperty = BindableProperty.Create(nameof(ButtonVariant), typeof(ButtonVariant?), typeof(KlyPricingPlan), null, propertyChanged: (b, _, _) => ((KlyPricingPlan)b).ApplyStyle());
+    public static readonly BindableProperty ButtonVariantProperty = BindableProperty.Create(nameof(ButtonVariant), typeof(KlyButtonVariant?), typeof(KlyPricingPlan), null, propertyChanged: (b, _, _) => ((KlyPricingPlan)b).ApplyStyle());
     /// <summary>Identifies <see cref="Footer"/>.</summary>
     public static readonly BindableProperty FooterProperty = BindableProperty.Create(nameof(Footer), typeof(View), typeof(KlyPricingPlan), null, propertyChanged: (b, _, _) => ((KlyPricingPlan)b).ShowFooter());
     /// <summary>Identifies <see cref="Highlight"/>.</summary>
@@ -53,16 +53,16 @@ public class KlyPricingPlan : Border
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyPricingPlan), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyPricingPlan)b).ApplyStyle());
 
-    private readonly Label _title = PagesUi.Text(20, KlyTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _title = PagesUi.Text(20, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
     private readonly KlyBadge _badge = new() { Variant = KlyVariant.Subtle, Size = KlySize.Sm, IsVisible = false, VerticalOptions = LayoutOptions.Center };
     private readonly FlexLayout _titleRow = PagesUi.Row();
-    private readonly Label _description = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly VerticalStackLayout _header = new() { Spacing = 8, IsVisible = false };
-    private readonly Label _tagline = PagesUi.Text(14, KlyTheme.TextMuted, FontAttributes.Bold);
-    private readonly Label _discount = PagesUi.Text(20, KlyTheme.TextMuted);
-    private readonly Label _price = PagesUi.Text(36, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _cycle = PagesUi.Text(14, KlyTheme.TextMuted);
-    private readonly Label _terms = PagesUi.Text(12, KlyTheme.TextMuted);
+    private readonly Label _tagline = PagesUi.Text(14, KlyMauiTheme.TextMuted, FontAttributes.Bold);
+    private readonly Label _discount = PagesUi.Text(20, KlyMauiTheme.TextMuted);
+    private readonly Label _price = PagesUi.Text(36, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _cycle = PagesUi.Text(14, KlyMauiTheme.TextMuted);
+    private readonly Label _terms = PagesUi.Text(12, KlyMauiTheme.TextMuted);
     private readonly HorizontalStackLayout _priceRow = new() { Spacing = 8, IsVisible = false };
     private readonly VerticalStackLayout _pricing = new() { Spacing = 4, IsVisible = false };
     private readonly VerticalStackLayout _intro = new() { Spacing = 24 };
@@ -75,7 +75,7 @@ public class KlyPricingPlan : Border
     /// <summary>Creates a pricing plan.</summary>
     public KlyPricingPlan()
     {
-        this.SetRadius(KlyTheme.RadiusOf(2));
+        this.SetRadius(KlyMauiTheme.RadiusOf(2));
         _discount.TextDecorations = TextDecorations.Strikethrough;
         _titleRow.Children.Add(_title);
         _titleRow.Children.Add(_badge);
@@ -154,7 +154,7 @@ public class KlyPricingPlan : Border
     public KlyColor? ButtonColor { get => (KlyColor?)GetValue(ButtonColorProperty); set => SetValue(ButtonColorProperty, value); }
 
     /// <summary>Look of the call to action button. Defaults to solid for a highlighted or solid plan, else to outline.</summary>
-    public ButtonVariant? ButtonVariant { get => (ButtonVariant?)GetValue(ButtonVariantProperty); set => SetValue(ButtonVariantProperty, value); }
+    public KlyButtonVariant? ButtonVariant { get => (KlyButtonVariant?)GetValue(ButtonVariantProperty); set => SetValue(ButtonVariantProperty, value); }
 
     /// <summary>Replaces the button.</summary>
     public View? Footer { get => (View?)GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
@@ -272,8 +272,8 @@ public class KlyPricingPlan : Border
         _features.Children.Clear();
         _features.IsVisible = Features is { Count: > 0 };
         if (Features is null) return;
-        var textColor = Variant == KlyVariant.Solid ? KlyTheme.Resolve(Color).Contrast : KlyTheme.Text;
-        var iconColor = Variant == KlyVariant.Solid ? KlyTheme.Resolve(Color).Contrast : KlyTheme.Resolve(Color).Text;
+        var textColor = Variant == KlyVariant.Solid ? KlyMauiTheme.Resolve(Color).Contrast : KlyMauiTheme.Text;
+        var iconColor = Variant == KlyVariant.Solid ? KlyMauiTheme.Resolve(Color).Contrast : KlyMauiTheme.Resolve(Color).Text;
         foreach (var feature in Features)
         {
             var label = PagesUi.Text(14, textColor);
@@ -297,37 +297,37 @@ public class KlyPricingPlan : Border
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var solid = Variant == KlyVariant.Solid;
-        var tint = KlyTheme.BackgroundElevated.WithAlpha(0.5f);
+        var tint = KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f);
         var surface = Variant switch
         {
-            KlyVariant.Outline => new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text),
-            KlyVariant.Soft => new Surface(tint, KlyThemeColor.Transparent, 0, KlyTheme.Text),
-            KlyVariant.Subtle => new Surface(tint, KlyTheme.Border, 1, KlyTheme.Text),
+            KlyVariant.Outline => new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
+            KlyVariant.Soft => new Surface(tint, KlyThemeColor.Transparent, 0, KlyMauiTheme.Text),
+            KlyVariant.Subtle => new Surface(tint, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
             KlyVariant.Solid => new Surface(set.Fill, set.Text, 1, set.Contrast),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         };
         this.Apply(surface);
         if (Highlight)
         {
-            this.SetStroke(solid ? KlyTheme.TextHighlighted : set.Text);
+            this.SetStroke(solid ? KlyMauiTheme.TextHighlighted : set.Text);
             StrokeThickness = 2;
         }
 
         // On a solid plan every text takes the color that reads on the fill.
         KlyThemeColor Pick(KlyThemeColor normal) => solid ? set.Contrast : normal;
-        _title.SetThemeColor(Label.TextColorProperty, Pick(KlyTheme.TextHighlighted));
-        _description.SetThemeColor(Label.TextColorProperty, Pick(KlyTheme.TextMuted));
+        _title.SetThemeColor(Label.TextColorProperty, Pick(KlyMauiTheme.TextHighlighted));
+        _description.SetThemeColor(Label.TextColorProperty, Pick(KlyMauiTheme.TextMuted));
         _tagline.SetThemeColor(Label.TextColorProperty, Pick(set.Text));
-        _price.SetThemeColor(Label.TextColorProperty, Pick(KlyTheme.TextHighlighted));
-        _discount.SetThemeColor(Label.TextColorProperty, Pick(KlyTheme.TextMuted));
-        _cycle.SetThemeColor(Label.TextColorProperty, Pick(KlyTheme.TextMuted));
-        _terms.SetThemeColor(Label.TextColorProperty, Pick(KlyTheme.TextMuted));
+        _price.SetThemeColor(Label.TextColorProperty, Pick(KlyMauiTheme.TextHighlighted));
+        _discount.SetThemeColor(Label.TextColorProperty, Pick(KlyMauiTheme.TextMuted));
+        _cycle.SetThemeColor(Label.TextColorProperty, Pick(KlyMauiTheme.TextMuted));
+        _terms.SetThemeColor(Label.TextColorProperty, Pick(KlyMauiTheme.TextMuted));
         _badge.Color = solid ? KlyColor.Neutral : BadgeColor ?? Color;
 
         _button.Color = ButtonColor ?? (solid ? KlyColor.Neutral : Color);
-        _button.Variant = ButtonVariant ?? (Highlight || solid ? Klyroo.UI.Maui.ButtonVariant.Solid : Klyroo.UI.Maui.ButtonVariant.Outline);
+        _button.Variant = ButtonVariant ?? (Highlight || solid ? KlyButtonVariant.Solid : KlyButtonVariant.Outline);
         ShowFeatures();
     }
 }

@@ -51,7 +51,7 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.DropdownMenu, new Dictionary<string, string?>(), Ui, "content");
+        _slots = ResolveSlots(Options.DropdownMenu, Ui, "content");
 
     private string SubmenuId(string path) => $"{_id}-s{path}";
     private string TriggerId(string path) => $"{_id}-t{path}";

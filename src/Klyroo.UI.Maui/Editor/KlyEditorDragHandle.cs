@@ -4,7 +4,7 @@ namespace Klyroo.UI.Maui;
 /// Handle that moves a block of the editor by dragging. The web handle follows the block under the pointer; a native <see cref="Editor"/> cannot say where a line is
 /// drawn, so this one sits beside the text and moves the block that holds the cursor: every <see cref="Step"/> units dragged up or down raise <see cref="Dragged"/> once,
 /// and a <see cref="KlyEditor"/> that holds the handle moves the block one place. A block is a paragraph, a list or a fenced code block: lines up to the next blank line.
-/// The handle is not a way in for a screen reader: the <see cref="EditorAction.MoveUp"/> and <see cref="EditorAction.MoveDown"/> toolbar buttons do the same.
+/// The handle is not a way in for a screen reader: the <see cref="KlyEditorAction.MoveUp"/> and <see cref="KlyEditorAction.MoveDown"/> toolbar buttons do the same.
 /// </summary>
 public class KlyEditorDragHandle : ContentView
 {
@@ -25,8 +25,8 @@ public class KlyEditorDragHandle : ContentView
     public KlyEditorDragHandle()
     {
         WidthRequest = HeightRequest = EditorToolbarButton.TouchTarget;
-        _face.SetRadius(KlyTheme.RadiusOf(1) - 2);
-        _face.Content = new KlyIcon { Name = KlyIconNames.Drag, Size = KlySize.Xs, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true, IconColor = KlyTheme.TextMuted };
+        _face.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
+        _face.Content = new KlyIcon { Name = KlyIconNames.Drag, Size = KlySize.Xs, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true, IconColor = KlyMauiTheme.TextMuted };
         Content = _face;
 
         var pan = new PanGestureRecognizer();
@@ -113,6 +113,6 @@ public class KlyEditorDragHandle : ContentView
     private void ApplyStyle()
     {
         // While it is dragged the handle takes the tint and the ring of a subtle surface, as a pressed toolbar button does.
-        _face.Apply(_dragging ? Surface.For(ButtonVariant.Subtle, KlyTheme.Resolve(Color)) : new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.TextMuted));
+        _face.Apply(_dragging ? Surface.For(KlyButtonVariant.Subtle, KlyMauiTheme.Resolve(Color)) : new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.TextMuted));
     }
 }

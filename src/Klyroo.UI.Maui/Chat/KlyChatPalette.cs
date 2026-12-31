@@ -23,7 +23,7 @@ public class KlyChatPalette : Grid
         RowDefinitions.Add(new RowDefinition(GridLength.Star));
         RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        _line.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+        _line.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
         Children.Add(_content);
         Children.Add(_line);
         Children.Add(_prompt);

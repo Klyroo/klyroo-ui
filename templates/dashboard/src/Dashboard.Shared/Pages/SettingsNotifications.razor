@@ -1,5 +1,5 @@
 @page "/settings/notifications"
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <PageTitle>Notifications · Settings</PageTitle>
 
@@ -34,7 +34,7 @@
         </KlyCard>
 
         <div class="flex justify-end">
-            <KlyButton Label="Save preferences" Type="ButtonType.Submit" data-testid="notification-save" />
+            <KlyButton Label="Save preferences" Type="KlyButtonType.Submit" data-testid="notification-save" />
         </div>
     </form>
 </SettingsPage>

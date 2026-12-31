@@ -17,7 +17,7 @@ public sealed record KlyToggleItem(string Value, string Label)
 /// <summary>
 /// Per-instance class overrides of the slots of <see cref="KlyToggleGroup"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.
 /// </summary>
-public sealed record ToggleGroupUi : ISlotOverrides
+public sealed record ToggleGroupUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyToggleGroup"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -26,7 +26,7 @@ public sealed record ToggleGroupUi : ISlotOverrides
     /// <summary>Classes merged into the <c>icon</c> slot of <see cref="KlyToggleGroup"/>, after the theme and the app configuration.</summary>
     public string? Icon { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "item" => Item,

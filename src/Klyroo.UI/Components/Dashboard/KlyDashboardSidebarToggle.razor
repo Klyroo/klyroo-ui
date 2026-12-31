@@ -6,7 +6,7 @@
     aside of the sidebar, a popover that the browser makes modal while it is open (js/layout.js), which also points this
     button at it and keeps aria-expanded and aria-controls up to date, so it works in static rendering.
 *@
-<KlyButton Square Variant="Variant" Color="Color" Size="Size" Class="@_slots["root"]"
+<KlyButton Square Variant="Variant" Color="Color" Size="EffectiveSize" Class="@_slots["root"]"
           LeadingIcon="@(RenderIcon(Options.Icons.Menu, "size-5"))"
           aria-label="@(Label ?? Messages.OpenSidebar)" aria-haspopup="dialog" popovertarget="@TargetId"
           data-kly-sidebar-open="" data-kly-sidebar-for="@(For ?? Context?.Key)"
@@ -26,14 +26,14 @@
     /// <summary>Accessible name. Defaults to the built-in text.</summary>
     [Parameter] public string? Label { get; set; }
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Link</c>.</summary>
-    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Ghost;
+    [Parameter] public KlyButtonVariant Variant { get; set; } = KlyButtonVariant.Ghost;
     /// <summary>Semantic color of the dashboard sidebar toggle: a built-in <see cref="KlyColor"/> or the name of a color you defined.</summary>
     [Parameter] public KlyColor Color { get; set; } = KlyColor.Neutral;
     /// <summary>Size of the dashboard sidebar toggle, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.DashboardSidebarToggle, new Dictionary<string, string?>(), null, "root");
+        _slots = ResolveSlots(Options.DashboardSidebarToggle, null, "root");
 }

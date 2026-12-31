@@ -45,12 +45,10 @@ else
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Slider, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["range"] = "true",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Slider, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("range", "true"));
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
         System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties,
@@ -103,7 +101,7 @@ else
                     aria-labelledby="@(AriaLabel is null ? Field?.LabelId : null)"
                     aria-describedby="@Field?.DescribedBy"
                     class="@_slots["root"]"
-                    data-color="@Color.Value"
+                    data-color="@EffectiveColor.Value"
                     @onklychange="ChangeHandler"
                     @onklychange:stopPropagation="true"
                     @attributes="AdditionalAttributes">

@@ -64,19 +64,19 @@ public abstract class KlyBlockBase : Border
         var transparent = KlyThemeColor.Transparent;
         var surface = EffectiveSurface switch
         {
-            KlySurface.Plain => new SurfaceStyle(transparent, transparent, 0, KlyTheme.Text),
-            KlySurface.Muted => new SurfaceStyle(KlyTheme.BackgroundMuted, transparent, 0, KlyTheme.Text),
-            KlySurface.Bordered => new SurfaceStyle(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text),
-            KlySurface.Elevated => new SurfaceStyle(KlyTheme.BackgroundElevated, KlyTheme.BorderAccented, 1, KlyTheme.Text),
+            KlySurface.Plain => new SurfaceStyle(transparent, transparent, 0, KlyMauiTheme.Text),
+            KlySurface.Muted => new SurfaceStyle(KlyMauiTheme.BackgroundMuted, transparent, 0, KlyMauiTheme.Text),
+            KlySurface.Bordered => new SurfaceStyle(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
+            KlySurface.Elevated => new SurfaceStyle(KlyMauiTheme.BackgroundElevated, KlyMauiTheme.BorderAccented, 1, KlyMauiTheme.Text),
             _ => throw new ArgumentOutOfRangeException(nameof(Surface), EffectiveSurface, null),
         };
         this.Apply(surface);
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         Padding = EffectiveSurface == KlySurface.Plain ? new Thickness(0) : new Thickness(16);
 
         // shadow-sm: a soft shadow in the darkest token of the theme, which only shows on a light page.
         Shadow = EffectiveSurface == KlySurface.Elevated
-            ? new Shadow { Brush = new SolidColorBrush(KlyTheme.TextHighlighted.Light), Offset = new Point(0, 1), Radius = 2, Opacity = 0.1f }
+            ? new Shadow { Brush = new SolidColorBrush(KlyMauiTheme.TextHighlighted.Light), Offset = new Point(0, 1), Radius = 2, Opacity = 0.1f }
             : null!;
     }
 }

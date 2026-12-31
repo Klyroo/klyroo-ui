@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 namespace Klyroo.UI.Theming;
 
 /// <summary>Per-instance class overrides of a component's slots.</summary>
-public interface ISlotOverrides
+public interface IKlySlotOverrides
 {
     /// <summary>Gets the classes to merge into a slot, or null when there are none.</summary>
     string? For(string slot);
@@ -72,14 +72,36 @@ public abstract class KlyComponentBase : ComponentBase
 
     /// <summary>Unmatched attributes, forwarded to the main element of the component.</summary>
     [Parameter(CaptureUnmatchedValues = true)]
-    public IReadOnlyDictionary<string, object>? AdditionalAttributes
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <inheritdoc />
+    public override Task SetParametersAsync(ParameterView parameters)
     {
-        get;
-        set
+        var task = base.SetParametersAsync(parameters);
+        if (AdditionalAttributes is { Count: > 0 })
         {
-            field = value;
-            if (value is { Count: > 0 }) Misuse?.Attributes(GetType(), value);
+            Misuse?.Attributes(GetType(), AdditionalAttributes);
         }
+        return task;
+    }
+
+    /// <summary>
+    /// Resolves the classes of every slot of <paramref name="theme"/> for the variant values in <paramref name="selection"/> without allocating a dictionary,
+    /// in the documented order: theme defaults, <c>AddKlyrooUi</c> overrides, enclosing <see cref="KlyTheme"/> scopes, <paramref name="ui"/>, then <see cref="Class"/> on <paramref name="rootSlot"/>.
+    /// When <see cref="KlyrooOptions.Unstyled"/> is true, theme defaults and variants are omitted while scopes, <paramref name="ui"/> and <see cref="Class"/> still apply.
+    /// </summary>
+    /// <param name="theme">The theme of the component.</param>
+    /// <param name="ui">The per-instance slot classes of the <c>Ui</c> parameter, if the component has one.</param>
+    /// <param name="rootSlot">The slot that receives <see cref="Class"/>.</param>
+    /// <param name="selection">The value of each variant, null to keep the default of the theme.</param>
+    protected SlotSet ResolveSlots(
+        ComponentTheme theme,
+        IKlySlotOverrides? ui,
+        string rootSlot,
+        params ReadOnlySpan<(string Variant, string? Value)> selection)
+    {
+        var resolved = Resolver.ResolveSet(theme, selection, Options.ResolveUnstyled());
+        return ApplyInstanceSlots(resolved, ui, rootSlot);
     }
 
     /// <summary>
@@ -94,11 +116,15 @@ public abstract class KlyComponentBase : ComponentBase
     protected SlotSet ResolveSlots(
         ComponentTheme theme,
         IReadOnlyDictionary<string, string?> selection,
-        ISlotOverrides? ui,
+        IKlySlotOverrides? ui,
         string rootSlot)
     {
-        // The theme part is cached by the resolver per selection; with nothing of the instance on top, it is the result.
-        var resolved = Resolver.ResolveSet(theme, selection);
+        var resolved = Resolver.ResolveSet(theme, selection, Options.ResolveUnstyled());
+        return ApplyInstanceSlots(resolved, ui, rootSlot);
+    }
+
+    private SlotSet ApplyInstanceSlots(SlotSet resolved, IKlySlotOverrides? ui, string rootSlot)
+    {
         var scope = ThemeScope;
         if (scope is null && ui is null && Class is null)
         {
@@ -137,7 +163,7 @@ public abstract class KlyComponentBase : ComponentBase
     private SlotMemo?[]? _slotMemo;
     private int _slotMemoNext;
 
-    private sealed record SlotMemo(SlotSet Resolved, KlyThemeScope? Scope, ISlotOverrides? Ui, string RootSlot, string? Class, SlotSet Result);
+    private sealed record SlotMemo(SlotSet Resolved, KlyThemeScope? Scope, IKlySlotOverrides? Ui, string RootSlot, string? Class, SlotSet Result);
 
     // Null-safe: Blazor and reflection-based tooling may read a parameter before the services are injected.
 

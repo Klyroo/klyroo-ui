@@ -41,11 +41,11 @@ public class KlyChangelogVersion : ContentView
     /// <summary>Identifies <see cref="Footer"/>.</summary>
     public static readonly BindableProperty FooterProperty = BindableProperty.Create(nameof(Footer), typeof(View), typeof(KlyChangelogVersion), null, propertyChanged: (b, _, v) => PagesUi.Put(((KlyChangelogVersion)b)._footer, (View?)v));
 
-    private readonly Label _date = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _date = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly KlyBadge _badge = new() { Variant = KlyVariant.Subtle, Size = KlySize.Sm, IsVisible = false };
     private readonly FlexLayout _meta = PagesUi.Row();
-    private readonly Label _title = PagesUi.Text(20, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(16, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(20, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(16, KlyMauiTheme.TextMuted);
     private readonly Image _image = new() { Aspect = Aspect.AspectFit };
     private readonly Border _imageFrame = new() { IsVisible = false, StrokeThickness = 1 };
     private readonly ContentView _content = PagesUi.Slot();
@@ -53,7 +53,7 @@ public class KlyChangelogVersion : ContentView
     private readonly ContentView _actions = PagesUi.Slot();
     private readonly ContentView _footer = PagesUi.Slot();
     private readonly Border _dot = new() { WidthRequest = 16, HeightRequest = 16, StrokeThickness = 2, HorizontalOptions = LayoutOptions.Start, VerticalOptions = LayoutOptions.Start, Margin = new Thickness(0, 6, 0, 0) };
-    private readonly BoxView _line = PagesUi.Line(KlyTheme.Border, vertical: true);
+    private readonly BoxView _line = PagesUi.Line(KlyMauiTheme.Border, vertical: true);
     private readonly VerticalStackLayout _container;
     private readonly Grid _root = new();
     private bool _isLast = true;
@@ -64,7 +64,7 @@ public class KlyChangelogVersion : ContentView
         _date.Margin = new Thickness(0, 0, 12, 0);
         _meta.Children.Add(_date);
         _meta.Children.Add(_badge);
-        _imageFrame.SetRadius(KlyTheme.RadiusOf(1));
+        _imageFrame.SetRadius(KlyMauiTheme.RadiusOf(1));
         _imageFrame.Content = _image;
         _dot.SetRadius(8);
         _line.HorizontalOptions = LayoutOptions.Start;
@@ -203,10 +203,10 @@ public class KlyChangelogVersion : ContentView
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         _dot.SetStroke(set.Text);
-        _dot.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
-        _imageFrame.SetStroke(KlyTheme.Border);
+        _dot.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
+        _imageFrame.SetStroke(KlyMauiTheme.Border);
     }
 
     // The dot and the line sit in a 32 unit gutter; the entry leaves 48 units before the next one, and none when it is the last.

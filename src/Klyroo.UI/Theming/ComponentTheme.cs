@@ -53,13 +53,13 @@ public sealed class CompoundVariant
 /// base classes per slot, classes per variant value, compound variants and default variant values.
 /// Every class must be written as a literal so the Tailwind build can see it.
 /// Overriding a theme through <c>AddKlyrooUi</c> appends classes; conflicts are resolved by tailwind-merge,
-/// so the last class wins.
+/// so the last class wins. Use <see cref="ReplaceSlot"/> or <see cref="ClearSlot"/> to replace or clear a slot's base classes.
 /// </summary>
 /// <remarks>
 /// A theme becomes read-only the first time a component resolves it. Any fluent method called afterwards throws
 /// <see cref="InvalidOperationException"/>, because resolved classes are cached and a late change would apply to some
 /// selections and not others. Configure themes in <c>AddKlyrooUi</c>, which runs before the first render and may be
-/// called several times. The collections are read-only views; the fluent methods are the way to configure.
+/// called several times. The collections are read-only views (cached once frozen); the fluent methods are the way to configure.
 /// </remarks>
 public sealed class ComponentTheme
 {
@@ -70,6 +70,12 @@ public sealed class ComponentTheme
     private readonly Dictionary<string, Dictionary<string, SlotClasses>> _variants = new(StringComparer.Ordinal);
     private readonly List<CompoundVariant> _compounds = [];
     private readonly Dictionary<string, string> _defaults = new(StringComparer.Ordinal);
+
+    // Cached read-only views materialized on Freeze() so post-freeze reads allocate nothing.
+    private IReadOnlyDictionary<string, string>? _frozenSlots;
+    private IReadOnlyDictionary<string, IReadOnlyDictionary<string, SlotClasses>>? _frozenVariants;
+    private IReadOnlyList<CompoundVariant>? _frozenCompounds;
+    private IReadOnlyDictionary<string, string>? _frozenDefaults;
 
     /// <summary>Creates a theme with the given slots, the first of which is the root element.</summary>
     public ComponentTheme(string name, params string[] slots)
@@ -85,18 +91,23 @@ public sealed class ComponentTheme
     public string Name { get; }
 
     /// <summary>Base classes of each slot. The first slot is the root element.</summary>
-    public IReadOnlyDictionary<string, string> Slots => new MapView<string, string, string>(_slots, v => v);
+    public IReadOnlyDictionary<string, string> Slots =>
+        _frozen ? _frozenSlots! : new MapView<string, string, string>(_slots, v => v);
 
     /// <summary>Variant name → variant value → slot classes. Boolean variants use "true" and "false".</summary>
     public IReadOnlyDictionary<string, IReadOnlyDictionary<string, SlotClasses>> Variants =>
-        new MapView<string, Dictionary<string, SlotClasses>, IReadOnlyDictionary<string, SlotClasses>>(
-            _variants, values => new MapView<string, SlotClasses, SlotClasses>(values, v => v));
+        _frozen
+            ? _frozenVariants!
+            : new MapView<string, Dictionary<string, SlotClasses>, IReadOnlyDictionary<string, SlotClasses>>(
+                _variants, values => new MapView<string, SlotClasses, SlotClasses>(values, v => v));
 
     /// <summary>Classes applied when several variant values match at once.</summary>
-    public IReadOnlyList<CompoundVariant> CompoundVariants => new ListView<CompoundVariant>(_compounds);
+    public IReadOnlyList<CompoundVariant> CompoundVariants =>
+        _frozen ? _frozenCompounds! : new ListView<CompoundVariant>(_compounds);
 
     /// <summary>Variant value used when a component passes none.</summary>
-    public IReadOnlyDictionary<string, string> DefaultVariants => new MapView<string, string, string>(_defaults, v => v);
+    public IReadOnlyDictionary<string, string> DefaultVariants =>
+        _frozen ? _frozenDefaults! : new MapView<string, string, string>(_defaults, v => v);
 
     /// <summary>Appends classes to a slot's base classes.</summary>
     /// <exception cref="InvalidOperationException">The theme has already been resolved by a component.</exception>
@@ -110,6 +121,23 @@ public sealed class ComponentTheme
         }
         return this;
     }
+
+    /// <summary>Replaces a slot's base classes instead of appending to them.</summary>
+    /// <exception cref="InvalidOperationException">The theme has already been resolved by a component.</exception>
+    public ComponentTheme ReplaceSlot(string slot, string classes)
+    {
+        lock (_gate)
+        {
+            ThrowIfFrozen();
+            EnsureSlot(slot);
+            _slots[slot] = classes ?? "";
+        }
+        return this;
+    }
+
+    /// <summary>Clears a slot's base classes to an empty string.</summary>
+    /// <exception cref="InvalidOperationException">The theme has already been resolved by a component.</exception>
+    public ComponentTheme ClearSlot(string slot) => ReplaceSlot(slot, "");
 
     /// <summary>Appends classes applied to <paramref name="slot"/> when variant <paramref name="variant"/> equals <paramref name="value"/>.</summary>
     /// <exception cref="InvalidOperationException">The theme has already been resolved by a component.</exception>
@@ -162,7 +190,7 @@ public sealed class ComponentTheme
         return this;
     }
 
-    /// <summary>Makes the theme read-only. Called by <see cref="ThemeResolver"/> before it reads the theme; idempotent.</summary>
+    /// <summary>Makes the theme read-only and caches its read-only views. Called by <see cref="ThemeResolver"/> before it reads the theme; idempotent.</summary>
     internal void Freeze()
     {
         if (_frozen)
@@ -171,6 +199,19 @@ public sealed class ComponentTheme
         }
         lock (_gate)
         {
+            if (_frozen)
+            {
+                return;
+            }
+            _frozenSlots = new MapView<string, string, string>(_slots, v => v);
+            var variantViews = new Dictionary<string, IReadOnlyDictionary<string, SlotClasses>>(_variants.Count, StringComparer.Ordinal);
+            foreach (var (variant, values) in _variants)
+            {
+                variantViews[variant] = new MapView<string, SlotClasses, SlotClasses>(values, v => v);
+            }
+            _frozenVariants = new MapView<string, IReadOnlyDictionary<string, SlotClasses>, IReadOnlyDictionary<string, SlotClasses>>(variantViews, v => v);
+            _frozenCompounds = new ListView<CompoundVariant>(_compounds);
+            _frozenDefaults = new MapView<string, string, string>(_defaults, v => v);
             _frozen = true;
         }
     }

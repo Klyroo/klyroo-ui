@@ -137,7 +137,7 @@ public sealed record KlyPricingTableFeature(string Title, params KlyPricingTable
 /// <summary>
 /// Per-instance class overrides of the slots of <see cref="KlyPricingTable"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.
 /// </summary>
-public sealed record PricingTableUi : ISlotOverrides
+public sealed record PricingTableUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyPricingTable"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -186,7 +186,7 @@ public sealed record PricingTableUi : ISlotOverrides
     /// <summary>Classes merged into the <c>notIncluded</c> slot of <see cref="KlyPricingTable"/>, after the theme and the app configuration.</summary>
     public string? NotIncluded { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "table" => Table,

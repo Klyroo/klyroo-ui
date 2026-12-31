@@ -1,15 +1,15 @@
 @inject IJSRuntime JS
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 @* One message of the conversation. A question is plain text in a bubble. An answer is Markdown, with the thinking of the model above it when it sent some, and a row of
    actions under it once it is complete. *@
 @if (Message.IsUser)
 {
-    <KlyChatMessage Role="ChatRole.User" Text="@Message.Content" data-testid="message-user" />
+    <KlyChatMessage Role="KlyChatRole.User" Text="@Message.Content" data-testid="message-user" />
 }
 else
 {
-    <KlyChatMessage Role="ChatRole.Assistant" Streaming="Streaming" data-testid="message-assistant">
+    <KlyChatMessage Role="KlyChatRole.Assistant" Streaming="Streaming" data-testid="message-assistant">
         <Icon>@KlyIcons.Named("lucide:sparkles", "size-4")</Icon>
         <ChildContent>
             @if (!string.IsNullOrEmpty(Message.Reasoning))
@@ -33,13 +33,13 @@ else
                 <div class="-ms-1.5 flex items-center gap-0.5">
                     @if (Message.Content.Length > 0)
                     {
-                        <KlyButton Square Size="KlySize.Xs" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Copy the answer" OnClick="CopyAsync" data-testid="message-copy">
+                        <KlyButton Square Size="KlySize.Xs" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Copy the answer" OnClick="CopyAsync" data-testid="message-copy">
                             <LeadingIcon>@KlyIcons.Named(_copied ? "lucide:check" : "lucide:copy")</LeadingIcon>
                         </KlyButton>
                     }
                     @if (CanRegenerate)
                     {
-                        <KlyButton Square Size="KlySize.Xs" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Write the answer again" OnClick="OnRegenerate" data-testid="message-regenerate">
+                        <KlyButton Square Size="KlySize.Xs" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Write the answer again" OnClick="OnRegenerate" data-testid="message-regenerate">
                             <LeadingIcon>@KlyIcons.Named("lucide:refresh-cw")</LeadingIcon>
                         </KlyButton>
                     }

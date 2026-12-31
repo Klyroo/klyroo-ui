@@ -16,7 +16,7 @@
 </KlyPageSection>
 
 @code {
-    private static readonly PageLinkItem[] _links = [new("All articles", SiteInfo.WritingHref) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline, TrailingIcon = "ph:arrow-right" }];
+    private static readonly PageLinkItem[] _links = [new("All articles", SiteInfo.WritingHref) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline, TrailingIcon = "ph:arrow-right" }];
 
     private IReadOnlyList<Article> _articles = [];
 

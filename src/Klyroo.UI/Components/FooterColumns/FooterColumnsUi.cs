@@ -3,7 +3,7 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of <see cref="KlyFooterColumns"/> slots.</summary>
-public sealed record FooterColumnsUi : ISlotOverrides
+public sealed record FooterColumnsUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyFooterColumns"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -26,7 +26,7 @@ public sealed record FooterColumnsUi : ISlotOverrides
     /// <summary>Classes merged into the <c>right</c> slot of <see cref="KlyFooterColumns"/>, after the theme and the app configuration.</summary>
     public string? Right { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "left" => Left,

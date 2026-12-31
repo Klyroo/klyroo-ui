@@ -37,7 +37,7 @@ public class KlyDashboardNavbar : Grid
     public KlyDashboardNavbar()
     {
         RowDefinitions = [new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto)];
-        _title.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
+        _title.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
         SemanticProperties.SetHeadingLevel(_title, SemanticHeadingLevel.Level1);
 
         var start = new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center, Children = { _toggleHost, _leading, _title, _trailing, _left } };

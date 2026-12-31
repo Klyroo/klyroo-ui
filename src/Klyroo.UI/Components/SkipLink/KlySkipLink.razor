@@ -26,5 +26,5 @@
     [Parameter] public SkipLinkUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.SkipLink, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.SkipLink, Ui, "root");
 }

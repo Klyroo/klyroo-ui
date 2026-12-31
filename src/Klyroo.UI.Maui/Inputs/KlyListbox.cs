@@ -32,7 +32,7 @@ public class KlyListbox : Border, IInputsFieldTarget
     {
         Padding = new Thickness(4);
         HorizontalOptions = LayoutOptions.Fill;
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         Content = new ScrollView { MaximumHeightRequest = 240, Content = _list };
         _list.Chosen += (_, option) => Choose(option);
         ApplyStyle();
@@ -121,15 +121,15 @@ public class KlyListbox : Border, IInputsFieldTarget
 
     private void ApplyStyle()
     {
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         if (Invalid)
         {
-            this.SetStroke(KlyTheme.Resolve(KlyColor.Error).Fill);
+            this.SetStroke(KlyMauiTheme.Resolve(KlyColor.Error).Fill);
             StrokeThickness = 2;
         }
         else
         {
-            this.SetStroke(KlyTheme.BorderAccented);
+            this.SetStroke(KlyMauiTheme.BorderAccented);
             StrokeThickness = 1;
         }
     }

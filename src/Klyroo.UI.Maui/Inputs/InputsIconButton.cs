@@ -14,7 +14,7 @@ internal sealed class InputsIconButton : ContentView
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center,
             InputTransparent = true,
-            IconColor = KlyTheme.TextMuted,
+            IconColor = KlyMauiTheme.TextMuted,
         };
         Content = _icon;
         MinimumWidthRequest = minimumWidth;

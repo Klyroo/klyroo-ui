@@ -1,5 +1,5 @@
-import './calendar.js';
 import './popover.js';
+import { loadCalendar } from './lazy-chunks.js';
 
 /**
  * Glue between the native date input and the calendar popover of KlyInputDate.
@@ -50,14 +50,23 @@ export class KlyDateFieldElement extends HTMLElement {
 
   #onTyped = (event) => {
     if (event.target !== this.#input) return;
-    this.#calendar?.selectValue(this.#input.value);
+    this.#calendar?.selectValue?.(this.#input.value);
   };
 
   #onToggle = (event) => {
     if (event.newState !== 'open' || !event.target.matches?.('[popover]')) return;
-    this.#calendar?.selectValue(this.#input?.value ?? '');
-    // kly-popover focuses the first control of the panel when it opens: move on to the day afterwards.
-    setTimeout(() => this.#calendar?.focusDay(), 0);
+    const calendar = this.#calendar;
+    if (!calendar) return;
+    const syncAndFocus = () => {
+      calendar.selectValue?.(this.#input?.value ?? '');
+      // kly-popover focuses the first control of the panel when it opens: move on to the day afterwards.
+      setTimeout(() => calendar.focusDay?.(), 0);
+    };
+    if (typeof calendar.selectValue === 'function') {
+      syncAndFocus();
+    } else {
+      loadCalendar().then(syncAndFocus);
+    }
   };
 }
 

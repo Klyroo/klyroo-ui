@@ -2,7 +2,7 @@
 @using Klyroo.UI.Internal
 @inherits KlyComponentBase
 
-<article data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<article data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     @if (Indicator)
     {
         <span class="@_slots["indicator"]" data-slot="indicator" aria-hidden="true"></span>
@@ -18,7 +18,7 @@
                     }
                     @if (Badge is not null)
                     {
-                        <KlyBadge Label="@Badge" Color="@BadgeColor" Variant="KlyVariant.Subtle" Size="KlySize.Sm" Class="@_slots["badge"]" />
+                        <KlyBadge Label="@Badge" Color="@EffectiveBadgeColor" Variant="KlyVariant.Subtle" Size="KlySize.Sm" Class="@_slots["badge"]" />
                     }
                 </div>
             }
@@ -95,8 +95,8 @@
     /// <summary>Text of a badge next to the title, such as "Latest".</summary>
     [Parameter] public string? Badge { get; set; }
     /// <summary>Semantic color of the badge.</summary>
-    [Parameter] public KlyColor BadgeColor { get => _badgeColor ?? DefaultColor(KlyColor.Primary); set => _badgeColor = value; }
-    private KlyColor? _badgeColor;
+    [Parameter] public KlyColor? BadgeColor { get; set; }
+    private KlyColor EffectiveBadgeColor => BadgeColor ?? DefaultColor(KlyColor.Primary);
     /// <summary>Address of an image shown under the description.</summary>
     [Parameter] public string? Image { get; set; }
     /// <summary>Alternative text of the image. Leave it empty when the image is decorative.</summary>
@@ -117,8 +117,8 @@
     /// <summary>
     /// Semantic color of the changelog version: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Rich description: paragraphs, lists, links.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -132,8 +132,5 @@
     [Parameter] public ChangelogVersionUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ChangelogVersion, new Dictionary<string, string?>
-        {
-            ["indicator"] = VariantValue.Of(Indicator),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ChangelogVersion, Ui, "root", ("indicator", VariantValue.Of(Indicator)));
 }

@@ -83,14 +83,14 @@ public class KlyContentSurround : ContentView
 
     private Border Card(KlyContentSurroundLink link, bool next)
     {
-        var caption = PagesUi.Text(12, KlyTheme.TextMuted);
+        var caption = PagesUi.Text(12, KlyMauiTheme.TextMuted);
         caption.Text = next ? NextLabel : PreviousLabel;
         caption.IsVisible = true;
         caption.TextTransform = TextTransform.Uppercase;
         caption.CharacterSpacing = 0.6;
         caption.VerticalOptions = LayoutOptions.Center;
 
-        var icon = PagesUi.Icon(next ? KlyIconNames.ArrowRight : KlyIconNames.ArrowLeft, KlySize.Xs, KlyTheme.TextMuted);
+        var icon = PagesUi.Icon(next ? KlyIconNames.ArrowRight : KlyIconNames.ArrowLeft, KlySize.Xs, KlyMauiTheme.TextMuted);
         var captionRow = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = next ? LayoutOptions.End : LayoutOptions.Start };
         if (next)
         {
@@ -103,11 +103,11 @@ public class KlyContentSurround : ContentView
             captionRow.Children.Add(caption);
         }
 
-        var title = PagesUi.Text(16, KlyTheme.TextHighlighted);
+        var title = PagesUi.Text(16, KlyMauiTheme.TextHighlighted);
         title.Text = link.Title;
         title.IsVisible = true;
         title.HorizontalTextAlignment = next ? TextAlignment.End : TextAlignment.Start;
-        var description = PagesUi.Text(14, KlyTheme.TextMuted);
+        var description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
         PagesUi.Show(description, link.Description);
         description.MaxLines = 2;
         description.LineBreakMode = LineBreakMode.TailTruncation;
@@ -120,8 +120,8 @@ public class KlyContentSurround : ContentView
             MinimumHeightRequest = 40,
             Content = new VerticalStackLayout { Spacing = 4, Children = { captionRow, title, description } },
         };
-        card.SetRadius(KlyTheme.RadiusOf(1));
-        card.SetStroke(KlyTheme.Border);
+        card.SetRadius(KlyMauiTheme.RadiusOf(1));
+        card.SetStroke(KlyMauiTheme.Border);
         card.SetThemeColor(BackgroundColorProperty, KlyThemeColor.Transparent);
         SemanticProperties.SetDescription(card, $"{caption.Text}: {link.Title}");
         PagesUi.Tappable(card, () => Activate(link));

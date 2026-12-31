@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Breaking
+
+- Color and size inputs are nullable and inherit defaults at render time. Use `IKlyToastService`, `IKlySlotOverrides` and the `Kly`-prefixed enum names. Theme extensions now expose their themes through `IKlyThemeExtension`.
+- Use `KlyMultiSelectMenu<TValue>` for multiple values and specify the type of remote options. The single-select menu binds one value.
+- Import `Klyroo.Charts` for chart presets. The shared UI and MAUI tokens now ship in `Klyroo.UI.Tokens`.
+
 ### Added
 
 - `KlySpinner`: a spinning icon for a short wait of unknown length, with an optional `Label`, five sizes and the semantic colors. It is announced to screen readers in the language of the app (`KlyMessages.Loading`). `Klyroo.UI.Maui` has the native one.

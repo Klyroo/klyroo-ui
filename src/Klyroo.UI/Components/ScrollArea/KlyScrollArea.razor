@@ -29,8 +29,5 @@
     [Parameter] public ScrollAreaUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ScrollArea, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation switch { KlyOrientation.Vertical => "vertical", KlyOrientation.Horizontal => "horizontal", _ => "both" },
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ScrollArea, Ui, "root", ("orientation", Orientation switch { KlyOrientation.Vertical => "vertical", KlyOrientation.Horizontal => "horizontal", _ => "both" }));
 }

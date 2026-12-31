@@ -15,7 +15,7 @@ else
 @code {
     private SlotSet _slots = default!;
     private string _id = default!;
-    private IReadOnlyList<SelectSection> _sections = [];
+    private IReadOnlyList<SelectSection<TValue>> _sections = [];
 
     /// <summary>The options of the list, as <see cref="KlySelectItem{TValue}"/> (<see cref="KlySelectItem"/> for strings).</summary>
     [Parameter, EditorRequired] public IReadOnlyList<IKlySelectItem<TValue>> Items { get; set; } = [];
@@ -34,7 +34,7 @@ else
     {
         _id ??= NewId("listbox");
         _sections = SelectSections.Of(Items);
-        _slots = ResolveSlots(Options.Listbox, new Dictionary<string, string?> { ["size"] = VariantValue.Of(EffectiveSize) }, Ui, "root");
+        _slots = ResolveSlots(Options.Listbox, Ui, "root", ("size", VariantValue.Of(EffectiveSize)));
     }
 
     private protected override bool TryParseKey(string key, out TValue value)
@@ -52,7 +52,7 @@ else
         }
         if (Items.FirstOrDefault(i => OptionValue.Key(i.Value) == key) is { } option)
         {
-            value = OptionValue.Cast<TValue>(option.Value)!;
+            value = option.Value;
             return true;
         }
         if (OptionValue.IsText<TValue>())
@@ -64,8 +64,8 @@ else
         return false;
     }
 
-    private RenderFragment Option(IKlySelectItem item) =>
-        @<div role="option" class="@_slots["item"]" data-value="@OptionValue.Key(item.BoxedValue)" data-label="@item.Label"
+    private RenderFragment Option(IKlySelectItem<TValue> item) =>
+        @<div role="option" class="@_slots["item"]" data-value="@OptionValue.Key(item.Value)" data-label="@item.Label"
               aria-selected="@(IsSelected(item) ? "true" : "false")" aria-disabled="@(item.Disabled ? "true" : null)"
               data-has-count="@(item.Count is null ? null : "")">@ItemContent(item)</div>;
 
@@ -105,7 +105,7 @@ else
                      data-post-empty="@(Multiple ? null : "")"
                      disabled="@Disabled"
                      class="@_slots["root"]"
-                     data-color="@Color.Value"
+                     data-color="@EffectiveColor.Value"
                      @onklychange="ChangeHandler"
                      @onklychange:stopPropagation="true">
             <span data-slot="values" hidden></span>

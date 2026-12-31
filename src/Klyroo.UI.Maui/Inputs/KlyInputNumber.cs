@@ -112,8 +112,8 @@ public class KlyInputNumber : KlyFieldBase
         _entry.SetThemeColor(InputView.PlaceholderColorProperty, placeholder);
         _entry.FontSize = fontSize;
         _entry.HorizontalTextAlignment = Orientation == StackOrientation.Horizontal ? TextAlignment.Center : TextAlignment.Start;
-        _decrement.IconColor = KlyTheme.TextMuted;
-        _increment.IconColor = KlyTheme.TextMuted;
+        _decrement.IconColor = KlyMauiTheme.TextMuted;
+        _increment.IconColor = KlyMauiTheme.TextMuted;
     }
 
     /// <inheritdoc />

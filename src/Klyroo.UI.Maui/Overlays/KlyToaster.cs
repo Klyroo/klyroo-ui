@@ -1,7 +1,7 @@
 namespace Klyroo.UI.Maui;
 
 /// <summary>
-/// Shows the toasts added through <see cref="IToastService"/> (or <see cref="Show"/>): stacked at the bottom end of the page, newest last, at most five at a time,
+/// Shows the toasts added through <see cref="IKlyToastService"/> (or <see cref="Show"/>): stacked at the bottom end of the page, newest last, at most five at a time,
 /// each closing by itself after <see cref="Duration"/> (a pointer or a finger on it pauses the countdown), with its close button, or with a swipe sideways.
 /// Place one in the page, inside a <see cref="KlyOverlayHost"/>; it takes no room in the layout, and the page stays usable under the toasts.
 /// </summary>

@@ -75,6 +75,6 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("dashboard-panel");
-        _slots = ResolveSlots(Options.DashboardPanel, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.DashboardPanel, Ui, "root");
     }
 }

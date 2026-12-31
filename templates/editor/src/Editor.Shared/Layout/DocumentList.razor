@@ -5,7 +5,7 @@
 @* The content of the sidebar: a button for a new document, a search, and the documents grouped by the day they were last changed. The list is read from
    the browser after the first render, so until then (and while the page is prerendered) it shows placeholders. *@
 <div class="flex min-h-0 flex-1 flex-col gap-3" data-testid="document-list">
-    <KlyButton Label="New document" OnClick="NewAsync" Variant="ButtonVariant.Soft" Block Disabled="@(!Documents.Loaded)" data-testid="new-document">
+    <KlyButton Label="New document" OnClick="NewAsync" Variant="KlyButtonVariant.Soft" Block Disabled="@(!Documents.Loaded)" data-testid="new-document">
         <LeadingIcon>@KlyIcons.Named("plus")</LeadingIcon>
     </KlyButton>
 
@@ -51,7 +51,7 @@
                                     </a>
                                     <div class="absolute end-1 top-1/2 -translate-y-1/2 lg:opacity-0 lg:group-focus-within:opacity-100 lg:group-hover:opacity-100 lg:has-[[aria-expanded=true]]:opacity-100">
                                         <KlyDropdownMenu Items="_menu" OnSelect="@(item => OnMenu(item, current))" Placement="KlyPlacement.BottomEnd">
-                                            <KlyButton Square Size="KlySize.Xs" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="@($"Options for {current.Title}")" data-testid="document-menu">
+                                            <KlyButton Square Size="KlySize.Xs" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="@($"Options for {current.Title}")" data-testid="document-menu">
                                                 <LeadingIcon>@KlyIcons.Named("lucide:ellipsis")</LeadingIcon>
                                             </KlyButton>
                                         </KlyDropdownMenu>

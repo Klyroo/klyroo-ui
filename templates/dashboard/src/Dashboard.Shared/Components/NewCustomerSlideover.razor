@@ -1,17 +1,17 @@
 @using System.ComponentModel.DataAnnotations
 @inject CustomerStore Store
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 @* The form of a new customer, in a slideover. The country is searched in a remote source (KlySelectMenu with an options provider): a list of any size works, because
    only the page that matches the search is loaded. *@
-<KlySlideover Open="Open" OpenChanged="OpenChanged" Title="New customer" Description="The customer is added to the table for this session." Side="SlideoverSide.Right" data-testid="new-customer">
+<KlySlideover Open="Open" OpenChanged="OpenChanged" Title="New customer" Description="The customer is added to the table for this session." Side="KlySlideoverSide.Right" data-testid="new-customer">
     <Body>
         <KlyForm Model="Model" FormName="new-customer" OnValidSubmit="CreateAsync" id="new-customer-form" class="flex flex-col gap-4">
             <KlyFormField Label="Name" Required Field="FieldIdentifier.Create(() => Model!.Name)">
                 <KlyInput @bind-Value="Model!.Name" autocomplete="off" data-testid="new-name" />
             </KlyFormField>
             <KlyFormField Label="Email" Required Field="FieldIdentifier.Create(() => Model!.Email)">
-                <KlyInput @bind-Value="Model!.Email" Type="InputType.Email" autocomplete="off" data-testid="new-email" />
+                <KlyInput @bind-Value="Model!.Email" Type="KlyInputType.Email" autocomplete="off" data-testid="new-email" />
             </KlyFormField>
             <KlyFormField Label="Company" Field="FieldIdentifier.Create(() => Model!.Company)">
                 <KlyInput @bind-Value="Model!.Company" autocomplete="off" />
@@ -26,8 +26,8 @@
         </KlyForm>
     </Body>
     <Footer>
-        <KlyButton Label="Cancel" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" data-kly-close />
-        <KlyButton Label="Create customer" Type="ButtonType.Submit" form="new-customer-form" data-testid="new-create" />
+        <KlyButton Label="Cancel" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" data-kly-close />
+        <KlyButton Label="Create customer" Type="KlyButtonType.Submit" form="new-customer-form" data-testid="new-create" />
     </Footer>
 </KlySlideover>
 
@@ -38,7 +38,7 @@
     [SupplyParameterFromForm(FormName = "new-customer")]
     private NewCustomer? Model { get; set; }
 
-    private IReadOnlyList<string> _country = [];
+    private string? _country;
     private string? _countryError;
 
     [Parameter] public bool Open { get; set; }
@@ -50,24 +50,24 @@
 
     protected override void OnInitialized() => Model ??= new();
 
-    private void OnCountry(IReadOnlyList<string>? value)
+    private void OnCountry(string? value)
     {
-        _country = value ?? [];
+        _country = value;
         _countryError = null;
     }
 
     private async Task CreateAsync()
     {
-        if (_country.Count == 0)
+        if (string.IsNullOrEmpty(_country))
         {
             _countryError = "Pick a country.";
             return;
         }
-        var customer = Store.Add(Model!.Name!.Trim(), Model!.Email!.Trim(), string.IsNullOrWhiteSpace(Model!.Company) ? "Independent" : Model!.Company.Trim(), CountryDirectory.NameOf(_country[0]), Model!.Plan);
+        var customer = Store.Add(Model!.Name!.Trim(), Model!.Email!.Trim(), string.IsNullOrWhiteSpace(Model!.Company) ? "Independent" : Model!.Company.Trim(), CountryDirectory.NameOf(_country), Model!.Plan);
         await Toasts.ToastAsync(RendererInfo.IsInteractive, new KlyToast { Title = "Customer added", Description = $"{customer.Name} is in the table.", Color = KlyColor.Success });
         Model!.Name = Model!.Email = Model!.Company = null;
         Model!.Plan = "Free";
-        _country = [];
+        _country = null;
         await OnCreated.InvokeAsync(customer);
         await OpenChanged.InvokeAsync(false);
     }

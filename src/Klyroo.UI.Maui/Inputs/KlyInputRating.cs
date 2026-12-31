@@ -127,7 +127,7 @@ public class KlyInputRating : Border, IInputsFieldTarget
 
     private void ApplyStyle()
     {
-        this.SetStroke(Invalid ? KlyTheme.Resolve(KlyColor.Error).Fill : KlyThemeColor.Transparent);
+        this.SetStroke(Invalid ? KlyMauiTheme.Resolve(KlyColor.Error).Fill : KlyThemeColor.Transparent);
         StrokeThickness = Invalid ? 2 : 0;
     }
 

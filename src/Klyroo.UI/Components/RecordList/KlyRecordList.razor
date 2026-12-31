@@ -143,9 +143,6 @@
     protected override void OnParametersSet()
     {
         _reveal.Sync(Max);
-        _slots = ResolveSlots(Options.RecordList, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.RecordList, Ui, "root", ("surface", Surface is { } surface ? Wire.Of(surface) : null));
     }
 }

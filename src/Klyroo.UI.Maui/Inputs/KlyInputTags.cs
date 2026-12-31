@@ -116,7 +116,7 @@ public class KlyInputTags : KlyFieldBase
         foreach (var view in _flow.Children.OfType<Border>().ToList()) _flow.Children.Remove(view);
         _chips.Clear();
         _chipColor = Color;
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var index = 0;
         foreach (var tag in Value ?? [])
         {
@@ -131,7 +131,7 @@ public class KlyInputTags : KlyFieldBase
                 Margin = new Thickness(0, 2, 6, 2),
                 Content = new HorizontalStackLayout { Spacing = 2, Children = { label, remove } },
             };
-            chip.SetRadius(KlyTheme.RadiusOf(1) - 2);
+            chip.SetRadius(KlyMauiTheme.RadiusOf(1) - 2);
             chip.SetThemeColor(BackgroundColorProperty, set.Fill.WithAlpha(0.10f));
             chip.SetStroke(set.Text.WithAlpha(0.75f));
             chip.StrokeThickness = 1;

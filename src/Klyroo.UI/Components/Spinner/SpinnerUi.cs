@@ -3,7 +3,7 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of <see cref="KlySpinner"/> slots.</summary>
-public sealed record SpinnerUi : ISlotOverrides
+public sealed record SpinnerUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlySpinner"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -12,7 +12,7 @@ public sealed record SpinnerUi : ISlotOverrides
     /// <summary>Classes merged into the <c>label</c> slot of <see cref="KlySpinner"/>, after the theme and the app configuration.</summary>
     public string? Label { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "icon" => Icon,

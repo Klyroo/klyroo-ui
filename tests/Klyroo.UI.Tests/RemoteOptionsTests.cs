@@ -16,7 +16,7 @@ public class RemoteOptionsTests
         public bool Cursors { get; set; }
         public int Total { get; set; } = 60;
 
-        public async ValueTask<KlyOptionsResult> Load(KlyOptionsRequest request, CancellationToken ct)
+        public async ValueTask<KlyOptionsResult<string>> Load(KlyOptionsRequest request, CancellationToken ct)
         {
             Requests.Add(request);
             if (Hold)
@@ -33,15 +33,15 @@ public class RemoteOptionsTests
             var page = matches.Skip(start).Take(request.Take).Select(l => new KlySelectItem(l.Replace("Item ", "i"), l)).ToList();
             var end = start + page.Count;
             return Cursors
-                ? new KlyOptionsResult(page, NextCursor: end < matches.Count ? end.ToString() : null)
-                : new KlyOptionsResult(page, HasMore: end < matches.Count);
+                ? new KlyOptionsResult<string>(page, NextCursor: end < matches.Count ? end.ToString() : null)
+                : new KlyOptionsResult<string>(page, HasMore: end < matches.Count);
         }
     }
 
-    private static (KlyRemoteOptions Options, Func<int> Changes) Create(Source source, int pageSize = 25)
+    private static (KlyRemoteOptions<string> Options, Func<int> Changes) Create(Source source, int pageSize = 25)
     {
         var changes = 0;
-        var options = new KlyRemoteOptions(source.Load, () => changes++) { PageSize = pageSize };
+        var options = new KlyRemoteOptions<string>(source.Load, () => changes++) { PageSize = pageSize };
         return (options, () => changes);
     }
 
@@ -131,19 +131,19 @@ public class RemoteOptionsTests
     [Fact]
     public async Task A_late_answer_that_the_provider_did_not_stop_is_ignored_too()
     {
-        var gates = new List<TaskCompletionSource<KlyOptionsResult>>();
-        var options = new KlyRemoteOptions((_, _) =>
+        var gates = new List<TaskCompletionSource<KlyOptionsResult<string>>>();
+        var options = new KlyRemoteOptions<string>((_, _) =>
         {
-            var gate = new TaskCompletionSource<KlyOptionsResult>();
+            var gate = new TaskCompletionSource<KlyOptionsResult<string>>();
             gates.Add(gate);
-            return new ValueTask<KlyOptionsResult>(gate.Task);
+            return new ValueTask<KlyOptionsResult<string>>(gate.Task);
         }, () => { });
 
         var first = options.SearchAsync("a");
         var second = options.SearchAsync("b");
-        gates[1].SetResult(new KlyOptionsResult([new KlySelectItem("b1", "B one")]));
+        gates[1].SetResult(new KlyOptionsResult<string>([new KlySelectItem("b1", "B one")]));
         await second;
-        gates[0].SetResult(new KlyOptionsResult([new KlySelectItem("a1", "A one")]));
+        gates[0].SetResult(new KlyOptionsResult<string>([new KlySelectItem("a1", "A one")]));
         await first;
 
         Assert.Equal(["b1"], options.Items.Select(i => i.Value));
@@ -284,12 +284,12 @@ public class RemoteOptionsTests
     {
         var calls = 0;
         var requests = new List<KlyOptionsRequest>();
-        var options = new KlyRemoteOptions((request, _) =>
+        var options = new KlyRemoteOptions<string>((request, _) =>
         {
             requests.Add(request);
-            return new ValueTask<KlyOptionsResult>(calls++ == 0
-                ? new KlyOptionsResult([new("a", "A"), new("b", "B")], HasMore: true)
-                : new KlyOptionsResult([new("b", "B"), new("c", "C")]));
+            return new ValueTask<KlyOptionsResult<string>>(calls++ == 0
+                ? new KlyOptionsResult<string>([new KlySelectItem("a", "A"), new KlySelectItem("b", "B")], HasMore: true)
+                : new KlyOptionsResult<string>([new KlySelectItem("b", "B"), new KlySelectItem("c", "C")]));
         }, () => { });
 
         await options.SearchAsync("");
@@ -321,10 +321,10 @@ public class RemoteOptionsTests
         var (options, _) = Create(new Source());
         options.StaticItems = [new KlySelectItem("given", "Given")];
         var asked = new List<string[]>();
-        KlySelectedOptionsResolver resolver = (values, _) =>
+        KlySelectedOptionsResolver<string> resolver = (values, _) =>
         {
             asked.Add([.. values]);
-            return new ValueTask<IReadOnlyList<KlySelectItem>>([new KlySelectItem("i7", "Item 7")]);
+            return new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([new KlySelectItem("i7", "Item 7")]);
         };
 
         await options.ResolveAsync(["i7", "given", "gone"], resolver);
@@ -343,7 +343,7 @@ public class RemoteOptionsTests
     {
         var (options, _) = Create(new Source());
         var calls = 0;
-        KlySelectedOptionsResolver resolver = (_, _) =>
+        KlySelectedOptionsResolver<string> resolver = (_, _) =>
         {
             calls++;
             throw new InvalidOperationException("down");
@@ -427,13 +427,13 @@ public class RemoteOptionsTests
     /// <summary>A resolver whose calls complete when the test says so, in any order, and that ignores cancellation (a source that does not honour the token).</summary>
     private sealed class ControlledResolver
     {
-        public List<(IReadOnlyList<string> Values, TaskCompletionSource<IReadOnlyList<KlySelectItem>> Gate, CancellationToken Token)> Calls { get; } = [];
+        public List<(IReadOnlyList<string> Values, TaskCompletionSource<IReadOnlyList<IKlySelectItem<string>>> Gate, CancellationToken Token)> Calls { get; } = [];
 
-        public ValueTask<IReadOnlyList<KlySelectItem>> Resolve(IReadOnlyList<string> values, CancellationToken ct)
+        public ValueTask<IReadOnlyList<IKlySelectItem<string>>> Resolve(IReadOnlyList<string> values, CancellationToken ct)
         {
-            var gate = new TaskCompletionSource<IReadOnlyList<KlySelectItem>>();
+            var gate = new TaskCompletionSource<IReadOnlyList<IKlySelectItem<string>>>();
             Calls.Add((values, gate, ct));
-            return new ValueTask<IReadOnlyList<KlySelectItem>>(gate.Task);
+            return new ValueTask<IReadOnlyList<IKlySelectItem<string>>>(gate.Task);
         }
     }
 
@@ -442,7 +442,7 @@ public class RemoteOptionsTests
     {
         var (options, changes) = Create(new Source());
         var resolver = new ControlledResolver();
-        KlySelectedOptionsResolver resolve = resolver.Resolve;
+        KlySelectedOptionsResolver<string> resolve = resolver.Resolve;
         var oldResolve = options.ResolveAsync(["x"], resolve);
 
         options.Reset();
@@ -466,7 +466,7 @@ public class RemoteOptionsTests
     {
         var (options, changes) = Create(new Source());
         var resolver = new ControlledResolver();
-        KlySelectedOptionsResolver resolve = resolver.Resolve;
+        KlySelectedOptionsResolver<string> resolve = resolver.Resolve;
         var oldResolve = options.ResolveAsync(["x"], resolve);
 
         options.Reset();
@@ -490,7 +490,7 @@ public class RemoteOptionsTests
     {
         var (options, _) = Create(new Source());
         var resolver = new ControlledResolver();
-        KlySelectedOptionsResolver resolve = resolver.Resolve;
+        KlySelectedOptionsResolver<string> resolve = resolver.Resolve;
         var oldResolve = options.ResolveAsync(["x"], resolve);
 
         options.Reset();
@@ -511,7 +511,7 @@ public class RemoteOptionsTests
     {
         var (options, _) = Create(new Source());
         var resolver = new ControlledResolver();
-        KlySelectedOptionsResolver resolve = resolver.Resolve;
+        KlySelectedOptionsResolver<string> resolve = resolver.Resolve;
         var first = options.ResolveAsync(["x"], resolve);
         var second = options.ResolveAsync(["y"], resolve);
 
@@ -548,10 +548,10 @@ public class RemoteOptionsTests
     {
         var (options, _) = Create(new Source());
         var calls = 0;
-        KlySelectedOptionsResolver resolver = (values, _) =>
+        KlySelectedOptionsResolver<string> resolver = (values, _) =>
         {
             calls++;
-            return calls == 1 ? throw new InvalidOperationException("down") : new ValueTask<IReadOnlyList<KlySelectItem>>([new KlySelectItem("x", "Ex")]);
+            return calls == 1 ? throw new InvalidOperationException("down") : new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([new KlySelectItem("x", "Ex")]);
         };
 
         await options.ResolveAsync(["x"], resolver);
@@ -574,7 +574,7 @@ public class RemoteOptionsTests
         Assert.NotNull(root);
         foreach (var locale in KlyLocales.All.Where(l => !KlyLocales.ReviewedCodes.Contains(l.Code)))
         {
-            var file = Directory.GetFiles(Path.Combine(root, "src", "Klyroo.UI", "Localization", "Locales"), "*.cs")
+            var file = Directory.GetFiles(Path.Combine(root, "src", "Klyroo.UI.Tokens", "Localization", "Locales"), "*.cs")
                 .Single(f => File.ReadAllText(f).Contains($"new(\"{locale.Code}\"", StringComparison.Ordinal));
             var text = File.ReadAllText(file);
             var draft = text.IndexOf("Draft translations of the four RemoteOptions messages", StringComparison.Ordinal);

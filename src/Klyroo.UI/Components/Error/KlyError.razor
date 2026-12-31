@@ -84,7 +84,7 @@
         };
         _title = StatusMessage ?? title;
         _message = Message ?? (ShowDetails && Exception is not null ? Exception.Message : message);
-        _slots = ResolveSlots(Options.Error, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Error, Ui, "root");
     }
 
     private RenderFragment Heading => builder =>

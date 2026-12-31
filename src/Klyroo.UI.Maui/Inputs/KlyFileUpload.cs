@@ -230,10 +230,10 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
         var culture = CultureInfo.CurrentCulture;
 
         var zone = new VerticalStackLayout { Spacing = 4, HorizontalOptions = LayoutOptions.Center };
-        zone.Children.Add(new KlyIcon { Name = KlyIconNames.Upload, Size = KlySize.Xl, IconColor = KlyTheme.TextMuted, HorizontalOptions = LayoutOptions.Center });
-        zone.Children.Add(MakeLabel(Label ?? Texts.DropFiles, fontSize, KlyTheme.Text, FontAttributes.Bold));
-        if (!string.IsNullOrEmpty(Hint)) zone.Children.Add(MakeLabel(Hint, fontSize, KlyTheme.TextMuted));
-        if (MaxSize is { } max) zone.Children.Add(MakeLabel(string.Format(culture, Texts.MaximumSize, FormatSize(max, culture)), fontSize, KlyTheme.TextMuted));
+        zone.Children.Add(new KlyIcon { Name = KlyIconNames.Upload, Size = KlySize.Xl, IconColor = KlyMauiTheme.TextMuted, HorizontalOptions = LayoutOptions.Center });
+        zone.Children.Add(MakeLabel(Label ?? Texts.DropFiles, fontSize, KlyMauiTheme.Text, FontAttributes.Bold));
+        if (!string.IsNullOrEmpty(Hint)) zone.Children.Add(MakeLabel(Hint, fontSize, KlyMauiTheme.TextMuted));
+        if (MaxSize is { } max) zone.Children.Add(MakeLabel(string.Format(culture, Texts.MaximumSize, FormatSize(max, culture)), fontSize, KlyMauiTheme.TextMuted));
 
         DropZone = new Border
         {
@@ -242,9 +242,9 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
             StrokeDashArray = [4, 3],
             Content = zone,
         };
-        DropZone.SetRadius(KlyTheme.RadiusOf(1));
-        DropZone.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
-        DropZone.SetStroke(Invalid ? KlyTheme.Resolve(KlyColor.Error).Fill : KlyTheme.BorderAccented);
+        DropZone.SetRadius(KlyMauiTheme.RadiusOf(1));
+        DropZone.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
+        DropZone.SetStroke(Invalid ? KlyMauiTheme.Resolve(KlyColor.Error).Fill : KlyMauiTheme.BorderAccented);
         SemanticProperties.SetDescription(DropZone, string.IsNullOrEmpty(AccessibleName) ? Label ?? Texts.DropFiles : AccessibleName);
         var tap = new TapGestureRecognizer();
         tap.Tapped += (_, _) => OnDropZoneTapped();
@@ -260,9 +260,9 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
                 row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
                 row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
                 row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-                var name = MakeLabel(file.FileName, fontSize, KlyTheme.Text);
+                var name = MakeLabel(file.FileName, fontSize, KlyMauiTheme.Text);
                 name.LineBreakMode = LineBreakMode.MiddleTruncation;
-                var size = MakeLabel(FormatSize(SizeOf(file), culture), fontSize, KlyTheme.TextMuted);
+                var size = MakeLabel(FormatSize(SizeOf(file), culture), fontSize, KlyMauiTheme.TextMuted);
                 var remove = new InputsIconButton(KlyIconNames.Close, string.Format(culture, Texts.RemoveFile, file.FileName), KlySize.Sm) { IsEnabled = IsEnabled };
                 var removed = file;
                 remove.Clicked += (_, _) => Remove(removed);
@@ -272,9 +272,9 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
                 row.Add(remove, 2);
 
                 var item = new Border { Padding = new Thickness(8, 2), StrokeThickness = 1, Content = row };
-                item.SetRadius(KlyTheme.RadiusOf(1));
-                item.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundMuted);
-                item.SetStroke(KlyTheme.Border);
+                item.SetRadius(KlyMauiTheme.RadiusOf(1));
+                item.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundMuted);
+                item.SetStroke(KlyMauiTheme.Border);
                 list.Children.Add(item);
             }
             Children.Add(list);
@@ -283,7 +283,7 @@ public class KlyFileUpload : VerticalStackLayout, IInputsFieldTarget
         _error.Text = _errorText;
         _error.IsVisible = !string.IsNullOrEmpty(_errorText);
         _error.FontSize = fontSize;
-        _error.SetThemeColor(Microsoft.Maui.Controls.Label.TextColorProperty, KlyTheme.Resolve(KlyColor.Error).Text);
+        _error.SetThemeColor(Microsoft.Maui.Controls.Label.TextColorProperty, KlyMauiTheme.Resolve(KlyColor.Error).Text);
         Children.Add(_error);
     }
 

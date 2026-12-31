@@ -41,8 +41,8 @@ public class KlyHeader : Grid
     public KlyHeader()
     {
         RowDefinitions = [new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto)];
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
-        _title.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
+        _title.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
         _title.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => TitleTapped?.Invoke(this, EventArgs.Empty)) });
 
         _left.HorizontalOptions = LayoutOptions.Start;

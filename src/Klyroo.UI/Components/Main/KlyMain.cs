@@ -23,7 +23,7 @@ public sealed class KlyMain : KlyComponentBase
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Main, new Dictionary<string, string?>(), Ui, "base");
+        _slots = ResolveSlots(Options.Main, Ui, "base");
 
     /// <inheritdoc />
     protected override void BuildRenderTree(RenderTreeBuilder builder)

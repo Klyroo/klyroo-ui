@@ -21,7 +21,7 @@
     @if (HasMore)
     {
         <div class="@_slots["sentinel"]" data-slot="sentinel" aria-hidden="true"></div>
-        <KlyButton Variant="ButtonVariant.Outline"
+        <KlyButton Variant="KlyButtonVariant.Outline"
                   Label="@(Label ?? Messages.LoadMore)"
                   Href="@(Bound ? null : Href)"
                   Disabled="@Inert"
@@ -118,7 +118,7 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.InfiniteScroll, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.InfiniteScroll, Ui, "root");
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
         System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties,

@@ -24,7 +24,7 @@ internal static class PagesUi
     /// <summary>The small upper-case label above a title (the web <c>font-mono text-xs uppercase tracking-wider</c> eyebrow).</summary>
     public static Label Eyebrow()
     {
-        var label = Text(12, KlyTheme.Resolve(KlyColor.Primary).Text);
+        var label = Text(12, KlyMauiTheme.Resolve(KlyColor.Primary).Text);
         label.TextTransform = TextTransform.Uppercase;
         label.CharacterSpacing = 0.6;
         return label;

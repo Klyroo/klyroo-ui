@@ -5,7 +5,7 @@ namespace Klyroo.UI.Tests;
 /// <summary>Count, Icon and Group of <see cref="KlySelectItem"/> in every component that lists them, and the markup staying as it was without them.</summary>
 public class SelectItemTests : KlyrooTestContext
 {
-    public static TheoryData<string> Kinds => new("select", "selectmenu", "inputmenu", "listbox");
+    public static TheoryData<string> Kinds => new("select", "selectmenu", "multiselectmenu", "inputmenu", "listbox");
 
     private static readonly KlySelectItem[] Plain = [new("a", "Alpha"), new("b", "Beta") { Disabled = true }, new("c", "Gamma")];
 
@@ -13,6 +13,7 @@ public class SelectItemTests : KlyrooTestContext
     {
         "select" => Render<KlySelect<string>>(p => p.Add(s => s.Items, items).Add(s => s.Name, "n")),
         "selectmenu" => Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, items).Add(s => s.Name, "n")),
+        "multiselectmenu" => Render<KlyMultiSelectMenu<string>>(p => p.Add(s => s.Items, items).Add(s => s.Name, "n")),
         "inputmenu" => Render<KlyInputMenu<string>>(p => p.Add(s => s.Items, items).Add(s => s.Name, "n")),
         "listbox" => Render<KlyListbox<string>>(p => p.Add(s => s.Items, items).Add(s => s.Name, "n")),
         _ => throw new ArgumentOutOfRangeException(nameof(kind)),
@@ -182,7 +183,7 @@ public class SelectItemTests : KlyrooTestContext
         Assert.Equal(["false", "true"], select.FindAll("[role=option]").Select(o => o.GetAttribute("aria-selected")));
         Assert.Equal("Beta", select.Find("[data-slot=label]").GetAttribute("data-label"));
 
-        var menu = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, items).Add(s => s.Value, (IReadOnlyList<string>)["a"]).Add(s => s.Multiple, true).Add(s => s.Create, true));
+        var menu = Render<KlyMultiSelectMenu<string>>(p => p.Add(s => s.Items, items).Add(s => s.Value, (IReadOnlyList<string>)["a"]).Add(s => s.Create, true));
         Assert.Equal(["true", "false"], menu.FindAll("[role=option]:not([data-slot=create])").Select(o => o.GetAttribute("aria-selected")));
         // The create option is a child of the listbox, not of a group.
         Assert.Equal("listbox", menu.Find("[data-slot=create]").ParentElement!.GetAttribute("role"));

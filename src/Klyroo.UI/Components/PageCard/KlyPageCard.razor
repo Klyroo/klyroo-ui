@@ -7,8 +7,8 @@
     so a click anywhere follows it, there is one focus stop and no interactive element is nested in another.
     The spotlight is CSS only: a glow that fades in on hover, off under prefers-reduced-motion.
 *@
-<div data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
-    @if (Variant == PageCardVariant.Spotlight)
+<div data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+    @if (Variant == KlyPageCardVariant.Spotlight)
     {
         <span class="@_slots["spotlight"]" aria-hidden="true" data-slot="spotlight"></span>
     }
@@ -88,11 +88,11 @@
     /// <summary>Content at the bottom of the card.</summary>
     [Parameter] public RenderFragment? Footer { get; set; }
     /// <summary>Look of the card: <c>Outline</c>, <c>Soft</c> or <c>Subtle</c>.</summary>
-    [Parameter] public PageCardVariant Variant { get; set; } = PageCardVariant.Outline;
+    [Parameter] public KlyPageCardVariant Variant { get; set; } = KlyPageCardVariant.Outline;
 
     /// <summary>Tints the icon, the spotlight and the hover ring.</summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Horizontal puts the text and the content side by side from the lg breakpoint.</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Vertical;
@@ -108,11 +108,9 @@
     [Parameter] public PageCardUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageCard, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant.ToString().ToLowerInvariant(),
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["reverse"] = VariantValue.Of(Reverse),
-            ["link"] = VariantValue.Of(Href is not null),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PageCard, Ui, "root",
+            ("variant", Variant.ToString().ToLowerInvariant()),
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("reverse", VariantValue.Of(Reverse)),
+            ("link", VariantValue.Of(Href is not null)));
 }

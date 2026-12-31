@@ -70,7 +70,7 @@ public static class Extractor
         }
 
         var classes = onlyExtensions
-            ? options.Extensions.SelectMany(KlyrooOptions.NamedThemesOf).SelectMany(t => t.Value.AllClassTokens())
+            ? options.Extensions.SelectMany(e => e.AllThemes).SelectMany(t => t.AllClassTokens())
                 .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList()
             : ThemeCatalog.AllClassTokens(options);
 

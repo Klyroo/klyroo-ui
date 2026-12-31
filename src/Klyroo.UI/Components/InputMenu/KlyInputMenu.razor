@@ -17,8 +17,7 @@ else
     private SlotSet _slots = default!;
     private int _sequence;
     private string _id = default!;
-    private KlyRemoteOptions? _remote;
-    private IReadOnlyList<IKlySelectItem<TValue>>? _items;
+    private KlyRemoteOptions<TValue>? _remote;
     private bool _itemsPassed;
     private string? _optionsKey;
 
@@ -27,42 +26,24 @@ else
     /// these items are not listed but their labels are known (the label of a <see cref="Strict"/> value the provider has not returned yet).
     /// The parameter must be passed when there is no provider, and a null value (<c>Items="@_list"</c> while the list is still loading) is an empty list, before and after it loads.
     /// </summary>
-    [Parameter]
-    public IReadOnlyList<IKlySelectItem<TValue>> Items
-    {
-        get => _items ?? [];
-        set => _items = value;
-    }
+    [Parameter] public IReadOnlyList<IKlySelectItem<TValue>>? Items { get; set; }
+
+    private IReadOnlyList<IKlySelectItem<TValue>> EffectiveItems => Items ?? [];
 
     /// <summary>
-    /// Loads the suggestions from a remote source, one page at a time, instead of listing <see cref="Items"/>. The browser stops filtering and
-    /// the field searches the source with what is typed: the text is trimmed, sent after <see cref="Debounce"/> milliseconds of quiet and only when it
-    /// has at least <see cref="MinLength"/> characters (an empty text lists the unfiltered suggestions; a <see cref="Strict"/> field searches the
-    /// empty text when it opens, as it always lists everything); an older request is cancelled and an older answer never replaces a newer one. The next
-    /// page loads as the list scrolls, a bit before its end, and by a "Load more" button. While loading the list is <c>aria-busy</c> and a polite
-    /// status says so; when the provider throws, the list shows a translated error with a Retry button (Enter in the field also retries).
-    /// <para>
-    /// Interactive only: a statically rendered page (and the prerender before the page becomes interactive) never calls the provider. A free text field
-    /// then works as a plain text field with no suggestions; a <see cref="Strict"/> field shows its value as it was given (read only, since no
-    /// suggestion can be chosen) and still posts it. A parent that renders again with an equal or a new delegate keeps the loaded state; give the
-    /// component a <c>@key</c> to start from scratch.
-    /// </para>
+    /// Loads the suggestions from a remote source, one page at a time, instead of listing <see cref="Items"/>.
     /// </summary>
-    [Parameter] public KlyOptionsProvider? OptionsProvider { get; set; }
+    [Parameter] public KlyOptionsProvider<TValue>? OptionsProvider { get; set; }
 
     /// <summary>
-    /// With <see cref="OptionsProvider"/>: what the suggestions depend on besides the typed text (the country whose cities are suggested). When it changes
-    /// (compared ordinally), the loaded pages, the search text, the cursor and the resolved label are forgotten, a <see cref="Strict"/> value is resolved again,
-    /// and the list loads again the next time it opens. A new delegate with the same key keeps what was loaded. Without a key the source is assumed not to change.
+    /// With <see cref="OptionsProvider"/>: what the suggestions depend on besides the typed text (the country whose cities are suggested).
     /// </summary>
     [Parameter] public string? OptionsKey { get; set; }
 
     /// <summary>
-    /// With <see cref="OptionsProvider"/> and <see cref="Strict"/>: returns the option of the value when the loaded pages do not contain it (a value restored
-    /// from the address or a saved form), so the field shows its label. Called once for that value, as soon as the component is interactive.
-    /// Without it the field shows the raw value.
+    /// With <see cref="OptionsProvider"/> and <see cref="Strict"/>: returns the option of the value when the loaded pages do not contain it.
     /// </summary>
-    [Parameter] public KlySelectedOptionsResolver? ResolveSelected { get; set; }
+    [Parameter] public KlySelectedOptionsResolver<TValue>? ResolveSelected { get; set; }
 
     /// <summary>With <see cref="OptionsProvider"/>: the quiet time in milliseconds after typing before the source is searched.</summary>
     [Parameter] public int Debounce { get; set; } = 250;
@@ -80,24 +61,24 @@ else
     /// </summary>
     [Parameter] public bool Strict { get; set; }
 
-    // Typed text is a value only for strings; any other type can only be chosen.
     private bool IsStrict => Strict || !OptionValue.IsText<TValue>();
+
     /// <summary>Hint shown while the field is empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
+
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
+
     /// <summary>
     /// Per-instance class overrides of the slots of the input menu, see <see cref="InputMenuUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public InputMenuUi? Ui { get; set; }
 
-    // With a provider the suggestions are the loaded ones; a statically rendered page has none.
     private bool Remote => _remote is not null;
 
-    // Only an interactive component can hear the browser and call the provider.
     private bool RemoteActive => _remote is not null && RendererInfo.IsInteractive;
 
-    private IReadOnlyList<IKlySelectItem> Listed => _remote is null ? Items : _remote.Options;
+    private IReadOnlyList<IKlySelectItem<TValue>> Listed => _remote is null ? EffectiveItems : _remote.Items;
 
     private bool HasValue => !OptionValue.IsEmpty(Value);
 
@@ -105,7 +86,7 @@ else
 
     private string Text => !IsStrict ? Key
         : !HasValue ? ""
-        : _remote is null ? Items.FirstOrDefault(i => OptionValue.Key(i.Value) == Key)?.Label ?? "" : _remote.LabelOf(Key);
+        : _remote is null ? EffectiveItems.FirstOrDefault(i => OptionValue.Key(i.Value) == Key)?.Label ?? "" : _remote.LabelOf(Key);
 
     private EventCallback<KlyChangeEventArgs> ChangeHandler =>
         ValueChanged.HasDelegate ? EventCallback.Factory.Create<KlyChangeEventArgs>(this, OnChange) : default;
@@ -113,8 +94,7 @@ else
     /// <inheritdoc />
     public override Task SetParametersAsync(ParameterView parameters)
     {
-        // Items passed as null (a list that is still loading) is a list with no items; only a component given neither Items nor a provider has nothing to show.
-        if (parameters.TryGetValue<IReadOnlyList<IKlySelectItem<TValue>>>(nameof(Items), out _)) _itemsPassed = true;
+        if (parameters.TryGetValue<IReadOnlyList<IKlySelectItem<TValue>>?>(nameof(Items), out _)) _itemsPassed = true;
         return base.SetParametersAsync(parameters);
     }
 
@@ -135,7 +115,7 @@ else
         {
             if (_remote is null)
             {
-                _remote = new KlyRemoteOptions(OptionsProvider, OnRemoteChanged);
+                _remote = new KlyRemoteOptions<TValue>(OptionsProvider, OnRemoteChanged);
                 _optionsKey = OptionsKey;
             }
             else if (!string.Equals(_optionsKey, OptionsKey, StringComparison.Ordinal))
@@ -146,21 +126,19 @@ else
             _remote.Provider = OptionsProvider;
             _remote.PageSize = PageSize;
             _remote.MinLength = Math.Max(0, MinLength);
-            _remote.StaticItems = Items;
+            _remote.StaticItems = EffectiveItems;
             if (IsStrict && HasValue) _remote.RememberSelected([Key]);
         }
-        _slots = ResolveSlots(Options.InputMenu, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["remote"] = RemoteActive ? "true" : "false",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.InputMenu, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("remote", RemoteActive ? "true" : "false"));
     }
 
     /// <inheritdoc />
     protected override Task OnParametersSetAsync() =>
         _remote is not null && IsStrict && ResolveSelected is not null && HasValue && RendererInfo.IsInteractive
-            ? _remote.ResolveAsync([Key], ResolveSelected)
+            ? _remote.ResolveAsync([Value!], ResolveSelected)
             : Task.CompletedTask;
 
     private void OnRemoteChanged()
@@ -180,13 +158,10 @@ else
         typeof(KlySearchEventArgs))]
     private Task OnSearch(KlySearchEventArgs e)
     {
-        // A strict field reports the empty text when it opens: its value gets another try if its resolution failed.
-        if (IsStrict && string.IsNullOrWhiteSpace(e.Value) && ResolveSelected is not null && HasValue) _ = _remote!.ResolveAsync([Key], ResolveSelected, retryFailed: true);
+        if (IsStrict && string.IsNullOrWhiteSpace(e.Value) && ResolveSelected is not null && HasValue) _ = _remote!.ResolveAsync([Value!], ResolveSelected, retryFailed: true);
         return _remote!.SearchAsync(e.Value);
     }
 
-    // The label of a strict value the browser cannot read from the list (it may no longer hold it): value, label.
-    // In every render mode: the browser must not replace the label a static render gave with the raw value.
     private string? KnownLabels => Remote && IsStrict && HasValue && ListValue.Join(_remote!.KnownLabels([Key])) is { Length: > 0 } known ? known : null;
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
@@ -195,10 +170,7 @@ else
     private async Task OnChange(KlyChangeEventArgs e)
     {
         _sequence = e.Sequence;
-        // Emptying a strict field bound to a type that cannot be empty (an int, an enum, a Guid) changes nothing: default(TValue) is a value, not "no value", so the
-        // old value stays and the render (the sequence moved) puts its label back in the field.
         if (IsStrict && string.IsNullOrEmpty(e.Value) && !OptionValue.CanBeEmpty<TValue>()) return;
-        // A typed text is the value of a string field; otherwise the browser reports the text of a chosen option (or nothing).
         var value = !IsStrict && OptionValue.IsText<TValue>()
             ? string.IsNullOrEmpty(e.Value) ? default : (TValue)(object)e.Value
             : FromKey(e.Value);
@@ -225,23 +197,21 @@ else
         attributes["aria-autocomplete"] = "list";
         attributes["aria-expanded"] = "false";
         if (Placeholder is not null) attributes["placeholder"] = Placeholder;
-        // Nothing to choose from before the page is interactive: a strict value cannot be changed, so the field says so.
         if (Remote && IsStrict && !RendererInfo.IsInteractive) attributes["readonly"] = true;
         return attributes;
     }
 
-    // The value of the option whose text the browser reported, among the options listed now or given; a strict string that nothing lists keeps its text.
     private TValue? FromKey(string? key)
     {
         if (string.IsNullOrEmpty(key)) return default;
-        var option = _remote?.Find(key) ?? Items.FirstOrDefault(i => OptionValue.Key(i.Value) == key);
-        if (option is not null) return OptionValue.Cast<TValue>(option.BoxedValue);
+        var option = _remote?.Find(key) ?? EffectiveItems.FirstOrDefault(i => OptionValue.Key(i.Value) == key);
+        if (option is not null) return option.Value;
         return OptionValue.IsText<TValue>() ? (TValue)(object)key : default;
     }
 
-    private RenderFragment Option(IKlySelectItem item) =>
-        @<div role="option" class="@_slots["item"]" data-value="@OptionValue.Key(item.BoxedValue)" data-label="@item.Label"
-              aria-selected="@(IsStrict && OptionValue.Key(item.BoxedValue) == Key ? "true" : "false")" aria-disabled="@(item.Disabled ? "true" : null)"
+    private RenderFragment Option(IKlySelectItem<TValue> item) =>
+        @<div role="option" class="@_slots["item"]" data-value="@OptionValue.Key(item.Value)" data-label="@item.Label"
+              aria-selected="@(IsStrict && OptionValue.Key(item.Value) == Key ? "true" : "false")" aria-disabled="@(item.Disabled ? "true" : null)"
               data-has-count="@(item.Count is null ? null : "")">@ItemContent(item)</div>;
 
     private RenderFragment ItemContent(IKlySelectItem item) =>
@@ -305,7 +275,7 @@ else
                         data-known="@KnownLabels"
                         data-epoch="@(Remote ? _remote!.Epoch.ToString() : null)"
                         class="@_slots["root"]"
-                        data-color="@Color.Value"
+                        data-color="@EffectiveColor.Value"
                         @onklychange="ChangeHandler"
                         @onklychange:stopPropagation="true"
                         @onklysearch="SearchHandler"

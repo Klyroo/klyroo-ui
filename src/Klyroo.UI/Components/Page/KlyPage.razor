@@ -34,13 +34,10 @@
     [Parameter] public PageUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Page, new Dictionary<string, string?>
-        {
-            ["center"] = (Left is not null, Right is not null) switch
+        _slots = ResolveSlots(Options.Page, Ui, "root", ("center", (Left is not null, Right is not null) switch
             {
                 (true, true) => "6",
                 (false, false) => "10",
                 _ => "8",
-            },
-        }, Ui, "root");
+            }));
 }

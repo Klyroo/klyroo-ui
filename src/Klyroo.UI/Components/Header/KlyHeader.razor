@@ -34,7 +34,7 @@
             <div class="@_slots["menu"]">
                 <KlySlideover Title="@(MenuTitle ?? Messages.HeaderMenu)" Side="MenuSide" data-kly-layout-menu>
                     <ChildContent>
-                        <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" LeadingIcon="@(RenderIcon(Options.Icons.Menu, "size-5"))"
+                        <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" LeadingIcon="@(RenderIcon(Options.Icons.Menu, "size-5"))"
                                   aria-label="@Messages.OpenHeaderMenu" />
                     </ChildContent>
                     <Body>
@@ -87,7 +87,7 @@
     [Parameter] public string? MenuTitle { get; set; }
 
     /// <summary>The edge the mobile menu slides in from.</summary>
-    [Parameter] public SlideoverSide MenuSide { get; set; } = SlideoverSide.Right;
+    [Parameter] public KlySlideoverSide MenuSide { get; set; } = KlySlideoverSide.Right;
 
     /// <summary>Accessible name of the <see cref="Items"/> navigation. Needed when the page has several.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -100,8 +100,5 @@
     [Parameter] public HeaderUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Header, new Dictionary<string, string?>
-        {
-            ["sticky"] = VariantValue.Of(Sticky),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Header, Ui, "root", ("sticky", VariantValue.Of(Sticky)));
 }

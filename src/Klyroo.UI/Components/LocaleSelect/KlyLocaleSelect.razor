@@ -14,7 +14,7 @@
      data-kly-cookie-path="@CookiePath"
      data-kly-reload="@(!IsHybrid && Reload != false ? "" : null)"
      @attributes="AdditionalAttributes">
-    <KlySelect Items="_items" Value="@_value" ValueChanged="SelectHandler" Size="Size" Variant="Variant" Color="Color"
+    <KlySelect Items="_items" Value="@_value" ValueChanged="SelectHandler" Size="EffectiveSize" Variant="Variant" Color="EffectiveColor"
               aria-label="@(AriaLabel ?? Messages.LocaleSelectLabel)" />
 </div>
 
@@ -66,15 +66,15 @@
     /// <summary>Accessible name of the select. Defaults to the built-in text.</summary>
     [Parameter] public string? AriaLabel { get; set; }
     /// <summary>Size of the select, from <c>Xs</c> to <c>Xl</c>.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Semantic color of the locale select: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>
     /// Per-instance class overrides of the slots of the locale select, see <see cref="LocaleSelectUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -82,7 +82,7 @@
 
     protected override void OnParametersSet()
     {
-        _slots = ResolveSlots(Options.LocaleSelect, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.LocaleSelect, Ui, "root");
         var locales = Locales ?? Options.Locales;
         _items = locales.Select(l => new KlySelectItem(l.Code, l.Flag is null ? l.Name : l.Flag + " " + l.Name)).ToList();
         // A choice made here stays shown across renders of the parent (in a web view it applies at the next start, so the

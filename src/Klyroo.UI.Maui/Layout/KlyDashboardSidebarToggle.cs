@@ -11,7 +11,7 @@ public class KlyDashboardSidebarToggle : ContentView, ILayoutDashboardPart
     /// <summary>Identifies <see cref="Label"/>.</summary>
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(KlyDashboardSidebarToggle), "Open sidebar", propertyChanged: (b, _, v) => ((KlyDashboardSidebarToggle)b)._button.Label = (string)v);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ButtonVariant), typeof(KlyDashboardSidebarToggle), ButtonVariant.Ghost, propertyChanged: (b, _, v) => ((KlyDashboardSidebarToggle)b)._button.Variant = (ButtonVariant)v);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyButtonVariant), typeof(KlyDashboardSidebarToggle), KlyButtonVariant.Ghost, propertyChanged: (b, _, v) => ((KlyDashboardSidebarToggle)b)._button.Variant = (KlyButtonVariant)v);
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyDashboardSidebarToggle), KlyColor.Neutral, propertyChanged: (b, _, v) => ((KlyDashboardSidebarToggle)b)._button.Color = (KlyColor)v);
     /// <summary>Identifies <see cref="Size"/>.</summary>
@@ -38,7 +38,7 @@ public class KlyDashboardSidebarToggle : ContentView, ILayoutDashboardPart
     public string Label { get => (string)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
 
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> (default) or <c>Link</c>.</summary>
-    public ButtonVariant Variant { get => (ButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyButtonVariant Variant { get => (KlyButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color of the button.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }

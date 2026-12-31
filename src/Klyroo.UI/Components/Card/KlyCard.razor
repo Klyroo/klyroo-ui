@@ -27,20 +27,17 @@
     /// <summary>Content of the footer of the card.</summary>
     [Parameter] public RenderFragment? Footer { get; set; }
     /// <summary>Look of the card: <c>Outline</c>, <c>Soft</c> or <c>Subtle</c>.</summary>
-    [Parameter] public CardVariant Variant { get; set; } = CardVariant.Outline;
+    [Parameter] public KlyCardVariant Variant { get; set; } = KlyCardVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the card, see <see cref="CardUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public CardUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Card, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant switch
+        _slots = ResolveSlots(Options.Card, Ui, "root", ("variant", Variant switch
             {
-                CardVariant.Outline => "outline",
-                CardVariant.Soft => "soft",
+                KlyCardVariant.Outline => "outline",
+                KlyCardVariant.Soft => "soft",
                 _ => "subtle",
-            },
-        }, Ui, "root");
+            }));
 }

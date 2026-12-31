@@ -44,7 +44,7 @@
     [Parameter] public BreadcrumbUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Breadcrumb, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Breadcrumb, Ui, "root");
 
     private RenderFragment Inner(KlyBreadcrumbItem item) =>
         @<text>

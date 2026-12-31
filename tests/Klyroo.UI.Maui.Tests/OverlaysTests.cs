@@ -477,7 +477,7 @@ public class OverlaysTests
     {
         var (host, _) = Hosted();
 
-        var pending = host.ShowAsync<bool>(_ => new Label(), new KlyOverlayOptions { Kind = KlyOverlayKind.Slideover, Side = SlideoverSide.Left, Dismissible = false, Close = false }, Ct);
+        var pending = host.ShowAsync<bool>(_ => new Label(), new KlyOverlayOptions { Kind = KlyOverlayKind.Slideover, Side = KlySlideoverSide.Left, Dismissible = false, Close = false }, Ct);
         var layer = Assert.Single(host.Layers);
         var panel = Assert.IsType<OverlaysPanel>(layer.Content);
 
@@ -500,7 +500,7 @@ public class OverlaysTests
         var buttons = Assert.IsType<HorizontalStackLayout>(panel.FooterView).Children.Cast<KlyButton>().ToArray();
         Assert.Equal(["Cancel", "Delete"], buttons.Select(b => b.Text).ToArray());
         Assert.Equal(KlyColor.Error, buttons[1].Color);
-        Assert.Equal(ButtonVariant.Outline, buttons[0].Variant);
+        Assert.Equal(KlyButtonVariant.Outline, buttons[0].Variant);
         Assert.Equal("Delete?", panel.TitleLabel.Text);
         Click(buttons[1]);
         Assert.True(await yes);
@@ -631,7 +631,7 @@ public class OverlaysTests
         Assert.Equal(width, panel.WidthRequest);
         Assert.Equal(LayoutOptions.Center, panel.HorizontalOptions);
         Assert.Equal(LayoutOptions.Center, panel.VerticalOptions);
-        Assert.Equal(KlyTheme.RadiusOf(2), ((RoundRectangle)panel.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.RadiusOf(2), ((RoundRectangle)panel.StrokeShape!).CornerRadius.TopLeft);
 
         // On a phone 390 points wide the dialog keeps 16 points on each side.
         Arrange(host, 0, 0, 390, 800);
@@ -841,7 +841,7 @@ public class OverlaysTests
         var layer = Assert.Single(host.Layers);
         var panel = Assert.IsType<OverlaysPanel>(layer.Content);
 
-        Assert.Equal(SlideoverSide.Right, slideover.Side);
+        Assert.Equal(KlySlideoverSide.Right, slideover.Side);
         Assert.Equal(LayoutOptions.End, panel.HorizontalOptions);
         Assert.Equal(LayoutOptions.Fill, panel.VerticalOptions);
         Assert.Equal(448, panel.WidthRequest);
@@ -849,16 +849,16 @@ public class OverlaysTests
         Assert.Equal(new Thickness(0), panel.Margin);
         Assert.Equal(0, ((RoundRectangle)panel.StrokeShape!).CornerRadius.TopLeft);
 
-        slideover.Side = SlideoverSide.Left;
+        slideover.Side = KlySlideoverSide.Left;
         Assert.Equal(LayoutOptions.Start, panel.HorizontalOptions);
 
-        slideover.Side = SlideoverSide.Top;
-        var radius = KlyTheme.RadiusOf(2);
+        slideover.Side = KlySlideoverSide.Top;
+        var radius = KlyMauiTheme.RadiusOf(2);
         Assert.Equal(LayoutOptions.Fill, panel.HorizontalOptions);
         Assert.Equal(LayoutOptions.Start, panel.VerticalOptions);
         Assert.Equal(new CornerRadius(0, 0, radius, radius), ((RoundRectangle)panel.StrokeShape!).CornerRadius);
 
-        slideover.Side = SlideoverSide.Bottom;
+        slideover.Side = KlySlideoverSide.Bottom;
         Assert.Equal(LayoutOptions.End, panel.VerticalOptions);
         Assert.Equal(new CornerRadius(radius, radius, 0, 0), ((RoundRectangle)panel.StrokeShape!).CornerRadius);
     }
@@ -872,7 +872,7 @@ public class OverlaysTests
         var panel = Assert.IsType<OverlaysPanel>(Assert.Single(host.Layers).Content);
 
         Assert.Equal(new Thickness(8), panel.Margin);
-        Assert.Equal(new CornerRadius(KlyTheme.RadiusOf(2)), ((RoundRectangle)panel.StrokeShape!).CornerRadius);
+        Assert.Equal(new CornerRadius(KlyMauiTheme.RadiusOf(2)), ((RoundRectangle)panel.StrokeShape!).CornerRadius);
 
         slideover.Inset = false;
         Assert.Equal(new Thickness(0), panel.Margin);
@@ -900,9 +900,9 @@ public class OverlaysTests
     }
 
     [Theory]
-    [InlineData(DrawerDirection.Top)]
-    [InlineData(DrawerDirection.Bottom)]
-    public void A_top_or_bottom_drawer_has_no_width_of_its_own_so_it_fills_the_screen(DrawerDirection direction)
+    [InlineData(KlyDrawerDirection.Top)]
+    [InlineData(KlyDrawerDirection.Bottom)]
+    public void A_top_or_bottom_drawer_has_no_width_of_its_own_so_it_fills_the_screen(KlyDrawerDirection direction)
     {
         var drawer = new KlyDrawer { Direction = direction };
         var (host, _) = Hosted(drawer);
@@ -929,19 +929,19 @@ public class OverlaysTests
     [Fact]
     public void A_panel_that_changes_side_while_open_leaves_the_size_of_the_old_side_behind()
     {
-        var drawer = new KlyDrawer { Direction = DrawerDirection.Left };
+        var drawer = new KlyDrawer { Direction = KlyDrawerDirection.Left };
         var (host, _) = Hosted(drawer);
         Arrange(host, 0, 0, 390, 800);
         drawer.IsOpen = true;
         var panel = Assert.IsType<OverlaysPanel>(Assert.Single(host.Layers).Content);
         Assert.Equal(390, panel.WidthRequest);
 
-        drawer.Direction = DrawerDirection.Bottom;
+        drawer.Direction = KlyDrawerDirection.Bottom;
         Assert.Equal(-1, panel.WidthRequest);
         Assert.Equal(680, panel.MaximumHeightRequest);
 
         // A side panel is as tall as the screen: the 85% of a sheet no longer applies.
-        drawer.Direction = DrawerDirection.Right;
+        drawer.Direction = KlyDrawerDirection.Right;
         Assert.Equal(390, panel.WidthRequest);
         Assert.Equal(double.PositiveInfinity, panel.MaximumHeightRequest);
     }
@@ -989,7 +989,7 @@ public class OverlaysTests
         var drawer = new KlyDrawer { Title = "Share" };
         var (host, _) = Hosted(drawer);
 
-        Assert.Equal(DrawerDirection.Bottom, drawer.Direction);
+        Assert.Equal(KlyDrawerDirection.Bottom, drawer.Direction);
         Assert.True(drawer.Handle);
         Assert.False(drawer.Close);
         Assert.False(drawer.Inset);
@@ -1008,7 +1008,7 @@ public class OverlaysTests
     [Fact]
     public void A_top_drawer_puts_the_handle_last_and_a_side_drawer_has_none()
     {
-        var drawer = new KlyDrawer { Direction = DrawerDirection.Top };
+        var drawer = new KlyDrawer { Direction = KlyDrawerDirection.Top };
         var (host, _) = Hosted(drawer);
         drawer.IsOpen = true;
         var panel = Assert.IsType<OverlaysPanel>(Assert.Single(host.Layers).Content);
@@ -1017,14 +1017,14 @@ public class OverlaysTests
         Assert.Equal(4, Grid.GetRow(panel.Handle));
         Assert.Equal(KlyOverlayTransition.SlideFromTop, host.Layers[0].Options.Transition);
 
-        drawer.Direction = DrawerDirection.Left;
+        drawer.Direction = KlyDrawerDirection.Left;
         Assert.False(panel.Handle.IsVisible);
         Assert.Equal(LayoutOptions.Start, panel.HorizontalOptions);
 
-        drawer.Direction = DrawerDirection.Right;
+        drawer.Direction = KlyDrawerDirection.Right;
         Assert.Equal(LayoutOptions.End, panel.HorizontalOptions);
 
-        drawer.Direction = DrawerDirection.Bottom;
+        drawer.Direction = KlyDrawerDirection.Bottom;
         drawer.Handle = false;
         Assert.False(panel.Handle.IsVisible);
     }
@@ -1285,7 +1285,7 @@ public class OverlaysTests
         var normal = FindLabel(menu.Menu.Rows[0], "New");
         var error = FindLabel(menu.Menu.Rows[3], "Delete");
         Assert.NotEqual(normal.TextColor, error.TextColor);
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Error).Text.Light, error.TextColor);
+        Assert.Equal(KlyMauiTheme.Resolve(KlyColor.Error).Text.Light, error.TextColor);
     }
 
     private static Label FindLabel(Border row, string text) =>

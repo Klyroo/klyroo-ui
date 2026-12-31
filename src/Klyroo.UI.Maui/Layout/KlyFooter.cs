@@ -34,7 +34,7 @@ public class KlyFooter : Grid
     public KlyFooter()
     {
         RowDefinitions = [new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Auto)];
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
 
         _topContainer.Add(_top);
         _topArea.Add(_topContainer);

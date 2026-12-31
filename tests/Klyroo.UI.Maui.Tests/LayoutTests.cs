@@ -1214,13 +1214,13 @@ public class LayoutTests
     [Fact]
     public void Sidebar_toggle_and_collapse_forward_their_look_and_name_to_the_button()
     {
-        var toggle = new KlyDashboardSidebarToggle { Label = "Menu", Variant = ButtonVariant.Soft, Color = KlyColor.Primary, Size = KlySize.Lg };
-        var collapse = new KlyDashboardSidebarCollapse { Label = "Replier", Variant = ButtonVariant.Outline, Color = KlyColor.Secondary, Size = KlySize.Sm };
+        var toggle = new KlyDashboardSidebarToggle { Label = "Menu", Variant = KlyButtonVariant.Soft, Color = KlyColor.Primary, Size = KlySize.Lg };
+        var collapse = new KlyDashboardSidebarCollapse { Label = "Replier", Variant = KlyButtonVariant.Outline, Color = KlyColor.Secondary, Size = KlySize.Sm };
 
         var a = (LayoutIconButton)toggle.Content!;
         var b = (LayoutIconButton)collapse.Content!;
-        Assert.Equal(("Menu", ButtonVariant.Soft, KlyColor.Primary, KlySize.Lg), (a.Label, a.Variant, a.Color, a.Size));
-        Assert.Equal(("Replier", ButtonVariant.Outline, KlyColor.Secondary, KlySize.Sm), (b.Label, b.Variant, b.Color, b.Size));
+        Assert.Equal(("Menu", KlyButtonVariant.Soft, KlyColor.Primary, KlySize.Lg), (a.Label, a.Variant, a.Color, a.Size));
+        Assert.Equal(("Replier", KlyButtonVariant.Outline, KlyColor.Secondary, KlySize.Sm), (b.Label, b.Variant, b.Color, b.Size));
         Assert.Equal(44, a.WidthRequest);
         Assert.Equal(32, b.HeightRequest);
     }
@@ -1231,8 +1231,8 @@ public class LayoutTests
         var toggle = new KlyDashboardSidebarToggle();
         var collapse = new KlyDashboardSidebarCollapse();
 
-        Assert.Equal((ButtonVariant.Ghost, KlyColor.Neutral, KlySize.Md, "Open sidebar"), (toggle.Variant, toggle.Color, toggle.Size, toggle.Label));
-        Assert.Equal((ButtonVariant.Ghost, KlyColor.Neutral, KlySize.Md, "Collapse sidebar"), (collapse.Variant, collapse.Color, collapse.Size, collapse.Label));
+        Assert.Equal((KlyButtonVariant.Ghost, KlyColor.Neutral, KlySize.Md, "Open sidebar"), (toggle.Variant, toggle.Color, toggle.Size, toggle.Label));
+        Assert.Equal((KlyButtonVariant.Ghost, KlyColor.Neutral, KlySize.Md, "Collapse sidebar"), (collapse.Variant, collapse.Color, collapse.Size, collapse.Label));
         var button = (LayoutIconButton)toggle.Content!;
         Assert.Equal(40, button.WidthRequest);
         Assert.Equal(KlyIconNames.Menu, button.IconName);
@@ -1816,35 +1816,35 @@ public class LayoutTests
     [Fact]
     public void Theme_style_registers_its_colors_when_applied()
     {
-        var original = KlyTheme.Resolve(KlyColor.Primary);
+        var original = KlyMauiTheme.Resolve(KlyColor.Primary);
         var set = new KlyColorSet(KlyThemeColor.FromHex("#112233", "#445566"), KlyThemeColor.FromHex("#111111", "#222222"), KlyThemeColor.FromHex("#ffffff", "#000000"));
         var style = new KlyThemeStyle { Colors = { ["layout-brand"] = set } };
         try
         {
-            Assert.Throws<InvalidOperationException>(() => KlyTheme.Resolve("layout-brand"));
+            Assert.Throws<InvalidOperationException>(() => KlyMauiTheme.Resolve("layout-brand"));
 
             var result = style.Apply();
 
             Assert.Same(style, result);
-            Assert.Equal(set, KlyTheme.Resolve("layout-brand"));
+            Assert.Equal(set, KlyMauiTheme.Resolve("layout-brand"));
 
             style.Colors[KlyColor.Primary] = set;
             style.Apply();
-            Assert.Equal(set, KlyTheme.Resolve(KlyColor.Primary));
+            Assert.Equal(set, KlyMauiTheme.Resolve(KlyColor.Primary));
         }
         finally
         {
-            KlyTheme.Register(KlyColor.Primary, original);
+            KlyMauiTheme.Register(KlyColor.Primary, original);
         }
     }
 
     [Fact]
     public void Theme_style_without_colors_changes_nothing()
     {
-        var before = KlyTheme.Resolve(KlyColor.Success);
+        var before = KlyMauiTheme.Resolve(KlyColor.Success);
 
         new KlyThemeStyle().Apply();
 
-        Assert.Equal(before, KlyTheme.Resolve(KlyColor.Success));
+        Assert.Equal(before, KlyMauiTheme.Resolve(KlyColor.Success));
     }
 }

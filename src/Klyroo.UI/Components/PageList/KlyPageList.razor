@@ -18,5 +18,5 @@
     [Parameter] public PageListUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageList, new Dictionary<string, string?> { ["divide"] = VariantValue.Of(Divide) }, Ui, "root");
+        _slots = ResolveSlots(Options.PageList, Ui, "root", ("divide", VariantValue.Of(Divide)));
 }

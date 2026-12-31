@@ -13,5 +13,5 @@
     [Parameter] public ChangelogVersionsUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ChangelogVersions, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.ChangelogVersions, Ui, "root");
 }

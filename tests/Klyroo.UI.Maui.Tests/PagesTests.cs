@@ -92,7 +92,7 @@ public class PagesTests
     [Fact]
     public void PageHeader_title_grows_from_640_and_the_links_are_buttons_that_report_themselves()
     {
-        var header = new KlyPageHeader { Title = "Intro", Links = [new PageLinkItem("Start", "/start") { Color = KlyColor.Secondary, Variant = ButtonVariant.Soft }, new PageLinkItem("Off") { Disabled = true }] };
+        var header = new KlyPageHeader { Title = "Intro", Links = [new PageLinkItem("Start", "/start") { Color = KlyColor.Secondary, Variant = KlyButtonVariant.Soft }, new PageLinkItem("Off") { Disabled = true }] };
         var raised = Record(h => header.LinkClicked += h);
 
         header.Relayout(400);
@@ -103,7 +103,7 @@ public class PagesTests
         var buttons = header.LinkRow.Children.OfType<KlyButton>().ToList();
         Assert.Equal(2, buttons.Count);
         Assert.Equal(KlyColor.Secondary, buttons[0].Color);
-        Assert.Equal(ButtonVariant.Soft, buttons[0].Variant);
+        Assert.Equal(KlyButtonVariant.Soft, buttons[0].Variant);
         Assert.Equal(KlySize.Md, buttons[0].Size);
         Assert.False(buttons[1].IsEnabled);
 
@@ -352,16 +352,16 @@ public class PagesTests
     // ---- KlyPageCard
 
     [Theory]
-    [InlineData(PageCardVariant.Outline, 1)]
-    [InlineData(PageCardVariant.Soft, 0)]
-    [InlineData(PageCardVariant.Subtle, 1)]
-    [InlineData(PageCardVariant.Spotlight, 1)]
-    public void PageCard_variant_sets_the_border(PageCardVariant variant, double stroke)
+    [InlineData(KlyPageCardVariant.Outline, 1)]
+    [InlineData(KlyPageCardVariant.Soft, 0)]
+    [InlineData(KlyPageCardVariant.Subtle, 1)]
+    [InlineData(KlyPageCardVariant.Spotlight, 1)]
+    public void PageCard_variant_sets_the_border(KlyPageCardVariant variant, double stroke)
     {
         var card = new KlyPageCard { Variant = variant };
 
         Assert.Equal(stroke, card.StrokeThickness);
-        Assert.Equal(KlyTheme.Radius * 2, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)card.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius * 2, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)card.StrokeShape!).CornerRadius.TopLeft);
     }
 
     [Fact]
@@ -371,7 +371,7 @@ public class PagesTests
         card.SetSpotlight(true);
         Assert.Equal(0, card.SpotlightOpacity);
 
-        card.Variant = PageCardVariant.Spotlight;
+        card.Variant = KlyPageCardVariant.Spotlight;
         card.SetSpotlight(true);
         Assert.Equal(1, card.SpotlightOpacity);
         card.SetSpotlight(false);
@@ -438,7 +438,7 @@ public class PagesTests
     {
         var cta = new KlyPageCta { Title = "Go", Description = "Now", Variant = KlyVariant.Solid };
         Assert.Equal(1, cta.Box.StrokeThickness);
-        Assert.Equal(KlyTheme.Radius * 3, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)cta.Box.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius * 3, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)cta.Box.StrokeShape!).CornerRadius.TopLeft);
 
         cta.Variant = KlyVariant.Soft;
         Assert.Equal(0, cta.Box.StrokeThickness);
@@ -605,11 +605,11 @@ public class PagesTests
     {
         var body = new KlyPageBody();
 
-        Assert.Equal(KlyTheme.Text.Light, body.Resources["KlyBodyText"]);
-        Assert.Equal(KlyTheme.TextHighlighted.Light, body.Resources["KlyBodyHeading"]);
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Primary).Text.Light, body.Resources["KlyBodyLink"]);
-        Assert.Equal(KlyTheme.TextMuted.Light, body.Resources["KlyBodyMuted"]);
-        Assert.Equal(KlyTheme.BackgroundElevated.Light, body.Resources["KlyBodyCode"]);
+        Assert.Equal(KlyMauiTheme.Text.Light, body.Resources["KlyBodyText"]);
+        Assert.Equal(KlyMauiTheme.TextHighlighted.Light, body.Resources["KlyBodyHeading"]);
+        Assert.Equal(KlyMauiTheme.Resolve(KlyColor.Primary).Text.Light, body.Resources["KlyBodyLink"]);
+        Assert.Equal(KlyMauiTheme.TextMuted.Light, body.Resources["KlyBodyMuted"]);
+        Assert.Equal(KlyMauiTheme.BackgroundElevated.Light, body.Resources["KlyBodyCode"]);
         Assert.True(body.Resources.TryGetValue(typeof(Label).FullName!, out _));
         Assert.Equal(new Thickness(0, 48, 0, 0), body.Margin);
         Assert.Equal(new Thickness(0, 0, 0, 96), body.Padding);
@@ -806,7 +806,7 @@ public class PagesTests
         var raised = Record(h => form.ProviderClicked += h);
         form.Providers = [new KlyAuthProvider("Continue with GitHub", "https://github.com/login")];
         var button = Assert.Single(form.ProviderStack.Children.OfType<KlyButton>());
-        Assert.Equal(ButtonVariant.Outline, button.Variant);
+        Assert.Equal(KlyButtonVariant.Outline, button.Variant);
         Assert.Equal(KlyColor.Neutral, button.Color);
         Assert.True(form.SeparatorRow.IsVisible);
         Assert.Equal("or", form.SeparatorLabel.Text);
@@ -872,20 +872,20 @@ public class PagesTests
     {
         var plan = new KlyPricingPlan { Color = KlyColor.Secondary, ButtonLabel = "Buy" };
         Assert.Equal(KlyColor.Secondary, plan.Button.Color);
-        Assert.Equal(ButtonVariant.Outline, plan.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Outline, plan.Button.Variant);
         Assert.Equal(KlySize.Lg, plan.Button.Size);
         Assert.True(plan.Button.Block);
 
         plan.Highlight = true;
-        Assert.Equal(ButtonVariant.Solid, plan.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Solid, plan.Button.Variant);
 
         plan.Variant = KlyVariant.Solid;
         Assert.Equal(KlyColor.Neutral, plan.Button.Color);
 
         plan.ButtonColor = KlyColor.Error;
-        plan.ButtonVariant = ButtonVariant.Soft;
+        plan.ButtonVariant = KlyButtonVariant.Soft;
         Assert.Equal(KlyColor.Error, plan.Button.Color);
-        Assert.Equal(ButtonVariant.Soft, plan.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Soft, plan.Button.Variant);
     }
 
     [Fact]
@@ -1046,7 +1046,7 @@ public class PagesTests
         Assert.Contains("$15", labels);
         Assert.Single(Descendants<KlyBadge>(table), b => b.Text == "Popular");
         var button = Assert.Single(Descendants<KlyButton>(table));
-        Assert.Equal(ButtonVariant.Outline, button.Variant);
+        Assert.Equal(KlyButtonVariant.Outline, button.Variant);
 
         button.SendClicked();
         var link = Assert.Single(raised);
@@ -1144,12 +1144,12 @@ public class PagesTests
     }
 
     [Theory]
-    [InlineData(BlogPostVariant.Outline, 1)]
-    [InlineData(BlogPostVariant.Soft, 0)]
-    [InlineData(BlogPostVariant.Subtle, 1)]
-    [InlineData(BlogPostVariant.Ghost, 0)]
-    [InlineData(BlogPostVariant.Naked, 0)]
-    public void BlogPost_variant_sets_the_border(BlogPostVariant variant, double stroke)
+    [InlineData(KlyBlogPostVariant.Outline, 1)]
+    [InlineData(KlyBlogPostVariant.Soft, 0)]
+    [InlineData(KlyBlogPostVariant.Subtle, 1)]
+    [InlineData(KlyBlogPostVariant.Ghost, 0)]
+    [InlineData(KlyBlogPostVariant.Naked, 0)]
+    public void BlogPost_variant_sets_the_border(KlyBlogPostVariant variant, double stroke)
     {
         var post = new KlyBlogPost { Variant = variant };
 
@@ -1159,10 +1159,10 @@ public class PagesTests
     [Fact]
     public void BlogPost_naked_rounds_the_cover_itself_and_has_the_padding_on_one_side_only()
     {
-        var post = new KlyBlogPost { Variant = BlogPostVariant.Naked, Title = "Hello" };
+        var post = new KlyBlogPost { Variant = KlyBlogPostVariant.Naked, Title = "Hello" };
         post.Relayout(320);
 
-        Assert.Equal(KlyTheme.Radius * 2, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)post.HeaderBox.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius * 2, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)post.HeaderBox.StrokeShape!).CornerRadius.TopLeft);
         Assert.Equal(new Thickness(0, 16, 0, 0), post.BodyStack.Padding);
     }
 
@@ -1489,7 +1489,7 @@ public class PagesTests
         Assert.False(button.KeyCaps.IsVisible);
         Assert.Equal(button.Button.MinimumHeightRequest, button.Button.MinimumWidthRequest);
         Assert.Equal("Search", SemanticProperties.GetDescription(button.Button));
-        Assert.Equal(ButtonVariant.Outline, button.Variant);
+        Assert.Equal(KlyButtonVariant.Outline, button.Variant);
         Assert.Equal(KlyColor.Neutral, button.Color);
 
         button.Collapsed = false;
@@ -1502,12 +1502,12 @@ public class PagesTests
     [Fact]
     public void ContentSearchButton_shows_the_given_keys_or_none_and_forwards_color_variant_and_size()
     {
-        var button = new KlyContentSearchButton { Collapsed = false, Keys = ["Alt", "S"], Color = KlyColor.Primary, Variant = ButtonVariant.Ghost, Size = KlySize.Lg };
+        var button = new KlyContentSearchButton { Collapsed = false, Keys = ["Alt", "S"], Color = KlyColor.Primary, Variant = KlyButtonVariant.Ghost, Size = KlySize.Lg };
 
         Assert.Equal(["Alt", "S"], button.KeyTexts);
         Assert.Equal(2, button.KeyCaps.Children.Count);
         Assert.Equal(KlyColor.Primary, button.Button.Color);
-        Assert.Equal(ButtonVariant.Ghost, button.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Ghost, button.Button.Variant);
         Assert.Equal(KlySize.Lg, button.Button.Size);
 
         button.Keys = [];

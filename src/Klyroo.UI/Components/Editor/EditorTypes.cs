@@ -4,77 +4,16 @@ using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Klyroo.UI;
 
-/// <summary>What a toolbar button or a slash-menu item does to the editor.</summary>
-public enum EditorAction
-{
-    /// <summary>Bold text.</summary>
-    Bold,
-    /// <summary>Italic text.</summary>
-    Italic,
-    /// <summary>Struck-through text.</summary>
-    Strike,
-    /// <summary>Underlined text.</summary>
-    Underline,
-    /// <summary>Inline code.</summary>
-    Code,
-    /// <summary>A plain paragraph.</summary>
-    Paragraph,
-
-    /// <summary>A heading; the level comes from <c>Level</c> (1 to 6).</summary>
-    Heading,
-    /// <summary>A list with bullets.</summary>
-    BulletList,
-    /// <summary>A list with numbers.</summary>
-    OrderedList,
-
-    /// <summary>A list of items with a checkbox each.</summary>
-    TaskList,
-    /// <summary>A quotation block.</summary>
-    Blockquote,
-    /// <summary>A block of code.</summary>
-    CodeBlock,
-    /// <summary>A horizontal divider.</summary>
-    HorizontalRule,
-
-    /// <summary>Sets or removes the link of the selection; the toolbar asks for the address in a small field.</summary>
-    Link,
-
-    /// <summary>Inserts an image from an http or https address; the toolbar asks for the address in a small field.</summary>
-    Image,
-    /// <summary>Removes the formatting of the selection.</summary>
-    ClearFormatting,
-    /// <summary>Undoes the last change.</summary>
-    Undo,
-    /// <summary>Redoes the change that was undone.</summary>
-    Redo,
-
-    /// <summary>Moves the block holding the selection up. Alt and the up arrow does the same in the text.</summary>
-    MoveUp,
-
-    /// <summary>Moves the block holding the selection down. Alt and the down arrow does the same in the text.</summary>
-    MoveDown,
-}
-
-/// <summary>Where the toolbar shows.</summary>
-public enum EditorToolbarLayout
-{
-    /// <summary>Always visible, above the text.</summary>
-    Fixed,
-
-    /// <summary>Floats above the selection while some text is selected.</summary>
-    Bubble,
-}
-
 /// <summary>A button of <see cref="KlyEditorToolbar"/>, or a separator between groups of buttons.</summary>
 public sealed record EditorToolbarItem
 {
     /// <summary>Creates a button for an action.</summary>
-    public EditorToolbarItem(EditorAction action) => Action = action;
+    public EditorToolbarItem(KlyEditorAction action) => Action = action;
 
     /// <summary>What the button does.</summary>
-    public EditorAction Action { get; }
+    public KlyEditorAction Action { get; }
 
-    /// <summary>Heading level for <see cref="EditorAction.Heading"/>.</summary>
+    /// <summary>Heading level for <see cref="KlyEditorAction.Heading"/>.</summary>
     public int Level { get; init; }
 
     /// <summary>Accessible name and tooltip. Defaults to the text of <see cref="KlyMessages"/> for the action.</summary>
@@ -84,29 +23,29 @@ public sealed record EditorToolbarItem
     public bool IsSeparator { get; private init; }
 
     /// <summary>A thin line between two groups of buttons.</summary>
-    public static EditorToolbarItem Separator { get; } = new(EditorAction.Bold) { IsSeparator = true };
+    public static EditorToolbarItem Separator { get; } = new(KlyEditorAction.Bold) { IsSeparator = true };
 
     /// <summary>Creates a button for a heading of the given level, 1 to 6.</summary>
-    public static EditorToolbarItem Heading(int level) => new(EditorAction.Heading) { Level = level };
+    public static EditorToolbarItem Heading(int level) => new(KlyEditorAction.Heading) { Level = level };
 
     /// <summary>Formatting buttons and lists, grouped: what a fixed toolbar shows by default.</summary>
     public static IReadOnlyList<EditorToolbarItem> Defaults { get; } =
     [
-        new(EditorAction.Bold), new(EditorAction.Italic), new(EditorAction.Strike), new(EditorAction.Code),
+        new(KlyEditorAction.Bold), new(KlyEditorAction.Italic), new(KlyEditorAction.Strike), new(KlyEditorAction.Code),
         Separator,
         Heading(1), Heading(2), Heading(3),
         Separator,
-        new(EditorAction.BulletList), new(EditorAction.OrderedList), new(EditorAction.Blockquote), new(EditorAction.CodeBlock),
+        new(KlyEditorAction.BulletList), new(KlyEditorAction.OrderedList), new(KlyEditorAction.Blockquote), new(KlyEditorAction.CodeBlock),
         Separator,
-        new(EditorAction.Link),
+        new(KlyEditorAction.Link),
         Separator,
-        new(EditorAction.Undo), new(EditorAction.Redo),
+        new(KlyEditorAction.Undo), new(KlyEditorAction.Redo),
     ];
 
     /// <summary>Inline formatting: what a bubble toolbar shows by default.</summary>
     public static IReadOnlyList<EditorToolbarItem> BubbleDefaults { get; } =
     [
-        new(EditorAction.Bold), new(EditorAction.Italic), new(EditorAction.Strike), new(EditorAction.Code), new(EditorAction.Link),
+        new(KlyEditorAction.Bold), new(KlyEditorAction.Italic), new(KlyEditorAction.Strike), new(KlyEditorAction.Code), new(KlyEditorAction.Link),
     ];
 }
 
@@ -114,18 +53,18 @@ public sealed record EditorToolbarItem
 public sealed record EditorSuggestionItem
 {
     /// <summary>Creates an entry for an action.</summary>
-    public EditorSuggestionItem(EditorAction action, string label)
+    public EditorSuggestionItem(KlyEditorAction action, string label)
     {
         Action = action;
         Label = label;
     }
 
     /// <summary>What the entry inserts or applies.</summary>
-    public EditorAction Action { get; }
+    public KlyEditorAction Action { get; }
     /// <summary>Text of the entry.</summary>
     public string Label { get; }
 
-    /// <summary>Heading level for <see cref="EditorAction.Heading"/>.</summary>
+    /// <summary>Heading level for <see cref="KlyEditorAction.Heading"/>.</summary>
     public int Level { get; init; }
     /// <summary>Text shown under the label.</summary>
     public string? Description { get; init; }
@@ -144,15 +83,15 @@ public sealed record EditorSuggestionItem
     /// </summary>
     public static IReadOnlyList<EditorSuggestionItem> For(KlyMessages messages) =>
     [
-        new(EditorAction.Paragraph, messages.EditorSuggestionText) { Description = messages.EditorDescriptionParagraph, Keywords = "paragraph p" },
-        new(EditorAction.Heading, EditorActions.Label(messages, EditorAction.Heading, 1)) { Level = 1, Description = messages.EditorDescriptionHeading1, Keywords = "h1 title" },
-        new(EditorAction.Heading, EditorActions.Label(messages, EditorAction.Heading, 2)) { Level = 2, Description = messages.EditorDescriptionHeading2, Keywords = "h2 subtitle" },
-        new(EditorAction.Heading, EditorActions.Label(messages, EditorAction.Heading, 3)) { Level = 3, Description = messages.EditorDescriptionHeading3, Keywords = "h3" },
-        new(EditorAction.BulletList, messages.EditorBulletList) { Description = messages.EditorDescriptionBulletList, Keywords = "ul unordered" },
-        new(EditorAction.OrderedList, messages.EditorOrderedList) { Description = messages.EditorDescriptionOrderedList, Keywords = "ol ordered" },
-        new(EditorAction.Blockquote, messages.EditorBlockquote) { Description = messages.EditorDescriptionBlockquote, Keywords = "blockquote citation" },
-        new(EditorAction.CodeBlock, messages.EditorCodeBlock) { Description = messages.EditorDescriptionCodeBlock, Keywords = "pre snippet" },
-        new(EditorAction.HorizontalRule, messages.EditorHorizontalRule) { Description = messages.EditorDescriptionHorizontalRule, Keywords = "hr rule separator" },
+        new(KlyEditorAction.Paragraph, messages.EditorSuggestionText) { Description = messages.EditorDescriptionParagraph, Keywords = "paragraph p" },
+        new(KlyEditorAction.Heading, EditorActions.Label(messages, KlyEditorAction.Heading, 1)) { Level = 1, Description = messages.EditorDescriptionHeading1, Keywords = "h1 title" },
+        new(KlyEditorAction.Heading, EditorActions.Label(messages, KlyEditorAction.Heading, 2)) { Level = 2, Description = messages.EditorDescriptionHeading2, Keywords = "h2 subtitle" },
+        new(KlyEditorAction.Heading, EditorActions.Label(messages, KlyEditorAction.Heading, 3)) { Level = 3, Description = messages.EditorDescriptionHeading3, Keywords = "h3" },
+        new(KlyEditorAction.BulletList, messages.EditorBulletList) { Description = messages.EditorDescriptionBulletList, Keywords = "ul unordered" },
+        new(KlyEditorAction.OrderedList, messages.EditorOrderedList) { Description = messages.EditorDescriptionOrderedList, Keywords = "ol ordered" },
+        new(KlyEditorAction.Blockquote, messages.EditorBlockquote) { Description = messages.EditorDescriptionBlockquote, Keywords = "blockquote citation" },
+        new(KlyEditorAction.CodeBlock, messages.EditorCodeBlock) { Description = messages.EditorDescriptionCodeBlock, Keywords = "pre snippet" },
+        new(KlyEditorAction.HorizontalRule, messages.EditorHorizontalRule) { Description = messages.EditorDescriptionHorizontalRule, Keywords = "hr rule separator" },
     ];
 }
 
@@ -212,7 +151,7 @@ public sealed record EditorEmojiItem
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyEditor"/> slots.</summary>
-public sealed record EditorUi : ISlotOverrides
+public sealed record EditorUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyEditor"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -226,7 +165,7 @@ public sealed record EditorUi : ISlotOverrides
     /// <summary>The HTML shown before the editor is ready.</summary>
     public string? Fallback { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "content" => Content,
@@ -237,7 +176,7 @@ public sealed record EditorUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyEditorToolbar"/> slots.</summary>
-public sealed record EditorToolbarUi : ISlotOverrides
+public sealed record EditorToolbarUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyEditorToolbar"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -257,7 +196,7 @@ public sealed record EditorToolbarUi : ISlotOverrides
     /// <summary>The explanation shown under the address field when the editor does not accept the address.</summary>
     public string? LinkMessage { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "button" => Button,
@@ -272,7 +211,7 @@ public sealed record EditorToolbarUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyEditorDragHandle"/> slots.</summary>
-public sealed record EditorDragHandleUi : ISlotOverrides
+public sealed record EditorDragHandleUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyEditorDragHandle"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -281,7 +220,7 @@ public sealed record EditorDragHandleUi : ISlotOverrides
     /// <summary>Classes merged into the <c>icon</c> slot of <see cref="KlyEditorDragHandle"/>, after the theme and the app configuration.</summary>
     public string? Icon { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "handle" => Handle,
@@ -291,7 +230,7 @@ public sealed record EditorDragHandleUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of the editor suggestion menus.</summary>
-public sealed record EditorMenuUi : ISlotOverrides
+public sealed record EditorMenuUi : IKlySlotOverrides
 {
     /// <summary>
     /// Classes merged into the <c>root</c> slot of <see cref="KlyEditorSuggestionMenu"/>, <see cref="KlyEditorMentionMenu"/> and <see cref="KlyEditorEmojiMenu"/>, after the theme and the app configuration.
@@ -330,7 +269,7 @@ public sealed record EditorMenuUi : ISlotOverrides
     /// </summary>
     public string? Empty { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "content" => Content,
@@ -348,84 +287,84 @@ public sealed record EditorMenuUi : ISlotOverrides
 /// <summary>Browser-side names and icons of the editor actions.</summary>
 internal static class EditorActions
 {
-    public static string Name(EditorAction action) => action switch
+    public static string Name(KlyEditorAction action) => action switch
     {
-        EditorAction.Bold => "bold",
-        EditorAction.Italic => "italic",
-        EditorAction.Strike => "strike",
-        EditorAction.Underline => "underline",
-        EditorAction.Code => "code",
-        EditorAction.Paragraph => "paragraph",
-        EditorAction.Heading => "heading",
-        EditorAction.BulletList => "bulletList",
-        EditorAction.OrderedList => "orderedList",
-        EditorAction.TaskList => "taskList",
-        EditorAction.Blockquote => "blockquote",
-        EditorAction.CodeBlock => "codeBlock",
-        EditorAction.HorizontalRule => "horizontalRule",
-        EditorAction.Link => "link",
-        EditorAction.Image => "image",
-        EditorAction.ClearFormatting => "clearFormatting",
-        EditorAction.Undo => "undo",
-        EditorAction.Redo => "redo",
-        EditorAction.MoveUp => "moveUp",
-        EditorAction.MoveDown => "moveDown",
+        KlyEditorAction.Bold => "bold",
+        KlyEditorAction.Italic => "italic",
+        KlyEditorAction.Strike => "strike",
+        KlyEditorAction.Underline => "underline",
+        KlyEditorAction.Code => "code",
+        KlyEditorAction.Paragraph => "paragraph",
+        KlyEditorAction.Heading => "heading",
+        KlyEditorAction.BulletList => "bulletList",
+        KlyEditorAction.OrderedList => "orderedList",
+        KlyEditorAction.TaskList => "taskList",
+        KlyEditorAction.Blockquote => "blockquote",
+        KlyEditorAction.CodeBlock => "codeBlock",
+        KlyEditorAction.HorizontalRule => "horizontalRule",
+        KlyEditorAction.Link => "link",
+        KlyEditorAction.Image => "image",
+        KlyEditorAction.ClearFormatting => "clearFormatting",
+        KlyEditorAction.Undo => "undo",
+        KlyEditorAction.Redo => "redo",
+        KlyEditorAction.MoveUp => "moveUp",
+        KlyEditorAction.MoveDown => "moveDown",
         _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
     };
 
     /// <summary>Buttons that stay pressed while the selection has the format.</summary>
-    public static bool IsToggle(EditorAction action) => action is
-        EditorAction.Bold or EditorAction.Italic or EditorAction.Strike or EditorAction.Underline or EditorAction.Code or EditorAction.Heading or
-        EditorAction.BulletList or EditorAction.OrderedList or EditorAction.TaskList or EditorAction.Blockquote or EditorAction.CodeBlock or EditorAction.Link;
+    public static bool IsToggle(KlyEditorAction action) => action is
+        KlyEditorAction.Bold or KlyEditorAction.Italic or KlyEditorAction.Strike or KlyEditorAction.Underline or KlyEditorAction.Code or KlyEditorAction.Heading or
+        KlyEditorAction.BulletList or KlyEditorAction.OrderedList or KlyEditorAction.TaskList or KlyEditorAction.Blockquote or KlyEditorAction.CodeBlock or KlyEditorAction.Link;
 
-    public static string Label(KlyMessages strings, EditorAction action, int level) => action switch
+    public static string Label(KlyMessages strings, KlyEditorAction action, int level) => action switch
     {
-        EditorAction.Bold => strings.EditorBold,
-        EditorAction.Italic => strings.EditorItalic,
-        EditorAction.Strike => strings.EditorStrike,
-        EditorAction.Underline => strings.EditorUnderline,
-        EditorAction.Code => strings.EditorCode,
-        EditorAction.Paragraph => strings.EditorParagraph,
-        EditorAction.Heading => string.Format(strings.EditorHeading, level),
-        EditorAction.BulletList => strings.EditorBulletList,
-        EditorAction.OrderedList => strings.EditorOrderedList,
-        EditorAction.TaskList => strings.EditorTaskList,
-        EditorAction.Blockquote => strings.EditorBlockquote,
-        EditorAction.CodeBlock => strings.EditorCodeBlock,
-        EditorAction.HorizontalRule => strings.EditorHorizontalRule,
-        EditorAction.Link => strings.EditorLink,
-        EditorAction.Image => strings.EditorImage,
-        EditorAction.ClearFormatting => strings.EditorClearFormatting,
-        EditorAction.Undo => strings.EditorUndo,
-        EditorAction.Redo => strings.EditorRedo,
-        EditorAction.MoveUp => strings.EditorMoveUp,
-        EditorAction.MoveDown => strings.EditorMoveDown,
+        KlyEditorAction.Bold => strings.EditorBold,
+        KlyEditorAction.Italic => strings.EditorItalic,
+        KlyEditorAction.Strike => strings.EditorStrike,
+        KlyEditorAction.Underline => strings.EditorUnderline,
+        KlyEditorAction.Code => strings.EditorCode,
+        KlyEditorAction.Paragraph => strings.EditorParagraph,
+        KlyEditorAction.Heading => string.Format(strings.EditorHeading, level),
+        KlyEditorAction.BulletList => strings.EditorBulletList,
+        KlyEditorAction.OrderedList => strings.EditorOrderedList,
+        KlyEditorAction.TaskList => strings.EditorTaskList,
+        KlyEditorAction.Blockquote => strings.EditorBlockquote,
+        KlyEditorAction.CodeBlock => strings.EditorCodeBlock,
+        KlyEditorAction.HorizontalRule => strings.EditorHorizontalRule,
+        KlyEditorAction.Link => strings.EditorLink,
+        KlyEditorAction.Image => strings.EditorImage,
+        KlyEditorAction.ClearFormatting => strings.EditorClearFormatting,
+        KlyEditorAction.Undo => strings.EditorUndo,
+        KlyEditorAction.Redo => strings.EditorRedo,
+        KlyEditorAction.MoveUp => strings.EditorMoveUp,
+        KlyEditorAction.MoveDown => strings.EditorMoveDown,
         _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
     };
 
     /// <summary>The icon of an action: a Lucide name, or the app's arrow for the actions that move a block.</summary>
-    public static string IconName(EditorAction action, int level, KlyrooIconOptions icons) => action switch
+    public static string IconName(KlyEditorAction action, int level, KlyrooIconOptions icons) => action switch
     {
-        EditorAction.Bold => "lucide:bold",
-        EditorAction.Italic => "lucide:italic",
-        EditorAction.Strike => "lucide:strikethrough",
-        EditorAction.Underline => "lucide:underline",
-        EditorAction.Code => "lucide:code",
-        EditorAction.Paragraph => "lucide:pilcrow",
-        EditorAction.Heading => level switch { 1 => "lucide:heading-1", 2 => "lucide:heading-2", 3 => "lucide:heading-3", _ => "lucide:heading-4" },
-        EditorAction.BulletList => "lucide:list",
-        EditorAction.OrderedList => "lucide:list-ordered",
-        EditorAction.TaskList => "lucide:list-todo",
-        EditorAction.Blockquote => "lucide:quote",
-        EditorAction.CodeBlock => "lucide:square-code",
-        EditorAction.HorizontalRule => icons.Minus,
-        EditorAction.Link => "lucide:link",
-        EditorAction.Image => "lucide:image",
-        EditorAction.ClearFormatting => "lucide:remove-formatting",
-        EditorAction.Undo => "lucide:undo-2",
-        EditorAction.Redo => "lucide:redo-2",
-        EditorAction.MoveUp => icons.ArrowUp,
-        EditorAction.MoveDown => icons.ArrowDown,
+        KlyEditorAction.Bold => "lucide:bold",
+        KlyEditorAction.Italic => "lucide:italic",
+        KlyEditorAction.Strike => "lucide:strikethrough",
+        KlyEditorAction.Underline => "lucide:underline",
+        KlyEditorAction.Code => "lucide:code",
+        KlyEditorAction.Paragraph => "lucide:pilcrow",
+        KlyEditorAction.Heading => level switch { 1 => "lucide:heading-1", 2 => "lucide:heading-2", 3 => "lucide:heading-3", _ => "lucide:heading-4" },
+        KlyEditorAction.BulletList => "lucide:list",
+        KlyEditorAction.OrderedList => "lucide:list-ordered",
+        KlyEditorAction.TaskList => "lucide:list-todo",
+        KlyEditorAction.Blockquote => "lucide:quote",
+        KlyEditorAction.CodeBlock => "lucide:square-code",
+        KlyEditorAction.HorizontalRule => icons.Minus,
+        KlyEditorAction.Link => "lucide:link",
+        KlyEditorAction.Image => "lucide:image",
+        KlyEditorAction.ClearFormatting => "lucide:remove-formatting",
+        KlyEditorAction.Undo => "lucide:undo-2",
+        KlyEditorAction.Redo => "lucide:redo-2",
+        KlyEditorAction.MoveUp => icons.ArrowUp,
+        KlyEditorAction.MoveDown => icons.ArrowDown,
         _ => "",
     };
 }

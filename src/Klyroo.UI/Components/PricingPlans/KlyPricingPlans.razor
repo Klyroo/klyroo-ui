@@ -17,8 +17,5 @@
     [Parameter] public PricingPlansUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PricingPlans, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.PricingPlans, Ui, "root", ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"));
 }

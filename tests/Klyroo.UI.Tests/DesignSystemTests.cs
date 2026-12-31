@@ -473,11 +473,11 @@ public class GlobalDefaultsTests
     }
 
     [Fact]
-    public void Reading_a_parameter_before_the_services_are_injected_returns_the_built_in_default()
+    public void Unset_parameters_stay_null_until_defaults_are_resolved_at_render_time()
     {
         // Blazor reads parameters through reflection (DynamicComponent, tooling) on a component that has no services yet.
-        Assert.Equal(KlyColor.Primary, new KlyButton().Color);
-        Assert.Equal(KlySize.Md, new KlyButton().Size);
+        Assert.Null(new KlyButton().Color);
+        Assert.Null(new KlyButton().Size);
     }
 
     [Fact]

@@ -38,7 +38,7 @@
 
     protected override void OnParametersSet()
     {
-        var slots = ResolveSlots(Options.ColorModeImage, new Dictionary<string, string?>(), null, "light");
+        var slots = ResolveSlots(Options.ColorModeImage, null, "light");
         _light = slots["light"];
         _dark = Resolver.Merge(slots["dark"], Class);
     }

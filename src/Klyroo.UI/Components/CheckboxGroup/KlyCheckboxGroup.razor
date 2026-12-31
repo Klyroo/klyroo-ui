@@ -27,11 +27,9 @@ else
     [Parameter] public CheckboxGroupUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.CheckboxGroup, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["orientation"] = Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.CheckboxGroup, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("orientation", Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical"));
 
     private bool IsChecked(TValue value) => Value?.Contains(value, EqualityComparer<TValue>.Default) == true;
 
@@ -72,7 +70,7 @@ else
     }
 
     private RenderFragment Markup(EditBinding binding) =>
-        @<fieldset id="@ControlId" class="@_slots["root"]" data-color="@Color.Value" disabled="@Disabled"
+        @<fieldset id="@ControlId" class="@_slots["root"]" data-color="@EffectiveColor.Value" disabled="@Disabled"
                    aria-labelledby="@(Legend is null ? Field?.LabelId : null)" aria-describedby="@Field?.DescribedBy"
                    @attributes="AdditionalAttributes">
             @if (Legend is not null)

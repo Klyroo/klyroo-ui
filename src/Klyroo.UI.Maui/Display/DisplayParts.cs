@@ -6,7 +6,7 @@ namespace Klyroo.UI.Maui;
 internal static class DisplayParts
 {
     /// <summary>The text color of the primary color (<c>--klyroo-primary-text</c> on the web).</summary>
-    public static KlyThemeColor PrimaryText => KlyTheme.Resolve(KlyColor.Primary).Text;
+    public static KlyThemeColor PrimaryText => KlyMauiTheme.Resolve(KlyColor.Primary).Text;
 
     /// <summary>A monospace font family of the platform. The default one when the platform cannot be told.</summary>
     public static string MonoFont()

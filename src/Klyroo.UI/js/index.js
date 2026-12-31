@@ -17,10 +17,8 @@ import './command-palette.js';
 import './color-mode-controls.js';
 import './hotkey.js';
 import './banner.js';
-import './calendar.js';
 import './date-field.js';
 import './input-time.js';
-import './color-picker.js';
 import './file-upload.js';
 import './carousel.js';
 import './form2.js';
@@ -31,10 +29,8 @@ import './dashboard.js';
 import './marketing.js';
 import './chat.js';
 import './editor.js';
-import './chart.js';
 import './content.js';
 import './platform-keys.js';
-import './spatial-nav.js';
 import './switch-hit.js';
 import { refreshInputCommits } from './input-commit.js';
 import { syncIndeterminate } from './indeterminate.js';
@@ -42,15 +38,53 @@ import { checkStylesheet } from './stylesheet-check.js';
 import { markHost, isHybrid } from './host.js';
 import { toast } from './toaster.js';
 import { serverCulture, getStoredCulture, setStoredCulture } from './culture.js';
-import { setSpatialNavigation, tvKey, tvBack, tvTextEditing } from './spatial-nav.js';
 import { applyColorMode, getColorMode, setColorMode } from './color-mode.js';
-import { KlyrooBehaviors, definePrimitive, announce, createUndoStack } from './behaviors.js';
-import { createAgent, observe, agentTools, registerWebMcp } from './agent.js';
+import { loadSpatial, loadedSpatial, loadCalendar, loadColorPicker, loadAgent, scanLazyElements } from './lazy-chunks.js';
 
 // Before any element connects: storage choices (cookies or localStorage) depend on it.
 markHost();
 
-const defaultAgent = createAgent();
+// Lazy <kly-spatial> shell: klyroo-spatial.js is fetched only when TV/D-pad mode is actually enabled.
+class KlySpatialShellElement extends HTMLElement {
+  connectedCallback() {
+    loadSpatial().then((m) => m.connectOwner());
+  }
+
+  disconnectedCallback() {
+    const mod = loadedSpatial();
+    if (mod) mod.disconnectOwner();
+    else loadSpatial().then((m) => m.disconnectOwner());
+  }
+}
+
+if (!customElements.get('kly-spatial')) customElements.define('kly-spatial', KlySpatialShellElement);
+
+if (document.documentElement.hasAttribute('data-kly-tv')) {
+  loadSpatial();
+}
+
+function setSpatialNavigation(on) {
+  const mod = loadedSpatial();
+  if (mod) {
+    mod.setSpatialNavigation(on);
+  } else if (on) {
+    loadSpatial().then((m) => m.setSpatialNavigation(true));
+  } else {
+    document.documentElement.removeAttribute('data-kly-tv');
+  }
+}
+
+function tvKey(key) {
+  return loadedSpatial()?.tvKey(key) ?? false;
+}
+
+function tvBack() {
+  return loadedSpatial()?.tvBack() ?? false;
+}
+
+function tvTextEditing() {
+  return loadedSpatial()?.tvTextEditing() ?? false;
+}
 
 globalThis.Klyroo = Object.assign(globalThis.Klyroo ?? {}, {
   setColorMode,
@@ -63,15 +97,10 @@ globalThis.Klyroo = Object.assign(globalThis.Klyroo ?? {}, {
   tvKey,
   tvBack,
   tvTextEditing,
-  behaviors: KlyrooBehaviors,
-  definePrimitive,
-  announce,
-  createUndoStack,
-  observe,
-  agent: defaultAgent,
-  createAgent,
-  agentTools,
-  registerWebMcp: (options) => registerWebMcp(defaultAgent, options),
+  loadSpatial,
+  loadCalendar,
+  loadColorPicker,
+  loadAgent,
 });
 
 // Avatar images that fail to load are hidden so the initials underneath show. "error" does not bubble: capture it.
@@ -96,12 +125,14 @@ document.addEventListener(
   true,
 );
 hideBrokenAvatars();
+scanLazyElements(document);
 // Blazor sets src before inserting the image; a cached failure can fire "error" while the image is still detached,
-// out of reach of the document listener. So check images as they are inserted too.
+// out of reach of the document listener. Also detects dynamically inserted lazy custom elements (<kly-calendar>, <kly-color-picker>).
 new MutationObserver((mutations) => {
   for (const mutation of mutations) {
     for (const node of mutation.addedNodes) {
       if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      scanLazyElements(node);
       const images = node.matches('img[data-kly-avatar-image]') ? [node] : node.querySelectorAll('img[data-kly-avatar-image]');
       for (const img of images) if (img.complete && img.naturalWidth === 0) img.hidden = true;
     }
@@ -125,14 +156,6 @@ function registerEvents(blazor) {
     browserEventName: 'kly-limit',
     createEventArgs: (event) => ({ exceeded: event.detail.exceeded, length: event.detail.length, max: event.detail.max }),
   });
-  blazor.registerCustomEventType('klypick', {
-    browserEventName: 'kly-pick',
-    createEventArgs: (event) => ({ row: event.detail.row, series: event.detail.series }),
-  });
-  blazor.registerCustomEventType('klyresize', {
-    browserEventName: 'kly-resize',
-    createEventArgs: (event) => ({ width: event.detail.width }),
-  });
   blazor.registerCustomEventType('klysearch', {
     browserEventName: 'kly-search',
     createEventArgs: (event) => ({ value: event.detail.value, sequence: event.detail.sequence }),
@@ -153,6 +176,7 @@ export function afterWebStarted(blazor) {
   blazor.addEventListener('enhancedload', () => {
     applyColorMode();
     hideBrokenAvatars();
+    scanLazyElements(document);
     syncIndeterminate();
     // Enhanced navigation merges server HTML over attributes the elements set: let them re-apply.
     refreshElements();
@@ -180,6 +204,7 @@ export function afterStarted(blazor) {
     // have connected elements before the host was known: let them re-apply, and settle the color mode.
     applyColorMode();
     hideBrokenAvatars();
+    scanLazyElements(document);
     syncIndeterminate();
     refreshElements();
   }

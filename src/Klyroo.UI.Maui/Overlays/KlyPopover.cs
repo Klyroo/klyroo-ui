@@ -44,7 +44,7 @@ public class KlyPopover : KlyOverlayBase
     protected override KlyOverlayLayer Present(KlyOverlayHost host)
     {
         var panel = new Border { Padding = 0, MinimumWidthRequest = 128 };
-        panel.ApplySurface(KlyTheme.RadiusOf(1));
+        panel.ApplySurface(KlyMauiTheme.RadiusOf(1));
         SemanticProperties.SetDescription(panel, AccessibleName);
         _panel = panel;
         ShowPanelContent(PanelContent);

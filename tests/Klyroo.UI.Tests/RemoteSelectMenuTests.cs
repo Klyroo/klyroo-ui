@@ -16,7 +16,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
         public bool Fail { get; set; }
         public int Total { get; set; } = 40;
 
-        public async ValueTask<KlyOptionsResult> Load(KlyOptionsRequest request, CancellationToken ct)
+        public async ValueTask<KlyOptionsResult<string>> Load(KlyOptionsRequest request, CancellationToken ct)
         {
             Requests.Add(request);
             if (Hold)
@@ -31,7 +31,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
                 .Where(l => request.Search.Length == 0 || l.Contains(request.Search, StringComparison.OrdinalIgnoreCase)).ToList();
             var page = matches.Skip(request.Skip).Take(request.Take)
                 .Select(l => new KlySelectItem("i" + l[5..], l) { Icon = request.Search == "icon" ? "star" : null }).ToList();
-            return new KlyOptionsResult(page, HasMore: request.Skip + page.Count < matches.Count);
+            return new KlyOptionsResult<string>(page, HasMore: request.Skip + page.Count < matches.Count);
         }
     }
 
@@ -230,8 +230,8 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     public async Task Selected_values_show_their_label_and_hand_it_to_the_browser_after_the_list_changes()
     {
         var fake = new Fake();
-        IReadOnlyList<string> value = ["i3"];
-        var cut = Open(fake, p => p.Add(s => s.Value, value).Add(s => s.ValueChanged, (IReadOnlyList<string>? v) => value = v ?? []));
+        string? value = "i3";
+        var cut = Open(fake, p => p.Add(s => s.Value, value).Add(s => s.ValueChanged, (string? v) => value = v));
         // Not listed yet: the raw value.
         Assert.Equal("i3", cut.Find("[data-slot=label]").GetAttribute("data-label"));
         Assert.Null(cut.Find("kly-select-menu").GetAttribute("data-known"));
@@ -250,13 +250,12 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     public void ResolveSelected_names_values_that_were_never_listed_when_the_component_is_interactive()
     {
         var asked = new List<string[]>();
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load)
-            .Add(s => s.Multiple, true)
+        var cut = Render<KlyMultiSelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load)
             .Add(s => s.Value, ["i7", "i9"])
             .Add(s => s.ResolveSelected, (values, _) =>
             {
                 asked.Add([.. values]);
-                return new ValueTask<IReadOnlyList<KlySelectItem>>([new KlySelectItem("i7", "Item seven")]);
+                return new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([new KlySelectItem("i7", "Item seven")]);
             }));
 
         cut.WaitForAssertion(() => Assert.Equal("Item seven, i9", cut.Find("[data-slot=label]").GetAttribute("data-label")));
@@ -268,7 +267,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     public void Static_Items_name_a_value_without_listing_it()
     {
         var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load)
-            .Add(s => s.Items, [new KlySelectItem("x", "Known label")]).Add(s => s.Value, ["x"]));
+            .Add(s => s.Items, [new KlySelectItem("x", "Known label")]).Add(s => s.Value, "x"));
 
         Assert.Equal("Known label", cut.Find("[data-slot=label]").GetAttribute("data-label"));
         Assert.Empty(cut.FindAll("[role=option]"));
@@ -278,7 +277,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     [Fact]
     public async Task Icons_group_headings_and_counts_of_loaded_options_render_like_static_ones()
     {
-        var provider = new KlyOptionsProvider((_, _) => new ValueTask<KlyOptionsResult>(new KlyOptionsResult(
+        var provider = new KlyOptionsProvider<string>((_, _) => new ValueTask<KlyOptionsResult<string>>(new KlyOptionsResult<string>(
         [
             new KlySelectItem("a", "Alpha") { Group = "Letters", Count = 1200, Icon = "star" },
             new KlySelectItem("b", "Beta") { Group = "Letters" },
@@ -313,7 +312,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
         var cut = Open(fake);
         await Search(cut, "");
 
-        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider(fake.Load)).Add(s => s.Placeholder, "Pick"));
+        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider<string>(fake.Load)).Add(s => s.Placeholder, "Pick"));
 
         Assert.Equal(10, Labels(cut).Length);
         Assert.Single(fake.Requests);
@@ -356,7 +355,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
         SetRendererInfo(new RendererInfo("Static", false));
         var fake = new Fake();
         var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, fake.Load).Add(s => s.Name, "pick")
-            .Add(s => s.Value, ["i3"]).Add(s => s.Placeholder, "Pick"));
+            .Add(s => s.Value, "i3").Add(s => s.Placeholder, "Pick"));
 
         // The provider is never called without a runtime to hear the browser.
         Assert.Empty(fake.Requests);
@@ -404,7 +403,7 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     public void Statically_rendered_the_labels_of_Items_travel_to_the_browser_too()
     {
         SetRendererInfo(new RendererInfo("Static", false));
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load).Add(s => s.Items, [new KlySelectItem("fr", "France")]).Add(s => s.Value, ["fr"]));
+        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load).Add(s => s.Items, [new KlySelectItem("fr", "France")]).Add(s => s.Value, "fr"));
 
         // The browser paints from data-known, so it keeps France instead of writing the raw value over it.
         Assert.Equal("fr" + Sep + "France", cut.Find("kly-select-menu").GetAttribute("data-known"));
@@ -415,12 +414,12 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     [Fact]
     public async Task A_text_that_is_already_a_value_shows_no_results_and_no_create_option()
     {
-        var cut = Open(new Fake(), p => p.Add(s => s.Create, true).Add(s => s.Multiple, true).Add(s => s.Value, ["zork"]));
+        var cut = Render<KlyMultiSelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load).Add(s => s.PageSize, 10).Add(s => s.Create, true).Add(s => s.Value, ["zork"]));
 
-        await Search(cut, "zork");
+        await cut.Find("kly-select-menu").TriggerEventAsync("onklysearch", new KlySearchEventArgs { Value = "zork", Sequence = 1 });
         Assert.Equal("No results", cut.Find("[data-slot=empty]").TextContent);
 
-        await Search(cut, "zork2");
+        await cut.Find("kly-select-menu").TriggerEventAsync("onklysearch", new KlySearchEventArgs { Value = "zork2", Sequence = 2 });
         Assert.Empty(cut.FindAll("[data-slot=empty]"));
     }
 
@@ -429,23 +428,23 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     {
         var fake = new Fake();
         var resolved = 0;
-        KlySelectedOptionsResolver resolver = (values, _) =>
+        KlySelectedOptionsResolver<string> resolver = (values, _) =>
         {
             resolved++;
-            return new ValueTask<IReadOnlyList<KlySelectItem>>([new KlySelectItem("i7", "Item seven")]);
+            return new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([new KlySelectItem("i7", "Item seven")]);
         };
-        var cut = Open(fake, p => p.Add(s => s.OptionsKey, "fr").Add(s => s.ResolveSelected, resolver).Add(s => s.Value, ["i7"]));
+        var cut = Open(fake, p => p.Add(s => s.OptionsKey, "fr").Add(s => s.ResolveSelected, resolver).Add(s => s.Value, "i7"));
         cut.WaitForAssertion(() => Assert.Equal("Item seven", cut.Find("[data-slot=label]").GetAttribute("data-label")));
         await Search(cut, "");
         Assert.Equal(10, Labels(cut).Length);
         Assert.Equal(1, resolved);
 
-        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider(fake.Load)).Add(s => s.OptionsKey, "fr").Add(s => s.ResolveSelected, resolver).Add(s => s.Value, ["i7"]));
+        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider<string>(fake.Load)).Add(s => s.OptionsKey, "fr").Add(s => s.ResolveSelected, resolver).Add(s => s.Value, "i7"));
         Assert.Equal(10, Labels(cut).Length);
         Assert.Equal(1, resolved);
         var epoch = cut.Find("kly-select-menu").GetAttribute("data-epoch");
 
-        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider(fake.Load)).Add(s => s.OptionsKey, "de").Add(s => s.ResolveSelected, resolver).Add(s => s.Value, ["i7"]));
+        cut.Render(p => p.Add(s => s.OptionsProvider, new KlyOptionsProvider<string>(fake.Load)).Add(s => s.OptionsKey, "de").Add(s => s.ResolveSelected, resolver).Add(s => s.Value, "i7"));
 
         Assert.Empty(Labels(cut));
         Assert.NotEqual(epoch, cut.Find("kly-select-menu").GetAttribute("data-epoch"));
@@ -460,11 +459,11 @@ public class RemoteSelectMenuTests : KlyrooTestContext
     public void A_resolution_that_threw_is_tried_again_when_the_list_opens()
     {
         var calls = 0;
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load).Add(s => s.Value, ["i7"])
+        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.OptionsProvider, new Fake().Load).Add(s => s.Value, "i7")
             .Add(s => s.ResolveSelected, (_, _) =>
             {
                 calls++;
-                return calls == 1 ? throw new InvalidOperationException("down") : new ValueTask<IReadOnlyList<KlySelectItem>>([new KlySelectItem("i7", "Item seven")]);
+                return calls == 1 ? throw new InvalidOperationException("down") : new ValueTask<IReadOnlyList<IKlySelectItem<string>>>([new KlySelectItem("i7", "Item seven")]);
             }));
         cut.WaitForAssertion(() => Assert.Equal(1, calls));
         Assert.Equal("i7", cut.Find("[data-slot=label]").GetAttribute("data-label"));

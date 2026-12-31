@@ -35,7 +35,7 @@ public class KlyAlert : Border
     public KlyAlert()
     {
         Padding = new Thickness(16);
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         SemanticProperties.SetDescription(_close, CloseLabel);
         _close.Clicked += (_, _) =>
         {
@@ -82,7 +82,7 @@ public class KlyAlert : Border
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(Variant, KlyTheme.Resolve(Color));
+        var surface = Surface.For(Variant, KlyMauiTheme.Resolve(Color));
         this.Apply(surface);
         _title.SetThemeColor(Label.TextColorProperty, surface.Text);
         _description.SetThemeColor(Label.TextColorProperty, surface.Text);

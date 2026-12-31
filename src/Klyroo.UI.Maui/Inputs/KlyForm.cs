@@ -31,8 +31,8 @@ public class KlyForm : VerticalStackLayout
     public KlyForm()
     {
         Spacing = 16;
-        _summary.SetRadius(KlyTheme.RadiusOf(1));
-        var error = KlyTheme.Resolve(KlyColor.Error);
+        _summary.SetRadius(KlyMauiTheme.RadiusOf(1));
+        var error = KlyMauiTheme.Resolve(KlyColor.Error);
         _summary.SetThemeColor(BackgroundColorProperty, error.Fill.WithAlpha(0.10f));
         _summary.SetStroke(error.Fill);
         Children.Add(_summary);
@@ -175,7 +175,7 @@ public class KlyForm : VerticalStackLayout
             _summary.Content = null;
             return;
         }
-        var error = KlyTheme.Resolve(KlyColor.Error);
+        var error = KlyMauiTheme.Resolve(KlyColor.Error);
         var stack = new VerticalStackLayout { Spacing = 4 };
         var title = new Label { Text = "Please fix the following errors", FontSize = 14, FontAttributes = FontAttributes.Bold };
         title.SetThemeColor(Label.TextColorProperty, error.Text);

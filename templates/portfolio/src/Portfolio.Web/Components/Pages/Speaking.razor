@@ -32,11 +32,11 @@
                                 <ul class="m-0 flex shrink-0 list-none gap-2 p-0" aria-label="@($"Materials of {talk.Title}")">
                                     @if (talk.Slides is not null)
                                     {
-                                        <li><KlyButton Label="Slides" Href="@talk.Slides" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" aria-label="@($"Slides of {talk.Title}")" /></li>
+                                        <li><KlyButton Label="Slides" Href="@talk.Slides" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" aria-label="@($"Slides of {talk.Title}")" /></li>
                                     }
                                     @if (talk.Recording is not null)
                                     {
-                                        <li><KlyButton Label="Recording" Href="@talk.Recording" Size="KlySize.Sm" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" aria-label="@($"Recording of {talk.Title}")" /></li>
+                                        <li><KlyButton Label="Recording" Href="@talk.Recording" Size="KlySize.Sm" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" aria-label="@($"Recording of {talk.Title}")" /></li>
                                     }
                                 </ul>
                             }

@@ -63,5 +63,5 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageAnchors, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.PageAnchors, Ui, "root");
 }

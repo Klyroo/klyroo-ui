@@ -59,15 +59,13 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Separator, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["size"] = VariantValue.Of(Size),
-            ["type"] = Type switch
+        _slots = ResolveSlots(Options.Separator, Ui, "root",
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("size", VariantValue.Of(Size)),
+            ("type", Type switch
             {
                 KlySeparatorType.Dashed => "dashed",
                 KlySeparatorType.Dotted => "dotted",
                 _ => "solid",
-            },
-        }, Ui, "root");
+            }));
 }

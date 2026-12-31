@@ -53,8 +53,8 @@ public class KlyTable<TItem> : VerticalStackLayout
 
         var more = new HorizontalStackLayout { Spacing = 6, Padding = new Thickness(8, 0), VerticalOptions = LayoutOptions.Center };
         more.Children.Add(_moreLabel);
-        more.Children.Add(new KlyIcon { Name = KlyIconNames.ChevronDown, Size = KlySize.Xs, IconColor = KlyTheme.TextMuted });
-        _moreLabel.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.TextMuted);
+        more.Children.Add(new KlyIcon { Name = KlyIconNames.ChevronDown, Size = KlySize.Xs, IconColor = KlyMauiTheme.TextMuted });
+        _moreLabel.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.TextMuted);
         _more = new ChatDataTapArea(more) { IsVisible = false, HorizontalOptions = LayoutOptions.Start, Margin = new Thickness(4) };
         _more.Tapped += (_, _) => ShowMore();
 
@@ -193,7 +193,7 @@ public class KlyTable<TItem> : VerticalStackLayout
         if (visible.Count == 0)
         {
             var empty = Empty ?? new MauiLabel { Text = EmptyText, HorizontalTextAlignment = TextAlignment.Center, FontSize = 14 };
-            if (Empty is null) ((MauiLabel)empty).SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.TextMuted);
+            if (Empty is null) ((MauiLabel)empty).SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.TextMuted);
             empty.Margin = new Thickness(0, 24);
             _body.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
             _body.Add(empty, 0, row);
@@ -206,12 +206,12 @@ public class KlyTable<TItem> : VerticalStackLayout
             _body.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
             row++;
             // A line under every row but the last.
-            if (i < visible.Count - 1) row = Line(row, KlyTheme.Border);
+            if (i < visible.Count - 1) row = Line(row, KlyMauiTheme.Border);
         }
 
         if (Columns.Any(c => c.HasFooter))
         {
-            row = Line(row, KlyTheme.BorderAccented);
+            row = Line(row, KlyMauiTheme.BorderAccented);
             _body.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
             for (var c = 0; c < Columns.Count; c++) _body.Add(Footer(Columns[c]), c, row);
         }
@@ -256,7 +256,7 @@ public class KlyTable<TItem> : VerticalStackLayout
             VerticalTextAlignment = TextAlignment.Center,
             HorizontalTextAlignment = column.AtEnd ? TextAlignment.End : TextAlignment.Start,
         };
-        title.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.Text);
+        title.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.Text);
         if (!column.CanSort) return Wrap(title, 14);
 
         // A sortable header is a button: the title and the sort icon, which shows the direction once the column is the sort column.
@@ -264,7 +264,7 @@ public class KlyTable<TItem> : VerticalStackLayout
         {
             Name = column != _sortColumn ? KlyIconNames.ChevronUpDown : _ascending ? KlyIconNames.ArrowUp : KlyIconNames.ArrowDown,
             Size = KlySize.Xs,
-            IconColor = KlyTheme.TextDimmed,
+            IconColor = KlyMauiTheme.TextDimmed,
             VerticalOptions = LayoutOptions.Center,
         };
         var row = new HorizontalStackLayout { Spacing = 4, HorizontalOptions = column.AtEnd ? LayoutOptions.End : LayoutOptions.Start };
@@ -292,7 +292,7 @@ public class KlyTable<TItem> : VerticalStackLayout
             VerticalTextAlignment = TextAlignment.Center,
             HorizontalTextAlignment = column.AtEnd ? TextAlignment.End : TextAlignment.Start,
         };
-        label.SetThemeColor(MauiLabel.TextColorProperty, KlyTheme.TextHighlighted);
+        label.SetThemeColor(MauiLabel.TextColorProperty, KlyMauiTheme.TextHighlighted);
         return Wrap(label, 14);
     }
 }

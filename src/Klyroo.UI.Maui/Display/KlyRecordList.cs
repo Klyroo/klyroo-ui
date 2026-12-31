@@ -60,12 +60,12 @@ public class KlyRecordList : KlyBlockBase
             var header = new Grid { ColumnSpacing = 8 };
             header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
             header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-            var title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
+            var title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
             title.Text = Title;
             header.Add(title, 0);
             if (Count is { } count)
             {
-                var number = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+                var number = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
                 number.Text = count.ToString("N0", CultureInfo.CurrentCulture);
                 number.VerticalOptions = LayoutOptions.Center;
                 header.Add(number, 1);
@@ -78,7 +78,7 @@ public class KlyRecordList : KlyBlockBase
 
         if (remaining > 0 && Items is { } items)
         {
-            _stack.Children.Add(DisplayParts.TextButton(string.Format(ShowMoreFormat, remaining), KlyTheme.TextMuted, 12, () =>
+            _stack.Children.Add(DisplayParts.TextButton(string.Format(ShowMoreFormat, remaining), KlyMauiTheme.TextMuted, 12, () =>
             {
                 _reveal.More(items.Count, Max, Step);
                 Rebuild();
@@ -88,20 +88,20 @@ public class KlyRecordList : KlyBlockBase
 
     private static View? Leading(KlyRecordItem record)
     {
-        var radius = KlyTheme.RadiusOf(1);
+        var radius = KlyMauiTheme.RadiusOf(1);
         if (record.ImageSrc is not null)
         {
             // The picture is decorative: the title names the row.
-            var frame = DisplayParts.Tile(32, radius, KlyTheme.BackgroundMuted);
+            var frame = DisplayParts.Tile(32, radius, KlyMauiTheme.BackgroundMuted);
             frame.Content = new Image { Source = record.ImageSrc, Aspect = Aspect.AspectFill };
             AutomationProperties.SetIsInAccessibleTree(frame, false);
             return frame;
         }
 
         if (string.IsNullOrEmpty(record.AvatarText) && string.IsNullOrEmpty(record.Icon)) return null;
-        var set = record.Color is { } color ? KlyTheme.Resolve(color) : (KlyColorSet?)null;
-        var tile = DisplayParts.Tile(32, radius, set?.Fill.WithAlpha(0.15f) ?? KlyTheme.BackgroundMuted);
-        var foreground = set?.Text ?? KlyTheme.TextHighlighted;
+        var set = record.Color is { } color ? KlyMauiTheme.Resolve(color) : (KlyColorSet?)null;
+        var tile = DisplayParts.Tile(32, radius, set?.Fill.WithAlpha(0.15f) ?? KlyMauiTheme.BackgroundMuted);
+        var foreground = set?.Text ?? KlyMauiTheme.TextHighlighted;
         if (!string.IsNullOrEmpty(record.Icon))
         {
             tile.Content = new KlyIcon { Name = record.Icon, Size = KlySize.Sm, IconColor = foreground, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
@@ -130,18 +130,18 @@ public class KlyRecordList : KlyBlockBase
         var body = new VerticalStackLayout { VerticalOptions = LayoutOptions.Center };
         if (!string.IsNullOrEmpty(record.Reference))
         {
-            var reference = DisplayParts.NewLabel(11, KlyTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
+            var reference = DisplayParts.NewLabel(11, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
             reference.Text = record.Reference;
             reference.FontFamily = DisplayParts.MonoFont();
             body.Children.Add(reference);
         }
         if (!string.IsNullOrEmpty(record.Href) || record.OnClick is not null)
         {
-            body.Children.Add(DisplayParts.LinkLabel(record.Title, KlyTheme.TextHighlighted, 14, record.Href, record.OnClick, FontAttributes.Bold));
+            body.Children.Add(DisplayParts.LinkLabel(record.Title, KlyMauiTheme.TextHighlighted, 14, record.Href, record.OnClick, FontAttributes.Bold));
         }
         else
         {
-            var title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.TailTruncation);
+            var title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.TailTruncation);
             title.Text = record.Title;
             body.Children.Add(title);
         }
@@ -150,11 +150,11 @@ public class KlyRecordList : KlyBlockBase
             var meta = new HorizontalStackLayout { Spacing = 4 };
             if (!string.IsNullOrEmpty(record.DescriptionIcon))
             {
-                var icon = DisplayParts.SmallIcon(record.DescriptionIcon, KlyTheme.TextMuted);
+                var icon = DisplayParts.SmallIcon(record.DescriptionIcon, KlyMauiTheme.TextMuted);
                 AutomationProperties.SetIsInAccessibleTree(icon, false);
                 meta.Children.Add(icon);
             }
-            var description = DisplayParts.NewLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
+            var description = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.TailTruncation);
             description.Text = record.Description;
             meta.Children.Add(description);
             body.Children.Add(meta);
@@ -170,14 +170,14 @@ public class KlyRecordList : KlyBlockBase
             var block = new VerticalStackLayout { HorizontalOptions = LayoutOptions.End };
             if (!string.IsNullOrEmpty(record.Trailing))
             {
-                var value = DisplayParts.NewLabel(14, record.Color is { } color ? KlyTheme.Resolve(color).Text : KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
+                var value = DisplayParts.NewLabel(14, record.Color is { } color ? KlyMauiTheme.Resolve(color).Text : KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.NoWrap);
                 value.Text = record.Trailing;
                 value.HorizontalTextAlignment = TextAlignment.End;
                 block.Children.Add(value);
             }
             if (!string.IsNullOrEmpty(record.TrailingCaption))
             {
-                var caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
+                var caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
                 caption.Text = record.TrailingCaption;
                 caption.HorizontalTextAlignment = TextAlignment.End;
                 block.Children.Add(caption);

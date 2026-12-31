@@ -16,7 +16,7 @@ else
     private SlotSet _slots = default!;
     private int _sequence;
     private string _id = default!;
-    private IReadOnlyList<SelectSection> _sections = [];
+    private IReadOnlyList<SelectSection<TValue>> _sections = [];
     private bool _hasIcons;
 
     /// <summary>The options, as <see cref="KlySelectItem{TValue}"/> (<see cref="KlySelectItem"/> for strings). Items with a group are shown in sections.</summary>
@@ -24,7 +24,7 @@ else
     /// <summary>Hint shown while the field is empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the select, see <see cref="SelectUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -43,11 +43,9 @@ else
         _id ??= NewId("select");
         _sections = SelectSections.Of(Items);
         _hasIcons = Items.Any(i => i.Icon is not null);
-        _slots = ResolveSlots(Options.Select, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Select, Ui, "root",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
@@ -77,9 +75,9 @@ else
         return attributes;
     }
 
-    private RenderFragment Option(IKlySelectItem item) =>
-        @<div role="option" class="@_slots["item"]" data-value="@OptionValue.Key(item.BoxedValue)" data-label="@item.Label"
-              aria-selected="@(OptionValue.Key(item.BoxedValue) == Key ? "true" : "false")" aria-disabled="@(item.Disabled ? "true" : null)"
+    private RenderFragment Option(IKlySelectItem<TValue> item) =>
+        @<div role="option" class="@_slots["item"]" data-value="@OptionValue.Key(item.Value)" data-label="@item.Label"
+              aria-selected="@(OptionValue.Key(item.Value) == Key ? "true" : "false")" aria-disabled="@(item.Disabled ? "true" : null)"
               data-has-count="@(item.Count is null ? null : "")" data-has-icon="@(item.Icon is null ? null : "")">@ItemContent(item)</div>;
 
     private RenderFragment ItemContent(IKlySelectItem item) =>
@@ -101,7 +99,7 @@ else
         @<kly-select data-kly-seq="@(ValueChanged.HasDelegate ? _sequence : null)"
                     value="@Key"
                     class="@_slots["root"]"
-                    data-color="@Color.Value"
+                    data-color="@EffectiveColor.Value"
                     @onklychange="ChangeHandler"
                     @onklychange:stopPropagation="true">
             <input type="hidden" data-slot="value" name="@binding.Name" value="@Key" disabled="@Disabled" />

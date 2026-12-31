@@ -8,13 +8,13 @@ public class ShowcasePage : ContentPage
     public ShowcasePage()
     {
         Title = "Controls";
-        this.SetAppThemeColor(BackgroundColorProperty, KlyTheme.Background.Light, KlyTheme.Background.Dark);
+        this.SetAppThemeColor(BackgroundColorProperty, KlyMauiTheme.Background.Light, KlyMauiTheme.Background.Dark);
 
-        var themeToggle = new KlyButton { Text = "Toggle theme", Variant = ButtonVariant.Outline, Color = KlyColor.Neutral, Size = KlySize.Sm };
+        var themeToggle = new KlyButton { Text = "Toggle theme", Variant = KlyButtonVariant.Outline, Color = KlyColor.Neutral, Size = KlySize.Sm };
         themeToggle.Clicked += (_, _) =>
             Application.Current!.UserAppTheme = Application.Current.RequestedTheme == AppTheme.Dark ? AppTheme.Light : AppTheme.Dark;
 
-        var more = new KlyButton { Text = "More controls", Variant = ButtonVariant.Soft, Size = KlySize.Sm };
+        var more = new KlyButton { Text = "More controls", Variant = KlyButtonVariant.Soft, Size = KlySize.Sm };
         more.Clicked += async (_, _) => await Navigation.PushAsync(new Showcase2Page());
 
         var stack = new VerticalStackLayout
@@ -39,7 +39,7 @@ public class ShowcasePage : ContentPage
 
     private static Label Heading(string text, double size = 18) =>
         new Label { Text = text, FontSize = size, FontAttributes = FontAttributes.Bold, VerticalOptions = LayoutOptions.Center }
-            .Themed(KlyTheme.TextHighlighted);
+            .Themed(KlyMauiTheme.TextHighlighted);
 
     private static VerticalStackLayout Section(string title, params View[] children)
     {
@@ -72,7 +72,7 @@ public class ShowcasePage : ContentPage
     }
 
     private static FlexLayout ButtonVariants() =>
-        Wrap(Enum.GetValues<ButtonVariant>().Select(v => (View)new KlyButton { Text = v.ToString(), Variant = v }));
+        Wrap(Enum.GetValues<KlyButtonVariant>().Select(v => (View)new KlyButton { Text = v.ToString(), Variant = v }));
 
     private static FlexLayout ButtonColors() =>
         Wrap(new[] { KlyColor.Primary, KlyColor.Secondary, KlyColor.Success, KlyColor.Info, KlyColor.Warning, KlyColor.Error, KlyColor.Neutral }
@@ -88,7 +88,7 @@ public class ShowcasePage : ContentPage
     private static View Cards()
     {
         var stack = new VerticalStackLayout { Spacing = 12 };
-        foreach (var variant in Enum.GetValues<CardVariant>())
+        foreach (var variant in Enum.GetValues<KlyCardVariant>())
         {
             var body = new VerticalStackLayout
             {
@@ -96,7 +96,7 @@ public class ShowcasePage : ContentPage
                 Children =
                 {
                     Heading($"{variant} card", 16),
-                    new Label { Text = "A container for any content, with the Klyroo.UI card radius and borders." }.Themed(KlyTheme.TextMuted),
+                    new Label { Text = "A container for any content, with the Klyroo.UI card radius and borders." }.Themed(KlyMauiTheme.TextMuted),
                 },
             };
             stack.Add(new KlyCard { Variant = variant, Content = body });
@@ -130,13 +130,13 @@ public class ShowcasePage : ContentPage
         var email = new KlyInput { Placeholder = "Email", Keyboard = Keyboard.Email, AccessibleName = "Email" };
         var password = new KlyInput { Placeholder = "Password", IsPassword = true, AccessibleName = "Password" };
         var invalid = new KlyInput { Placeholder = "Invalid", Invalid = true, Text = "not an email", AccessibleName = "Invalid example" };
-        var soft = new KlyInput { Placeholder = "Soft", Variant = FieldVariant.Soft, AccessibleName = "Soft example" };
+        var soft = new KlyInput { Placeholder = "Soft", Variant = KlyFieldVariant.Soft, AccessibleName = "Soft example" };
         var message = new KlyTextarea { Placeholder = "Message", Rows = 3, AccessibleName = "Message" };
         var plan = new KlySelect { Placeholder = "Choose a plan", ItemsSource = new[] { "Free", "Pro", "Team" }, AccessibleName = "Plan" };
         var terms = new KlyCheckbox { Text = "Accept the terms", Description = "You can change this later." };
         var news = new KlySwitch { Text = "Newsletter", Description = "One email a month.", IsToggled = true };
 
-        var summary = new Label().Themed(KlyTheme.TextMuted);
+        var summary = new Label().Themed(KlyMauiTheme.TextMuted);
         void Update(object? sender, EventArgs e) =>
             summary.Text = $"name={name.Text}  plan={plan.SelectedItem}  terms={terms.IsChecked}  newsletter={news.IsToggled}";
         name.TextChanged += Update;

@@ -42,7 +42,7 @@ internal sealed class InputsHueBar : ThemedGraphicsView
         var paint = new LinearGradientPaint(stops, new Point(0, 0), new Point(1, 0));
         canvas.SetFillPaint(paint, bar);
         canvas.FillRoundedRectangle(bar, BarHeight / 2);
-        canvas.StrokeColor = KlyTheme.BorderAccented.Resolve();
+        canvas.StrokeColor = KlyMauiTheme.BorderAccented.Resolve();
         canvas.StrokeSize = 1;
         canvas.DrawRoundedRectangle(bar.Inflate(-0.5f, -0.5f), BarHeight / 2);
 

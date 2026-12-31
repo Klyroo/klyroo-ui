@@ -85,13 +85,13 @@ public class KlyPricingTable : ContentView
 
         var row = 0;
         grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        grid.Add(Rule(KlyTheme.Border, 1), 0, 0);
+        grid.Add(Rule(KlyMauiTheme.Border, 1), 0, 0);
         for (var i = 0; i < tiers.Count; i++)
         {
             var cell = Header(tiers[i]);
             cell.Padding = new Thickness(16, 20);
             grid.Add(cell, i + 1, 0);
-            var rule = Rule(tiers[i].Highlight ? KlyTheme.Resolve(Color).Text : KlyTheme.Border, tiers[i].Highlight ? 2 : 1);
+            var rule = Rule(tiers[i].Highlight ? KlyMauiTheme.Resolve(Color).Text : KlyMauiTheme.Border, tiers[i].Highlight ? 2 : 1);
             grid.Add(rule, i + 1, 0);
         }
 
@@ -104,7 +104,7 @@ public class KlyPricingTable : ContentView
             SemanticProperties.SetHeadingLevel(title, SemanticHeadingLevel.Level3);
             grid.Add(title, 0, row);
             Grid.SetColumnSpan((BindableObject)title, columns);
-            var sectionRule = Rule(KlyTheme.Border, 1);
+            var sectionRule = Rule(KlyMauiTheme.Border, 1);
             grid.Add(sectionRule, 0, row);
             Grid.SetColumnSpan((BindableObject)sectionRule, columns);
 
@@ -123,7 +123,7 @@ public class KlyPricingTable : ContentView
                     value.VerticalOptions = LayoutOptions.Center;
                     grid.Add(value, i + 1, row);
                 }
-                var rule = Rule(KlyTheme.Border, 1);
+                var rule = Rule(KlyMauiTheme.Border, 1);
                 grid.Add(rule, 0, row);
                 Grid.SetColumnSpan((BindableObject)rule, columns);
             }
@@ -138,9 +138,9 @@ public class KlyPricingTable : ContentView
         foreach (var tier in tiers)
         {
             var card = new Border { Padding = new Thickness(16), StrokeThickness = tier.Highlight ? 2 : 1, Content = Header(tier) };
-            card.SetRadius(KlyTheme.RadiusOf(2));
-            card.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
-            card.SetStroke(tier.Highlight ? KlyTheme.Resolve(Color).Text : KlyTheme.Border);
+            card.SetRadius(KlyMauiTheme.RadiusOf(2));
+            card.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
+            card.SetStroke(tier.Highlight ? KlyMauiTheme.Resolve(Color).Text : KlyMauiTheme.Border);
             stack.Children.Add(card);
         }
 
@@ -158,14 +158,14 @@ public class KlyPricingTable : ContentView
                 {
                     var line = new Grid { ColumnSpacing = 16, ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) } };
                     var tier = Title(tiers[i].Title, 14, FontAttributes.Bold);
-                    tier.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+                    tier.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
                     var value = ValueView(ValueOf(feature, tiers[i], i));
                     value.HorizontalOptions = LayoutOptions.End;
                     line.Add(tier, 0, 0);
                     line.Add(value, 1, 0);
                     item.Children.Add(line);
                 }
-                stack.Children.Add(new VerticalStackLayout { Children = { item, PagesUi.Line(KlyTheme.Border) } });
+                stack.Children.Add(new VerticalStackLayout { Children = { item, PagesUi.Line(KlyMauiTheme.Border) } });
             }
         }
         return stack;
@@ -181,7 +181,7 @@ public class KlyPricingTable : ContentView
 
     private static Label Title(string text, double size, FontAttributes attributes)
     {
-        var label = PagesUi.Text(size, KlyTheme.TextHighlighted, attributes);
+        var label = PagesUi.Text(size, KlyMauiTheme.TextHighlighted, attributes);
         label.Text = text;
         label.IsVisible = true;
         return label;
@@ -191,17 +191,17 @@ public class KlyPricingTable : ContentView
     {
         if (value.IsIncluded)
         {
-            var icon = PagesUi.Icon(KlyIconNames.Check, KlySize.Md, KlyTheme.Resolve(KlyColor.Success).Text);
+            var icon = PagesUi.Icon(KlyIconNames.Check, KlySize.Md, KlyMauiTheme.Resolve(KlyColor.Success).Text);
             icon.Label = IncludedLabel;
             return icon;
         }
         if (value.IsNotIncluded)
         {
-            var icon = PagesUi.Icon(KlyIconNames.Minus, KlySize.Md, KlyTheme.TextDimmed);
+            var icon = PagesUi.Icon(KlyIconNames.Minus, KlySize.Md, KlyMauiTheme.TextDimmed);
             icon.Label = NotIncludedLabel;
             return icon;
         }
-        var label = PagesUi.Text(14, KlyTheme.Text);
+        var label = PagesUi.Text(14, KlyMauiTheme.Text);
         label.Text = value.TextOf(System.Globalization.CultureInfo.CurrentCulture);
         label.IsVisible = true;
         return label;
@@ -217,7 +217,7 @@ public class KlyPricingTable : ContentView
         }
         if (!string.IsNullOrEmpty(tier.Description))
         {
-            var description = PagesUi.Text(14, KlyTheme.TextMuted);
+            var description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
             PagesUi.Show(description, tier.Description);
             header.Children.Add(description);
         }
@@ -226,7 +226,7 @@ public class KlyPricingTable : ContentView
             var price = new HorizontalStackLayout { Spacing = 6, Margin = new Thickness(0, 8, 0, 0) };
             if (tier.Discount is not null)
             {
-                var original = PagesUi.Text(16, KlyTheme.TextMuted);
+                var original = PagesUi.Text(16, KlyMauiTheme.TextMuted);
                 PagesUi.Show(original, tier.Price);
                 original.TextDecorations = TextDecorations.Strikethrough;
                 original.VerticalOptions = LayoutOptions.End;
@@ -245,7 +245,7 @@ public class KlyPricingTable : ContentView
             }
             if (tier.BillingCycle is not null)
             {
-                var cycle = PagesUi.Text(14, KlyTheme.TextMuted);
+                var cycle = PagesUi.Text(14, KlyMauiTheme.TextMuted);
                 PagesUi.Show(cycle, tier.BillingCycle);
                 cycle.VerticalOptions = LayoutOptions.End;
                 price.Children.Add(cycle);
@@ -254,7 +254,7 @@ public class KlyPricingTable : ContentView
         }
         if (tier.ButtonLabel is not null)
         {
-            var button = new KlyButton { Text = tier.ButtonLabel, Block = true, Variant = tier.Highlight ? ButtonVariant.Solid : ButtonVariant.Outline, Margin = new Thickness(0, 12, 0, 0) };
+            var button = new KlyButton { Text = tier.ButtonLabel, Block = true, Variant = tier.Highlight ? KlyButtonVariant.Solid : KlyButtonVariant.Outline, Margin = new Thickness(0, 12, 0, 0) };
             button.Clicked += (_, _) => PagesLinks.Follow(this, TierButtonClicked, tier.ButtonHref, tier);
             header.Children.Add(button);
         }

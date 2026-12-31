@@ -489,7 +489,7 @@ public class MarketingTests : KlyrooTestContext
     public void BlogPost_heading_level_orientation_and_variant_follow_parameters()
     {
         var cut = Render<KlyBlogPost>(p => p.Add(c => c.Title, "T").Add(c => c.HeadingLevel, 2).Add(c => c.Orientation, KlyOrientation.Horizontal)
-            .Add(c => c.Variant, BlogPostVariant.Naked).Add(c => c.Image, "/a.png").Add(c => c.ImageAlt, "A chart"));
+            .Add(c => c.Variant, KlyBlogPostVariant.Naked).Add(c => c.Image, "/a.png").Add(c => c.ImageAlt, "A chart"));
 
         Assert.Equal("H2", cut.Find("h2").TagName);
         Assert.Contains("md:flex-row", cut.Find("article").ClassList);

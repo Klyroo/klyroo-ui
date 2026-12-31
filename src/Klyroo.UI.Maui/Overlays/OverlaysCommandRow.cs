@@ -11,7 +11,7 @@ internal sealed class OverlaysCommandRow : Border
     {
         Group = group;
         Item = item;
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         StrokeThickness = 0;
         Padding = new Thickness(10, 8);
         MinimumHeightRequest = 44;
@@ -22,15 +22,15 @@ internal sealed class OverlaysCommandRow : Border
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        if (!string.IsNullOrEmpty(item.Icon)) grid.Add(new KlyIcon { Name = item.Icon, Size = KlySize.Sm, IconColor = KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
+        if (!string.IsNullOrEmpty(item.Icon)) grid.Add(new KlyIcon { Name = item.Icon, Size = KlySize.Sm, IconColor = KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
 
         var label = new Label { Text = item.Label, FontSize = 14, LineBreakMode = LineBreakMode.TailTruncation };
-        label.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
+        label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
         var wrapper = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center, Children = { label } };
         if (!string.IsNullOrEmpty(item.Description))
         {
             var description = new Label { Text = item.Description, FontSize = 12, LineBreakMode = LineBreakMode.TailTruncation };
-            description.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+            description.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
             wrapper.Add(description);
         }
         grid.Add(wrapper, 1);
@@ -38,13 +38,13 @@ internal sealed class OverlaysCommandRow : Border
         if (item.Count is { } count)
         {
             var text = new Label { Text = count.ToString("N0", CultureInfo.CurrentCulture), FontSize = 12, Padding = new Thickness(8, 0, 0, 0), VerticalOptions = LayoutOptions.Center };
-            text.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+            text.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
             grid.Add(text, 2);
         }
         if (!string.IsNullOrEmpty(item.Shortcut))
         {
             var shortcut = new Label { Text = item.Shortcut, FontSize = 12, Padding = new Thickness(16, 0, 0, 0), VerticalOptions = LayoutOptions.Center };
-            shortcut.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+            shortcut.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
             grid.Add(shortcut, 3);
         }
         Content = grid;
@@ -81,7 +81,7 @@ internal sealed class OverlaysCommandRow : Border
         {
             if (_highlighted == value) return;
             _highlighted = value;
-            if (value) this.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
+            if (value) this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
             else BackgroundColor = Colors.Transparent;
         }
     }

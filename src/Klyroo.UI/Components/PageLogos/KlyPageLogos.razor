@@ -90,5 +90,5 @@
     [Parameter] public KlyImageOptions? ImageOptions { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.PageLogos, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.PageLogos, Ui, "root");
 }

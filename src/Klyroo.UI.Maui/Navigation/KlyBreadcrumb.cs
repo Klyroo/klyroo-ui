@@ -49,7 +49,7 @@ public class KlyBreadcrumb : FlexLayout
         {
             var item = items[i];
             var last = i == items.Count - 1;
-            var color = last ? KlyTheme.Text : KlyTheme.TextMuted;
+            var color = last ? KlyMauiTheme.Text : KlyMauiTheme.TextMuted;
 
             var content = new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center };
             if (item.Icon is { } icon) content.Children.Add(NavigationLayout.Icon(icon, KlySize.Sm, color));
@@ -62,7 +62,7 @@ public class KlyBreadcrumb : FlexLayout
             {
                 var button = new NavigationButton();
                 button.Face.Content = content;
-                button.Face.SetRadius(KlyTheme.RadiusOf(0.5));
+                button.Face.SetRadius(KlyMauiTheme.RadiusOf(0.5));
                 button.Clicked += (_, _) => ItemClicked?.Invoke(this, item);
                 SemanticProperties.SetDescription(button, item.Label);
                 entry = button;
@@ -83,11 +83,11 @@ public class KlyBreadcrumb : FlexLayout
     {
         if (!string.IsNullOrEmpty(SeparatorText))
         {
-            var text = NavigationLayout.TextLabel(14, KlyTheme.TextDimmed);
+            var text = NavigationLayout.TextLabel(14, KlyMauiTheme.TextDimmed);
             text.Text = SeparatorText;
             AutomationProperties.SetIsInAccessibleTree(text, false);
             return text;
         }
-        return NavigationLayout.Icon(SeparatorIcon ?? KlyIconNames.ChevronRight, KlySize.Sm, KlyTheme.TextDimmed);
+        return NavigationLayout.Icon(SeparatorIcon ?? KlyIconNames.ChevronRight, KlySize.Sm, KlyMauiTheme.TextDimmed);
     }
 }

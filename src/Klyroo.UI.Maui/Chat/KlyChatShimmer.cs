@@ -77,8 +77,8 @@ public class KlyChatShimmer : ContentView
         var elements = Elements(Text);
         if (elements.Count == 0) return;
         var weights = Weights(elements.Count, phase);
-        var muted = KlyTheme.TextMuted.Resolve();
-        var highlighted = KlyTheme.TextHighlighted.Resolve();
+        var muted = KlyMauiTheme.TextMuted.Resolve();
+        var highlighted = KlyMauiTheme.TextHighlighted.Resolve();
         var spans = _label.FormattedText?.Spans;
         if (spans is null || spans.Count != elements.Count)
         {
@@ -125,7 +125,7 @@ public class KlyChatShimmer : ContentView
     {
         _label.FormattedText = null;
         _label.Text = Text;
-        _label.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+        _label.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
     }
 
     private void SyncMotion()

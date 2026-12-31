@@ -34,7 +34,7 @@ public class KlyPageList : ContentView
         {
             if (Divide && i > 0)
             {
-                var line = PagesUi.Line(KlyTheme.Border);
+                var line = PagesUi.Line(KlyMauiTheme.Border);
                 line.Margin = new Thickness(0, 16);
                 _stack.Children.Add(line);
             }

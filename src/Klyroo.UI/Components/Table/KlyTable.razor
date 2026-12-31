@@ -146,7 +146,7 @@
     protected override void OnParametersSet()
     {
         _reveal.Sync(Max);
-        _slots = ResolveSlots(Options.Table, new Dictionary<string, string?> { ["sticky"] = VariantValue.Of(Sticky) }, Ui, "root");
+        _slots = ResolveSlots(Options.Table, Ui, "root", ("sticky", VariantValue.Of(Sticky)));
     }
 
     // The alignment, the tabular figures and the font of a column, then its own classes.

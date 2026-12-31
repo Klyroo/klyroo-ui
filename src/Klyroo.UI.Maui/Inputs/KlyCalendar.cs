@@ -222,7 +222,7 @@ public class KlyCalendar : VerticalStackLayout, IInputsFieldTarget
         Children.Clear();
         _days.Clear();
         var culture = CultureOrCurrent;
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var month = DisplayedMonth;
         var dimension = DimensionOf(Size);
 
@@ -242,7 +242,7 @@ public class KlyCalendar : VerticalStackLayout, IInputsFieldTarget
             HorizontalTextAlignment = TextAlignment.Center,
             VerticalOptions = LayoutOptions.Center,
         };
-        _heading.SetThemeColor(Label.TextColorProperty, KlyTheme.TextHighlighted);
+        _heading.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextHighlighted);
         SemanticProperties.SetHeadingLevel(_heading, SemanticHeadingLevel.Level2);
         header.Add(_previous, 0);
         header.Add(_heading, 1);
@@ -263,7 +263,7 @@ public class KlyCalendar : VerticalStackLayout, IInputsFieldTarget
                 FontSize = WeekdayFontOf(Size),
                 HorizontalTextAlignment = TextAlignment.Center,
             };
-            weekday.SetThemeColor(Label.TextColorProperty, KlyTheme.TextMuted);
+            weekday.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.TextMuted);
             SemanticProperties.SetDescription(weekday, culture.DateTimeFormat.DayNames[index]);
             grid.Add(weekday, column, 0);
         }

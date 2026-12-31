@@ -20,7 +20,7 @@ public class KlyDashboardGroup : Grid
     {
         HorizontalOptions = LayoutOptions.Fill;
         VerticalOptions = LayoutOptions.Fill;
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         ChildAdded += OnChildAdded;
         ChildRemoved += OnChildRemoved;
         // Controls added deeper in the tree (a toggle in a navbar of a panel) learn the state of the dashboard too.

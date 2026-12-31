@@ -6,7 +6,7 @@
     `dotnet pack -p:ApiCompatGenerateSuppressionFile=true`, which records it in the CompatibilitySuppressions.xml of the project, and in the changelog.
     https://github.com/Klyroo/klyroo-stack/blob/main/docs/versioning.md
   -->
-  <PropertyGroup Condition="'$(IsPackable)' != 'false' and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src')) and !$(MSBuildProjectName.EndsWith('.Maui'))">
+  <PropertyGroup Condition="'$(IsPackable)' != 'false' and '$(EnablePackageValidation)' != 'false' and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src')) and !$(MSBuildProjectName.EndsWith('.Maui'))">
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageValidationBaselineVersion>0.1.0-preview.4</PackageValidationBaselineVersion>
   </PropertyGroup>

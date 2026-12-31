@@ -6,7 +6,7 @@
     With HrefTemplate every page is a link, so it works in static server rendering and the page lives in the URL.
     Without it the pages are buttons that report through PageChanged and stay disabled until the page is interactive.
 *@
-<nav aria-label="@(AriaLabel ?? Messages.Pagination)" data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<nav aria-label="@(AriaLabel ?? Messages.Pagination)" data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <ul class="@_slots["list"]" data-kly-tight>
         @if (ShowFirstLast)
         {
@@ -73,11 +73,11 @@
     /// <summary>
     /// Semantic color of the pagination: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the pagination, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <summary>Accessible name of the landmark. Defaults to <see cref="KlyMessages.Pagination"/>.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -97,7 +97,7 @@
         _pageCount = Math.Max(1, (int)Math.Ceiling(Total / (double)Math.Max(1, PageSize)));
         _page = Math.Clamp(Page, 1, _pageCount);
         _entries = Entries(_page, _pageCount, Math.Max(0, SiblingCount));
-        _slots = ResolveSlots(Options.Pagination, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "root");
+        _slots = ResolveSlots(Options.Pagination, Ui, "root", ("size", VariantValue.Of(EffectiveSize)));
     }
 
     /// <summary>Page numbers to show, 0 standing for an ellipsis. The width stays constant while paging.</summary>

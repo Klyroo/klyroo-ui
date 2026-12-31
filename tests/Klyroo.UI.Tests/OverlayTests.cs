@@ -162,7 +162,7 @@ public class OverlayTests : KlyrooTestContext
     public async Task ToastService_calls_the_browser_with_primitive_arguments()
     {
         JSInterop.SetupVoid("Klyroo.toast", _ => true).SetVoidResult();
-        var service = Services.GetService(typeof(IToastService)) as IToastService;
+        var service = Services.GetService(typeof(IKlyToastService)) as IKlyToastService;
 
         await service!.Add(new KlyToast { Title = "Saved", Color = KlyColor.Success, Duration = TimeSpan.FromSeconds(2) });
 

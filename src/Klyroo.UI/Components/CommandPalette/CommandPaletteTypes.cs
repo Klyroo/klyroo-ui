@@ -38,7 +38,7 @@ public sealed record KlyCommandItem
 public sealed record KlyCommandGroup(string? Label, IReadOnlyList<KlyCommandItem> Items);
 
 /// <summary>Per-instance class overrides of <see cref="KlyCommandPalette"/> slots.</summary>
-public sealed record CommandPaletteUi : ISlotOverrides
+public sealed record CommandPaletteUi : IKlySlotOverrides
 {
     /// <summary>
     /// Classes merged into the <c>root</c> slot of <see cref="KlyCommandPalette"/>, <see cref="KlyContentSearch"/> and <see cref="KlyDashboardSearch"/>, after the theme and the app configuration.
@@ -105,7 +105,7 @@ public sealed record CommandPaletteUi : ISlotOverrides
     /// </summary>
     public string? Status { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "inputWrapper" => InputWrapper,

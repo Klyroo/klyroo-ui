@@ -8,7 +8,7 @@ namespace Klyroo.UI.Maui;
 public class KlyChatPromptSubmit : Grid
 {
     /// <summary>Identifies <see cref="Status"/>.</summary>
-    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(ChatStatus?), typeof(KlyChatPromptSubmit), null, propertyChanged: Restyle);
+    public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(KlyChatStatus?), typeof(KlyChatPromptSubmit), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Label"/>.</summary>
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(KlyChatPromptSubmit), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Color"/>.</summary>
@@ -25,7 +25,7 @@ public class KlyChatPromptSubmit : Grid
     private readonly ChatDataIconButton _button = new();
     private EventHandler? _stopped;
     private EventHandler? _reloaded;
-    private ChatStatus _contextStatus = ChatStatus.Idle;
+    private KlyChatStatus _contextStatus = KlyChatStatus.Idle;
     private bool _contextDisabled;
 
     /// <summary>Creates a button.</summary>
@@ -56,7 +56,7 @@ public class KlyChatPromptSubmit : Grid
     }
 
     /// <summary>The status to show. Defaults to the one of the enclosing <see cref="KlyChatPrompt"/>, else idle.</summary>
-    public ChatStatus? Status { get => (ChatStatus?)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
+    public KlyChatStatus? Status { get => (KlyChatStatus?)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
 
     /// <summary>Accessible name. Defaults to <see cref="SendLabel"/>, <see cref="StopLabel"/> or <see cref="RetryLabel"/> for the status.</summary>
     public string? Label { get => (string?)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
@@ -77,7 +77,7 @@ public class KlyChatPromptSubmit : Grid
     public string RetryLabel { get => (string)GetValue(RetryLabelProperty); set => SetValue(RetryLabelProperty, value); }
 
     /// <summary>The status of the prompt around the button.</summary>
-    internal ChatStatus ContextStatus { get => _contextStatus; set { _contextStatus = value; ApplyStyle(); } }
+    internal KlyChatStatus ContextStatus { get => _contextStatus; set { _contextStatus = value; ApplyStyle(); } }
 
     /// <summary>The prompt around the button is disabled.</summary>
     internal bool ContextDisabled { get => _contextDisabled; set { _contextDisabled = value; ApplyStyle(); } }
@@ -91,12 +91,12 @@ public class KlyChatPromptSubmit : Grid
     internal ChatDataIconButton Button => _button;
 
     /// <summary>The status the button shows: the one given or the one of the prompt, with an error that nobody can retry shown as idle.</summary>
-    internal ChatStatus EffectiveStatus
+    internal KlyChatStatus EffectiveStatus
     {
         get
         {
             var status = Status ?? _contextStatus;
-            return status == ChatStatus.Error && !HasReload ? ChatStatus.Idle : status;
+            return status == KlyChatStatus.Error && !HasReload ? KlyChatStatus.Idle : status;
         }
     }
 
@@ -112,10 +112,10 @@ public class KlyChatPromptSubmit : Grid
     {
         switch (EffectiveStatus)
         {
-            case ChatStatus.Idle:
+            case KlyChatStatus.Idle:
                 Clicked?.Invoke(this, EventArgs.Empty);
                 break;
-            case ChatStatus.Error:
+            case KlyChatStatus.Error:
                 _reloaded?.Invoke(this, EventArgs.Empty);
                 break;
             default:
@@ -134,26 +134,26 @@ public class KlyChatPromptSubmit : Grid
     private void ApplyStyle()
     {
         var status = EffectiveStatus;
-        var busy = status is ChatStatus.Submitted or ChatStatus.Streaming;
+        var busy = status is KlyChatStatus.Submitted or KlyChatStatus.Streaming;
         switch (status)
         {
-            case ChatStatus.Idle:
+            case KlyChatStatus.Idle:
                 _button.Color = Color ?? KlyColor.Primary;
-                _button.Variant = ButtonVariant.Solid;
+                _button.Variant = KlyButtonVariant.Solid;
                 _button.IconName = KlyIconNames.ArrowUp;
                 _button.IconSize = KlySize.Md;
                 _button.Description = Label ?? SendLabel;
                 break;
-            case ChatStatus.Error:
+            case KlyChatStatus.Error:
                 _button.Color = KlyColor.Error;
-                _button.Variant = ButtonVariant.Soft;
+                _button.Variant = KlyButtonVariant.Soft;
                 _button.IconName = KlyIconNames.Reload;
                 _button.IconSize = KlySize.Md;
                 _button.Description = Label ?? RetryLabel;
                 break;
             default:
                 _button.Color = KlyColor.Neutral;
-                _button.Variant = ButtonVariant.Subtle;
+                _button.Variant = KlyButtonVariant.Subtle;
                 _button.IconName = KlyIconNames.Stop;
                 _button.IconSize = KlySize.Xs;
                 _button.Description = Label ?? StopLabel;

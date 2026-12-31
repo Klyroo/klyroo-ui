@@ -8,7 +8,7 @@
 *@
 <kly-tree data-kly-seq="@(ValueChanged.HasDelegate ? _sequence : null)"
          value="@Value"
-         data-color="@Color.Value"
+         data-color="@EffectiveColor.Value"
          class="@_slots["root"]"
          @onklychange="ChangeHandler"
          @onklychange:stopPropagation="true"
@@ -38,8 +38,8 @@
     /// <summary>
     /// Semantic color of the tree: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Accessible name of the tree.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -60,7 +60,7 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("tree");
-        _slots = ResolveSlots(Options.Tree, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Tree, Ui, "root");
     }
 
     private RenderFragment Node(NodeInfo node) =>

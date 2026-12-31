@@ -4,13 +4,13 @@ namespace Klyroo.UI.Maui;
 internal static class LayoutParts
 {
     /// <summary>The dark veil behind a panel, built from the page tokens so it is dark in both themes.</summary>
-    public static KlyThemeColor Scrim { get; } = new KlyThemeColor(KlyTheme.BackgroundInverted.Light, KlyTheme.Background.Dark).WithAlpha(0.6f);
+    public static KlyThemeColor Scrim { get; } = new KlyThemeColor(KlyMauiTheme.BackgroundInverted.Light, KlyMauiTheme.Background.Dark).WithAlpha(0.6f);
 
     /// <summary>A one unit line in the border color, horizontal by default.</summary>
     public static Border Line(bool vertical = false)
     {
         var line = new Border { StrokeThickness = 0, InputTransparent = true };
-        line.SetThemeColor(VisualElement.BackgroundColorProperty, KlyTheme.Border);
+        line.SetThemeColor(VisualElement.BackgroundColorProperty, KlyMauiTheme.Border);
         AutomationProperties.SetIsInAccessibleTree(line, false);
         if (vertical)
         {

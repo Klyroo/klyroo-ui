@@ -60,9 +60,7 @@
     [Parameter] public ImageGalleryUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.ImageGallery, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-            ["columns"] = Math.Clamp(Columns, 1, 6).ToString(System.Globalization.CultureInfo.InvariantCulture),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ImageGallery, Ui, "root",
+            ("surface", Surface is { } surface ? Wire.Of(surface) : null),
+            ("columns", Math.Clamp(Columns, 1, 6).ToString(System.Globalization.CultureInfo.InvariantCulture)));
 }

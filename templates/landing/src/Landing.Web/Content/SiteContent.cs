@@ -73,7 +73,7 @@ public static class SiteContent
     public static IReadOnlyList<PageLinkItem> HeroLinks { get; } =
     [
         new("Start free", SignUpUrl) { TrailingIcon = "ph:arrow-right" },
-        new("See pricing", "./#pricing") { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("See pricing", "./#pricing") { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     // Logos. The marks are Assets/marks/*.svg, bundled as the icons mark:<file name>; the names are made up.
@@ -190,7 +190,7 @@ public static class SiteContent
     public static IReadOnlyList<PageLinkItem> CtaLinks { get; } =
     [
         new("Start free", SignUpUrl),
-        new("Talk to us", ContactUrl) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Talk to us", ContactUrl) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     // Footer

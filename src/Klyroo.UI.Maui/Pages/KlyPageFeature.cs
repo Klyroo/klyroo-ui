@@ -23,8 +23,8 @@ public class KlyPageFeature : ContentView
 
     private readonly Border _leading = new() { IsVisible = false, WidthRequest = 36, HeightRequest = 36, StrokeThickness = 0, VerticalOptions = LayoutOptions.Start };
     private readonly KlyIcon _icon = new() { Size = KlySize.Md, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
-    private readonly Label _title = PagesUi.Text(16, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(16, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly ContentView _body = PagesUi.Slot();
     private readonly Grid _grid = new();
     private readonly VerticalStackLayout _text = new();
@@ -35,7 +35,7 @@ public class KlyPageFeature : ContentView
         _text.Children.Add(_title);
         _text.Children.Add(_description);
         _text.Children.Add(_body);
-        _leading.SetRadius(KlyTheme.RadiusOf(1));
+        _leading.SetRadius(KlyMauiTheme.RadiusOf(1));
         _leading.Content = _icon;
         AutomationProperties.SetIsInAccessibleTree(_leading, false);
         _description.Margin = new Thickness(0, 4, 0, 0);
@@ -92,7 +92,7 @@ public class KlyPageFeature : ContentView
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         _leading.SetThemeColor(BackgroundColorProperty, set.Fill.WithAlpha(0.10f));
         _icon.IconColor = set.Text;
     }

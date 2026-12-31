@@ -7,7 +7,7 @@ namespace Klyroo.UI.Maui;
 public class KlyDrawer : KlyPanelOverlay
 {
     /// <summary>Identifies <see cref="Direction"/>.</summary>
-    public static readonly BindableProperty DirectionProperty = BindableProperty.Create(nameof(Direction), typeof(DrawerDirection), typeof(KlyDrawer), DrawerDirection.Bottom, propertyChanged: (b, _, _) => ((KlyDrawer)b).Reconfigure());
+    public static readonly BindableProperty DirectionProperty = BindableProperty.Create(nameof(Direction), typeof(KlyDrawerDirection), typeof(KlyDrawer), KlyDrawerDirection.Bottom, propertyChanged: (b, _, _) => ((KlyDrawer)b).Reconfigure());
     /// <summary>Identifies <see cref="Handle"/>.</summary>
     public static readonly BindableProperty HandleProperty = BindableProperty.Create(nameof(Handle), typeof(bool), typeof(KlyDrawer), true, propertyChanged: (b, _, _) => ((KlyDrawer)b).Reconfigure());
     /// <summary>Identifies <see cref="Inset"/>.</summary>
@@ -19,7 +19,7 @@ public class KlyDrawer : KlyPanelOverlay
     }
 
     /// <summary>The edge the drawer is docked to.</summary>
-    public DrawerDirection Direction { get => (DrawerDirection)GetValue(DirectionProperty); set => SetValue(DirectionProperty, value); }
+    public KlyDrawerDirection Direction { get => (KlyDrawerDirection)GetValue(DirectionProperty); set => SetValue(DirectionProperty, value); }
 
     /// <summary>The grab handle shown on top and bottom drawers. It is decorative: the drawer closes with a tap on the backdrop, the back button or a close button.</summary>
     public bool Handle { get => (bool)GetValue(HandleProperty); set => SetValue(HandleProperty, value); }

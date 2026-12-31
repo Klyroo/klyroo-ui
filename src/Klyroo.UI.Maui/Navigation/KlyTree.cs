@@ -91,17 +91,17 @@ public class KlyTree : VerticalStackLayout
         Children.Clear();
         _rows.Clear();
         Seed(Items);
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         foreach (var (item, depth) in VisibleNodes())
         {
             var hasChildren = item.Children is { Count: > 0 };
             var selected = Value is not null && Value == ValueOf(item);
-            var text = selected ? set.Text : KlyTheme.Text;
+            var text = selected ? set.Text : KlyMauiTheme.Text;
 
             var row = new NavigationButton { IsEnabled = !item.Disabled, Margin = new Thickness(depth * Indent, 0, 0, 0) };
             row.Face.HorizontalOptions = LayoutOptions.Fill;
             row.Face.Padding = new Thickness(8, 4);
-            row.Face.SetRadius(KlyTheme.RadiusOf(1));
+            row.Face.SetRadius(KlyMauiTheme.RadiusOf(1));
             row.Face.Apply(selected
                 ? new Surface(set.Fill.WithAlpha(0.10f), KlyThemeColor.Transparent, 0, text)
                 : new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, text));
@@ -109,7 +109,7 @@ public class KlyTree : VerticalStackLayout
             var content = new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center };
             if (hasChildren)
             {
-                var chevron = NavigationLayout.Icon(KlyIconNames.ChevronRight, KlySize.Sm, KlyTheme.TextMuted);
+                var chevron = NavigationLayout.Icon(KlyIconNames.ChevronRight, KlySize.Sm, KlyMauiTheme.TextMuted);
                 chevron.Rotation = _expanded.Contains(item) ? 90 : 0;
                 content.Children.Add(chevron);
             }

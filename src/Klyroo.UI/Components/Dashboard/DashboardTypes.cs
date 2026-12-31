@@ -41,16 +41,16 @@ internal sealed class DashboardContext(string? key, SidebarSlots slots)
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyDashboardGroup"/> slots.</summary>
-public sealed record DashboardGroupUi : ISlotOverrides
+public sealed record DashboardGroupUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDashboardGroup"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot == "root" ? Root : null;
+    string? IKlySlotOverrides.For(string slot) => slot == "root" ? Root : null;
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyDashboardPanel"/> slots.</summary>
-public sealed record DashboardPanelUi : ISlotOverrides
+public sealed record DashboardPanelUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDashboardPanel"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -61,7 +61,7 @@ public sealed record DashboardPanelUi : ISlotOverrides
     /// <summary>Classes merged into the <c>footer</c> slot of <see cref="KlyDashboardPanel"/>, after the theme and the app configuration.</summary>
     public string? Footer { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "header" => Header,
@@ -72,16 +72,16 @@ public sealed record DashboardPanelUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyDashboardResizeHandle"/> slots.</summary>
-public sealed record DashboardResizeHandleUi : ISlotOverrides
+public sealed record DashboardResizeHandleUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDashboardResizeHandle"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot == "root" ? Root : null;
+    string? IKlySlotOverrides.For(string slot) => slot == "root" ? Root : null;
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyDashboardNavbar"/> slots.</summary>
-public sealed record DashboardNavbarUi : ISlotOverrides
+public sealed record DashboardNavbarUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDashboardNavbar"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -94,7 +94,7 @@ public sealed record DashboardNavbarUi : ISlotOverrides
     /// <summary>Classes merged into the <c>right</c> slot of <see cref="KlyDashboardNavbar"/>, after the theme and the app configuration.</summary>
     public string? Right { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "left" => Left,
@@ -106,7 +106,7 @@ public sealed record DashboardNavbarUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyDashboardToolbar"/> slots.</summary>
-public sealed record DashboardToolbarUi : ISlotOverrides
+public sealed record DashboardToolbarUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDashboardToolbar"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -117,7 +117,7 @@ public sealed record DashboardToolbarUi : ISlotOverrides
     /// <summary>Classes merged into the <c>right</c> slot of <see cref="KlyDashboardToolbar"/>, after the theme and the app configuration.</summary>
     public string? Right { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "left" => Left,
@@ -128,7 +128,7 @@ public sealed record DashboardToolbarUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyDashboardSearchButton"/> slots.</summary>
-public sealed record DashboardSearchButtonUi : ISlotOverrides
+public sealed record DashboardSearchButtonUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyDashboardSearchButton"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -139,7 +139,7 @@ public sealed record DashboardSearchButtonUi : ISlotOverrides
     /// <summary>Classes merged into the <c>kbds</c> slot of <see cref="KlyDashboardSearchButton"/>, after the theme and the app configuration.</summary>
     public string? Kbds { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "icon" => Icon,

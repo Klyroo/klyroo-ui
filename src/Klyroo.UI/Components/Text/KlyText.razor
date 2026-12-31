@@ -75,10 +75,8 @@ else
     [Parameter] public TextUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Text, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-            ["variant"] = Variant == KlyTextVariant.Quote ? "quote" : "default",
-            ["clamped"] = VariantValue.Of(Clamped),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Text, Ui, "root",
+            ("surface", Surface is { } surface ? Wire.Of(surface) : null),
+            ("variant", Variant == KlyTextVariant.Quote ? "quote" : "default"),
+            ("clamped", VariantValue.Of(Clamped)));
 }

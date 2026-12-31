@@ -80,10 +80,10 @@ public class KlyChip : Grid
 
     private void Apply()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
 
         // The ring around the indicator is the page background (ring-2 ring-bg), so the indicator reads against what is under it.
-        _ring.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        _ring.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         _ring.SetRadius(9999);
         _ring.IsVisible = Show;
         _indicator.SetThemeColor(BackgroundColorProperty, set.Fill);

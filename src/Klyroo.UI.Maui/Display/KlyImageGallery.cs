@@ -64,7 +64,7 @@ public class KlyImageGallery : KlyBlockBase
 
         if (!string.IsNullOrEmpty(Caption))
         {
-            var caption = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var caption = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             caption.Text = Caption;
             _stack.Children.Add(caption);
         }
@@ -73,16 +73,16 @@ public class KlyImageGallery : KlyBlockBase
     private Border Tile(KlyGalleryImage image, int index, int overflow)
     {
         var tile = new Border { StrokeThickness = 1, Padding = 0, HeightRequest = TileHeight };
-        tile.SetRadius(KlyTheme.RadiusOf(1));
-        tile.SetStroke(KlyTheme.Border);
+        tile.SetRadius(KlyMauiTheme.RadiusOf(1));
+        tile.SetStroke(KlyMauiTheme.Border);
         var picture = new Image { Source = image.Src, Aspect = Aspect.AspectFill, HeightRequest = TileHeight };
         var content = new Grid { Children = { picture } };
         if (overflow > 0)
         {
             // The same pair of tokens as the web overlay (60% black with white text), taken from the inverted tokens so that it reads in the dark theme too.
             var veil = new Border { StrokeThickness = 0 };
-            veil.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundInverted.WithAlpha(0.6f));
-            var count = DisplayParts.NewLabel(14, KlyTheme.TextInverted, FontAttributes.Bold, LineBreakMode.NoWrap);
+            veil.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundInverted.WithAlpha(0.6f));
+            var count = DisplayParts.NewLabel(14, KlyMauiTheme.TextInverted, FontAttributes.Bold, LineBreakMode.NoWrap);
             count.Text = $"+{overflow}";
             count.HorizontalOptions = LayoutOptions.Center;
             count.VerticalOptions = LayoutOptions.Center;

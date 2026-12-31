@@ -178,8 +178,8 @@ public class KlyCarousel : VerticalStackLayout
         var button = new NavigationButton();
         button.Face.Padding = new Thickness(8);
         button.Face.SetRadius(20);
-        button.Face.Apply(new Surface(KlyTheme.Background, KlyTheme.BorderAccented, 1, KlyTheme.Text));
-        button.Face.Content = NavigationLayout.Icon(icon, KlySize.Sm, KlyTheme.Text);
+        button.Face.Apply(new Surface(KlyMauiTheme.Background, KlyMauiTheme.BorderAccented, 1, KlyMauiTheme.Text));
+        button.Face.Content = NavigationLayout.Icon(icon, KlySize.Sm, KlyMauiTheme.Text);
         SemanticProperties.SetDescription(button, description);
         return button;
     }
@@ -246,14 +246,14 @@ public class KlyCarousel : VerticalStackLayout
     /// <summary>Styles the dots and the end buttons for the current slide.</summary>
     private void Refresh()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var current = Current;
         for (var i = 0; i < _dots.Count; i++)
         {
             var isCurrent = i == current;
             _dots[i].Face.Apply(isCurrent
                 ? new Surface(set.Fill, set.Text, 1, set.Text)
-                : new Surface(KlyTheme.BackgroundAccented, KlyTheme.BorderAccented, 1, KlyTheme.Text));
+                : new Surface(KlyMauiTheme.BackgroundAccented, KlyMauiTheme.BorderAccented, 1, KlyMauiTheme.Text));
         }
         var count = Items.Count;
         if (_previous is not null) _previous.IsEnabled = Loop ? count > 1 : current > 0;

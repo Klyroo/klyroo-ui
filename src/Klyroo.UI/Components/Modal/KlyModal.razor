@@ -93,7 +93,7 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("modal");
-        _slots = ResolveSlots(Options.Modal, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "content");
+        _slots = ResolveSlots(Options.Modal, Ui, "content", ("size", VariantValue.Of(Size)));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

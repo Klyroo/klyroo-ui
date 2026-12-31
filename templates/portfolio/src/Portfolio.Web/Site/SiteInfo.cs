@@ -99,7 +99,7 @@ public static class SiteInfo
     public static IReadOnlyList<PageLinkItem> HeroLinks { get; } =
     [
         new("See my work", WorkHref) { TrailingIcon = "ph:arrow-right" },
-        new("Get in touch", ContactHref) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline },
+        new("Get in touch", ContactHref) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline },
     ];
 
     /// <summary>The facts in the card next to the introduction.</summary>
@@ -143,7 +143,7 @@ public static class SiteInfo
     public static IReadOnlyList<PageLinkItem> CtaLinks { get; } =
     [
         new("Send a message", ContactHref),
-        new("Write directly", "mailto:" + Email) { Color = KlyColor.Neutral, Variant = ButtonVariant.Outline, Icon = "ph:envelope-simple" },
+        new("Write directly", "mailto:" + Email) { Color = KlyColor.Neutral, Variant = KlyButtonVariant.Outline, Icon = "ph:envelope-simple" },
     ];
 
     // Work

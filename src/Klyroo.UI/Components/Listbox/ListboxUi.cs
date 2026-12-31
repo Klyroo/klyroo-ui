@@ -3,7 +3,7 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyListbox{TValue}"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record ListboxUi : ISlotOverrides
+public sealed record ListboxUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyListbox{TValue}"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -24,7 +24,7 @@ public sealed record ListboxUi : ISlotOverrides
     /// <summary>Classes merged into the <c>groupLabel</c> slot of <see cref="KlyListbox{TValue}"/>, after the theme and the app configuration.</summary>
     public string? GroupLabel { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "base" => Base,

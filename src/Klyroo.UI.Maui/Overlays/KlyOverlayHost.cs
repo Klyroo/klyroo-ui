@@ -216,7 +216,7 @@ public class KlyOverlayHost : Grid
         var options = new KlyOverlayOptions { Title = title, Description = message };
         var result = await ShowCore<bool>(options, context =>
         {
-            var cancel = new KlyButton { Text = cancelLabel ?? "Cancel", Variant = ButtonVariant.Outline, Color = KlyColor.Neutral };
+            var cancel = new KlyButton { Text = cancelLabel ?? "Cancel", Variant = KlyButtonVariant.Outline, Color = KlyColor.Neutral };
             var confirm = new KlyButton { Text = confirmLabel ?? "Confirm", Color = color ?? KlyColor.Primary };
             cancel.Clicked += (_, _) => context.Cancel();
             confirm.Clicked += (_, _) => context.Close(true);
@@ -262,21 +262,21 @@ public class KlyOverlayHost : Grid
         return completion.Task;
     }
 
-    internal static OverlaysPanelMode ModeOf(SlideoverSide side) => side switch
+    internal static OverlaysPanelMode ModeOf(KlySlideoverSide side) => side switch
     {
-        SlideoverSide.Right => OverlaysPanelMode.Right,
-        SlideoverSide.Left => OverlaysPanelMode.Left,
-        SlideoverSide.Top => OverlaysPanelMode.Top,
-        SlideoverSide.Bottom => OverlaysPanelMode.Bottom,
+        KlySlideoverSide.Right => OverlaysPanelMode.Right,
+        KlySlideoverSide.Left => OverlaysPanelMode.Left,
+        KlySlideoverSide.Top => OverlaysPanelMode.Top,
+        KlySlideoverSide.Bottom => OverlaysPanelMode.Bottom,
         _ => throw new ArgumentOutOfRangeException(nameof(side), side, null),
     };
 
-    internal static OverlaysPanelMode ModeOf(DrawerDirection direction) => direction switch
+    internal static OverlaysPanelMode ModeOf(KlyDrawerDirection direction) => direction switch
     {
-        DrawerDirection.Right => OverlaysPanelMode.Right,
-        DrawerDirection.Left => OverlaysPanelMode.Left,
-        DrawerDirection.Top => OverlaysPanelMode.Top,
-        DrawerDirection.Bottom => OverlaysPanelMode.Bottom,
+        KlyDrawerDirection.Right => OverlaysPanelMode.Right,
+        KlyDrawerDirection.Left => OverlaysPanelMode.Left,
+        KlyDrawerDirection.Top => OverlaysPanelMode.Top,
+        KlyDrawerDirection.Bottom => OverlaysPanelMode.Bottom,
         _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null),
     };
 

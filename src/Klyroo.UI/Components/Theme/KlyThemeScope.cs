@@ -9,9 +9,9 @@ namespace Klyroo.UI;
 internal sealed class KlyThemeScope
 {
     private readonly KlyThemeScope? _parent;
-    private readonly IReadOnlyDictionary<Type, ISlotOverrides> _overrides;
+    private readonly IReadOnlyDictionary<Type, IKlySlotOverrides> _overrides;
 
-    internal KlyThemeScope(KlyThemeScope? parent, IReadOnlyDictionary<Type, ISlotOverrides> overrides)
+    internal KlyThemeScope(KlyThemeScope? parent, IReadOnlyDictionary<Type, IKlySlotOverrides> overrides)
     {
         _parent = parent;
         _overrides = overrides;

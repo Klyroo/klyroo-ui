@@ -105,7 +105,7 @@ public class KlyContentNavigation : ContentView
         {
             // A group below the first level is indented under a line on its start edge, the way the web group is.
             var guided = new Grid { ColumnSpacing = 8, Margin = new Thickness(12, 2, 0, 0), ColumnDefinitions = { new ColumnDefinition(1), new ColumnDefinition(GridLength.Star) } };
-            guided.Add(PagesUi.Line(KlyTheme.Border, vertical: true), 0, 0);
+            guided.Add(PagesUi.Line(KlyMauiTheme.Border, vertical: true), 0, 0);
             guided.Add(list, 1, 0);
             body = guided;
         }
@@ -115,11 +115,11 @@ public class KlyContentNavigation : ContentView
 
     private Border Row(KlyContentNavigationItem item, int depth, bool isGroup)
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var active = !isGroup && IsActive(item);
         var section = isGroup && depth == 0;
 
-        var label = PagesUi.Text(section ? 11 : 14, active ? KlyTheme.TextHighlighted : KlyTheme.TextMuted, active ? FontAttributes.Bold : FontAttributes.None);
+        var label = PagesUi.Text(section ? 11 : 14, active ? KlyMauiTheme.TextHighlighted : KlyMauiTheme.TextMuted, active ? FontAttributes.Bold : FontAttributes.None);
         label.Text = item.Title;
         label.IsVisible = true;
         label.LineBreakMode = LineBreakMode.TailTruncation;
@@ -139,12 +139,12 @@ public class KlyContentNavigation : ContentView
                 new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Auto),
             },
         };
-        if (item.Icon is not null) grid.Add(PagesUi.Icon(item.Icon, KlySize.Xs, active ? KlyTheme.TextHighlighted : KlyTheme.TextMuted), 0, 0);
+        if (item.Icon is not null) grid.Add(PagesUi.Icon(item.Icon, KlySize.Xs, active ? KlyMauiTheme.TextHighlighted : KlyMauiTheme.TextMuted), 0, 0);
         grid.Add(label, 1, 0);
         if (item.Badge is not null) grid.Add(new KlyBadge { Text = item.Badge, Color = item.BadgeColor ?? KlyColor.Neutral, Variant = KlyVariant.Subtle, Size = KlySize.Xs }, 2, 0);
         if (isGroup)
         {
-            var chevron = PagesUi.Icon(KlyIconNames.ChevronDown, KlySize.Xs, KlyTheme.TextMuted);
+            var chevron = PagesUi.Icon(KlyIconNames.ChevronDown, KlySize.Xs, KlyMauiTheme.TextMuted);
             chevron.Rotation = IsOpen(item) ? 180 : 0;
             grid.Add(chevron, 3, 0);
         }
@@ -159,8 +159,8 @@ public class KlyContentNavigation : ContentView
         }
 
         var row = new Border { StrokeThickness = 0, MinimumHeightRequest = 40, Content = frame, IsEnabled = !item.Disabled, Opacity = item.Disabled ? 0.6 : 1 };
-        row.SetRadius(KlyTheme.RadiusOf(0.75));
-        row.SetThemeColor(BackgroundColorProperty, active ? KlyTheme.BackgroundMuted : KlyThemeColor.Transparent);
+        row.SetRadius(KlyMauiTheme.RadiusOf(0.75));
+        row.SetThemeColor(BackgroundColorProperty, active ? KlyMauiTheme.BackgroundMuted : KlyThemeColor.Transparent);
         SemanticProperties.SetDescription(row, item.Title);
         PagesUi.Tappable(row, () =>
         {

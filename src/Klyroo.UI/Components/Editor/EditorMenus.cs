@@ -42,7 +42,7 @@ public abstract class KlyEditorMenuBase : KlyComponentBase
     protected override void OnParametersSet()
     {
         _listId ??= NewId("editor-list");
-        _slots = ResolveSlots(Options.EditorMenu, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "root");
+        _slots = ResolveSlots(Options.EditorMenu, Ui, "root", ("size", VariantValue.Of(Size)));
     }
 
     /// <inheritdoc />

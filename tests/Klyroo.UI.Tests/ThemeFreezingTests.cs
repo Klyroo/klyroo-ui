@@ -26,11 +26,34 @@ public class ThemeFreezingTests
     public static TheoryData<string, Action<ComponentTheme>> Mutations => new()
     {
         { "Slot", t => t.Slot("base", "p-1") },
+        { "ReplaceSlot", t => t.ReplaceSlot("base", "p-1") },
+        { "ClearSlot", t => t.ClearSlot("base") },
         { "Variant", t => t.Variant("size", "lg", "base", "p-1") },
         { "Variant (new value)", t => t.Variant("size", "sm", "base", "p-1") },
         { "Compound", t => t.Compound(new() { ["size"] = "sm" }, "base", "p-1") },
         { "Default", t => t.Default("size", "sm") },
     };
+
+    [Fact]
+    public void ReplaceSlot_and_ClearSlot_replace_or_clear_base_classes_before_freezing()
+    {
+        var theme = Theme().ReplaceSlot("base", "p-8");
+        Assert.Equal("p-8", theme.Slots["base"]);
+
+        theme.ClearSlot("base");
+        Assert.Equal("", theme.Slots["base"]);
+    }
+
+    [Fact]
+    public void Read_only_views_are_cached_after_freezing()
+    {
+        var theme = Frozen();
+        Assert.Same(theme.Slots, theme.Slots);
+        Assert.Same(theme.Variants, theme.Variants);
+        Assert.Same(theme.Variants["size"], theme.Variants["size"]);
+        Assert.Same(theme.CompoundVariants, theme.CompoundVariants);
+        Assert.Same(theme.DefaultVariants, theme.DefaultVariants);
+    }
 
     [Theory]
     [MemberData(nameof(Mutations))]

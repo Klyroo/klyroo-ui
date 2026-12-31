@@ -48,8 +48,8 @@ public class ChatShimmerTests
         var spans = shimmer.Label.FormattedText!.Spans;
         Assert.Equal(9, spans.Count);
         Assert.Equal("Searching", string.Concat(spans.Select(s => s.Text)));
-        Assert.Equal(KlyTheme.TextMuted.Resolve(), spans[0].TextColor);
-        Assert.NotEqual(KlyTheme.TextMuted.Resolve(), spans[4].TextColor);
+        Assert.Equal(KlyMauiTheme.TextMuted.Resolve(), spans[0].TextColor);
+        Assert.NotEqual(KlyMauiTheme.TextMuted.Resolve(), spans[4].TextColor);
     }
 
     [Fact]
@@ -128,7 +128,7 @@ public class ChatAttachmentTests
         Assert.Equal(box, chip.Leading.HeightRequest);
         Assert.Equal(font, chip.NameLabel.FontSize);
 
-        chip.Variant = ChatAttachmentVariant.Thumbnail;
+        chip.Variant = KlyChatAttachmentVariant.Thumbnail;
         Assert.Equal(thumbnail, chip.WidthRequest);
         Assert.Equal(thumbnail, chip.HeightRequest);
     }
@@ -156,7 +156,7 @@ public class ChatAttachmentTests
     [Fact]
     public void Uploading_shimmers_the_name_and_shows_a_spinner_and_reads_out_the_state()
     {
-        var chip = new KlyChatAttachment { Name = "a.zip", Status = ChatAttachmentStatus.Uploading };
+        var chip = new KlyChatAttachment { Name = "a.zip", Status = KlyChatAttachmentStatus.Uploading };
 
         Assert.True(chip.NameShimmer.IsVisible);
         Assert.False(chip.NameLabel.IsVisible);
@@ -167,7 +167,7 @@ public class ChatAttachmentTests
         chip.UploadingLabel = "envoi";
         Assert.Equal("a.zip (envoi)", SemanticProperties.GetDescription(chip.NameShimmer));
 
-        chip.Status = ChatAttachmentStatus.Idle;
+        chip.Status = KlyChatAttachmentStatus.Idle;
         Assert.False(chip.NameShimmer.IsVisible);
         Assert.True(chip.NameLabel.IsVisible);
     }
@@ -175,11 +175,11 @@ public class ChatAttachmentTests
     [Fact]
     public void A_failed_upload_shows_an_alert_and_the_error_ring_and_reads_out_the_failure()
     {
-        var chip = new KlyChatAttachment { Name = "a.zip", Status = ChatAttachmentStatus.Error, Description = "Too big", Icon = new Label() };
+        var chip = new KlyChatAttachment { Name = "a.zip", Status = KlyChatAttachmentStatus.Error, Description = "Too big", Icon = new Label() };
 
         Assert.Equal(KlyIconNames.Caution, chip.Glyph.Name);
         Assert.True(chip.Glyph.IsVisible);
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Error).Text, chip.Glyph.IconColor);
+        Assert.Equal(KlyMauiTheme.Resolve(KlyColor.Error).Text, chip.Glyph.IconColor);
         Assert.Equal("a.zip (failed)", SemanticProperties.GetDescription(chip.NameLabel));
         Assert.Equal(1, chip.StrokeThickness);
     }
@@ -208,12 +208,12 @@ public class ChatAttachmentTests
     [Fact]
     public void A_thumbnail_is_the_picture_alone_with_its_name_for_a_screen_reader()
     {
-        var chip = new KlyChatAttachment { Name = "cat.png", Type = "image/png", Url = "cat.png", Variant = ChatAttachmentVariant.Thumbnail, Removable = true };
+        var chip = new KlyChatAttachment { Name = "cat.png", Type = "image/png", Url = "cat.png", Variant = KlyChatAttachmentVariant.Thumbnail, Removable = true };
 
         Assert.Equal("cat.png", SemanticProperties.GetDescription(chip.Preview));
         Assert.Equal(0, chip.Padding.Left);
         Assert.Equal(LayoutOptions.End, chip.RemoveButton.HorizontalOptions);
-        Assert.Equal(ButtonVariant.Solid, chip.RemoveButton.Variant);
+        Assert.Equal(KlyButtonVariant.Solid, chip.RemoveButton.Variant);
 
         var card = new KlyChatAttachment { Name = "cat.png", Type = "image/png", Url = "cat.png" };
         Assert.Null(SemanticProperties.GetDescription(card.Preview));
@@ -247,10 +247,10 @@ public class ChatAttachmentTests
 public class ChatMessageTests
 {
     [Theory]
-    [InlineData(ChatRole.User, ChatSide.Right, ChatMessageVariant.Soft)]
-    [InlineData(ChatRole.Assistant, ChatSide.Left, ChatMessageVariant.Naked)]
-    [InlineData(ChatRole.System, ChatSide.Left, ChatMessageVariant.Naked)]
-    public void Role_sets_the_default_side_and_surface(ChatRole role, ChatSide side, ChatMessageVariant variant)
+    [InlineData(KlyChatRole.User, KlyChatSide.Right, KlyChatMessageVariant.Soft)]
+    [InlineData(KlyChatRole.Assistant, KlyChatSide.Left, KlyChatMessageVariant.Naked)]
+    [InlineData(KlyChatRole.System, KlyChatSide.Left, KlyChatMessageVariant.Naked)]
+    public void Role_sets_the_default_side_and_surface(KlyChatRole role, KlyChatSide side, KlyChatMessageVariant variant)
     {
         var message = new KlyChatMessage { Role = role };
 
@@ -261,10 +261,10 @@ public class ChatMessageTests
     [Fact]
     public void Side_and_variant_override_the_role()
     {
-        var message = new KlyChatMessage { Role = ChatRole.User, Side = ChatSide.Left, Variant = ChatMessageVariant.Solid };
+        var message = new KlyChatMessage { Role = KlyChatRole.User, Side = KlyChatSide.Left, Variant = KlyChatMessageVariant.Solid };
 
-        Assert.Equal(ChatSide.Left, message.EffectiveSide);
-        Assert.Equal(ChatMessageVariant.Solid, message.EffectiveVariant);
+        Assert.Equal(KlyChatSide.Left, message.EffectiveSide);
+        Assert.Equal(KlyChatMessageVariant.Solid, message.EffectiveVariant);
         Assert.Equal(HorizontalAlignment(message.Container), LayoutOptions.Start);
     }
 
@@ -273,7 +273,7 @@ public class ChatMessageTests
     [Fact]
     public void A_user_message_sits_on_the_right_in_the_last_three_quarters_with_the_avatar_at_the_end()
     {
-        var message = new KlyChatMessage { Role = ChatRole.User, Text = "Hi", AvatarText = "Ada Lovelace" };
+        var message = new KlyChatMessage { Role = KlyChatRole.User, Text = "Hi", AvatarText = "Ada Lovelace" };
 
         Assert.Equal(LayoutOptions.End, message.Container.HorizontalOptions);
         Assert.Equal(1, Grid.GetColumn(message.Container));
@@ -282,7 +282,7 @@ public class ChatMessageTests
         Assert.Equal(1, Grid.GetColumn(message.LeadingHost));
         Assert.Equal(new Thickness(12, 0, 0, 0), message.LeadingHost.Margin);
 
-        message.Side = ChatSide.Left;
+        message.Side = KlyChatSide.Left;
         Assert.Equal(0, Grid.GetColumn(message.Container));
         Assert.Equal(2, Grid.GetColumnSpan(message.Container));
         Assert.Equal(0, Grid.GetColumn(message.LeadingHost));
@@ -292,7 +292,7 @@ public class ChatMessageTests
     [Fact]
     public void A_system_message_is_a_centered_muted_notice()
     {
-        var message = new KlyChatMessage { Role = ChatRole.System, Text = "Context was reset" };
+        var message = new KlyChatMessage { Role = KlyChatRole.System, Text = "Context was reset" };
 
         Assert.Equal(LayoutOptions.Center, message.Container.HorizontalOptions);
         Assert.Equal(12, message.TextLabel.FontSize);
@@ -316,29 +316,29 @@ public class ChatMessageTests
     }
 
     [Theory]
-    [InlineData(ChatMessageVariant.Solid, 1)]
-    [InlineData(ChatMessageVariant.Outline, 1)]
-    [InlineData(ChatMessageVariant.Soft, 0)]
-    [InlineData(ChatMessageVariant.Subtle, 1)]
-    [InlineData(ChatMessageVariant.Naked, 0)]
-    public void Variant_sets_the_border_of_the_bubble(ChatMessageVariant variant, double border)
+    [InlineData(KlyChatMessageVariant.Solid, 1)]
+    [InlineData(KlyChatMessageVariant.Outline, 1)]
+    [InlineData(KlyChatMessageVariant.Soft, 0)]
+    [InlineData(KlyChatMessageVariant.Subtle, 1)]
+    [InlineData(KlyChatMessageVariant.Naked, 0)]
+    public void Variant_sets_the_border_of_the_bubble(KlyChatMessageVariant variant, double border)
     {
         var message = new KlyChatMessage { Text = "Hi", Variant = variant };
 
         Assert.Equal(border, message.Bubble.StrokeThickness);
-        Assert.Equal(KlyTheme.RadiusOf(1), ((RoundRectangle)message.Bubble.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.RadiusOf(1), ((RoundRectangle)message.Bubble.StrokeShape!).CornerRadius.TopLeft);
     }
 
     [Fact]
     public void Padding_follows_the_variant_and_the_compact_flag()
     {
-        var message = new KlyChatMessage { Text = "Hi", Variant = ChatMessageVariant.Soft };
+        var message = new KlyChatMessage { Text = "Hi", Variant = KlyChatMessageVariant.Soft };
         Assert.Equal(new Thickness(12, 8), message.Bubble.Padding);
 
         message.Compact = true;
         Assert.Equal(new Thickness(10, 6), message.Bubble.Padding);
 
-        message.Variant = ChatMessageVariant.Naked;
+        message.Variant = KlyChatMessageVariant.Naked;
         Assert.Equal(new Thickness(0, 4), message.Bubble.Padding);
     }
 
@@ -377,10 +377,10 @@ public class ChatMessageTests
     }
 
     [Theory]
-    [InlineData(ChatRole.User, "You")]
-    [InlineData(ChatRole.Assistant, "Assistant")]
-    [InlineData(ChatRole.System, "System")]
-    public void The_author_is_named_after_the_role(ChatRole role, string name) =>
+    [InlineData(KlyChatRole.User, "You")]
+    [InlineData(KlyChatRole.Assistant, "Assistant")]
+    [InlineData(KlyChatRole.System, "System")]
+    public void The_author_is_named_after_the_role(KlyChatRole role, string name) =>
         Assert.Equal(name, new KlyChatMessage { Role = role }.Author);
 
     [Fact]
@@ -483,11 +483,11 @@ public class ChatMessagesTests
     }
 
     [Theory]
-    [InlineData(ChatStatus.Idle, false, false)]
-    [InlineData(ChatStatus.Submitted, true, false)]
-    [InlineData(ChatStatus.Streaming, true, false)]
-    [InlineData(ChatStatus.Error, false, true)]
-    public void Status_shows_the_typing_dots_or_the_error(ChatStatus status, bool dots, bool error)
+    [InlineData(KlyChatStatus.Idle, false, false)]
+    [InlineData(KlyChatStatus.Submitted, true, false)]
+    [InlineData(KlyChatStatus.Streaming, true, false)]
+    [InlineData(KlyChatStatus.Error, false, true)]
+    public void Status_shows_the_typing_dots_or_the_error(KlyChatStatus status, bool dots, bool error)
     {
         var list = new KlyChatMessages { Status = status };
 
@@ -501,10 +501,10 @@ public class ChatMessagesTests
     {
         var indicator = new Label();
         var error = new Label();
-        var list = new KlyChatMessages { Status = ChatStatus.Streaming, Indicator = indicator };
+        var list = new KlyChatMessages { Status = KlyChatStatus.Streaming, Indicator = indicator };
         Assert.Same(indicator, list.IndicatorHost.Content);
 
-        list.Status = ChatStatus.Error;
+        list.Status = KlyChatStatus.Error;
         list.Error = error;
         Assert.Same(error, list.ErrorBox.Content);
     }
@@ -534,7 +534,7 @@ public class ChatMessagesTests
         var list = new KlyChatMessages();
         var announced = new List<string>();
         list.Announce = announced.Add;
-        var user = new KlyChatMessage { Role = ChatRole.User, Text = "Hi", Streaming = true };
+        var user = new KlyChatMessage { Role = KlyChatRole.User, Text = "Hi", Streaming = true };
         var empty = new KlyChatMessage { Streaming = true };
         list.Messages.Add(user);
         list.Messages.Add(empty);
@@ -567,9 +567,9 @@ public class ChatMessagesTests
         var announced = new List<string>();
         list.Announce = announced.Add;
 
-        list.Status = ChatStatus.Submitted;
-        list.Status = ChatStatus.Streaming;
-        list.Status = ChatStatus.Error;
+        list.Status = KlyChatStatus.Submitted;
+        list.Status = KlyChatStatus.Streaming;
+        list.Status = KlyChatStatus.Error;
 
         Assert.Equal(["Réponse en cours", "Échec"], announced);
     }
@@ -613,9 +613,9 @@ public class ChatPromptTests
         Assert.Equal(6, prompt.MaxRows);
         Assert.True(prompt.SubmitOnEnter);
         Assert.False(prompt.Autofocus);
-        Assert.Equal(FieldVariant.Outline, prompt.Variant);
+        Assert.Equal(KlyFieldVariant.Outline, prompt.Variant);
         Assert.Equal(KlyColor.Primary, prompt.Color);
-        Assert.Equal(ChatStatus.Idle, prompt.Status);
+        Assert.Equal(KlyChatStatus.Idle, prompt.Status);
         Assert.Equal("Type a message...", prompt.Editor.Placeholder);
         Assert.Equal("Message", SemanticProperties.GetDescription(prompt.Editor));
         Assert.Equal(12, ((RoundRectangle)prompt.StrokeShape!).CornerRadius.TopLeft);
@@ -710,9 +710,9 @@ public class ChatPromptTests
     }
 
     [Theory]
-    [InlineData(ChatStatus.Submitted)]
-    [InlineData(ChatStatus.Streaming)]
-    public void Nothing_is_sent_while_the_answer_is_on_its_way_but_the_field_stays_editable(ChatStatus status)
+    [InlineData(KlyChatStatus.Submitted)]
+    [InlineData(KlyChatStatus.Streaming)]
+    public void Nothing_is_sent_while_the_answer_is_on_its_way_but_the_field_stays_editable(KlyChatStatus status)
     {
         var prompt = new KlyChatPrompt { Text = "next", Status = status };
         var sent = 0;
@@ -772,12 +772,12 @@ public class ChatPromptTests
     }
 
     [Theory]
-    [InlineData(FieldVariant.Outline, 1)]
-    [InlineData(FieldVariant.Soft, 0)]
-    [InlineData(FieldVariant.Subtle, 1)]
-    [InlineData(FieldVariant.Ghost, 0)]
-    [InlineData(FieldVariant.None, 0)]
-    public void Variant_sets_the_ring(FieldVariant variant, double ring)
+    [InlineData(KlyFieldVariant.Outline, 1)]
+    [InlineData(KlyFieldVariant.Soft, 0)]
+    [InlineData(KlyFieldVariant.Subtle, 1)]
+    [InlineData(KlyFieldVariant.Ghost, 0)]
+    [InlineData(KlyFieldVariant.None, 0)]
+    public void Variant_sets_the_ring(KlyFieldVariant variant, double ring)
     {
         var prompt = new KlyChatPrompt { Variant = variant };
 
@@ -808,7 +808,7 @@ public class ChatPromptTests
     [Fact]
     public void The_button_follows_the_status_of_the_prompt_and_stop_needs_a_handler()
     {
-        var prompt = new KlyChatPrompt { Status = ChatStatus.Streaming };
+        var prompt = new KlyChatPrompt { Status = KlyChatStatus.Streaming };
         var stops = 0;
 
         Assert.Equal(KlyIconNames.Stop, prompt.SubmitButton.Button.IconName);
@@ -824,7 +824,7 @@ public class ChatPromptTests
     [Fact]
     public void After_an_error_the_button_retries_when_someone_listens_and_sends_otherwise()
     {
-        var prompt = new KlyChatPrompt { Status = ChatStatus.Error, Text = "again" };
+        var prompt = new KlyChatPrompt { Status = KlyChatStatus.Error, Text = "again" };
         Assert.Equal(KlyIconNames.ArrowUp, prompt.SubmitButton.Button.IconName);
 
         var reloads = 0;
@@ -839,7 +839,7 @@ public class ChatPromptTests
     [Fact]
     public void Removing_a_handler_takes_the_retry_button_away()
     {
-        var prompt = new KlyChatPrompt { Status = ChatStatus.Error };
+        var prompt = new KlyChatPrompt { Status = KlyChatStatus.Error };
         void Handler(object? s, EventArgs e) { }
         prompt.Reloaded += Handler;
         prompt.Reloaded -= Handler;
@@ -856,7 +856,7 @@ public class ChatPromptSubmitTests
         var button = new KlyChatPromptSubmit();
 
         Assert.Equal(KlyIconNames.ArrowUp, button.Button.IconName);
-        Assert.Equal(ButtonVariant.Solid, button.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Solid, button.Button.Variant);
         Assert.Equal(KlyColor.Primary, button.Button.Color);
         Assert.Equal("Send", button.Button.Description);
         Assert.Equal(KlySize.Md, button.Button.IconSize);
@@ -869,16 +869,16 @@ public class ChatPromptSubmitTests
         var button = new KlyChatPromptSubmit { Color = KlyColor.Secondary };
         Assert.Equal(KlyColor.Secondary, button.Button.Color);
 
-        button.Status = ChatStatus.Streaming;
+        button.Status = KlyChatStatus.Streaming;
         Assert.Equal(KlyColor.Neutral, button.Button.Color);
-        Assert.Equal(ButtonVariant.Subtle, button.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Subtle, button.Button.Variant);
         Assert.Equal("Stop", button.Button.Description);
         Assert.Equal(KlySize.Xs, button.Button.IconSize);
 
         button.Reloaded += (_, _) => { };
-        button.Status = ChatStatus.Error;
+        button.Status = KlyChatStatus.Error;
         Assert.Equal(KlyColor.Error, button.Button.Color);
-        Assert.Equal(ButtonVariant.Soft, button.Button.Variant);
+        Assert.Equal(KlyButtonVariant.Soft, button.Button.Variant);
         Assert.Equal("Retry", button.Button.Description);
     }
 
@@ -906,11 +906,11 @@ public class ChatPromptSubmitTests
         button.Reloaded += (_, _) => log.Add("retry");
 
         button.Button.SendTap();
-        button.Status = ChatStatus.Submitted;
+        button.Status = KlyChatStatus.Submitted;
         button.Button.SendTap();
-        button.Status = ChatStatus.Streaming;
+        button.Status = KlyChatStatus.Streaming;
         button.Button.SendTap();
-        button.Status = ChatStatus.Error;
+        button.Status = KlyChatStatus.Error;
         button.Button.SendTap();
 
         Assert.Equal(["send", "stop", "stop", "retry"], log);
@@ -919,11 +919,11 @@ public class ChatPromptSubmitTests
     [Fact]
     public void An_error_nobody_can_retry_shows_the_send_button()
     {
-        var button = new KlyChatPromptSubmit { Status = ChatStatus.Error };
+        var button = new KlyChatPromptSubmit { Status = KlyChatStatus.Error };
         var sent = 0;
         button.Clicked += (_, _) => sent++;
 
-        Assert.Equal(ChatStatus.Idle, button.EffectiveStatus);
+        Assert.Equal(KlyChatStatus.Idle, button.EffectiveStatus);
         button.Button.SendTap();
         Assert.Equal(1, sent);
     }
@@ -931,7 +931,7 @@ public class ChatPromptSubmitTests
     [Fact]
     public void Stop_without_a_handler_is_disabled()
     {
-        var button = new KlyChatPromptSubmit { Status = ChatStatus.Streaming };
+        var button = new KlyChatPromptSubmit { Status = KlyChatStatus.Streaming };
         Assert.False(button.Button.IsEnabled);
 
         button.Stopped += (_, _) => { };
@@ -941,12 +941,12 @@ public class ChatPromptSubmitTests
     [Fact]
     public void The_status_of_the_prompt_is_used_until_one_is_given()
     {
-        var button = new KlyChatPromptSubmit { ContextStatus = ChatStatus.Streaming };
+        var button = new KlyChatPromptSubmit { ContextStatus = KlyChatStatus.Streaming };
         button.Stopped += (_, _) => { };
-        Assert.Equal(ChatStatus.Streaming, button.EffectiveStatus);
+        Assert.Equal(KlyChatStatus.Streaming, button.EffectiveStatus);
 
-        button.Status = ChatStatus.Idle;
-        Assert.Equal(ChatStatus.Idle, button.EffectiveStatus);
+        button.Status = KlyChatStatus.Idle;
+        Assert.Equal(KlyChatStatus.Idle, button.EffectiveStatus);
     }
 
     [Fact]
@@ -970,7 +970,7 @@ public class ChatPromptSubmitTests
 
         button.Label = null;
         button.Stopped += (_, _) => { };
-        button.Status = ChatStatus.Streaming;
+        button.Status = KlyChatStatus.Streaming;
         Assert.Equal("Arrêter", button.Button.Description);
     }
 }
@@ -1000,7 +1000,7 @@ public class ChatReasoningTests
         Assert.False(reasoning.Streaming);
         Assert.True(reasoning.AutoOpen);
         Assert.Equal(500, reasoning.AutoCloseDelay);
-        Assert.Equal(ChatChevron.Trailing, reasoning.Chevron);
+        Assert.Equal(KlyChatChevron.Trailing, reasoning.Chevron);
         Assert.False(reasoning.Body.IsVisible);
         Assert.Equal("Thought", reasoning.LabelText);
     }
@@ -1152,7 +1152,7 @@ public class ChatReasoningTests
         Assert.Equal(3, Grid.GetColumn(reasoning.ChevronIcon));
         Assert.True(reasoning.Row.Children.OfType<ContentView>().Single(c => c is not KlyChatShimmer).IsVisible);
 
-        reasoning.Chevron = ChatChevron.Leading;
+        reasoning.Chevron = KlyChatChevron.Leading;
         Assert.Equal(0, Grid.GetColumn(reasoning.ChevronIcon));
         Assert.Equal(new Thickness(0, 0, 6, 0), reasoning.ChevronIcon.Margin);
     }
@@ -1219,16 +1219,16 @@ public class ChatToolTests
     }
 
     [Theory]
-    [InlineData(ChatToolVariant.Inline, 0, true)]
-    [InlineData(ChatToolVariant.Card, 1, false)]
-    public void Variant_is_a_plain_line_with_a_bar_or_a_bordered_card_with_a_line(ChatToolVariant variant, double border, bool leftBar)
+    [InlineData(KlyChatToolVariant.Inline, 0, true)]
+    [InlineData(KlyChatToolVariant.Card, 1, false)]
+    public void Variant_is_a_plain_line_with_a_bar_or_a_bordered_card_with_a_line(KlyChatToolVariant variant, double border, bool leftBar)
     {
         var tool = new KlyChatTool { Text = "Run", Variant = variant, Content = new Label() };
 
         Assert.Equal(border, tool.Surface.StrokeThickness);
         Assert.Equal(leftBar, tool.LeftBar.IsVisible);
         Assert.Equal(!leftBar, tool.TopLine.IsVisible);
-        Assert.Equal(KlyTheme.RadiusOf(1), ((RoundRectangle)tool.Surface.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.RadiusOf(1), ((RoundRectangle)tool.Surface.StrokeShape!).CornerRadius.TopLeft);
     }
 
     [Fact]
@@ -1250,7 +1250,7 @@ public class ChatToolTests
     public void An_error_shows_an_alert_in_the_error_color_and_reads_out_the_failure()
     {
         var tool = new KlyChatTool { Text = "Run", Error = true, FailedLabel = "échec" };
-        var error = KlyTheme.Resolve(KlyColor.Error).Text;
+        var error = KlyMauiTheme.Resolve(KlyColor.Error).Text;
 
         Assert.True(tool.StatusIcon.IsVisible);
         Assert.Equal(KlyIconNames.Caution, tool.StatusIcon.Name);
@@ -1280,7 +1280,7 @@ public class ChatToolTests
         tool.Trigger.SendTap();
         Assert.Equal([true, false], changes);
 
-        tool.Chevron = ChatChevron.Leading;
+        tool.Chevron = KlyChatChevron.Leading;
         Assert.Equal(0, Grid.GetColumn(tool.ChevronIcon));
     }
 
@@ -1312,579 +1312,6 @@ public class ChatToolTests
 
         Assert.Equal(200, tool.BodyScroll.MaximumHeightRequest);
         Assert.Equal(ScrollOrientation.Both, tool.BodyScroll.Orientation);
-    }
-}
-
-public class ChartLayoutTests
-{
-    [Fact]
-    public void A_nice_scale_rounds_the_range_out_to_ticks_on_one_two_or_five()
-    {
-        var scale = ChartDataLayout.NiceScale(0, 97);
-        Assert.Equal(0, scale.Min);
-        Assert.Equal(100, scale.Max);
-        Assert.Equal(20, scale.Step);
-        Assert.Equal([0, 20, 40, 60, 80, 100], scale.Ticks);
-
-        var flat = ChartDataLayout.NiceScale(5, 5);
-        Assert.True(flat.Max > flat.Min);
-        var none = ChartDataLayout.NiceScale(double.NaN, double.NaN);
-        Assert.Equal((0d, 1d), (none.Min, none.Max));
-    }
-
-    private static ChartDataLayout Cartesian(KlyChartType type, bool stacked = false, bool horizontal = false, params double?[][] values) =>
-        ChartDataLayout.Build(type, horizontal, stacked, KlyChartCurve.Linear, ["a", "b", "c"], values.Select(v => (IReadOnlyList<double?>)v).ToList(), 300, 200, true, true, false, false, 24, v => v.ToString("0.##", CultureInfo.InvariantCulture));
-
-    [Fact]
-    public void A_line_chart_has_a_point_per_value_a_gap_splits_the_line_and_rows_get_a_hit_band()
-    {
-        var layout = Cartesian(KlyChartType.Line, values: [[1, null, 3], [2, 2, 2]]);
-
-        Assert.Equal(2, layout.Series[0].Points.Count);
-        Assert.Equal(2, layout.Series[0].Lines.Count);
-        Assert.Single(layout.Series[1].Lines);
-        Assert.Equal(3, layout.Series[1].Points.Count);
-        Assert.Equal(3, layout.Hits.Count);
-        Assert.True(layout.Series[0].Points[0].Y > layout.Series[0].Points[1].Y);
-    }
-
-    [Fact]
-    public void An_area_chart_closes_each_run_into_a_fill()
-    {
-        var layout = Cartesian(KlyChartType.Area, values: [[1, 2, 3]]);
-
-        Assert.Single(layout.Series[0].Areas);
-        Assert.Single(layout.Series[0].Lines);
-    }
-
-    [Fact]
-    public void Bars_stand_on_the_baseline_and_stack_on_the_running_total()
-    {
-        var plain = Cartesian(KlyChartType.Bar, values: [[1, 2, 3], [3, 2, 1]]);
-        var bar = plain.Series[0].Bars[0];
-        Assert.Equal(plain.ValuePosition(0), bar.Y + bar.Height, 6);
-        Assert.Equal(2, plain.Series[0].Bars.Count(b => b.Row <= 1));
-
-        var stacked = Cartesian(KlyChartType.Bar, stacked: true, values: [[1, 2, 3], [3, 2, 1]]);
-        Assert.Equal(4, stacked.DomainMax);
-        Assert.Equal(stacked.Series[0].Bars[0].Y, stacked.Series[1].Bars[0].Y + stacked.Series[1].Bars[0].Height, 6);
-        Assert.Equal(stacked.Series[0].Bars[0].X, stacked.Series[1].Bars[0].X, 6);
-    }
-
-    [Fact]
-    public void Horizontal_bars_lie_along_the_x_axis()
-    {
-        var layout = Cartesian(KlyChartType.Bar, horizontal: true, values: [[1, 2, 3]]);
-
-        Assert.True(layout.Horizontal);
-        var widths = layout.Series[0].Bars.Select(b => b.Width).ToList();
-        Assert.True(widths[0] < widths[1] && widths[1] < widths[2]);
-        Assert.Equal(layout.ValuePosition(0), layout.Series[0].Bars[0].X, 6);
-    }
-
-    [Fact]
-    public void A_bar_of_zero_keeps_a_sliver_so_its_value_stays_reachable()
-    {
-        var layout = Cartesian(KlyChartType.Bar, values: [[0, 1, 2]]);
-
-        Assert.True(layout.Series[0].Bars[0].Height >= 1);
-    }
-
-    [Fact]
-    public void A_row_is_found_by_the_band_under_the_point()
-    {
-        var layout = Cartesian(KlyChartType.Bar, values: [[1, 2, 3]]);
-        var hits = layout.Hits;
-
-        Assert.Equal(0, layout.RowAt(hits[0].X + 1, layout.Top + 5));
-        Assert.Equal(2, layout.RowAt(hits[2].X + 1, layout.Top + 5));
-        Assert.Equal(-1, layout.RowAt(1, 1));
-    }
-
-    [Fact]
-    public void The_series_under_a_touch_is_the_bar_that_holds_it_else_the_nearest_one()
-    {
-        var layout = Cartesian(KlyChartType.Bar, values: [[1, 2, 3], [3, 2, 1]]);
-        var first = layout.Series[0].Bars[0];
-        var second = layout.Series[1].Bars[0];
-
-        Assert.Equal(0, layout.SeriesAt(0, first.X + 1, first.Y + 1));
-        Assert.Equal(1, layout.SeriesAt(0, second.X + 1, second.Y + 1));
-        Assert.Equal(1, layout.SeriesAt(0, second.X + second.Width + 1, 0));
-        Assert.Equal(-1, ChartDataLayout.Build(KlyChartType.Bar, false, false, KlyChartCurve.Linear, [], [], 300, 200, true, true, false, false, 24, v => v.ToString()).SeriesAt(0, 0, 0));
-    }
-
-    [Fact]
-    public void The_nearest_point_names_the_series_of_a_line_chart()
-    {
-        var layout = Cartesian(KlyChartType.Line, values: [[0, 0, 0], [10, 10, 10]]);
-        var low = layout.Series[0].Points[1];
-        var high = layout.Series[1].Points[1];
-
-        Assert.Equal(0, layout.SeriesAt(1, low.X, low.Y + 3));
-        Assert.Equal(1, layout.SeriesAt(1, high.X, high.Y - 3));
-    }
-
-    [Fact]
-    public void A_donut_slices_by_share_clockwise_from_the_top_and_skips_what_has_no_size()
-    {
-        var layout = ChartDataLayout.Build(KlyChartType.Donut, false, false, KlyChartCurve.Linear, ["a", "b", "c", "d"], [new double?[] { 1, 0, 3, null }], 200, 200, true, true, false, false, 30, v => v.ToString());
-
-        Assert.Equal([0, 2], layout.Slices.Select(s => s.Row));
-        Assert.Equal(0.25, layout.Slices[0].Fraction, 6);
-        Assert.Equal(0.75, layout.Slices[1].Fraction, 6);
-        Assert.Equal(0, layout.Slices[0].Start);
-        Assert.Equal(Math.PI / 2, layout.Slices[0].Sweep, 6);
-        Assert.Equal(Math.PI / 2, layout.Slices[1].Start, 6);
-        Assert.Equal(layout.Radius - 30, layout.InnerRadius, 6);
-
-        // Just right of the top is the first slice, just left of it the last: the ring starts at 12 o'clock.
-        var mid = (layout.Radius + layout.InnerRadius) / 2;
-        Assert.Equal(0, layout.RowAt(layout.CenterX + 5, layout.CenterY - mid));
-        Assert.Equal(2, layout.RowAt(layout.CenterX - 5, layout.CenterY - mid));
-        Assert.Equal(-1, layout.RowAt(layout.CenterX, layout.CenterY));
-        Assert.Equal(-1, layout.RowAt(0, 0));
-    }
-
-    [Fact]
-    public void A_whole_ring_in_one_slice_is_a_closed_shape()
-    {
-        var layout = ChartDataLayout.Build(KlyChartType.Donut, false, false, KlyChartCurve.Linear, ["a"], [new double?[] { 5 }], 200, 200, true, true, false, false, 30, v => v.ToString());
-
-        var slice = Assert.Single(layout.Slices);
-        Assert.Equal(1, slice.Fraction);
-        Assert.False(layout.SlicePath(slice).Bounds.IsEmpty);
-    }
-
-    [Fact]
-    public void A_curve_goes_through_the_points_straight_stepped_or_smooth()
-    {
-        (double X, double Y)[] points = [(0, 0), (10, 10), (20, 0)];
-        var linear = new PathF();
-        ChartDataLayout.AppendCurve(linear, points, KlyChartCurve.Linear, true);
-        var step = new PathF();
-        ChartDataLayout.AppendCurve(step, points, KlyChartCurve.Step, true);
-        var smooth = new PathF();
-        ChartDataLayout.AppendCurve(smooth, points, KlyChartCurve.Monotone, true);
-
-        Assert.Equal(3, linear.Count);
-        Assert.Equal(7, step.Count);
-        Assert.Equal(7, smooth.Count);
-        Assert.Equal(PathOperation.Cubic, smooth.GetSegmentType(1));
-        Assert.Equal(PathOperation.Line, linear.GetSegmentType(1));
-    }
-
-    [Fact]
-    public void The_chart_tokens_follow_the_semantic_colors_until_the_app_registers_them()
-    {
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Primary), ChartDataColors.Resolve("chart-1"));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Secondary), ChartDataColors.Resolve("chart-2"));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Info), ChartDataColors.Resolve("chart-3"));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Error), ChartDataColors.Resolve("chart-4"));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Success), ChartDataColors.Resolve("chart-5"));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Warning), ChartDataColors.Resolve("chart-6"));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Neutral), ChartDataColors.Resolve(KlyColor.Neutral));
-        Assert.Throws<InvalidOperationException>(() => ChartDataColors.Resolve("chart-99"));
-    }
-
-    [Fact]
-    public void A_color_the_app_registers_wins()
-    {
-        var set = new KlyColorSet(KlyThemeColor.FromHex("#111111", "#eeeeee"), KlyThemeColor.FromHex("#222222", "#dddddd"), KlyThemeColor.FromHex("#ffffff", "#000000"));
-        KlyTheme.Register("chartdata-brand", set);
-
-        Assert.Equal(set, ChartDataColors.Resolve("chartdata-brand"));
-    }
-
-    [Fact]
-    public void The_default_palette_is_the_six_chart_tokens_then_neutral() =>
-        Assert.Equal(["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6", "neutral"], ChartDataColors.Palette.Select(c => c.Value));
-}
-
-public class ChartTests
-{
-    private sealed record Sale(string Month, double? Online, double? Store);
-
-    private static readonly Sale[] Sales =
-    [
-        new("Jan", 10, 4),
-        new("Feb", 20, 8),
-        new("Mar", 30, null),
-    ];
-
-    private static KlyChart<Sale, string> Make(KlyChartType type = KlyChartType.Line, params KlyChartCategory<Sale>[] categories) => new()
-    {
-        Data = Sales,
-        Index = s => s.Month,
-        Categories = categories.Length > 0 ? categories : new KlyChartCategory<Sale>[] { new KlyChartCategory<Sale>("online", s => s.Online) { Label = "Online" } },
-        Type = type,
-    };
-
-    [Fact]
-    public void Defaults_follow_the_web_chart()
-    {
-        var chart = new KlyChart<Sale, string>();
-
-        Assert.Equal(KlyChartType.Line, chart.Type);
-        Assert.True(chart.Grid);
-        Assert.True(chart.XAxis);
-        Assert.True(chart.YAxis);
-        Assert.True(chart.Tooltip);
-        Assert.False(chart.Points);
-        Assert.False(chart.Stacked);
-        Assert.False(chart.Horizontal);
-        Assert.Equal(KlyChartCurve.Linear, chart.Curve);
-        Assert.Equal(KlyChartTable.Hidden, chart.Table);
-        Assert.Equal(24, chart.Thickness);
-        Assert.Equal(300, chart.PlotHeight);
-        Assert.Equal(640, chart.PlotWidth);
-        Assert.Null(chart.Legend);
-        Assert.False(chart.LegendHost.IsVisible);
-    }
-
-    [Fact]
-    public void The_model_carries_the_rows_the_values_and_the_series_with_their_colors()
-    {
-        var chart = Make(KlyChartType.Bar, new KlyChartCategory<Sale>("online", s => s.Online) { Label = "Online" }, new KlyChartCategory<Sale>("store", s => s.Store));
-
-        Assert.Equal(["Jan", "Feb", "Mar"], chart.Model.Index);
-        Assert.Equal([10d, 20d, 30d], chart.Model.Values[0]);
-        Assert.Equal([4d, 8d, null], chart.Model.Values[1]);
-        Assert.Equal(["Online", "store"], chart.Model.Series.Select(s => s.Name));
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Primary), chart.Model.Series[0].Colors);
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Secondary), chart.Model.Series[1].Colors);
-        Assert.Same(chart.Model, chart.Canvas.Model);
-    }
-
-    [Fact]
-    public void A_color_on_a_category_wins_over_the_colors_of_the_chart_and_both_win_over_the_palette()
-    {
-        var chart = Make(KlyChartType.Bar, new KlyChartCategory<Sale>("online", s => s.Online) { Color = KlyColor.Error }, new KlyChartCategory<Sale>("store", s => s.Store));
-        chart.Colors = [KlyColor.Success, KlyColor.Warning];
-
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Error), chart.Model.Series[0].Colors);
-        Assert.Equal(KlyTheme.Resolve(KlyColor.Warning), chart.Model.Series[1].Colors);
-    }
-
-    [Fact]
-    public void Non_finite_values_are_gaps()
-    {
-        var chart = new KlyChart<double, int>
-        {
-            Data = new[] { 1d, double.NaN, double.PositiveInfinity, 4 },
-            Index = (_) => 0,
-            Categories = [new("v", v => v)],
-        };
-
-        Assert.Equal([1d, null, null, 4d], chart.Model.Values[0]);
-    }
-
-    [Fact]
-    public void The_legend_shows_with_several_series_and_can_be_forced_either_way()
-    {
-        var one = Make();
-        Assert.False(one.LegendHost.IsVisible);
-
-        var two = Make(KlyChartType.Line, new KlyChartCategory<Sale>("online", s => s.Online), new KlyChartCategory<Sale>("store", s => s.Store));
-        Assert.True(two.LegendHost.IsVisible);
-        Assert.Equal(2, two.LegendHost.Children.Count);
-
-        two.Legend = false;
-        Assert.False(two.LegendHost.IsVisible);
-        one.Legend = true;
-        Assert.True(one.LegendHost.IsVisible);
-    }
-
-    [Fact]
-    public void A_donut_has_a_series_per_slice_and_a_legend_with_the_values()
-    {
-        var chart = Make(KlyChartType.Donut);
-
-        Assert.Equal(["Jan", "Feb", "Mar"], chart.Model.Series.Select(s => s.Name));
-        Assert.Equal(3, chart.Model.Series.Select(s => s.Colors).Distinct().Count());
-        Assert.True(chart.LegendHost.IsVisible);
-        var item = (HorizontalStackLayout)chart.LegendHost.Children[0];
-        Assert.Equal("10", ((Label)item.Children[2]).Text);
-    }
-
-    [Fact]
-    public void A_donut_without_a_category_has_slices_of_no_size()
-    {
-        var chart = new KlyChart<Sale, string> { Data = Sales, Index = s => s.Month, Categories = [], Type = KlyChartType.Donut };
-
-        Assert.Equal(3, chart.Model.Series.Count);
-        Assert.All(chart.Model.Values[0], v => Assert.Null(v));
-    }
-
-    [Fact]
-    public void A_donut_is_a_square_the_height_of_the_chart_with_its_center_over_the_hole()
-    {
-        var center = new Label { Text = "60" };
-        var chart = Make(KlyChartType.Donut);
-        chart.Center = center;
-
-        Assert.Equal(300, chart.PlotHost.WidthRequest);
-        Assert.Equal(300, chart.PlotHost.HeightRequest);
-        Assert.True(chart.CenterHost.IsVisible);
-        Assert.Same(center, chart.CenterHost.Content);
-
-        chart.Type = KlyChartType.Line;
-        Assert.False(chart.CenterHost.IsVisible);
-        Assert.Equal(-1, chart.PlotHost.WidthRequest);
-        Assert.Equal(640, chart.PlotHost.MaximumWidthRequest);
-    }
-
-    [Fact]
-    public void The_size_options_set_the_drawing()
-    {
-        var chart = Make();
-        chart.PlotHeight = 180;
-        chart.PlotWidth = 400;
-
-        Assert.Equal(180, chart.PlotHost.HeightRequest);
-        Assert.Equal(400, chart.PlotHost.MaximumWidthRequest);
-    }
-
-    [Fact]
-    public void The_description_of_a_line_chart_gives_its_extent_and_ranges()
-    {
-        var chart = Make();
-
-        Assert.Equal("Line chart with 3 data points from Jan to Mar. Online (10 to 30).", chart.Summary);
-        Assert.Equal(chart.Summary, SemanticProperties.GetDescription(chart.Canvas));
-
-        chart.AccessibleName = "Sales";
-        chart.AccessibleDescription = "Monthly sales";
-        Assert.Equal("Sales", SemanticProperties.GetDescription(chart.Canvas));
-        Assert.Equal("Monthly sales", SemanticProperties.GetHint(chart.Canvas));
-    }
-
-    [Fact]
-    public void The_description_of_a_donut_lists_the_slices_with_their_shares_and_an_empty_chart_says_so()
-    {
-        var donut = Make(KlyChartType.Donut);
-        donut.Culture = CultureInfo.InvariantCulture;
-        Assert.StartsWith("Donut chart. Slices: Jan 10 (17", donut.Summary);
-
-        var empty = new KlyChart<Sale, string> { Data = [], Index = s => s.Month, Categories = [new KlyChartCategory<Sale>("online", s => s.Online)] };
-        Assert.Equal("Line chart. No data.", empty.Summary);
-
-        var horizontal = Make(KlyChartType.Bar);
-        horizontal.Horizontal = true;
-        Assert.StartsWith("Horizontal bar chart", horizontal.Summary);
-    }
-
-    [Fact]
-    public void Values_are_formatted_by_the_culture_or_by_the_format()
-    {
-        var chart = Make();
-        chart.Culture = new CultureInfo("fr-FR");
-        Assert.Equal("1 234,5", chart.FormatValue(1234.5));
-        Assert.Equal("0", chart.FormatValue(-0d));
-
-        chart.Format = v => $"{v} €";
-        Assert.Equal("5 €", chart.FormatValue(5));
-        Assert.Equal("5 €", chart.Model.Format(5));
-    }
-
-    [Fact]
-    public void Dates_and_numbers_on_the_index_axis_use_the_culture_and_the_index_format()
-    {
-        var chart = new KlyChart<DateOnly, DateOnly> { Culture = CultureInfo.InvariantCulture };
-
-        Assert.Equal("03/04/2026", chart.IndexText(new DateOnly(2026, 3, 4)));
-        chart.IndexFormat = "MMM d";
-        Assert.Equal("Mar 4", chart.IndexText(new DateOnly(2026, 3, 4)));
-
-        var numbers = new KlyChart<int, double> { Culture = CultureInfo.InvariantCulture, IndexFormat = "0.0" };
-        Assert.Equal("3.0", numbers.IndexText(3));
-        Assert.Equal(string.Empty, new KlyChart<int, string>().IndexText(null!));
-    }
-
-    [Fact]
-    public void A_pick_reports_the_row_the_series_and_the_value_once()
-    {
-        var chart = Make(KlyChartType.Bar, new KlyChartCategory<Sale>("online", s => s.Online), new KlyChartCategory<Sale>("store", s => s.Store));
-        var picks = new List<KlyChartSelectEventArgs<Sale, string>>();
-        chart.Selected += (_, e) => picks.Add(e);
-
-        chart.Pick(1, 1);
-
-        var pick = Assert.Single(picks);
-        Assert.Equal(1, pick.Row);
-        Assert.Equal("Feb", pick.Index);
-        Assert.Equal("store", pick.SeriesKey);
-        Assert.Equal(1, pick.SeriesIndex);
-        Assert.Equal(8, pick.Value);
-        Assert.Same(Sales[1], pick.Item);
-    }
-
-    [Fact]
-    public void A_pick_that_names_no_series_leaves_the_choice_to_the_handler_and_a_single_series_is_always_named()
-    {
-        var several = Make(KlyChartType.Bar, new KlyChartCategory<Sale>("online", s => s.Online), new KlyChartCategory<Sale>("store", s => s.Store));
-        var picks = new List<KlyChartSelectEventArgs<Sale, string>>();
-        several.Selected += (_, e) => picks.Add(e);
-        several.Pick(0, -1);
-
-        Assert.Null(picks[0].SeriesKey);
-        Assert.Equal(-1, picks[0].SeriesIndex);
-        Assert.Null(picks[0].Value);
-
-        var one = Make();
-        one.Selected += (_, e) => picks.Add(e);
-        one.Pick(2, -1);
-        Assert.Equal("online", picks[1].SeriesKey);
-        Assert.Equal(30, picks[1].Value);
-
-        var donut = Make(KlyChartType.Donut);
-        donut.Selected += (_, e) => picks.Add(e);
-        donut.Pick(0, 5);
-        Assert.Equal("online", picks[2].SeriesKey);
-
-        one.Pick(99, 0);
-        Assert.Equal(3, picks.Count);
-    }
-
-    [Fact]
-    public void The_tooltip_has_the_row_and_one_line_per_value_and_a_donut_adds_the_share()
-    {
-        var chart = Make(KlyChartType.Bar, new KlyChartCategory<Sale>("online", s => s.Online) { Label = "Online" }, new KlyChartCategory<Sale>("store", s => s.Store));
-        var (title, lines) = chart.Model.Tip(2);
-
-        Assert.Equal("Mar", title);
-        var line = Assert.Single(lines);
-        Assert.Equal(("Online", "30"), (line.Label, line.Value));
-
-        var donut = Make(KlyChartType.Donut, new KlyChartCategory<Sale>("online", s => s.Online) { Label = "Online" });
-        donut.Culture = CultureInfo.InvariantCulture;
-        var (sliceTitle, sliceLines) = donut.Model.Tip(0);
-        Assert.Equal("Jan", sliceTitle);
-        Assert.Equal("Online", sliceLines[0].Label);
-        Assert.StartsWith("10 (17", sliceLines[0].Value);
-    }
-
-    [Fact]
-    public void The_tooltip_can_be_turned_off()
-    {
-        var chart = Make();
-        Assert.True(chart.Canvas.TooltipEnabled);
-
-        chart.Tooltip = false;
-        Assert.False(chart.Canvas.TooltipEnabled);
-    }
-
-    [Fact]
-    public void A_funnel_is_a_list_of_steps_with_their_share_of_the_previous_step()
-    {
-        var chart = new KlyChart<(string Step, double Count), string>
-        {
-            Data = new (string, double)[] { ("Visits", 1000), ("Sign-ups", 250), ("Paid", 0), ("Refunded", 50) },
-            Index = r => r.Step,
-            Categories = [new("count", r => r.Count)],
-            Type = KlyChartType.Funnel,
-        };
-        chart.Culture = CultureInfo.InvariantCulture;
-
-        Assert.True(chart.FunnelHost.IsVisible);
-        Assert.False(chart.PlotHost.IsVisible);
-        Assert.False(chart.LegendHost.IsVisible);
-        Assert.Equal(4, chart.FunnelHost.Children.Count);
-        Assert.Equal(["Visits", "Sign-ups", "Paid", "Refunded"], chart.FunnelSteps.Select(s => s.Label));
-        Assert.Equal(["1,000", "250 (25%)", "0 (0%)", "50"], chart.FunnelSteps.Select(s => s.Text));
-        Assert.Equal([100d, 25d, 0d, 5d], chart.FunnelSteps.Select(s => s.Width));
-        Assert.Equal("chart-1", chart.FunnelSteps[0].Color.Value);
-    }
-
-    [Fact]
-    public void A_funnel_step_never_vanishes_and_an_empty_funnel_says_so()
-    {
-        var chart = new KlyChart<double, int>
-        {
-            Data = new[] { 100000d, 1 },
-            Index = (_) => 0,
-            Categories = [new("v", v => v)],
-            Type = KlyChartType.Funnel,
-        };
-        Assert.Equal(2, chart.FunnelSteps[1].Width);
-
-        chart.Data = [];
-        var empty = Assert.IsType<Label>(Assert.Single(chart.FunnelHost.Children));
-        Assert.Equal("No data", empty.Text);
-    }
-
-    [Fact]
-    public void A_visible_table_lists_the_numbers_under_the_chart()
-    {
-        var chart = Make(KlyChartType.Bar, new KlyChartCategory<Sale>("online", s => s.Online) { Label = "Online" }, new KlyChartCategory<Sale>("store", s => s.Store));
-        Assert.False(chart.TableHost.IsVisible);
-
-        chart.Table = KlyChartTable.Visible;
-        chart.XLabel = "Month";
-
-        Assert.True(chart.TableHost.IsVisible);
-        var texts = TableTexts(chart);
-        Assert.Equal(["Month", "Online", "store", "Jan", "10", "4", "Feb", "20", "8", "Mar", "30", ""], texts);
-    }
-
-    [Fact]
-    public void A_toggled_table_opens_with_its_button()
-    {
-        var chart = Make();
-        chart.Table = KlyChartTable.Toggle;
-
-        var table = chart.TableHost.Children.OfType<Border>().Single();
-        Assert.False(table.IsVisible);
-
-        chart.TableHost.Children.OfType<ChatDataTapArea>().Single().SendTap();
-        Assert.True(chart.TableHost.Children.OfType<Border>().Single().IsVisible);
-        chart.TableHost.Children.OfType<ChatDataTapArea>().Single().SendTap();
-        Assert.False(chart.TableHost.Children.OfType<Border>().Single().IsVisible);
-    }
-
-    private static List<string> TableTexts(KlyChart<Sale, string> chart)
-    {
-        var border = chart.TableHost.Children.OfType<Border>().Single();
-        var grid = (Grid)((ScrollView)border.Content!).Content!;
-        return grid.Children.Cast<Label>().Select(l => l.Text).ToList();
-    }
-
-    [Fact]
-    public void The_hidden_table_is_replaced_by_the_description()
-    {
-        var chart = Make();
-
-        Assert.Empty(chart.TableHost.Children);
-        Assert.NotEmpty(SemanticProperties.GetDescription(chart.Canvas)!);
-    }
-
-    [Fact]
-    public void A_property_change_redraws_the_model()
-    {
-        var chart = Make();
-        var model = chart.Model;
-
-        chart.Stacked = true;
-        chart.Curve = KlyChartCurve.Monotone;
-        chart.Points = true;
-
-        Assert.NotSame(model, chart.Model);
-        Assert.True(chart.Model.Stacked);
-        Assert.Equal(KlyChartCurve.Monotone, chart.Model.Curve);
-        Assert.True(chart.Model.Points);
-    }
-
-    [Fact]
-    public void A_canvas_without_a_size_picks_nothing()
-    {
-        var chart = Make();
-        var picks = 0;
-        chart.Selected += (_, _) => picks++;
-
-        chart.Canvas.TouchAt(new PointF(10, 10), true);
-
-        Assert.Equal(0, picks);
-        Assert.Equal(-1, chart.Canvas.ActiveRow);
     }
 }
 
@@ -2218,237 +1645,5 @@ public class TableTests
 
         Assert.Empty(table.Body.Children);
         Assert.False(table.MoreButton.IsVisible);
-    }
-}
-
-/// <summary>An <see cref="ICanvas"/> that records its calls: a drawing runs end to end with no platform, and the test reads what was drawn.</summary>
-public class RecordingCanvas : DispatchProxy
-{
-    public List<(string Method, object?[] Args)> Calls { get; } = [];
-
-    public static (ICanvas Canvas, RecordingCanvas Recorder) Create()
-    {
-        var canvas = Create<ICanvas, RecordingCanvas>();
-        return (canvas, (RecordingCanvas)(object)canvas);
-    }
-
-    public IEnumerable<string> Texts => Calls.Where(c => c.Method == nameof(ICanvas.DrawString) && c.Args[0] is string).Select(c => (string)c.Args[0]!);
-
-    public int Count(string method) => Calls.Count(c => c.Method == method);
-
-    protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
-    {
-        Calls.Add((targetMethod!.Name, args ?? []));
-        return targetMethod.ReturnType.IsValueType && targetMethod.ReturnType != typeof(void) ? Activator.CreateInstance(targetMethod.ReturnType) : null;
-    }
-}
-
-public class ChartDrawingTests
-{
-    private sealed record Sale(string Month, double? Online, double? Store);
-
-    private static readonly Sale[] Sales = [new("Jan", 10, 4), new("Feb", 20, 8), new("Mar", 30, null)];
-
-    private static KlyChart<Sale, string> Make(KlyChartType type, bool second = false)
-    {
-        var categories = new List<KlyChartCategory<Sale>> { new("online", s => s.Online) { Label = "Online" } };
-        if (second) categories.Add(new("store", s => s.Store));
-        return new KlyChart<Sale, string> { Data = Sales, Index = s => s.Month, Categories = categories, Type = type, Culture = CultureInfo.InvariantCulture };
-    }
-
-    private static RecordingCanvas Draw(KlyChart<Sale, string> chart, int activeRow = -1)
-    {
-        var (canvas, recorder) = RecordingCanvas.Create();
-        chart.Canvas.ActiveRow = activeRow;
-        chart.Canvas.Draw(canvas, new RectF(0, 0, 400, 300));
-        return recorder;
-    }
-
-    [Fact]
-    public void A_line_chart_draws_the_grid_the_labels_and_a_line_per_series()
-    {
-        var recorder = Draw(Make(KlyChartType.Line, true));
-
-        Assert.True(recorder.Count(nameof(ICanvas.DrawLine)) >= 5);
-        Assert.Equal(2, recorder.Count(nameof(ICanvas.DrawPath)));
-        Assert.Contains("Jan", recorder.Texts);
-        Assert.Contains("Mar", recorder.Texts);
-        Assert.Contains("30", recorder.Texts);
-        Assert.Contains("0", recorder.Texts);
-    }
-
-    [Fact]
-    public void Series_differ_by_dash_without_color()
-    {
-        var recorder = Draw(Make(KlyChartType.Line, true));
-
-        var dashes = recorder.Calls.Where(c => c.Method == "set_StrokeDashPattern").Select(c => c.Args[0] as float[]).ToList();
-        Assert.Contains(dashes, d => d is null);
-        Assert.Contains(dashes, d => d is [7, 4]);
-    }
-
-    [Fact]
-    public void An_area_chart_fills_the_area_and_draws_the_line()
-    {
-        var recorder = Draw(Make(KlyChartType.Area));
-
-        Assert.Equal(1, recorder.Count(nameof(ICanvas.FillPath)));
-        Assert.Equal(1, recorder.Count(nameof(ICanvas.DrawPath)));
-    }
-
-    [Fact]
-    public void A_bar_chart_fills_and_outlines_each_bar_and_the_second_series_gets_a_hatch()
-    {
-        var recorder = Draw(Make(KlyChartType.Bar, true));
-
-        // Three bars and two (the third has no store value): five fills, five outlines.
-        Assert.Equal(5, recorder.Count(nameof(ICanvas.FillPath)));
-        Assert.Equal(5, recorder.Count(nameof(ICanvas.DrawPath)));
-        Assert.True(recorder.Count(nameof(ICanvas.ClipPath)) >= 2);
-    }
-
-    [Fact]
-    public void A_donut_draws_a_slice_per_row_and_the_active_one_is_lighter()
-    {
-        var recorder = Draw(Make(KlyChartType.Donut), activeRow: 1);
-
-        Assert.Equal(3, recorder.Count(nameof(ICanvas.FillPath)));
-        Assert.Equal(3, recorder.Count(nameof(ICanvas.DrawPath)));
-    }
-
-    [Fact]
-    public void The_axis_titles_and_the_horizontal_layout_are_drawn()
-    {
-        var chart = Make(KlyChartType.Bar);
-        chart.Horizontal = true;
-        chart.XLabel = "Month";
-        chart.YLabel = "Sales";
-        var recorder = Draw(chart);
-
-        Assert.Contains("Month", recorder.Texts);
-        Assert.Contains("Sales", recorder.Texts);
-        Assert.Contains("Jan", recorder.Texts);
-    }
-
-    [Fact]
-    public void The_grid_and_the_axes_can_be_left_out()
-    {
-        var chart = Make(KlyChartType.Line);
-        chart.Grid = false;
-        chart.XAxis = false;
-        chart.YAxis = false;
-        var recorder = Draw(chart);
-
-        Assert.Equal(0, recorder.Count(nameof(ICanvas.DrawLine)));
-        Assert.Empty(recorder.Texts);
-        Assert.Equal(1, recorder.Count(nameof(ICanvas.DrawPath)));
-    }
-
-    [Fact]
-    public void A_tooltip_names_the_row_and_each_value_while_a_row_is_active()
-    {
-        var chart = Make(KlyChartType.Bar, true);
-
-        Assert.DoesNotContain("Online", Draw(chart).Texts);
-        var recorder = Draw(chart, activeRow: 1);
-        Assert.Equal(2, recorder.Texts.Count(t => t == "Feb"));
-        Assert.Contains("Online", recorder.Texts);
-        Assert.Contains("store", recorder.Texts);
-        Assert.Contains("20", recorder.Texts);
-        Assert.Contains("8", recorder.Texts);
-
-        chart.Tooltip = false;
-        Assert.Single(Draw(chart, activeRow: 1).Texts, t => t == "Feb");
-    }
-
-    [Fact]
-    public void A_line_chart_marks_the_active_row_and_every_value_with_points()
-    {
-        var chart = Make(KlyChartType.Line, true);
-        var none = Draw(chart).Count(nameof(ICanvas.FillPath));
-        var active = Draw(chart, activeRow: 1).Count(nameof(ICanvas.FillPath));
-        chart.Points = true;
-        var all = Draw(chart).Count(nameof(ICanvas.FillPath));
-
-        Assert.Equal(0, none);
-        Assert.Equal(2, active);
-        Assert.Equal(5, all);
-    }
-
-    [Fact]
-    public void Nothing_is_drawn_for_a_funnel_an_empty_chart_or_a_chart_without_series()
-    {
-        Assert.Empty(Draw(Make(KlyChartType.Funnel)).Calls);
-
-        var empty = Make(KlyChartType.Line);
-        empty.Data = [];
-        Assert.Equal(0, Draw(empty).Count(nameof(ICanvas.DrawPath)));
-
-        var bare = new KlyChart<Sale, string>();
-        Assert.Empty(Draw(bare).Calls);
-    }
-
-    [Fact]
-    public void Data_that_is_all_gaps_still_draws_without_failing()
-    {
-        var chart = new KlyChart<Sale, string>
-        {
-            Data = new Sale[] { new("a", null, null), new("b", null, null) },
-            Index = s => s.Month,
-            Categories = [new("online", s => s.Online)],
-            Type = KlyChartType.Area,
-        };
-
-        Assert.Equal(0, Draw(chart).Count(nameof(ICanvas.FillPath)));
-    }
-
-    [Fact]
-    public void A_touch_activates_the_row_and_a_lift_reports_the_pick_with_the_series_under_it()
-    {
-        var chart = Make(KlyChartType.Bar, true);
-        var picks = new List<KlyChartSelectEventArgs<Sale, string>>();
-        chart.Selected += (_, e) => picks.Add(e);
-        var layout = chart.Canvas.LayoutFor(400, 300);
-        var bar = layout.Series[1].Bars[1];
-        var point = new PointF((float)(bar.X + bar.Width / 2), (float)(bar.Y + bar.Height / 2));
-
-        chart.Canvas.TouchAt(point, false, new Size(400, 300));
-        Assert.Equal(1, chart.Canvas.ActiveRow);
-        Assert.Empty(picks);
-
-        chart.Canvas.TouchAt(point, true, new Size(400, 300));
-        var pick = Assert.Single(picks);
-        Assert.Equal((1, "Feb", "store", 8d), (pick.Row, pick.Index, pick.SeriesKey, pick.Value));
-
-        chart.Canvas.TouchAt(new PointF(1, 1), true, new Size(400, 300));
-        Assert.Equal(-1, chart.Canvas.ActiveRow);
-        Assert.Single(picks);
-    }
-
-    [Fact]
-    public void A_touch_on_a_donut_slice_names_the_slice()
-    {
-        var chart = Make(KlyChartType.Donut);
-        var picks = new List<KlyChartSelectEventArgs<Sale, string>>();
-        chart.Selected += (_, e) => picks.Add(e);
-        var layout = chart.Canvas.LayoutFor(300, 300);
-        var mid = (layout.Radius + layout.InnerRadius) / 2;
-
-        chart.Canvas.TouchAt(new PointF((float)layout.CenterX, (float)(layout.CenterY + mid)), true, new Size(300, 300));
-
-        var pick = Assert.Single(picks);
-        Assert.Equal("Mar", pick.Index);
-        Assert.Equal("online", pick.SeriesKey);
-    }
-
-    [Fact]
-    public void A_new_model_resets_the_active_row()
-    {
-        var chart = Make(KlyChartType.Line);
-        chart.Canvas.ActiveRow = 2;
-
-        chart.Stacked = true;
-
-        Assert.Equal(-1, chart.Canvas.ActiveRow);
     }
 }

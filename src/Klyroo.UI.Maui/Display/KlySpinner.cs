@@ -16,7 +16,7 @@ public class KlySpinner : HorizontalStackLayout
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlySpinner), KlySize.Md, propertyChanged: (b, _, _) => ((KlySpinner)b).ApplyStyle());
 
     private readonly ActivityIndicator _indicator = new() { VerticalOptions = LayoutOptions.Center };
-    private readonly Label _label = DisplayParts.NewLabel(14, KlyTheme.TextMuted);
+    private readonly Label _label = DisplayParts.NewLabel(14, KlyMauiTheme.TextMuted);
 
     /// <summary>Creates a spinner.</summary>
     public KlySpinner()
@@ -48,7 +48,7 @@ public class KlySpinner : HorizontalStackLayout
 
     private void ApplyStyle()
     {
-        _indicator.SetThemeColor(ActivityIndicator.ColorProperty, KlyTheme.Resolve(Color).Text);
+        _indicator.SetThemeColor(ActivityIndicator.ColorProperty, KlyMauiTheme.Resolve(Color).Text);
         var (side, text) = Size switch
         {
             KlySize.Xs => (16d, 12d),

@@ -34,22 +34,22 @@ internal static class OptionValue
     public static bool IsText<T>() => typeof(T) == typeof(string);
 
     /// <summary>The value for the text the browser reported: the option that has that text, else, for strings, the text itself, else the empty value (null, or the default of a value type).</summary>
-    public static T? FromKey<T>(string? key, IEnumerable<IKlySelectItem> items)
+    public static T? FromKey<T>(string? key, IEnumerable<IKlySelectItem<T>> items)
     {
         if (string.IsNullOrEmpty(key)) return default;
-        return TryFind<T>(key, items, out var value) ? value : IsText<T>() ? (T)(object)key : default;
+        return TryFind(key, items, out var value) ? value : IsText<T>() ? (T)(object)key : default;
     }
 
     /// <summary>Whether an option has that text, and its value if so.</summary>
-    public static bool TryFind<T>(string? key, IEnumerable<IKlySelectItem> items, out T? value)
+    public static bool TryFind<T>(string? key, IEnumerable<IKlySelectItem<T>> items, out T? value)
     {
         if (!string.IsNullOrEmpty(key))
         {
             foreach (var item in items)
             {
-                if (Key(item.BoxedValue) == key)
+                if (Key(item.Value) == key)
                 {
-                    value = Cast<T>(item.BoxedValue);
+                    value = item.Value;
                     return true;
                 }
             }
@@ -57,14 +57,6 @@ internal static class OptionValue
         value = default;
         return false;
     }
-
-    /// <summary>The value of an option as the type the control is bound to. An option of another type is a mistake of the caller, said plainly.</summary>
-    public static T? Cast<T>(object? value) => value switch
-    {
-        null => default,
-        T typed => typed,
-        _ => throw new InvalidOperationException($"An option has a value of type {value.GetType().Name} but the control is bound to {typeof(T).Name}: build the options with KlySelectItem<{typeof(T).Name}>."),
-    };
 
     /// <summary>Whether two values are the same option: they have the same <see cref="Key{T}"/>.</summary>
     public static bool Same<T>(T? a, T? b) => Key(a) == Key(b);

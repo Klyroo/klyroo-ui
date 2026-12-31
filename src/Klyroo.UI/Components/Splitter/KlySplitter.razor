@@ -10,7 +10,7 @@
              sizes="@string.Join(',', _sizes.Select(s => s.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)))"
              orientation="@_orientation"
              step="@Step.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-             data-color="@Color.Value"
+             data-color="@EffectiveColor.Value"
              class="@_slots["root"]"
              @onklychange="ChangeHandler"
              @onklychange:stopPropagation="true"
@@ -58,8 +58,8 @@
     /// <summary>
     /// Semantic color of the splitter: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>
     /// Per-instance class overrides of the slots of the splitter, see <see cref="SplitterUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -76,7 +76,7 @@
         _id ??= NewId("splitter");
         _orientation = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal";
         _sizes = Sizes is { } given && given.Count == Panels.Count ? [.. given] : InitialSizes();
-        _slots = ResolveSlots(Options.Splitter, new Dictionary<string, string?> { ["orientation"] = _orientation }, Ui, "root");
+        _slots = ResolveSlots(Options.Splitter, Ui, "root", ("orientation", _orientation));
     }
 
     private double[] InitialSizes()

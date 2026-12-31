@@ -10,7 +10,7 @@ public class KlyToggle : Border, IInputsFieldTarget
     /// <summary>Identifies <see cref="Icon"/>.</summary>
     public static readonly BindableProperty IconProperty = BindableProperty.Create(nameof(Icon), typeof(View), typeof(KlyToggle), null, propertyChanged: (b, o, v) => ((KlyToggle)b).ShowIcon((View?)o, (View?)v));
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ToggleVariant), typeof(KlyToggle), ToggleVariant.Outline, propertyChanged: (b, _, _) => ((KlyToggle)b).ApplyStyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyToggleVariant), typeof(KlyToggle), KlyToggleVariant.Outline, propertyChanged: (b, _, _) => ((KlyToggle)b).ApplyStyle());
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyToggle), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyToggle)b).ApplyStyle());
     /// <summary>Identifies <see cref="Size"/>.</summary>
@@ -23,7 +23,7 @@ public class KlyToggle : Border, IInputsFieldTarget
     /// <summary>Creates a toggle.</summary>
     public KlyToggle()
     {
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         HorizontalOptions = LayoutOptions.Start;
         _row.Children.Add(_label);
         Content = _row;
@@ -47,7 +47,7 @@ public class KlyToggle : Border, IInputsFieldTarget
     public View? Icon { get => (View?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
 
     /// <summary>Look of the toggle: <c>Outline</c>, <c>Soft</c> or <c>Ghost</c>.</summary>
-    public ToggleVariant Variant { get => (ToggleVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyToggleVariant Variant { get => (KlyToggleVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color of the pressed state.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
@@ -110,16 +110,16 @@ public class KlyToggle : Border, IInputsFieldTarget
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var pressed = Value;
         var (background, text, stroke, thickness) = (Variant, pressed) switch
         {
-            (ToggleVariant.Outline, false) => (KlyTheme.Background, KlyTheme.Text, KlyTheme.BorderAccented, 1d),
-            (ToggleVariant.Outline, true) => (set.Fill.WithAlpha(0.15f), set.Text, set.Text.WithAlpha(0.75f), 1d),
-            (ToggleVariant.Soft, false) => (KlyTheme.BackgroundElevated, KlyTheme.Text, KlyThemeColor.Transparent, 0d),
-            (ToggleVariant.Soft, true) => (set.Fill.WithAlpha(0.2f), set.Text, set.Text.WithAlpha(0.75f), 1d),
-            (ToggleVariant.Ghost, false) => (KlyThemeColor.Transparent, KlyTheme.TextMuted, KlyThemeColor.Transparent, 0d),
-            (ToggleVariant.Ghost, true) => (set.Fill.WithAlpha(0.15f), set.Text, set.Text.WithAlpha(0.75f), 1d),
+            (KlyToggleVariant.Outline, false) => (KlyMauiTheme.Background, KlyMauiTheme.Text, KlyMauiTheme.BorderAccented, 1d),
+            (KlyToggleVariant.Outline, true) => (set.Fill.WithAlpha(0.15f), set.Text, set.Text.WithAlpha(0.75f), 1d),
+            (KlyToggleVariant.Soft, false) => (KlyMauiTheme.BackgroundElevated, KlyMauiTheme.Text, KlyThemeColor.Transparent, 0d),
+            (KlyToggleVariant.Soft, true) => (set.Fill.WithAlpha(0.2f), set.Text, set.Text.WithAlpha(0.75f), 1d),
+            (KlyToggleVariant.Ghost, false) => (KlyThemeColor.Transparent, KlyMauiTheme.TextMuted, KlyThemeColor.Transparent, 0d),
+            (KlyToggleVariant.Ghost, true) => (set.Fill.WithAlpha(0.15f), set.Text, set.Text.WithAlpha(0.75f), 1d),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         };
         this.SetThemeColor(BackgroundColorProperty, background);

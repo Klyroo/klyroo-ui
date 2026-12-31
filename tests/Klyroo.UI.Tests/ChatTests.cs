@@ -58,7 +58,7 @@ public class ChatTests : KlyrooTestContext
     public void Attachment_image_gets_a_preview_and_a_thumbnail_keeps_its_name_for_screen_readers_only()
     {
         var cut = Render<KlyChatAttachment>(p => p.Add(a => a.Name, "sunset.png").Add(a => a.Type, "image/png").Add(a => a.Url, "/sunset.png")
-            .Add(a => a.Variant, ChatAttachmentVariant.Thumbnail));
+            .Add(a => a.Variant, KlyChatAttachmentVariant.Thumbnail));
 
         var image = cut.Find("img");
         Assert.Equal("/sunset.png", image.GetAttribute("src"));
@@ -78,8 +78,8 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Attachment_uploading_is_busy_and_says_so_and_error_shows_the_reason()
     {
-        var uploading = Render<KlyChatAttachment>(p => p.Add(a => a.Name, "big.zip").Add(a => a.Status, ChatAttachmentStatus.Uploading));
-        var failed = Render<KlyChatAttachment>(p => p.Add(a => a.Name, "bad.csv").Add(a => a.Status, ChatAttachmentStatus.Error)
+        var uploading = Render<KlyChatAttachment>(p => p.Add(a => a.Name, "big.zip").Add(a => a.Status, KlyChatAttachmentStatus.Uploading));
+        var failed = Render<KlyChatAttachment>(p => p.Add(a => a.Name, "bad.csv").Add(a => a.Status, KlyChatAttachmentStatus.Error)
             .Add(a => a.Description, "Too large"));
 
         var root = uploading.Find("[data-status=uploading]");
@@ -95,7 +95,7 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Message_user_sits_on_the_right_with_a_soft_surface_and_is_named_after_its_author()
     {
-        var cut = Render<KlyChatMessage>(p => p.Add(m => m.Role, ChatRole.User).Add(m => m.Text, "Hello"));
+        var cut = Render<KlyChatMessage>(p => p.Add(m => m.Role, KlyChatRole.User).Add(m => m.Text, "Hello"));
 
         var article = cut.Find("article");
         Assert.Equal("user", article.GetAttribute("data-role"));
@@ -120,8 +120,8 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Message_side_and_variant_override_the_defaults_of_the_role()
     {
-        var cut = Render<KlyChatMessage>(p => p.Add(m => m.Role, ChatRole.User).Add(m => m.Side, ChatSide.Left)
-            .Add(m => m.Variant, ChatMessageVariant.Solid).Add(m => m.Text, "x"));
+        var cut = Render<KlyChatMessage>(p => p.Add(m => m.Role, KlyChatRole.User).Add(m => m.Side, KlyChatSide.Left)
+            .Add(m => m.Variant, KlyChatMessageVariant.Solid).Add(m => m.Text, "x"));
 
         Assert.Contains("justify-start", cut.Find("article").ClassList);
         Assert.Contains("bg-(--kly-color)", cut.Find("[data-kly-chat-content]").ClassList);
@@ -215,11 +215,11 @@ public class ChatTests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(ChatStatus.Idle, false)]
-    [InlineData(ChatStatus.Submitted, true)]
-    [InlineData(ChatStatus.Streaming, true)]
-    [InlineData(ChatStatus.Error, false)]
-    public void Messages_shows_the_typing_indicator_while_an_answer_is_pending_or_arriving(ChatStatus status, bool indicator)
+    [InlineData(KlyChatStatus.Idle, false)]
+    [InlineData(KlyChatStatus.Submitted, true)]
+    [InlineData(KlyChatStatus.Streaming, true)]
+    [InlineData(KlyChatStatus.Error, false)]
+    public void Messages_shows_the_typing_indicator_while_an_answer_is_pending_or_arriving(KlyChatStatus status, bool indicator)
     {
         var cut = Render<KlyChatMessages>(p => p.Add(m => m.Status, status));
 
@@ -235,8 +235,8 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Messages_error_status_shows_an_alert_that_can_be_replaced()
     {
-        var plain = Render<KlyChatMessages>(p => p.Add(m => m.Status, ChatStatus.Error));
-        var custom = Render<KlyChatMessages>(p => p.Add(m => m.Status, ChatStatus.Error).Add(m => m.Error, "The model is down."));
+        var plain = Render<KlyChatMessages>(p => p.Add(m => m.Status, KlyChatStatus.Error));
+        var custom = Render<KlyChatMessages>(p => p.Add(m => m.Status, KlyChatStatus.Error).Add(m => m.Error, "The model is down."));
 
         Assert.Equal("Something went wrong. Try again.", plain.Find("[role=alert]").TextContent.Trim());
         Assert.Equal("The model is down.", custom.Find("[role=alert]").TextContent.Trim());
@@ -246,7 +246,7 @@ public class ChatTests : KlyrooTestContext
     public void Messages_texts_come_from_the_strings()
     {
         using var localized = new LocalizedContext();
-        var cut = localized.Render<KlyChatMessages>(p => p.Add(m => m.Status, ChatStatus.Submitted));
+        var cut = localized.Render<KlyChatMessages>(p => p.Add(m => m.Status, KlyChatStatus.Submitted));
 
         Assert.Equal("Conversation FR", cut.Find("[role=log]").GetAttribute("aria-label"));
         Assert.Contains("Reponse en cours", cut.Find("[data-slot=typing-status]").TextContent);
@@ -370,7 +370,7 @@ public class ChatTests : KlyrooTestContext
     public void Prompt_does_not_deliver_while_busy_or_disabled()
     {
         var received = new List<string>();
-        var busy = Render<KlyChatPrompt>(p => p.Add(x => x.Status, ChatStatus.Streaming).Add(x => x.OnSubmit, (string text) => received.Add(text)));
+        var busy = Render<KlyChatPrompt>(p => p.Add(x => x.Status, KlyChatStatus.Streaming).Add(x => x.OnSubmit, (string text) => received.Add(text)));
         var disabled = Render<KlyChatPrompt>(p => p.Add(x => x.Disabled, true).Add(x => x.OnSubmit, (string text) => received.Add(text)));
 
         busy.Find("[data-kly-chat-sink]").TriggerEvent("onklychange", new KlyChangeEventArgs { Value = "x", Sequence = 1 });
@@ -426,10 +426,10 @@ public class ChatTests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(ChatStatus.Submitted, "Stop")]
-    [InlineData(ChatStatus.Streaming, "Stop")]
-    [InlineData(ChatStatus.Error, "Retry")]
-    public void Submit_other_statuses_are_plain_buttons_that_stop_or_retry(ChatStatus status, string name)
+    [InlineData(KlyChatStatus.Submitted, "Stop")]
+    [InlineData(KlyChatStatus.Streaming, "Stop")]
+    [InlineData(KlyChatStatus.Error, "Retry")]
+    public void Submit_other_statuses_are_plain_buttons_that_stop_or_retry(KlyChatStatus status, string name)
     {
         var stopped = 0;
         var reloaded = 0;
@@ -440,7 +440,7 @@ public class ChatTests : KlyrooTestContext
         Assert.Equal("button", button.GetAttribute("type"));
         Assert.Equal(name, button.GetAttribute("aria-label"));
         button.Click();
-        Assert.Equal(status == ChatStatus.Error ? (0, 1) : (1, 0), (stopped, reloaded));
+        Assert.Equal(status == KlyChatStatus.Error ? (0, 1) : (1, 0), (stopped, reloaded));
     }
 
     [Fact]
@@ -451,7 +451,7 @@ public class ChatTests : KlyrooTestContext
         var cut = Render<KlyChatPromptSubmit>(p => p.Add(s => s.OnStop, () => { }).Add(s => s.OnReload, () => { }));
         var first = cut.FindComponent<KlyButton>().Instance;
 
-        foreach (var status in new[] { ChatStatus.Submitted, ChatStatus.Streaming, ChatStatus.Error, ChatStatus.Idle })
+        foreach (var status in new[] { KlyChatStatus.Submitted, KlyChatStatus.Streaming, KlyChatStatus.Error, KlyChatStatus.Idle })
         {
             cut.Render(p => p.Add(s => s.Status, status).Add(s => s.OnStop, () => { }).Add(s => s.OnReload, () => { }));
 
@@ -462,7 +462,7 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Submit_error_without_a_retry_handler_is_the_send_button()
     {
-        var cut = Render<KlyChatPromptSubmit>(p => p.Add(s => s.Status, ChatStatus.Error));
+        var cut = Render<KlyChatPromptSubmit>(p => p.Add(s => s.Status, KlyChatStatus.Error));
 
         var button = cut.Find("button");
         Assert.Equal("submit", button.GetAttribute("type"));
@@ -471,9 +471,9 @@ public class ChatTests : KlyrooTestContext
     }
 
     [Theory]
-    [InlineData(ChatStatus.Submitted)]
-    [InlineData(ChatStatus.Streaming)]
-    public void Submit_stop_without_a_stop_handler_is_disabled(ChatStatus status)
+    [InlineData(KlyChatStatus.Submitted)]
+    [InlineData(KlyChatStatus.Streaming)]
+    public void Submit_stop_without_a_stop_handler_is_disabled(KlyChatStatus status)
     {
         var cut = Render<KlyChatPromptSubmit>(p => p.Add(s => s.Status, status));
 
@@ -485,7 +485,7 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Submit_follows_the_status_of_the_prompt_around_it()
     {
-        var cut = Render<KlyChatPrompt>(p => p.Add(x => x.Status, ChatStatus.Streaming));
+        var cut = Render<KlyChatPrompt>(p => p.Add(x => x.Status, KlyChatStatus.Streaming));
 
         var button = cut.Find("[data-slot=trailing] button");
         Assert.Equal("Stop", button.GetAttribute("aria-label"));
@@ -496,7 +496,7 @@ public class ChatTests : KlyrooTestContext
     public void Submit_stop_goes_through_the_prompt_callback()
     {
         var stopped = 0;
-        var cut = Render<KlyChatPrompt>(p => p.Add(x => x.Status, ChatStatus.Streaming).Add(x => x.OnStop, () => stopped++));
+        var cut = Render<KlyChatPrompt>(p => p.Add(x => x.Status, KlyChatStatus.Streaming).Add(x => x.OnStop, () => stopped++));
 
         cut.Find("[data-slot=trailing] button").Click();
 
@@ -622,7 +622,7 @@ public class ChatTests : KlyrooTestContext
     public void Reasoning_chevron_position_follows_the_parameter()
     {
         var trailing = Render<KlyChatReasoning>();
-        var leading = Render<KlyChatReasoning>(p => p.Add(r => r.Chevron, ChatChevron.Leading));
+        var leading = Render<KlyChatReasoning>(p => p.Add(r => r.Chevron, KlyChatChevron.Leading));
 
         Assert.Equal("svg", trailing.Find("button").LastElementChild!.LocalName);
         Assert.Equal("svg", leading.Find("button").FirstElementChild!.LocalName);
@@ -690,7 +690,7 @@ public class ChatTests : KlyrooTestContext
     [Fact]
     public void Tool_card_variant_changes_the_surface()
     {
-        var cut = Render<KlyChatTool>(p => p.Add(t => t.Text, "x").Add(t => t.Variant, ChatToolVariant.Card).Add(t => t.ChildContent, "<p>y</p>"));
+        var cut = Render<KlyChatTool>(p => p.Add(t => t.Text, "x").Add(t => t.Variant, KlyChatToolVariant.Card).Add(t => t.ChildContent, "<p>y</p>"));
 
         Assert.Contains("ring-inset", cut.Find("kly-chat-disclosure").ClassList);
     }
@@ -745,18 +745,18 @@ public class ChatTests : KlyrooTestContext
 
 
     [Theory]
-    [InlineData(ChatStatus.Idle)]
-    [InlineData(ChatStatus.Submitted)]
-    public void Messages_typing_status_region_is_always_rendered_and_filled_when_busy(ChatStatus status)
+    [InlineData(KlyChatStatus.Idle)]
+    [InlineData(KlyChatStatus.Submitted)]
+    public void Messages_typing_status_region_is_always_rendered_and_filled_when_busy(KlyChatStatus status)
     {
-        var cut = Render<KlyChatMessages>(p => p.Add(m => m.Status, ChatStatus.Idle));
+        var cut = Render<KlyChatMessages>(p => p.Add(m => m.Status, KlyChatStatus.Idle));
         var region = cut.Find("[data-slot=typing-status]");
         Assert.Equal("status", region.GetAttribute("role"));
         Assert.Equal("", region.TextContent.Trim());
 
         cut.Render(p => p.Add(m => m.Status, status));
 
-        var expected = status == ChatStatus.Idle ? "" : "Assistant is responding";
+        var expected = status == KlyChatStatus.Idle ? "" : "Assistant is responding";
         Assert.Equal(expected, cut.Find("[data-slot=typing-status]").TextContent.Trim());
     }
 }

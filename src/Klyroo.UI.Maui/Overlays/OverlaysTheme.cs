@@ -1,6 +1,6 @@
 namespace Klyroo.UI.Maui;
 
-/// <summary>Colors of the overlay surfaces that are not in <see cref="KlyTheme"/>: the web <c>--klyroo-bg-overlay</c> token and the fixed scrim of the web theme.</summary>
+/// <summary>Colors of the overlay surfaces that are not in <see cref="KlyMauiTheme"/>: the web <c>--klyroo-bg-overlay</c> token and the fixed scrim of the web theme.</summary>
 internal static class OverlaysTheme
 {
     /// <summary>Background of panels, menus and toasts (the <c>bg-overlay</c> token of the web library).</summary>
@@ -16,7 +16,7 @@ internal static class OverlaysTheme
     public static void ApplySurface(this Border border, double radius)
     {
         border.SetThemeColor(VisualElement.BackgroundColorProperty, Surface);
-        border.SetStroke(KlyTheme.Border);
+        border.SetStroke(KlyMauiTheme.Border);
         border.StrokeThickness = 1;
         border.SetRadius(radius);
         border.Shadow = new Shadow { Brush = new SolidColorBrush(Shadow.Light), Offset = new Point(0, 4), Radius = 12, Opacity = 0.25f };

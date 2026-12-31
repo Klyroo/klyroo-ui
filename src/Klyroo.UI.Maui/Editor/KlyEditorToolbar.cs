@@ -10,7 +10,7 @@ public class KlyEditorToolbar : Border
     /// <summary>Identifies <see cref="Items"/>.</summary>
     public static readonly BindableProperty ItemsProperty = BindableProperty.Create(nameof(Items), typeof(IReadOnlyList<EditorToolbarItem>), typeof(KlyEditorToolbar), null, propertyChanged: (b, _, _) => ((KlyEditorToolbar)b).Rebuild());
     /// <summary>Identifies <see cref="Layout"/>.</summary>
-    public static readonly BindableProperty LayoutProperty = BindableProperty.Create(nameof(Layout), typeof(EditorToolbarLayout), typeof(KlyEditorToolbar), EditorToolbarLayout.Fixed, propertyChanged: (b, _, _) => ((KlyEditorToolbar)b).Rebuild());
+    public static readonly BindableProperty LayoutProperty = BindableProperty.Create(nameof(Layout), typeof(KlyEditorToolbarLayout), typeof(KlyEditorToolbar), KlyEditorToolbarLayout.Fixed, propertyChanged: (b, _, _) => ((KlyEditorToolbar)b).Rebuild());
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyEditorToolbar), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyEditorToolbar)b).ApplyStyle());
     /// <summary>Identifies <see cref="Size"/>.</summary>
@@ -37,9 +37,9 @@ public class KlyEditorToolbar : Border
         Padding = new Thickness(0);
         SemanticProperties.SetDescription(this, DefaultLabel);
 
-        _linkForm.Submitted += (_, address) => Submit(EditorAction.Link, address, _linkForm);
-        _linkForm.Removed += (_, _) => Submit(EditorAction.Link, "", _linkForm);
-        _imageForm.Submitted += (_, address) => Submit(EditorAction.Image, address, _imageForm);
+        _linkForm.Submitted += (_, address) => Submit(KlyEditorAction.Link, address, _linkForm);
+        _linkForm.Removed += (_, _) => Submit(KlyEditorAction.Link, "", _linkForm);
+        _imageForm.Submitted += (_, address) => Submit(KlyEditorAction.Image, address, _imageForm);
         Rebuild();
     }
 
@@ -47,7 +47,7 @@ public class KlyEditorToolbar : Border
     public IReadOnlyList<EditorToolbarItem>? Items { get => (IReadOnlyList<EditorToolbarItem>?)GetValue(ItemsProperty); set => SetValue(ItemsProperty, value); }
 
     /// <summary><c>Fixed</c> (always visible, above the text) or <c>Bubble</c> (shown while some text is selected).</summary>
-    public new EditorToolbarLayout Layout { get => (EditorToolbarLayout)GetValue(LayoutProperty); set => SetValue(LayoutProperty, value); }
+    public new KlyEditorToolbarLayout Layout { get => (KlyEditorToolbarLayout)GetValue(LayoutProperty); set => SetValue(LayoutProperty, value); }
 
     /// <summary>Color of pressed buttons.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
@@ -87,7 +87,7 @@ public class KlyEditorToolbar : Border
             var enabled = IsEnabled && (_owner?.CanRun(item.Action) ?? false);
             button.Update(Size, Color, pressed, enabled);
         }
-        IsVisible = Layout == EditorToolbarLayout.Fixed || (_owner?.HasSelection ?? false) || _linkForm.IsVisible || _imageForm.IsVisible;
+        IsVisible = Layout == KlyEditorToolbarLayout.Fixed || (_owner?.HasSelection ?? false) || _linkForm.IsVisible || _imageForm.IsVisible;
     }
 
     /// <inheritdoc />
@@ -101,7 +101,7 @@ public class KlyEditorToolbar : Border
 
     private void Rebuild()
     {
-        var bubble = Layout == EditorToolbarLayout.Bubble;
+        var bubble = Layout == KlyEditorToolbarLayout.Bubble;
         _row.Children.Clear();
         _buttons.Clear();
         foreach (var item in Items ?? (bubble ? EditorToolbarItem.BubbleDefaults : EditorToolbarItem.Defaults))
@@ -109,7 +109,7 @@ public class KlyEditorToolbar : Border
             if (item.IsSeparator)
             {
                 var line = new BoxView { WidthRequest = 1, HeightRequest = 20, Margin = new Thickness(4, 0), VerticalOptions = LayoutOptions.Center };
-                line.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+                line.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
                 AutomationProperties.SetIsInAccessibleTree(line, false);
                 _row.Children.Add(line);
                 continue;
@@ -127,10 +127,10 @@ public class KlyEditorToolbar : Border
         if (_owner is null) return;
         switch (item.Action)
         {
-            case EditorAction.Link:
+            case KlyEditorAction.Link:
                 Toggle(_linkForm, _imageForm, _owner.Formats.Link ?? "", _owner.Formats.Link is not null);
                 break;
-            case EditorAction.Image:
+            case KlyEditorAction.Image:
                 Toggle(_imageForm, _linkForm, "", false);
                 break;
             default:
@@ -155,10 +155,10 @@ public class KlyEditorToolbar : Border
         Refresh();
     }
 
-    private void Submit(EditorAction action, string address, EditorAddressForm form)
+    private void Submit(KlyEditorAction action, string address, EditorAddressForm form)
     {
         if (_owner is null) return;
-        if (_owner.Run(action, 0, address, _selection) || (action == EditorAction.Link && address.Length == 0))
+        if (_owner.Run(action, 0, address, _selection) || (action == KlyEditorAction.Link && address.Length == 0))
         {
             form.Close();
             _owner.FocusText();
@@ -166,28 +166,28 @@ public class KlyEditorToolbar : Border
         }
         else
         {
-            form.ShowProblem(EditorAddress.Refusal(action == EditorAction.Link ? _owner.LinkSchemes : _owner.ImageSchemes));
+            form.ShowProblem(EditorAddress.Refusal(action == KlyEditorAction.Link ? _owner.LinkSchemes : _owner.ImageSchemes));
         }
     }
 
     private void ApplyStyle()
     {
-        var bubble = Layout == EditorToolbarLayout.Bubble;
+        var bubble = Layout == KlyEditorToolbarLayout.Bubble;
         if (bubble)
         {
             // A small raised panel over the text, like the floating toolbar of the web.
-            this.SetRadius(KlyTheme.RadiusOf(1));
-            this.Apply(new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text));
+            this.SetRadius(KlyMauiTheme.RadiusOf(1));
+            this.Apply(new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text));
             Margin = new Thickness(6, 6, 6, 0);
         }
         else
         {
             // A bar with a line under it.
-            this.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.Text));
+            this.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.Text));
             Margin = new Thickness(0);
         }
         _rule.IsVisible = !bubble;
-        _rule.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+        _rule.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
         _linkForm.ApplyStyle(Color);
         _imageForm.ApplyStyle(Color);
         Refresh();

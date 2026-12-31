@@ -13,7 +13,7 @@
                     {
                         var name = period.ToString().ToLowerInvariant();
                         <KlyButton Label="@label" Size="KlySize.Sm" Color="KlyColor.Neutral" Href="@($"./?period={name}")"
-                                  Variant="@(period == _period ? ButtonVariant.Soft : ButtonVariant.Ghost)"
+                                  Variant="@(period == _period ? KlyButtonVariant.Soft : KlyButtonVariant.Ghost)"
                                   aria-current="@(period == _period ? "true" : null)" data-testid="@($"period-{name}")" />
                     }
                 </nav>
@@ -39,8 +39,18 @@
                     <p class="text-sm text-(--klyroo-text-muted)">@PeriodLabel, compared with the period before.</p>
                 </Header>
                 <ChildContent>
-                    <KlyChart Data="_revenue" Index="@(p => p.Label)" Categories="_categories" Type="KlyChartType.Area" Curve="KlyChartCurve.Monotone"
-                             Format="FormatMoney" Width="720" Height="300" AriaLabel="@($"Revenue, {PeriodLabel}, compared with the period before")" Table="KlyChartTable.Toggle" data-testid="revenue-chart" />
+                    <div data-testid="revenue-chart" class="space-y-3" aria-label="@($"Revenue, {PeriodLabel}, compared with the period before")">
+                        <KlyStat Title="Total revenue" Value="@FormatMoney(_revenue.Sum(p => p.Current))" Trend="@_revenue.Select(p => p.Current).ToList()" Surface="KlySurface.Plain" />
+                        <div class="grid grid-cols-2 gap-2 text-xs text-(--klyroo-text-muted) sm:grid-cols-4">
+                            @foreach (var point in _revenue.TakeLast(4))
+                            {
+                                <div class="rounded-md border border-(--klyroo-border) px-2.5 py-2">
+                                    <div class="truncate">@point.Label</div>
+                                    <div class="font-medium tabular-nums text-(--klyroo-text-highlighted)">@FormatMoney(point.Current)</div>
+                                </div>
+                            }
+                        </div>
+                    </div>
                 </ChildContent>
             </KlyCard>
 
@@ -50,13 +60,14 @@
                     <p class="text-sm text-(--klyroo-text-muted)">Where the orders came from.</p>
                 </Header>
                 <ChildContent>
-                    <KlyChart Data="_channels" Index="@(c => c.Channel)" Categories="_channelCategories" Type="KlyChartType.Donut"
-                             Format="FormatMoney" Height="300" Thickness="40" data-testid="channels-chart">
-                        <Center>
+                    <div data-testid="channels-chart" class="space-y-4">
+                        <div>
                             <span class="text-xl font-semibold text-(--klyroo-text-highlighted)">@FormatMoney(_channels.Sum(c => c.Revenue))</span>
-                            <span class="text-xs text-(--klyroo-text-muted)">total</span>
-                        </Center>
-                    </KlyChart>
+                            <span class="ms-1 text-xs text-(--klyroo-text-muted)">total</span>
+                        </div>
+                        <KlyBreakdown Lines="@_channels.Select(c => new KlyBreakdownLine(c.Channel) { Amount = (decimal)c.Revenue }).ToArray()"
+                                      Format="C0" Surface="KlySurface.Plain" />
+                    </div>
                 </ChildContent>
             </KlyCard>
         </div>
@@ -66,7 +77,7 @@
                 <Header>
                     <div class="flex items-center justify-between gap-3">
                         <h2 class="font-semibold text-(--klyroo-text-highlighted)">Recent sales</h2>
-                        <KlyButton Label="All customers" Href="customers" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Size="KlySize.Sm" />
+                        <KlyButton Label="All customers" Href="customers" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" Size="KlySize.Sm" />
                     </div>
                 </Header>
                 <ChildContent>
@@ -96,8 +107,16 @@
                     <p class="text-sm text-(--klyroo-text-muted)">The last two weeks.</p>
                 </Header>
                 <ChildContent>
-                    <KlyChart Data="_ordersByDay" Index="@(d => d.Day)" Categories="_orderCategories" Type="KlyChartType.Bar"
-                             Legend="false" Width="420" Height="300" Table="KlyChartTable.Toggle" data-testid="orders-chart" />
+                    <div data-testid="orders-chart" class="space-y-3">
+                        <KlyStat Title="Orders (14 days)" Value="@_ordersByDay.Sum(d => d.Orders).ToString("N0", CultureInfo.CurrentCulture)" Trend="@_ordersByDay.Select(d => (double)d.Orders).ToList()" Surface="KlySurface.Plain" />
+                        <div class="space-y-1.5">
+                            @foreach (var day in _ordersByDay.TakeLast(5))
+                            {
+                                var max = Math.Max(1, _ordersByDay.Max(d => d.Orders));
+                                <KlyMeter Label="@day.Day" Value="@day.Orders" Max="@max" DisplayValue="@day.Orders.ToString("N0", CultureInfo.CurrentCulture)" />
+                            }
+                        </div>
+                    </div>
                 </ChildContent>
             </KlyCard>
         </div>
@@ -111,16 +130,6 @@
     [
         (MetricsPeriod.Week, "7 days"), (MetricsPeriod.Month, "30 days"), (MetricsPeriod.Quarter, "12 weeks"), (MetricsPeriod.Year, "1 year"),
     ];
-
-    private static readonly KlyChartCategory<RevenuePoint>[] _categories =
-    [
-        new("current", p => p.Current) { Label = "This period" },
-        new("previous", p => p.Previous) { Label = "Period before", Color = KlyColor.Neutral },
-    ];
-
-    private static readonly KlyChartCategory<ChannelShare>[] _channelCategories = [new("revenue", c => c.Revenue) { Label = "Revenue" }];
-
-    private static readonly KlyChartCategory<DayOrders>[] _orderCategories = [new("orders", d => d.Orders) { Label = "Orders" }];
 
     private MetricsPeriod _period = MetricsPeriod.Month;
     private MetricsSummary _summary = default!;

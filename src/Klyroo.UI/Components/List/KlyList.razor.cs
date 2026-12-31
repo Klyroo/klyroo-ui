@@ -1,16 +1,5 @@
 namespace Klyroo.UI;
 
-/// <summary>The layout of a <see cref="KlyList"/>.</summary>
-public enum KlyListVariant
-{
-    /// <summary>A bullet or an icon before each item.</summary>
-    Plain,
-    /// <summary>A numbered list that marks done items and the current one.</summary>
-    Steps,
-    /// <summary>A checklist: numbered items that mark done ones and the current one.</summary>
-    Checks,
-}
-
 /// <summary>One item of a <see cref="KlyList"/>.</summary>
 /// <param name="Text">The item text. It is a link when <see cref="Href"/> is set.</param>
 public sealed record KlyListItem(string Text)

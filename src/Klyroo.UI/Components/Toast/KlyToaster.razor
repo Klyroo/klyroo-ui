@@ -31,5 +31,5 @@
     [Parameter] public ToastUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Toast, new Dictionary<string, string?>(), Ui, "viewport");
+        _slots = ResolveSlots(Options.Toast, Ui, "viewport");
 }

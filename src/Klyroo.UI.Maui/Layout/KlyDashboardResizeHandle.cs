@@ -77,7 +77,7 @@ public class KlyDashboardResizeHandle : Border
     private void ApplyStyle()
     {
         _line.WidthRequest = _dragging ? 4 : 2;
-        _line.SetThemeColor(BackgroundColorProperty, _dragging ? KlyTheme.BorderAccented : KlyTheme.Border);
+        _line.SetThemeColor(BackgroundColorProperty, _dragging ? KlyMauiTheme.BorderAccented : KlyMauiTheme.Border);
         _line.SetRadius(2);
     }
 

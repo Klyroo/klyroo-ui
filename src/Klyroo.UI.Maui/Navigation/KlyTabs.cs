@@ -8,7 +8,7 @@ public class KlyTabs : Grid
     /// <summary>Identifies <see cref="Value"/>.</summary>
     public static readonly BindableProperty ValueProperty = BindableProperty.Create(nameof(Value), typeof(string), typeof(KlyTabs), null, BindingMode.TwoWay, propertyChanged: (b, o, n) => ((KlyTabs)b).OnValueChanged((string?)o, (string?)n));
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(TabsVariant), typeof(KlyTabs), TabsVariant.Pill, propertyChanged: Rebuild);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyTabsVariant), typeof(KlyTabs), KlyTabsVariant.Pill, propertyChanged: Rebuild);
     /// <summary>Identifies <see cref="Orientation"/>.</summary>
     public static readonly BindableProperty OrientationProperty = BindableProperty.Create(nameof(Orientation), typeof(StackOrientation), typeof(KlyTabs), StackOrientation.Horizontal, propertyChanged: Rebuild);
     /// <summary>Identifies <see cref="Color"/>.</summary>
@@ -36,7 +36,7 @@ public class KlyTabs : Grid
     public string? Value { get => (string?)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
 
     /// <summary>Look of the tabs: <c>Pill</c> or <c>Link</c>.</summary>
-    public TabsVariant Variant { get => (TabsVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyTabsVariant Variant { get => (KlyTabsVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Direction of the tab buttons: <c>Horizontal</c> puts them above the panel, <c>Vertical</c> beside it.</summary>
     public StackOrientation Orientation { get => (StackOrientation)GetValue(OrientationProperty); set => SetValue(OrientationProperty, value); }
@@ -69,7 +69,7 @@ public class KlyTabs : Grid
     private void Rebuild()
     {
         var vertical = Orientation == StackOrientation.Vertical;
-        var link = Variant == TabsVariant.Link;
+        var link = Variant == KlyTabsVariant.Link;
         var items = Items;
 
         // The tab buttons share the width of a horizontal list (flex-1) and stack in a vertical one.
@@ -100,8 +100,8 @@ public class KlyTabs : Grid
             var host = new Grid();
             host.Children.Add(list);
             var line = vertical
-                ? NavigationLayout.Line(KlyTheme.Border, width: 1)
-                : NavigationLayout.Line(KlyTheme.Border, height: 1);
+                ? NavigationLayout.Line(KlyMauiTheme.Border, width: 1)
+                : NavigationLayout.Line(KlyMauiTheme.Border, height: 1);
             line.HorizontalOptions = vertical ? LayoutOptions.End : LayoutOptions.Fill;
             line.VerticalOptions = vertical ? LayoutOptions.Fill : LayoutOptions.End;
             host.Children.Add(line);
@@ -110,8 +110,8 @@ public class KlyTabs : Grid
         else
         {
             var pill = new Border { Padding = new Thickness(4), Content = list };
-            pill.SetRadius(KlyTheme.RadiusOf(1) + 2);
-            pill.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundElevated);
+            pill.SetRadius(KlyMauiTheme.RadiusOf(1) + 2);
+            pill.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundElevated);
             pill.StrokeThickness = 0;
             _listHost.Content = pill;
         }
@@ -150,8 +150,8 @@ public class KlyTabs : Grid
         SemanticProperties.SetDescription(button, item.Label);
 
         var row = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
-        if (item.Icon is { } icon) row.Children.Add(NavigationLayout.Icon(icon, KlySize.Sm, KlyTheme.TextMuted));
-        var label = NavigationLayout.TextLabel(14, KlyTheme.TextMuted);
+        if (item.Icon is { } icon) row.Children.Add(NavigationLayout.Icon(icon, KlySize.Sm, KlyMauiTheme.TextMuted));
+        var label = NavigationLayout.TextLabel(14, KlyMauiTheme.TextMuted);
         label.Text = item.Label;
         row.Children.Add(label);
 
@@ -168,7 +168,7 @@ public class KlyTabs : Grid
         {
             button.Face.Content = row;
             button.Face.Padding = new Thickness(12, 6);
-            button.Face.SetRadius(KlyTheme.RadiusOf(1));
+            button.Face.SetRadius(KlyMauiTheme.RadiusOf(1));
         }
         return button;
     }
@@ -186,14 +186,14 @@ public class KlyTabs : Grid
     {
         var items = Items;
         var current = Current;
-        var set = KlyTheme.Resolve(Color);
-        var link = Variant == TabsVariant.Link;
+        var set = KlyMauiTheme.Resolve(Color);
+        var link = Variant == KlyTabsVariant.Link;
         View? content = null;
         for (var i = 0; i < _triggers.Count && i < items.Count; i++)
         {
             var selected = ValueOf(items[i], i) == current;
             var visual = _triggers[i].Face;
-            var text = selected ? (link ? set.Text : KlyTheme.Text) : KlyTheme.TextMuted;
+            var text = selected ? (link ? set.Text : KlyMauiTheme.Text) : KlyMauiTheme.TextMuted;
             if (link)
             {
                 var underline = (BoxView)((Grid)visual.Content!).Children[1];
@@ -203,7 +203,7 @@ public class KlyTabs : Grid
             {
                 // aria-selected: the page background, the text color and an inset ring in the muted color.
                 visual.Apply(selected
-                    ? new Surface(KlyTheme.Background, KlyTheme.TextMuted, 1, text)
+                    ? new Surface(KlyMauiTheme.Background, KlyMauiTheme.TextMuted, 1, text)
                     : new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, text));
             }
             var row = (HorizontalStackLayout)(link ? ((Grid)visual.Content!).Children[0] : visual.Content!);

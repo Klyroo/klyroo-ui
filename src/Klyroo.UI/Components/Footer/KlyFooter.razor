@@ -53,5 +53,5 @@
     [Parameter] public FooterUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Footer, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Footer, Ui, "root");
 }

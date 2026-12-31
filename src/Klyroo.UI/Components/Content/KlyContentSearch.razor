@@ -92,7 +92,7 @@
     protected override void OnParametersSet()
     {
         _groups = ToGroups(Pages);
-        _palette = ResolveSlots(Options.CommandPalette, new Dictionary<string, string?>(), Ui, "root");
+        _palette = ResolveSlots(Options.CommandPalette, Ui, "root");
     }
 
     // One option, as js/content.js clones it for each page (the file icon) and each heading (the hash icon) of the index.

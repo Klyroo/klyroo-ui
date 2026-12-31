@@ -18,11 +18,11 @@ public class KlyHeading : KlyBlockBase
     /// <summary>Identifies <see cref="HeadingLevel"/>.</summary>
     public static readonly BindableProperty HeadingLevelProperty = BindableProperty.Create(nameof(HeadingLevel), typeof(int), typeof(KlyHeading), 3, propertyChanged: (b, _, v) => SemanticProperties.SetHeadingLevel(((KlyHeading)b)._title, DisplayParts.HeadingLevel((int)v)));
 
-    private readonly Label _title = DisplayParts.NewLabel(16, KlyTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.TailTruncation);
-    private readonly Label _description = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
-    private readonly Label _count = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+    private readonly Label _title = DisplayParts.NewLabel(16, KlyMauiTheme.TextHighlighted, FontAttributes.Bold, LineBreakMode.TailTruncation);
+    private readonly Label _description = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
+    private readonly Label _count = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
     private readonly Border _countPill = new() { StrokeThickness = 1, Padding = new Thickness(8, 2), VerticalOptions = LayoutOptions.Center, IsVisible = false };
-    private readonly Border _iconTile = DisplayParts.Tile(32, KlyTheme.RadiusOf(1), KlyTheme.BackgroundMuted);
+    private readonly Border _iconTile = DisplayParts.Tile(32, KlyMauiTheme.RadiusOf(1), KlyMauiTheme.BackgroundMuted);
     private readonly Border _actionHost = new() { StrokeThickness = 0, Padding = 0, VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.End };
 
     /// <summary>Creates a heading.</summary>
@@ -31,7 +31,7 @@ public class KlyHeading : KlyBlockBase
         _iconTile.Padding = new Thickness(8);
         _iconTile.IsVisible = false;
         _description.IsVisible = false;
-        _countPill.SetStroke(KlyTheme.BorderAccented);
+        _countPill.SetStroke(KlyMauiTheme.BorderAccented);
         _countPill.SetRadius(9999);
         _countPill.Content = _count;
         SemanticProperties.SetHeadingLevel(_title, DisplayParts.HeadingLevel(HeadingLevel));

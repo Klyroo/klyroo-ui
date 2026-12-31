@@ -67,7 +67,7 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("collapsible");
-        _slots = ResolveSlots(Options.Collapsible, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.Collapsible, Ui, "root");
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

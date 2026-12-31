@@ -52,6 +52,6 @@
             _bodySource = icon.Body;
             _body = new MarkupString(IconIds.Uniquify(icon.Body, ref _idSuffix));
         }
-        _slots = ResolveSlots(Options.Icon, new Dictionary<string, string?> { ["size"] = VariantValue.Of(Size) }, Ui, "base");
+        _slots = ResolveSlots(Options.Icon, Ui, "base", ("size", VariantValue.Of(Size)));
     }
 }

@@ -5,7 +5,7 @@
     A list of steps; the current one carries aria-current="step". Steps before it are completed.
     Static by default (renders in every mode). With CurrentChanged bound, steps become buttons, inert until interactive.
 *@
-<div data-color="@Color.Value" data-orientation="@_orientation" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<div data-color="@EffectiveColor.Value" data-orientation="@_orientation" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <ol aria-label="@AriaLabel" class="@_slots["list"]">
         @for (var i = 0; i < Items.Count; i++)
         {
@@ -68,11 +68,11 @@
     /// <summary>
     /// Semantic color of the stepper: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the stepper, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <summary>Accessible name of the list of steps.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -88,11 +88,9 @@
     {
         _current = Items.Count == 0 ? -1 : Math.Clamp(Current, 0, Items.Count - 1);
         _orientation = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal";
-        _slots = ResolveSlots(Options.Stepper, new Dictionary<string, string?>
-        {
-            ["orientation"] = _orientation,
-            ["size"] = VariantValue.Of(Size),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Stepper, Ui, "root",
+            ("orientation", _orientation),
+            ("size", VariantValue.Of(EffectiveSize)));
     }
 
     private async Task Select(int index)

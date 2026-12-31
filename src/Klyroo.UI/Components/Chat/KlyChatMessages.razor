@@ -35,7 +35,7 @@
             }
             @* Always rendered, so the text arrives in a live region that already exists and is announced. *@
             <div role="status" class="@_slots["srOnly"]" data-slot="typing-status">@(Busy ? Messages.ChatResponding : null)</div>
-            @if (Status == ChatStatus.Error)
+            @if (Status == KlyChatStatus.Error)
             {
                 <div role="alert" class="@_slots["error"]" data-slot="error">
                     @if (Error is not null)
@@ -71,7 +71,7 @@
     /// Where the conversation is. Submitted and Streaming show the typing indicator, Error shows <see cref="Error"/>.
     /// Update it from .NET as the request progresses.
     /// </summary>
-    [Parameter] public ChatStatus Status { get; set; }
+    [Parameter] public KlyChatStatus Status { get; set; }
 
     /// <summary>Accessible name of the log. Defaults to the built-in text.</summary>
     [Parameter] public string? Label { get; set; }
@@ -92,12 +92,12 @@
     /// </summary>
     [Parameter] public ChatMessagesUi? Ui { get; set; }
 
-    private bool Busy => Status is ChatStatus.Submitted or ChatStatus.Streaming;
+    private bool Busy => Status is KlyChatStatus.Submitted or KlyChatStatus.Streaming;
 
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
         _status = ChatValue.Of(Status);
-        _slots = ResolveSlots(Options.ChatMessages, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.ChatMessages, Ui, "root");
     }
 }

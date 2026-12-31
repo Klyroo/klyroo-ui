@@ -161,7 +161,7 @@ public class KlyPagination : FlexLayout
         _buttons.Clear();
         var page = EffectivePage;
         var count = PageCount;
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var metrics = MetricsOf(Size);
 
         if (ShowFirstLast) AddControl(KlyIconNames.ChevronDoubleLeft, FirstPageLabel, 1, page <= 1, metrics);
@@ -181,7 +181,7 @@ public class KlyPagination : FlexLayout
         button.Face.HeightRequest = metrics.Height;
         button.Face.MinimumWidthRequest = metrics.MinWidth;
         button.Face.Padding = new Thickness(metrics.PadX, 0);
-        button.Face.SetRadius(KlyTheme.RadiusOf(1));
+        button.Face.SetRadius(KlyMauiTheme.RadiusOf(1));
         SemanticProperties.SetDescription(button, description);
         button.Clicked += (_, _) => Select(target);
         _buttons.Add(button);
@@ -192,7 +192,7 @@ public class KlyPagination : FlexLayout
     private void AddPage(int number, bool current, KlyColorSet set, (double Height, double MinWidth, double PadX, double Font) metrics)
     {
         var button = NewButton(number, $"{PageLabel} {number}", metrics);
-        var text = current ? set.Contrast : KlyTheme.Text;
+        var text = current ? set.Contrast : KlyMauiTheme.Text;
         var label = NavigationLayout.TextLabel(metrics.Font, text, lineBreak: LineBreakMode.NoWrap);
         label.Text = number.ToString(System.Globalization.CultureInfo.CurrentCulture);
         label.HorizontalTextAlignment = TextAlignment.Center;
@@ -207,13 +207,13 @@ public class KlyPagination : FlexLayout
     {
         var button = NewButton(target, description, metrics);
         button.IsEnabled = !disabled;
-        button.Face.Content = NavigationLayout.Icon(icon, KlySize.Sm, KlyTheme.TextMuted);
-        button.Face.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.TextMuted));
+        button.Face.Content = NavigationLayout.Icon(icon, KlySize.Sm, KlyMauiTheme.TextMuted);
+        button.Face.Apply(new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.TextMuted));
     }
 
     private void AddEllipsis((double Height, double MinWidth, double PadX, double Font) metrics)
     {
-        var label = NavigationLayout.TextLabel(metrics.Font, KlyTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
+        var label = NavigationLayout.TextLabel(metrics.Font, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
         label.Text = "…";
         label.HorizontalTextAlignment = TextAlignment.Center;
         label.HeightRequest = metrics.Height;

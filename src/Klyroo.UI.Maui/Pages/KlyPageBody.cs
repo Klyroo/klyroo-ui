@@ -85,11 +85,11 @@ public class KlyPageBody : ContentView
     // A style setter has no theme binding: the colors are dynamic resources, set again when the app theme changes.
     private void ApplyColors()
     {
-        Resources[Text] = KlyTheme.Text.Resolve();
-        Resources[Heading] = KlyTheme.TextHighlighted.Resolve();
-        Resources[Link] = KlyTheme.Resolve(KlyColor.Primary).Text.Resolve();
-        Resources[Muted] = KlyTheme.TextMuted.Resolve();
-        Resources[Code] = KlyTheme.BackgroundElevated.Resolve();
+        Resources[Text] = KlyMauiTheme.Text.Resolve();
+        Resources[Heading] = KlyMauiTheme.TextHighlighted.Resolve();
+        Resources[Link] = KlyMauiTheme.Resolve(KlyColor.Primary).Text.Resolve();
+        Resources[Muted] = KlyMauiTheme.TextMuted.Resolve();
+        Resources[Code] = KlyMauiTheme.BackgroundElevated.Resolve();
     }
 
     private void OnThemeChanged(object? sender, AppThemeChangedEventArgs e) => ApplyColors();

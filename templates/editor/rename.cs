@@ -70,7 +70,7 @@ if (!File.Exists(Path.Combine(root, "rename.cs")) || (!resuming && !File.Exists(
 }
 
 // One pass over the three spellings, so a new name that contains the template name is never replaced again. What Klyroo.UI names with "Editor" is not the template
-// name and is left alone: the components (KlyEditor, KlyEditorToolbar...), their types (EditorAction, EditorToolbarItem, EditorUi...) and the elements they render
+// name and is left alone: the components (KlyEditor, KlyEditorToolbar...), their types (KlyEditorAction, EditorToolbarItem, EditorUi...) and the elements they render
 // (kly-editor, kly-editor-toolbar).
 const string KlyrooEditor = "(?:Action|Toolbar|Ui|Suggestion|Mention|Emoji|DragHandle|Menu)";
 // (The "Add" before Editor is the setup method of this app, AddEditorUi, which does get the new name: only a bare EditorUi is the type of Klyroo.)

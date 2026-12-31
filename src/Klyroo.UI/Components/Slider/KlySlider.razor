@@ -46,12 +46,10 @@ else
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Slider, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["range"] = "false",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Slider, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("range", "false"));
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(
         System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties,
@@ -106,7 +104,7 @@ else
                     data-values="@ValueText"
                     data-immediate="@(Immediate ? "" : null)"
                     class="@_slots["root"]"
-                    data-color="@Color.Value"
+                    data-color="@EffectiveColor.Value"
                     @onklychange="ChangeHandler"
                     @onklychange:stopPropagation="true">
             <div class="@_slots["track"]" data-slot="track" aria-hidden="true"><div class="@_slots["range"]" data-slot="range"></div></div>

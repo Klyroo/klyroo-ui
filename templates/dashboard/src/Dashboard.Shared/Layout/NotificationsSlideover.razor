@@ -3,7 +3,7 @@
 @inject NotificationStore Notifications
 
 @* The notifications, in a slideover from the right edge. Opened from the bell of the navbar, the user menu and the command palette. *@
-<KlySlideover @bind-Open="_open" Title="Notifications" Description="@Summary" Side="SlideoverSide.Right" data-testid="notifications">
+<KlySlideover @bind-Open="_open" Title="Notifications" Description="@Summary" Side="KlySlideoverSide.Right" data-testid="notifications">
     <Body>
         @if (Notifications.Items.Count == 0)
         {
@@ -33,8 +33,8 @@
         }
     </Body>
     <Footer>
-        <KlyButton Label="Mark all as read" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Disabled="@(Notifications.UnreadCount == 0)" OnClick="Notifications.MarkAllRead" data-testid="mark-read" />
-        <KlyButton Label="Close" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" data-kly-close />
+        <KlyButton Label="Mark all as read" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Disabled="@(Notifications.UnreadCount == 0)" OnClick="Notifications.MarkAllRead" data-testid="mark-read" />
+        <KlyButton Label="Close" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" data-kly-close />
     </Footer>
 </KlySlideover>
 

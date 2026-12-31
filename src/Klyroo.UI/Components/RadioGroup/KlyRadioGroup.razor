@@ -4,7 +4,7 @@
 @implements IDisposable
 
 @* role="radiogroup" (not the fieldset's implicit "group") is what supports aria-invalid and aria-required. *@
-<fieldset id="@ControlId" role="radiogroup" class="@_slots["root"]" data-color="@Color.Value" disabled="@Disabled"
+<fieldset id="@ControlId" role="radiogroup" class="@_slots["root"]" data-color="@EffectiveColor.Value" disabled="@Disabled"
           aria-labelledby="@(Legend is null ? Field?.LabelId : null)" aria-describedby="@Field?.DescribedBy"
           aria-invalid="@(Invalid ? "true" : null)" aria-required="@(Required || Field?.Required == true ? "true" : null)"
           @attributes="AdditionalAttributes">
@@ -68,11 +68,9 @@
             if (_subscribed is not null) _subscribed.OnValidationStateChanged += OnValidationStateChanged;
         }
 
-        _slots = ResolveSlots(Options.RadioGroup, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["orientation"] = Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical",
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.RadioGroup, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("orientation", Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical"));
     }
 
     private void OnValidationStateChanged(object? sender, ValidationStateChangedEventArgs e) => StateHasChanged();

@@ -12,7 +12,7 @@
                 {
                     var current = palette;
                     <KlyButton Label="@Label(current)" Size="KlySize.Sm" Color="KlyColor.Neutral"
-                              Variant="@(current == Appearance.Primary ? ButtonVariant.Solid : ButtonVariant.Outline)"
+                              Variant="@(current == Appearance.Primary ? KlyButtonVariant.Solid : KlyButtonVariant.Outline)"
                               aria-pressed="@(current == Appearance.Primary ? "true" : "false")"
                               data-testid="@($"palette-{current.Name}")"
                               OnClick="@(() => Appearance.SetAsync(current, Appearance.Neutral))" />
@@ -24,7 +24,7 @@
                 {
                     var current = palette;
                     <KlyButton Label="@Label(current)" Size="KlySize.Sm" Color="KlyColor.Neutral"
-                              Variant="@(current == Appearance.Neutral ? ButtonVariant.Solid : ButtonVariant.Outline)"
+                              Variant="@(current == Appearance.Neutral ? KlyButtonVariant.Solid : KlyButtonVariant.Outline)"
                               aria-pressed="@(current == Appearance.Neutral ? "true" : "false")"
                               data-testid="@($"neutral-{current.Name}")"
                               OnClick="@(() => Appearance.SetAsync(Appearance.Primary, current))" />

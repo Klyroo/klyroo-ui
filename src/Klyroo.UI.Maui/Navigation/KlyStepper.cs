@@ -93,7 +93,7 @@ public class KlyStepper : VerticalStackLayout
     {
         var items = Items;
         var current = EffectiveCurrent;
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var (diameter, font) = MetricsOf(Size);
         _indicators.Clear();
 
@@ -104,7 +104,7 @@ public class KlyStepper : VerticalStackLayout
             var state = StateOf(i, current);
             var indicator = Indicator(item, i, state, set, diameter, font);
             _indicators.Add(indicator);
-            entries.Add(new NavigationTrackEntry(indicator, state == "completed" ? set.Text : KlyTheme.BorderAccented, Text(item, state)));
+            entries.Add(new NavigationTrackEntry(indicator, state == "completed" ? set.Text : KlyMauiTheme.BorderAccented, Text(item, state)));
         }
         _trackHost.Content = entries.Count == 0 ? null : NavigationTrack.Build(entries, Orientation == StackOrientation.Vertical);
         SemanticProperties.SetDescription(_trackHost, AccessibleName);
@@ -114,13 +114,13 @@ public class KlyStepper : VerticalStackLayout
     private View Indicator(KlyStepperItem item, int index, string state, KlyColorSet set, double diameter, double font)
     {
         var filled = state != "inactive";
-        var text = filled ? set.Contrast : KlyTheme.TextMuted;
+        var text = filled ? set.Contrast : KlyMauiTheme.TextMuted;
 
         var disc = new Border { WidthRequest = diameter, HeightRequest = diameter, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         disc.SetRadius(diameter / 2);
         disc.Apply(filled
             ? new Surface(set.Fill, set.Text, 2, text)
-            : new Surface(KlyTheme.Background, KlyTheme.BorderAccented, 2, text));
+            : new Surface(KlyMauiTheme.Background, KlyMauiTheme.BorderAccented, 2, text));
         disc.Content = item.Icon is { } icon
             ? NavigationLayout.Icon(icon, diameter >= 36 ? KlySize.Md : KlySize.Sm, text)
             : state == "completed"
@@ -165,14 +165,14 @@ public class KlyStepper : VerticalStackLayout
 
     private View Text(KlyStepperItem item, string state)
     {
-        var title = NavigationLayout.TextLabel(14, KlyTheme.Text, lineBreak: LineBreakMode.WordWrap);
+        var title = NavigationLayout.TextLabel(14, KlyMauiTheme.Text, lineBreak: LineBreakMode.WordWrap);
         title.Text = item.Title;
         // The finished state is not drawn in words: a screen reader gets it after the title (the web sr-only status).
         if (state == "completed") SemanticProperties.SetDescription(title, $"{item.Title} ({CompletedLabel})");
         var stack = new VerticalStackLayout { Spacing = 0, Children = { title } };
         if (item.Description is not null)
         {
-            var description = NavigationLayout.TextLabel(14, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+            var description = NavigationLayout.TextLabel(14, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
             description.Text = item.Description;
             stack.Children.Add(description);
         }

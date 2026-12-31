@@ -14,7 +14,7 @@
     <nav aria-label="Tags" class="mt-8">
         <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
             <li>
-                <KlyButton Label="All" Href="@SiteInfo.WritingHref" Size="KlySize.Sm" Color="KlyColor.Neutral" Variant="@(_tag is null ? ButtonVariant.Solid : ButtonVariant.Outline)"
+                <KlyButton Label="All" Href="@SiteInfo.WritingHref" Size="KlySize.Sm" Color="KlyColor.Neutral" Variant="@(_tag is null ? KlyButtonVariant.Solid : KlyButtonVariant.Outline)"
                           aria-current="@(_tag is null ? "page" : null)" data-testid="tag" />
             </li>
             @foreach (var (tag, count) in _tags)
@@ -22,7 +22,7 @@
                 var selected = string.Equals(tag, _tag, StringComparison.OrdinalIgnoreCase);
                 <li>
                     <KlyButton Label="@($"{tag} ({count})")" Href="@($"{SiteInfo.WritingHref}?tag={Uri.EscapeDataString(tag)}")" Size="KlySize.Sm" Color="KlyColor.Neutral"
-                              Variant="@(selected ? ButtonVariant.Solid : ButtonVariant.Outline)" aria-current="@(selected ? "page" : null)" data-testid="tag" />
+                              Variant="@(selected ? KlyButtonVariant.Solid : KlyButtonVariant.Outline)" aria-current="@(selected ? "page" : null)" data-testid="tag" />
                 </li>
             }
         </ul>

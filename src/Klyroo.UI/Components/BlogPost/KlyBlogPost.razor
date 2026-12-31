@@ -3,7 +3,7 @@
 @inherits KlyComponentBase
 
 @* One link per card: the title's link is stretched over the card, so nothing interactive is nested in it. *@
-<article data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<article data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     @if (Header is not null || Image is not null)
     {
         <div class="@_slots["header"]" data-slot="header">
@@ -27,7 +27,7 @@
                 }
                 @if (Badge is not null)
                 {
-                    <KlyBadge Label="@Badge" Color="@BadgeColor" Variant="KlyVariant.Subtle" Size="KlySize.Sm" Class="@_slots["badge"]" />
+                    <KlyBadge Label="@Badge" Color="@EffectiveBadgeColor" Variant="KlyVariant.Subtle" Size="KlySize.Sm" Class="@_slots["badge"]" />
                 }
             </div>
         }
@@ -95,8 +95,8 @@
     /// <summary>Text of a badge over the image, such as a category.</summary>
     [Parameter] public string? Badge { get; set; }
     /// <summary>Semantic color of the badge.</summary>
-    [Parameter] public KlyColor BadgeColor { get => _badgeColor ?? DefaultColor(KlyColor.Primary); set => _badgeColor = value; }
-    private KlyColor? _badgeColor;
+    [Parameter] public KlyColor? BadgeColor { get; set; }
+    private KlyColor EffectiveBadgeColor => BadgeColor ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Cover image. Decorative unless <see cref="ImageAlt"/> says what it shows.</summary>
     [Parameter] public string? Image { get; set; }
@@ -119,12 +119,12 @@
     /// <summary>Whether the image sits above the text (<c>Vertical</c>) or beside it (<c>Horizontal</c>).</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Vertical;
     /// <summary>Look of the card: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Naked</c>.</summary>
-    [Parameter] public BlogPostVariant Variant { get; set; } = BlogPostVariant.Outline;
+    [Parameter] public KlyBlogPostVariant Variant { get; set; } = KlyBlogPostVariant.Outline;
     /// <summary>
     /// Semantic color of the blog post: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Extra content between the description and the authors.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -136,10 +136,8 @@
     [Parameter] public BlogPostUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.BlogPost, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant.ToString().ToLowerInvariant(),
-            ["orientation"] = Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical",
-            ["link"] = VariantValue.Of(Href is not null),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.BlogPost, Ui, "root",
+            ("variant", Variant.ToString().ToLowerInvariant()),
+            ("orientation", Orientation == KlyOrientation.Horizontal ? "horizontal" : "vertical"),
+            ("link", VariantValue.Of(Href is not null)));
 }

@@ -1,7 +1,7 @@
 @namespace Klyroo.UI
 @inherits KlyFieldBase<bool>
 
-<div class="@_slots["root"]" data-color="@Color.Value" data-disabled="@(Disabled ? "" : null)">
+<div class="@_slots["root"]" data-color="@EffectiveColor.Value" data-disabled="@(Disabled ? "" : null)">
     <div class="@_slots["container"]">
         @if (UseEditContext)
         {
@@ -69,7 +69,7 @@
     protected override void OnParametersSet()
     {
         if (Indeterminate) _indeterminateVersion++;
-        _slots = ResolveSlots(Options.Checkbox, new Dictionary<string, string?> { ["size"] = VariantValue.Of(EffectiveSize) }, Ui, "root");
+        _slots = ResolveSlots(Options.Checkbox, Ui, "root", ("size", VariantValue.Of(EffectiveSize)));
     }
 
     private Task OnChange(bool value)

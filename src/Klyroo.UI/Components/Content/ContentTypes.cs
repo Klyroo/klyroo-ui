@@ -78,21 +78,8 @@ public sealed record KlyContentSearchPage(string Title, string Href)
 /// <param name="Id">The <c>id</c> of the heading element, used as the fragment of the address.</param>
 public sealed record KlyContentSearchHeading(string Text, string Id);
 
-/// <summary>The width below which <see cref="KlyContentToc"/> collapses behind its title.</summary>
-public enum KlyContentTocBreakpoint
-{
-    /// <summary>1024px.</summary>
-    Lg,
-
-    /// <summary>1280px.</summary>
-    Xl,
-
-    /// <summary>1536px.</summary>
-    Xxl,
-}
-
 /// <summary>Per-instance class overrides of <see cref="KlyContentNavigation"/> slots.</summary>
-public sealed record ContentNavigationUi : ISlotOverrides
+public sealed record ContentNavigationUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyContentNavigation"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -121,7 +108,7 @@ public sealed record ContentNavigationUi : ISlotOverrides
     /// <summary>Classes merged into the <c>groupList</c> slot of <see cref="KlyContentNavigation"/>, after the theme and the app configuration.</summary>
     public string? GroupList { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "list" => List,
@@ -141,7 +128,7 @@ public sealed record ContentNavigationUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyContentToc"/> slots.</summary>
-public sealed record ContentTocUi : ISlotOverrides
+public sealed record ContentTocUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyContentToc"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -160,7 +147,7 @@ public sealed record ContentTocUi : ISlotOverrides
     /// <summary>Classes merged into the <c>link</c> slot of <see cref="KlyContentToc"/>, after the theme and the app configuration.</summary>
     public string? Link { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "trigger" => Trigger,
@@ -175,7 +162,7 @@ public sealed record ContentTocUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyContentSurround"/> slots.</summary>
-public sealed record ContentSurroundUi : ISlotOverrides
+public sealed record ContentSurroundUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyContentSurround"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -190,7 +177,7 @@ public sealed record ContentSurroundUi : ISlotOverrides
     /// <summary>Classes merged into the <c>description</c> slot of <see cref="KlyContentSurround"/>, after the theme and the app configuration.</summary>
     public string? Description { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "link" => Link,
@@ -203,7 +190,7 @@ public sealed record ContentSurroundUi : ISlotOverrides
 }
 
 /// <summary>Per-instance class overrides of <see cref="KlyContentSearchButton"/> slots.</summary>
-public sealed record ContentSearchButtonUi : ISlotOverrides
+public sealed record ContentSearchButtonUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyContentSearchButton"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
@@ -212,7 +199,7 @@ public sealed record ContentSearchButtonUi : ISlotOverrides
     /// <summary>Classes merged into the <c>kbds</c> slot of <see cref="KlyContentSearchButton"/>, after the theme and the app configuration.</summary>
     public string? Kbds { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         "label" => Label,

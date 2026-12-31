@@ -5,8 +5,8 @@
     Both avatars are rendered and CSS shows the one matching the "dark" class of the page: no script, no flash,
     correct on static pages. The hidden one is display:none, so it is not in the accessibility tree.
 *@
-<KlyAvatar Src="@Light" Alt="@Alt" Text="@Text" Icon="Icon" Size="Size" Ui="Ui" ImageOptions="ImageOptions" Class="@_light" @attributes="AdditionalAttributes" />
-<KlyAvatar Src="@(Dark ?? Light)" Alt="@Alt" Text="@Text" Icon="Icon" Size="Size" Ui="Ui" ImageOptions="ImageOptions" Class="@_dark" @attributes="AdditionalAttributes" />
+<KlyAvatar Src="@Light" Alt="@Alt" Text="@Text" Icon="Icon" Size="EffectiveSize" Ui="Ui" ImageOptions="ImageOptions" Class="@_light" @attributes="AdditionalAttributes" />
+<KlyAvatar Src="@(Dark ?? Light)" Alt="@Alt" Text="@Text" Icon="Icon" Size="EffectiveSize" Ui="Ui" ImageOptions="ImageOptions" Class="@_dark" @attributes="AdditionalAttributes" />
 
 @code {
     private string _light = "";
@@ -24,8 +24,8 @@
     /// <summary>Icon shown when there is no picture and no text, as markup such as a <see cref="KlyIcon"/>.</summary>
     [Parameter] public RenderFragment? Icon { get; set; }
     /// <summary>Size of the color mode avatar, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>
     /// Per-instance class overrides of the slots of the color mode avatar, see <see cref="AvatarUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -36,7 +36,7 @@
 
     protected override void OnParametersSet()
     {
-        var slots = ResolveSlots(Options.ColorModeAvatar, new Dictionary<string, string?>(), null, "light");
+        var slots = ResolveSlots(Options.ColorModeAvatar, null, "light");
         _light = slots["light"];
         _dark = Resolver.Merge(slots["dark"], Class);
     }

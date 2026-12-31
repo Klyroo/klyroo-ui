@@ -24,25 +24,25 @@ public class KlyContentSearch : ContentView
 
     private readonly SearchBar _search = new();
     private readonly VerticalStackLayout _results = new();
-    private readonly Label _empty = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _empty = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly Border _panel = new() { IsVisible = false, StrokeThickness = 1, Padding = new Thickness(0, 4) };
 
     /// <summary>Creates a search.</summary>
     public KlyContentSearch()
     {
         _search.Placeholder = Placeholder;
-        _search.SetThemeColor(SearchBar.TextColorProperty, KlyTheme.Text);
-        _search.SetThemeColor(SearchBar.PlaceholderColorProperty, KlyTheme.TextDimmed);
-        _search.SetThemeColor(SearchBar.CancelButtonColorProperty, KlyTheme.TextMuted);
+        _search.SetThemeColor(SearchBar.TextColorProperty, KlyMauiTheme.Text);
+        _search.SetThemeColor(SearchBar.PlaceholderColorProperty, KlyMauiTheme.TextDimmed);
+        _search.SetThemeColor(SearchBar.CancelButtonColorProperty, KlyMauiTheme.TextMuted);
         SemanticProperties.SetDescription(_search, AccessibleName);
         _search.TextChanged += (_, e) => SetValue(TextProperty, e.NewTextValue);
         _search.Focused += (_, _) => IsOpen = true;
 
         _empty.Text = EmptyText;
         _empty.Padding = new Thickness(16, 12);
-        _panel.SetRadius(KlyTheme.RadiusOf(1));
-        _panel.SetStroke(KlyTheme.Border);
-        _panel.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        _panel.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _panel.SetStroke(KlyMauiTheme.Border);
+        _panel.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         _panel.Content = new ScrollView { MaximumHeightRequest = 360, Content = _results };
 
         Content = new VerticalStackLayout { Spacing = 4, Children = { _search, _panel } };
@@ -160,7 +160,7 @@ public class KlyContentSearch : ContentView
 
     private static Label GroupLabel(string text)
     {
-        var label = PagesUi.Text(11, KlyTheme.TextMuted);
+        var label = PagesUi.Text(11, KlyMauiTheme.TextMuted);
         PagesUi.Show(label, text);
         label.TextTransform = TextTransform.Uppercase;
         label.CharacterSpacing = 1.5;
@@ -171,11 +171,11 @@ public class KlyContentSearch : ContentView
 
     private Border Row(Result entry)
     {
-        var label = PagesUi.Text(14, KlyTheme.TextHighlighted);
+        var label = PagesUi.Text(14, KlyMauiTheme.TextHighlighted);
         label.Text = entry.Label;
         label.IsVisible = true;
         label.LineBreakMode = LineBreakMode.TailTruncation;
-        var description = PagesUi.Text(12, KlyTheme.TextMuted);
+        var description = PagesUi.Text(12, KlyMauiTheme.TextMuted);
         PagesUi.Show(description, entry.Description);
         description.LineBreakMode = LineBreakMode.TailTruncation;
 
@@ -187,7 +187,7 @@ public class KlyContentSearch : ContentView
         };
         if (entry.Icon is not null)
         {
-            var icon = PagesUi.Icon(entry.Icon, KlySize.Md, KlyTheme.TextMuted);
+            var icon = PagesUi.Icon(entry.Icon, KlySize.Md, KlyMauiTheme.TextMuted);
             icon.VerticalOptions = LayoutOptions.Center;
             grid.Add(icon, 0, 0);
         }

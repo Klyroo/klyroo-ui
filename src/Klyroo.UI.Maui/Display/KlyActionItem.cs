@@ -17,5 +17,5 @@ public sealed record KlyActionItem(string Label)
     public KlyColor Color { get; init; } = KlyColor.Neutral;
 
     /// <summary>The button look (outline by default).</summary>
-    public ButtonVariant Variant { get; init; } = ButtonVariant.Outline;
+    public KlyButtonVariant Variant { get; init; } = KlyButtonVariant.Outline;
 }

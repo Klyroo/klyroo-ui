@@ -12,9 +12,9 @@ public class Form2Tests : KlyrooTestContext
     private static readonly KlySelectItem[] Items = [new("a", "Alpha"), new("b", "Beta"), new("c", "Gamma") { Disabled = true }];
 
     [Fact]
-    public void SelectMenu_renders_trigger_search_listbox_and_values()
+    public void MultiSelectMenu_renders_trigger_search_listbox_and_values()
     {
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, Items).Add(s => s.Multiple, true).Add(s => s.Name, "tags")
+        var cut = Render<KlyMultiSelectMenu<string>>(p => p.Add(s => s.Items, Items).Add(s => s.Name, "tags")
             .Add(s => s.Value, ["a", "b"]));
 
         var host = cut.Find("kly-select-menu");
@@ -30,13 +30,20 @@ public class Form2Tests : KlyrooTestContext
     }
 
     [Fact]
-    public void SelectMenu_unbound_has_no_sequence_and_bound_one_hears_the_browser()
+    public void SelectMenu_single_select_binds_scalar_value()
     {
         var unbound = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, Items));
         Assert.False(unbound.Find("kly-select-menu").HasAttribute("data-kly-seq"));
 
+        string? selected = "a";
+        var single = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, Items)
+            .Add(s => s.Value, selected).Add(s => s.ValueChanged, (string? v) => selected = v));
+        Assert.Equal("Alpha", single.Find("[data-slot=label]").GetAttribute("data-label"));
+        single.Find("kly-select-menu").TriggerEvent("onklychange", new KlyChangeEventArgs { Value = "b", Sequence = 2 });
+        Assert.Equal("b", selected);
+
         IReadOnlyList<string>? value = null;
-        var cut = Render<KlySelectMenu<string>>(p => p.Add(s => s.Items, Items).Add(s => s.Multiple, true)
+        var cut = Render<KlyMultiSelectMenu<string>>(p => p.Add(s => s.Items, Items)
             .Add(s => s.Value, []).Add(s => s.ValueChanged, (IReadOnlyList<string>? v) => value = v));
 
         cut.Find("kly-select-menu").TriggerEvent("onklychange", new KlyChangeEventArgs { Value = "a" + Sep + "b", Sequence = 3 });
@@ -62,12 +69,11 @@ public class Form2Tests : KlyrooTestContext
         var model = new Picks();
         var cut = RenderForm(model, b =>
         {
-            b.OpenComponent<KlySelectMenu<string>>(1);
+            b.OpenComponent<KlyMultiSelectMenu<string>>(1);
             b.AddAttribute(2, "Items", Items);
-            b.AddAttribute(3, "Multiple", true);
-            b.AddAttribute(4, "Value", model.Values);
-            b.AddAttribute(5, "ValueChanged", EventCallback.Factory.Create<IReadOnlyList<string>?>(this, v => model.Values = v ?? []));
-            b.AddAttribute(6, "ValueExpression", (Expression<Func<IReadOnlyList<string>?>>)(() => model.Values));
+            b.AddAttribute(3, "Value", model.Values);
+            b.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<IReadOnlyList<string>?>(this, v => model.Values = v ?? []));
+            b.AddAttribute(5, "ValueExpression", (Expression<Func<IReadOnlyList<string>?>>)(() => model.Values));
             b.CloseComponent();
         });
 

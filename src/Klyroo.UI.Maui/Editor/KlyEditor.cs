@@ -26,7 +26,7 @@ public class KlyEditor : Border
     /// <summary>Identifies <see cref="Label"/>.</summary>
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(KlyEditor), null, propertyChanged: (b, _, _) => ((KlyEditor)b).Describe());
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(FieldVariant), typeof(KlyEditor), FieldVariant.Outline, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyFieldVariant), typeof(KlyEditor), KlyFieldVariant.Outline, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyEditor), KlySize.Md, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Color"/>.</summary>
@@ -69,7 +69,7 @@ public class KlyEditor : Border
         body.Add(_editor, 1);
         Content = new VerticalStackLayout { Spacing = 0, Children = { _toolbars, body, _menus } };
 
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         HorizontalOptions = LayoutOptions.Fill;
         Describe();
         ApplyStyle();
@@ -92,7 +92,7 @@ public class KlyEditor : Border
     public string? Label { get => (string?)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
 
     /// <summary>Look of the editor frame: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    public FieldVariant Variant { get => (FieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyFieldVariant Variant { get => (KlyFieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the text, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -141,31 +141,31 @@ public class KlyEditor : Border
     /// <summary>Whether a button for the action should be pressed: the selection has the format.</summary>
     internal bool IsActive(EditorToolbarItem item) => item.Action switch
     {
-        EditorAction.Bold => _formats.Bold,
-        EditorAction.Italic => _formats.Italic,
-        EditorAction.Strike => _formats.Strike,
-        EditorAction.Underline => _formats.Underline,
-        EditorAction.Code => _formats.Code,
-        EditorAction.Heading => _formats.Heading == item.Level,
-        EditorAction.BulletList => _formats.BulletList,
-        EditorAction.OrderedList => _formats.OrderedList,
-        EditorAction.TaskList => _formats.TaskList,
-        EditorAction.Blockquote => _formats.Blockquote,
-        EditorAction.CodeBlock => _formats.CodeBlock,
-        EditorAction.Link => _formats.Link is not null,
+        KlyEditorAction.Bold => _formats.Bold,
+        KlyEditorAction.Italic => _formats.Italic,
+        KlyEditorAction.Strike => _formats.Strike,
+        KlyEditorAction.Underline => _formats.Underline,
+        KlyEditorAction.Code => _formats.Code,
+        KlyEditorAction.Heading => _formats.Heading == item.Level,
+        KlyEditorAction.BulletList => _formats.BulletList,
+        KlyEditorAction.OrderedList => _formats.OrderedList,
+        KlyEditorAction.TaskList => _formats.TaskList,
+        KlyEditorAction.Blockquote => _formats.Blockquote,
+        KlyEditorAction.CodeBlock => _formats.CodeBlock,
+        KlyEditorAction.Link => _formats.Link is not null,
         _ => false,
     };
 
     /// <summary>Whether the action can run now: the editor is enabled and writable, and there is something to undo, redo or move for those actions.</summary>
-    internal bool CanRun(EditorAction action)
+    internal bool CanRun(KlyEditorAction action)
     {
         if (!IsEnabled || IsReadOnly) return false;
         return action switch
         {
-            EditorAction.Undo => _history.CanUndo,
-            EditorAction.Redo => _history.CanRedo,
-            EditorAction.MoveUp => _formats.CanMoveUp,
-            EditorAction.MoveDown => _formats.CanMoveDown,
+            KlyEditorAction.Undo => _history.CanUndo,
+            KlyEditorAction.Redo => _history.CanRedo,
+            KlyEditorAction.MoveUp => _formats.CanMoveUp,
+            KlyEditorAction.MoveDown => _formats.CanMoveDown,
             _ => true,
         };
     }
@@ -174,13 +174,13 @@ public class KlyEditor : Border
     /// Runs an action on the selection, or on <paramref name="at"/> when the caller kept the selection while the focus was elsewhere.
     /// Returns false when nothing changed: the action cannot run, the address is not accepted, or the limit would be passed.
     /// </summary>
-    internal bool Run(EditorAction action, int level = 0, string? argument = null, (int Start, int Length)? at = null)
+    internal bool Run(KlyEditorAction action, int level = 0, string? argument = null, (int Start, int Length)? at = null)
     {
         if (!CanRun(action)) return false;
 
-        if (action is EditorAction.Undo or EditorAction.Redo)
+        if (action is KlyEditorAction.Undo or KlyEditorAction.Redo)
         {
-            var state = action == EditorAction.Undo ? _history.Undo(_current) : _history.Redo(_current);
+            var state = action == KlyEditorAction.Undo ? _history.Undo(_current) : _history.Redo(_current);
             if (state is not { } target) return false;
             Place(target);
             SetValue(ValueProperty, target.Text);
@@ -188,8 +188,8 @@ public class KlyEditor : Border
             return true;
         }
 
-        if (action == EditorAction.Link && !string.IsNullOrWhiteSpace(argument) && !EditorAddress.IsLink(argument, LinkSchemes)) return false;
-        if (action == EditorAction.Image && !EditorAddress.IsImage(argument, ImageSchemes)) return false;
+        if (action == KlyEditorAction.Link && !string.IsNullOrWhiteSpace(argument) && !EditorAddress.IsLink(argument, LinkSchemes)) return false;
+        if (action == KlyEditorAction.Image && !EditorAddress.IsImage(argument, ImageSchemes)) return false;
 
         var (start, length) = at ?? (_current.Start, _current.Length);
         if (EditorMarkdown.Apply(action, level, argument, _current.Text, start, length) is not { } edit || edit.Text == _current.Text) return false;
@@ -238,13 +238,13 @@ public class KlyEditor : Border
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var (background, ring) = Variant switch
         {
-            FieldVariant.Outline => (KlyTheme.Background, KlyTheme.BorderAccented),
-            FieldVariant.Soft => (KlyTheme.BackgroundElevated.WithAlpha(0.5f), KlyThemeColor.Transparent),
-            FieldVariant.Subtle => (KlyTheme.BackgroundElevated, KlyTheme.BorderAccented),
-            FieldVariant.Ghost or FieldVariant.None => (KlyThemeColor.Transparent, KlyThemeColor.Transparent),
+            KlyFieldVariant.Outline => (KlyMauiTheme.Background, KlyMauiTheme.BorderAccented),
+            KlyFieldVariant.Soft => (KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f), KlyThemeColor.Transparent),
+            KlyFieldVariant.Subtle => (KlyMauiTheme.BackgroundElevated, KlyMauiTheme.BorderAccented),
+            KlyFieldVariant.Ghost or KlyFieldVariant.None => (KlyThemeColor.Transparent, KlyThemeColor.Transparent),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         };
         this.SetThemeColor(BackgroundColorProperty, background);
@@ -252,10 +252,10 @@ public class KlyEditor : Border
         // The error ring wins over the focus ring; the variant that asks for no ring shows neither.
         if (Invalid)
         {
-            this.SetStroke(KlyTheme.Resolve(KlyColor.Error).Fill);
+            this.SetStroke(KlyMauiTheme.Resolve(KlyColor.Error).Fill);
             StrokeThickness = 2;
         }
-        else if (_focused && Variant != FieldVariant.None)
+        else if (_focused && Variant != KlyFieldVariant.None)
         {
             this.SetStroke(set.Text);
             StrokeThickness = 2;
@@ -273,8 +273,8 @@ public class KlyEditor : Border
             KlySize.Xl => 16d,
             _ => throw new ArgumentOutOfRangeException(nameof(Size), Size, null),
         };
-        _editor.SetThemeColor(InputView.TextColorProperty, KlyTheme.Text);
-        _editor.SetThemeColor(InputView.PlaceholderColorProperty, KlyTheme.TextDimmed);
+        _editor.SetThemeColor(InputView.TextColorProperty, KlyMauiTheme.Text);
+        _editor.SetThemeColor(InputView.PlaceholderColorProperty, KlyMauiTheme.TextDimmed);
     }
 
     // ---- The text
@@ -444,7 +444,7 @@ public class KlyEditor : Border
         EvaluateMenus();
     }
 
-    private void OnHandleDragged(object? sender, EditorDragEventArgs e) => Run(e.Direction < 0 ? EditorAction.MoveUp : EditorAction.MoveDown);
+    private void OnHandleDragged(object? sender, EditorDragEventArgs e) => Run(e.Direction < 0 ? KlyEditorAction.MoveUp : KlyEditorAction.MoveDown);
 
     /// <summary>The children of the editor: a toolbar, a drag handle or a menu, nothing else.</summary>
     private sealed class EditorChildren : ObservableCollection<View>

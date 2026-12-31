@@ -70,14 +70,14 @@ public class KlyAvatar : Border
 
         if (Color is { } color)
         {
-            var set = KlyTheme.Resolve(color);
+            var set = KlyMauiTheme.Resolve(color);
             this.SetThemeColor(BackgroundColorProperty, set.Fill.WithAlpha(0.15f));
             _initials.SetThemeColor(Label.TextColorProperty, set.Text);
         }
         else
         {
-            this.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundAccented);
-            _initials.SetThemeColor(Label.TextColorProperty, KlyTheme.Text);
+            this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundAccented);
+            _initials.SetThemeColor(Label.TextColorProperty, KlyMauiTheme.Text);
         }
     }
 }

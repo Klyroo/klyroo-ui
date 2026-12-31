@@ -393,21 +393,29 @@ export function tvBack() {
   return false;
 }
 
+export function connectOwner() {
+  owners++;
+  setSpatialNavigation(true);
+}
+
+export function disconnectOwner() {
+  owners--;
+  if (owners <= 0) {
+    owners = 0;
+    setSpatialNavigation(false);
+  }
+}
+
 /**
  * <kly-spatial></kly-spatial>: rendered by <KlyApp SpatialNavigation="true">. Turns TV mode on while it is in the page.
  */
 export class KlySpatialElement extends HTMLElement {
   connectedCallback() {
-    owners++;
-    setSpatialNavigation(true);
+    connectOwner();
   }
 
   disconnectedCallback() {
-    owners--;
-    if (owners <= 0) {
-      owners = 0;
-      setSpatialNavigation(false);
-    }
+    disconnectOwner();
   }
 }
 

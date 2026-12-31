@@ -57,7 +57,7 @@ else
         @if (ShowAvatar)
         {
             <span class="@_slots["avatar"]" aria-hidden="true">
-                <KlyAvatar Src="@AvatarSrc" Alt="@Name" Icon="@(AvatarIcon ?? (string.IsNullOrWhiteSpace(Name) && AvatarSrc is null ? RenderIcon("user", "size-full") : null))" Color="AvatarColor" Size="@Size" />
+                <KlyAvatar Src="@AvatarSrc" Alt="@Name" Icon="@(AvatarIcon ?? (string.IsNullOrWhiteSpace(Name) && AvatarSrc is null ? RenderIcon("user", "size-full") : null))" Color="AvatarColor" Size="@EffectiveSize" />
             </span>
         }
         @if (Name is not null || Description is not null)
@@ -105,18 +105,16 @@ else
     /// <summary>Whether the name sits beside the avatar (<c>Horizontal</c>) or under it (<c>Vertical</c>).</summary>
     [Parameter] public KlyOrientation Orientation { get; set; } = KlyOrientation.Horizontal;
     /// <summary>Size of the user, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>
     /// Per-instance class overrides of the slots of the user, see <see cref="UserUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public UserUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.User, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-            ["link"] = VariantValue.Of(Href is not null),
-            ["size"] = VariantValue.Of(Size),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.User, Ui, "root",
+            ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"),
+            ("link", VariantValue.Of(Href is not null)),
+            ("size", VariantValue.Of(EffectiveSize)));
 }

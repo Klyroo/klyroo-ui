@@ -17,14 +17,14 @@
             <KlyContentSearchButton Size="KlySize.Sm" Class="xl:hidden" />
             <KlyLocaleSelect Size="KlySize.Sm" Class="hidden sm:inline-flex" />
             <KlyColorModeButton Size="KlySize.Sm" />
-            <KlyButton Label="Sign in" Href="@SiteInfo.LoginHref" Size="KlySize.Sm" Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" Class="ms-1 hidden sm:inline-flex" />
+            <KlyButton Label="Sign in" Href="@SiteInfo.LoginHref" Size="KlySize.Sm" Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" Class="ms-1 hidden sm:inline-flex" />
             <KlyButton Label="Get started" Href="@SiteInfo.SignUpHref" Size="KlySize.Sm" Class="hidden sm:inline-flex" />
         </Right>
         <Body>
             @* The mobile menu: the links, then the two buttons that the header only shows from the sm breakpoint up. *@
             <KlyNavigationMenu Items="SiteInfo.Navigation" Orientation="KlyOrientation.Vertical" AriaLabel="@SiteInfo.HeaderMenuTitle" />
             <div class="mt-6 flex flex-col gap-3">
-                <KlyButton Label="Sign in" Href="@SiteInfo.LoginHref" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Block />
+                <KlyButton Label="Sign in" Href="@SiteInfo.LoginHref" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Block />
                 <KlyButton Label="Get started" Href="@SiteInfo.SignUpHref" Block />
                 <KlyLocaleSelect />
             </div>

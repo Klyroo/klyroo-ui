@@ -83,11 +83,11 @@ public class KlyAccordion : VerticalStackLayout
             var item = items[i];
             var index = i;
 
-            var chevron = NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Md, KlyTheme.TextMuted);
-            var label = NavigationLayout.TextLabel(14, KlyTheme.Text, lineBreak: LineBreakMode.WordWrap);
+            var chevron = NavigationLayout.Icon(KlyIconNames.ChevronDown, KlySize.Md, KlyMauiTheme.TextMuted);
+            var label = NavigationLayout.TextLabel(14, KlyMauiTheme.Text, lineBreak: LineBreakMode.WordWrap);
             label.Text = item.Label;
             var row = new Grid { ColumnSpacing = 6, ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) } };
-            if (item.Icon is { } icon) row.Add(NavigationLayout.Icon(icon, KlySize.Md, KlyTheme.Text), 0);
+            if (item.Icon is { } icon) row.Add(NavigationLayout.Icon(icon, KlySize.Md, KlyMauiTheme.Text), 0);
             row.Add(label, 1);
             row.Add(chevron, 2);
 
@@ -103,7 +103,7 @@ public class KlyAccordion : VerticalStackLayout
 
             var section = new VerticalStackLayout { Spacing = 0, Children = { header, body } };
             Children.Add(section);
-            if (i < items.Count - 1) Children.Add(NavigationLayout.Line(KlyTheme.Border, height: 1));
+            if (i < items.Count - 1) Children.Add(NavigationLayout.Line(KlyMauiTheme.Border, height: 1));
             _parts.Add(new Part(header, chevron, body));
         }
         Refresh();
@@ -111,7 +111,7 @@ public class KlyAccordion : VerticalStackLayout
 
     private static Label BodyText(string? text)
     {
-        var label = NavigationLayout.TextLabel(14, KlyTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
+        var label = NavigationLayout.TextLabel(14, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.WordWrap);
         label.Text = text;
         return label;
     }

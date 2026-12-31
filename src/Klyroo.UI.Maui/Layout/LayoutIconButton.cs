@@ -19,7 +19,7 @@ internal sealed class LayoutIconButton : Border
     };
 
     private string _iconName = "";
-    private ButtonVariant _variant = ButtonVariant.Ghost;
+    private KlyButtonVariant _variant = KlyButtonVariant.Ghost;
     private KlyColor _color = KlyColor.Neutral;
     private KlySize _size = KlySize.Md;
 
@@ -31,7 +31,7 @@ internal sealed class LayoutIconButton : Border
         _button.Clicked += (_, _) => Clicked?.Invoke(this, EventArgs.Empty);
         Content = new Grid { Children = { _icon, _button } };
         Label = label;
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         ApplyStyle();
     }
 
@@ -39,7 +39,7 @@ internal sealed class LayoutIconButton : Border
 
     public string IconName { get => _iconName; set { _iconName = value; ApplyStyle(); } }
 
-    public ButtonVariant Variant { get => _variant; set { _variant = value; ApplyStyle(); } }
+    public KlyButtonVariant Variant { get => _variant; set { _variant = value; ApplyStyle(); } }
 
     public KlyColor Color { get => _color; set { _color = value; ApplyStyle(); } }
 
@@ -75,7 +75,7 @@ internal sealed class LayoutIconButton : Border
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(_variant, KlyTheme.Resolve(_color));
+        var surface = Surface.For(_variant, KlyMauiTheme.Resolve(_color));
         this.Apply(surface);
         _button.SetThemeColor(Button.TextColorProperty, surface.Text);
         _icon.Name = _iconName;

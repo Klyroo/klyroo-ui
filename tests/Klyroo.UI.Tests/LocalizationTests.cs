@@ -923,7 +923,7 @@ public partial class LocalizationTests : KlyrooTestContext
         "stepper" => Render<KlyStepper>(p => p.AddCascadingValue(locale).Add(s => s.Items, [new KlyStepperItem("One"), new KlyStepperItem("Two")]).Add(s => s.Current, 1)),
         "header" => Render<KlyHeader>(p => p.AddCascadingValue(locale).Add(h => h.Items, [new KlyNavigationItem("Home") { Href = "/" }])),
         "progress" => Render<KlyProgress>(p => p.AddCascadingValue(locale).Add(b => b.Value, 20)),
-        "chat-attachment" => Render<KlyChatAttachment>(p => p.AddCascadingValue(locale).Add(c => c.Name, "a.pdf").Add(c => c.FileSize, 1536L).Add(c => c.Status, ChatAttachmentStatus.Uploading)),
+        "chat-attachment" => Render<KlyChatAttachment>(p => p.AddCascadingValue(locale).Add(c => c.Name, "a.pdf").Add(c => c.FileSize, 1536L).Add(c => c.Status, KlyChatAttachmentStatus.Uploading)),
         _ => throw new ArgumentOutOfRangeException(nameof(name)),
     };
 

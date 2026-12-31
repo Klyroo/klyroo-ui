@@ -3,12 +3,12 @@ using Klyroo.UI.Theming;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of <see cref="KlyPageGrid"/> slots.</summary>
-public sealed record PageGridUi : ISlotOverrides
+public sealed record PageGridUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>root</c> slot of <see cref="KlyPageGrid"/>, after the theme and the app configuration.</summary>
     public string? Root { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "root" => Root,
         _ => null,

@@ -56,7 +56,7 @@ internal sealed class DisplayMeterRing : ThemedGraphicsView
         var centerX = dirtyRect.Center.X;
         var centerY = dirtyRect.Center.Y;
         canvas.StrokeSize = StrokeWidth * scale;
-        canvas.StrokeColor = KlyTheme.BackgroundMuted.Resolve();
+        canvas.StrokeColor = KlyMauiTheme.BackgroundMuted.Resolve();
         canvas.DrawCircle(centerX, centerY, Radius * scale);
         foreach (var arc in _arcs)
         {

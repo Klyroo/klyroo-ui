@@ -13,7 +13,7 @@ public class KlyChatMessage : Grid
     private const string CursorName = "KlyChatMessageCursor";
 
     /// <summary>Identifies <see cref="Role"/>.</summary>
-    public static readonly BindableProperty RoleProperty = BindableProperty.Create(nameof(Role), typeof(ChatRole), typeof(KlyChatMessage), ChatRole.Assistant, propertyChanged: Restyle);
+    public static readonly BindableProperty RoleProperty = BindableProperty.Create(nameof(Role), typeof(KlyChatRole), typeof(KlyChatMessage), KlyChatRole.Assistant, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Text"/>.</summary>
     public static readonly BindableProperty TextProperty = BindableProperty.Create(nameof(Text), typeof(string), typeof(KlyChatMessage), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Content"/>.</summary>
@@ -21,9 +21,9 @@ public class KlyChatMessage : Grid
     /// <summary>Identifies <see cref="Streaming"/>.</summary>
     public static readonly BindableProperty StreamingProperty = BindableProperty.Create(nameof(Streaming), typeof(bool), typeof(KlyChatMessage), false, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Side"/>.</summary>
-    public static readonly BindableProperty SideProperty = BindableProperty.Create(nameof(Side), typeof(ChatSide?), typeof(KlyChatMessage), null, propertyChanged: Restyle);
+    public static readonly BindableProperty SideProperty = BindableProperty.Create(nameof(Side), typeof(KlyChatSide?), typeof(KlyChatMessage), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ChatMessageVariant?), typeof(KlyChatMessage), null, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyChatMessageVariant?), typeof(KlyChatMessage), null, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyChatMessage), KlyColor.Neutral, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Compact"/>.</summary>
@@ -86,7 +86,7 @@ public class KlyChatMessage : Grid
     }
 
     /// <summary>Who wrote it: sets the default side and look, and the accessible name of the avatar.</summary>
-    public ChatRole Role { get => (ChatRole)GetValue(RoleProperty); set => SetValue(RoleProperty, value); }
+    public KlyChatRole Role { get => (KlyChatRole)GetValue(RoleProperty); set => SetValue(RoleProperty, value); }
 
     /// <summary>The message as plain text, line breaks kept. Ignored when <see cref="Content"/> is set.</summary>
     public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
@@ -98,10 +98,10 @@ public class KlyChatMessage : Grid
     public bool Streaming { get => (bool)GetValue(StreamingProperty); set => SetValue(StreamingProperty, value); }
 
     /// <summary>The side of the conversation. A user message sits on the right, the others on the left.</summary>
-    public ChatSide? Side { get => (ChatSide?)GetValue(SideProperty); set => SetValue(SideProperty, value); }
+    public KlyChatSide? Side { get => (KlyChatSide?)GetValue(SideProperty); set => SetValue(SideProperty, value); }
 
     /// <summary>The surface of the message. A user message is soft, the others have none.</summary>
-    public ChatMessageVariant? Variant { get => (ChatMessageVariant?)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyChatMessageVariant? Variant { get => (KlyChatMessageVariant?)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color of the bubble.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
@@ -136,9 +136,9 @@ public class KlyChatMessage : Grid
     /// <summary>Name of the author, for the avatar of a screen reader. Defaults to <c>You</c>, <c>Assistant</c> or <c>System</c> by <see cref="Role"/>: set it in the language of the app.</summary>
     public string? AuthorLabel { get => (string?)GetValue(AuthorLabelProperty); set => SetValue(AuthorLabelProperty, value); }
 
-    internal ChatSide EffectiveSide => Side ?? (Role == ChatRole.User ? ChatSide.Right : ChatSide.Left);
-    internal ChatMessageVariant EffectiveVariant => Variant ?? (Role == ChatRole.User ? ChatMessageVariant.Soft : ChatMessageVariant.Naked);
-    internal string Author => AuthorLabel ?? Role switch { ChatRole.User => "You", ChatRole.System => "System", _ => "Assistant" };
+    internal KlyChatSide EffectiveSide => Side ?? (Role == KlyChatRole.User ? KlyChatSide.Right : KlyChatSide.Left);
+    internal KlyChatMessageVariant EffectiveVariant => Variant ?? (Role == KlyChatRole.User ? KlyChatMessageVariant.Soft : KlyChatMessageVariant.Naked);
+    internal string Author => AuthorLabel ?? Role switch { KlyChatRole.User => "You", KlyChatRole.System => "System", _ => "Assistant" };
     internal bool HasLeading => Leading is not null || Icon is not null || AvatarSource is not null || AvatarAlt is not null || AvatarText is not null;
     internal Border Bubble => _bubble;
     internal Label TextLabel => _text;
@@ -158,17 +158,17 @@ public class KlyChatMessage : Grid
 
     private void ApplyStyle()
     {
-        var system = Role == ChatRole.System;
-        var side = system ? (ChatSide?)null : EffectiveSide;
+        var system = Role == KlyChatRole.System;
+        var side = system ? (KlyChatSide?)null : EffectiveSide;
         var variant = EffectiveVariant;
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var author = Author;
 
         // The avatar: a view of the app, an icon in a circle, or the picture or initials.
         _avatar.Source = AvatarSource;
         _avatar.Text = AvatarText;
         _avatar.Alt = AvatarAlt ?? author;
-        _iconCircle.SetThemeColor(BackgroundColorProperty, KlyTheme.BackgroundAccented);
+        _iconCircle.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.BackgroundAccented);
         SemanticProperties.SetDescription(_iconCircle, AvatarAlt ?? author);
         if (_iconCircle.Content != Icon) _iconCircle.Content = Icon;
         View avatar = Leading ?? (Icon is not null ? _iconCircle : _avatar);
@@ -176,20 +176,20 @@ public class KlyChatMessage : Grid
         _leadingHost.IsVisible = HasLeading;
 
         // The side: a user message in the last three quarters of the line, a system notice in the middle.
-        var align = system ? LayoutOptions.Center : side == ChatSide.Right ? LayoutOptions.End : LayoutOptions.Start;
+        var align = system ? LayoutOptions.Center : side == KlyChatSide.Right ? LayoutOptions.End : LayoutOptions.Start;
         HorizontalOptions = LayoutOptions.Fill;
         _container.HorizontalOptions = align;
         _wrapper.HorizontalOptions = align;
         foreach (var part in new View[] { _header, _files, _bubble, _actions }) part.HorizontalOptions = align;
-        ChatDataGrid.Column(_container, side == ChatSide.Right ? 1 : 0);
-        ChatDataGrid.ColumnSpan(_container, side == ChatSide.Right ? 1 : 2);
+        ChatDataGrid.Column(_container, side == KlyChatSide.Right ? 1 : 0);
+        ChatDataGrid.ColumnSpan(_container, side == KlyChatSide.Right ? 1 : 2);
         // The gap between the avatar and the text is a margin of the avatar, so a message without one has no empty gap.
         var gap = Compact ? 8d : 12d;
-        _leadingHost.Margin = side == ChatSide.Right ? new Thickness(gap, 0, 0, 0) : new Thickness(0, 0, gap, 0);
+        _leadingHost.Margin = side == KlyChatSide.Right ? new Thickness(gap, 0, 0, 0) : new Thickness(0, 0, gap, 0);
         _container.ColumnDefinitions.Clear();
         _container.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         _container.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        var leadingColumn = side == ChatSide.Right ? 1 : 0;
+        var leadingColumn = side == KlyChatSide.Right ? 1 : 0;
         ChatDataGrid.Column(_leadingHost, leadingColumn);
         ChatDataGrid.Column(_wrapper, 1 - leadingColumn);
 
@@ -202,19 +202,19 @@ public class KlyChatMessage : Grid
         // The bubble: the surface of the variant around the text or the content.
         var surface = variant switch
         {
-            ChatMessageVariant.Solid => new Surface(set.Fill, set.Text, 1, set.Contrast),
-            ChatMessageVariant.Outline => new Surface(KlyThemeColor.Transparent, set.Text.WithAlpha(0.75f), 1, KlyTheme.Text),
-            ChatMessageVariant.Soft => new Surface(set.Fill.WithAlpha(0.1f), KlyThemeColor.Transparent, 0, KlyTheme.Text),
-            ChatMessageVariant.Subtle => new Surface(set.Fill.WithAlpha(0.1f), set.Text.WithAlpha(0.75f), 1, KlyTheme.Text),
-            ChatMessageVariant.Naked => new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyTheme.Text),
+            KlyChatMessageVariant.Solid => new Surface(set.Fill, set.Text, 1, set.Contrast),
+            KlyChatMessageVariant.Outline => new Surface(KlyThemeColor.Transparent, set.Text.WithAlpha(0.75f), 1, KlyMauiTheme.Text),
+            KlyChatMessageVariant.Soft => new Surface(set.Fill.WithAlpha(0.1f), KlyThemeColor.Transparent, 0, KlyMauiTheme.Text),
+            KlyChatMessageVariant.Subtle => new Surface(set.Fill.WithAlpha(0.1f), set.Text.WithAlpha(0.75f), 1, KlyMauiTheme.Text),
+            KlyChatMessageVariant.Naked => new Surface(KlyThemeColor.Transparent, KlyThemeColor.Transparent, 0, KlyMauiTheme.Text),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), variant, null),
         };
         _bubble.Apply(surface);
-        _bubble.SetRadius(KlyTheme.RadiusOf(1));
-        _bubble.Padding = variant == ChatMessageVariant.Naked ? new Thickness(0, 4) : Compact ? new Thickness(10, 6) : new Thickness(12, 8);
+        _bubble.SetRadius(KlyMauiTheme.RadiusOf(1));
+        _bubble.Padding = variant == KlyChatMessageVariant.Naked ? new Thickness(0, 4) : Compact ? new Thickness(10, 6) : new Thickness(12, 8);
         _bubble.IsVisible = Content is not null || Text is not null;
 
-        var textColor = system ? KlyTheme.TextMuted : surface.Text;
+        var textColor = system ? KlyMauiTheme.TextMuted : surface.Text;
         _text.Text = Text;
         _text.FontSize = system ? 12 : 14;
         _text.HorizontalTextAlignment = system ? TextAlignment.Center : TextAlignment.Start;

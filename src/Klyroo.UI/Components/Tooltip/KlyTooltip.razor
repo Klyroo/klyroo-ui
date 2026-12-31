@@ -30,5 +30,5 @@
     [Parameter] public TooltipUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Tooltip, new Dictionary<string, string?>(), Ui, "content");
+        _slots = ResolveSlots(Options.Tooltip, Ui, "content");
 }

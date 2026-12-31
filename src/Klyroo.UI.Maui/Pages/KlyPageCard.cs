@@ -2,7 +2,7 @@ namespace Klyroo.UI.Maui;
 
 /// <summary>
 /// A card of a page, with an icon, a title, a description, a header, a body and a footer. With <see cref="Href"/> the whole card is tappable and raises <see cref="Clicked"/>.
-/// The <see cref="PageCardVariant.Spotlight"/> glow shows while a pointer is over the card, so it appears with a mouse or a trackpad and never on a touch screen.
+/// The <see cref="KlyPageCardVariant.Spotlight"/> glow shows while a pointer is over the card, so it appears with a mouse or a trackpad and never on a touch screen.
 /// From 1024 units wide a <see cref="StackOrientation.Horizontal"/> card puts the body beside the text.
 /// </summary>
 [ContentProperty(nameof(Body))]
@@ -23,7 +23,7 @@ public class KlyPageCard : Border
     /// <summary>Identifies <see cref="Footer"/>.</summary>
     public static readonly BindableProperty FooterProperty = BindableProperty.Create(nameof(Footer), typeof(View), typeof(KlyPageCard), null, propertyChanged: (b, _, v) => PagesUi.Put(((KlyPageCard)b)._footer, (View?)v));
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(PageCardVariant), typeof(KlyPageCard), PageCardVariant.Outline, propertyChanged: (b, _, _) => ((KlyPageCard)b).ApplyStyle());
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyPageCardVariant), typeof(KlyPageCard), KlyPageCardVariant.Outline, propertyChanged: (b, _, _) => ((KlyPageCard)b).ApplyStyle());
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyPageCard), KlyColor.Primary, propertyChanged: (b, _, _) => ((KlyPageCard)b).ApplyStyle());
     /// <summary>Identifies <see cref="Orientation"/>.</summary>
@@ -35,8 +35,8 @@ public class KlyPageCard : Border
 
     private readonly Border _leading = new() { IsVisible = false, WidthRequest = 40, HeightRequest = 40, StrokeThickness = 0, HorizontalOptions = LayoutOptions.Start, Margin = new Thickness(0, 0, 0, 12) };
     private readonly KlyIcon _icon = new() { Size = KlySize.Md, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
-    private readonly Label _title = PagesUi.Text(16, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(16, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly ContentView _header = PagesUi.Slot();
     private readonly ContentView _body = PagesUi.Slot();
     private readonly ContentView _footer = PagesUi.Slot();
@@ -48,8 +48,8 @@ public class KlyPageCard : Border
     /// <summary>Creates a page card.</summary>
     public KlyPageCard()
     {
-        this.SetRadius(KlyTheme.RadiusOf(2));
-        _leading.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(2));
+        _leading.SetRadius(KlyMauiTheme.RadiusOf(1));
         _leading.Content = _icon;
         AutomationProperties.SetIsInAccessibleTree(_leading, false);
         _description.Margin = new Thickness(0, 4, 0, 0);
@@ -96,7 +96,7 @@ public class KlyPageCard : Border
     public View? Footer { get => (View?)GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
 
     /// <summary>Look of the card: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c> or <c>Spotlight</c>.</summary>
-    public PageCardVariant Variant { get => (PageCardVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyPageCardVariant Variant { get => (KlyPageCardVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Semantic color that tints the icon and the spotlight.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
@@ -127,7 +127,7 @@ public class KlyPageCard : Border
         if (IsEnabled && Href is not null) PagesLinks.Follow(this, Clicked, Href, null);
     }
 
-    internal void SetSpotlight(bool on) => _spotlight.Opacity = on && Variant == PageCardVariant.Spotlight ? 1 : 0;
+    internal void SetSpotlight(bool on) => _spotlight.Opacity = on && Variant == KlyPageCardVariant.Spotlight ? 1 : 0;
 
     internal void Relayout(double width)
     {
@@ -191,20 +191,20 @@ public class KlyPageCard : Border
 
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
-        var tint = KlyTheme.BackgroundElevated.WithAlpha(0.5f);
+        var set = KlyMauiTheme.Resolve(Color);
+        var tint = KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f);
         this.Apply(Variant switch
         {
-            PageCardVariant.Outline => new Surface(KlyTheme.Background, KlyTheme.Border, 1, KlyTheme.Text),
-            PageCardVariant.Soft => new Surface(tint, KlyThemeColor.Transparent, 0, KlyTheme.Text),
-            PageCardVariant.Subtle or PageCardVariant.Spotlight => new Surface(tint, KlyTheme.Border, 1, KlyTheme.Text),
+            KlyPageCardVariant.Outline => new Surface(KlyMauiTheme.Background, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
+            KlyPageCardVariant.Soft => new Surface(tint, KlyThemeColor.Transparent, 0, KlyMauiTheme.Text),
+            KlyPageCardVariant.Subtle or KlyPageCardVariant.Spotlight => new Surface(tint, KlyMauiTheme.Border, 1, KlyMauiTheme.Text),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         });
         _leading.SetThemeColor(BackgroundColorProperty, set.Fill.WithAlpha(0.10f));
         _icon.IconColor = set.Text;
         _spotlight.SetAppTheme<Brush>(BackgroundProperty, Glow(set.Fill.Light), Glow(set.Fill.Dark));
-        _spotlight.IsVisible = Variant == PageCardVariant.Spotlight;
-        if (Variant != PageCardVariant.Spotlight) _spotlight.Opacity = 0;
+        _spotlight.IsVisible = Variant == KlyPageCardVariant.Spotlight;
+        if (Variant != KlyPageCardVariant.Spotlight) _spotlight.Opacity = 0;
     }
 
     // The web glow: a radial gradient from the top edge, the semantic color at 16% fading to nothing.

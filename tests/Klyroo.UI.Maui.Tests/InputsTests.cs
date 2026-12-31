@@ -388,7 +388,7 @@ public class InputsTests
 
         Assert.Equal(5, pin.Cells.Count);
         Assert.All(pin.Cells, c => Assert.Equal(Keyboard.Numeric, c.Entry.Keyboard));
-        Assert.Equal(PinInputType.Numeric, pin.Type);
+        Assert.Equal(KlyPinInputType.Numeric, pin.Type);
         Assert.Null(pin.Value);
     }
 
@@ -428,7 +428,7 @@ public class InputsTests
         numeric.Cells[0].Entry.Text = "1-2x3";
         Assert.Equal("123", numeric.Value);
 
-        var mixed = new KlyPinInput { Type = PinInputType.Alphanumeric };
+        var mixed = new KlyPinInput { Type = KlyPinInputType.Alphanumeric };
         mixed.Cells[0].Entry.Text = "a1";
         Assert.Equal("a1", mixed.Value);
         Assert.Equal(Keyboard.Default, mixed.Cells[0].Entry.Keyboard);
@@ -491,11 +491,11 @@ public class InputsTests
     [Fact]
     public void PinInput_passes_variant_error_and_enabled_state_to_every_box()
     {
-        var pin = new KlyPinInput { Variant = FieldVariant.Soft, Invalid = true, IsEnabled = false, AccessibleName = "Code" };
+        var pin = new KlyPinInput { Variant = KlyFieldVariant.Soft, Invalid = true, IsEnabled = false, AccessibleName = "Code" };
 
         Assert.All(pin.Cells, c =>
         {
-            Assert.Equal(FieldVariant.Soft, c.Variant);
+            Assert.Equal(KlyFieldVariant.Soft, c.Variant);
             Assert.True(c.Invalid);
             Assert.False(c.IsEnabled);
         });
@@ -846,14 +846,14 @@ public class InputsTests
     {
         var menu = Countries(m =>
         {
-            m.Variant = FieldVariant.Soft;
+            m.Variant = KlyFieldVariant.Soft;
             m.Size = KlySize.Lg;
             m.Invalid = true;
             m.Color = KlyColor.Success;
             m.AccessibleName = "Country";
         });
 
-        Assert.Equal(FieldVariant.Soft, menu.Field.Variant);
+        Assert.Equal(KlyFieldVariant.Soft, menu.Field.Variant);
         Assert.Equal(KlySize.Lg, menu.Field.Size);
         Assert.True(menu.Field.Invalid);
         Assert.Equal(KlyColor.Success, menu.Field.Color);
@@ -989,14 +989,14 @@ public class InputsTests
     {
         var menu = Fruits(m =>
         {
-            m.Variant = FieldVariant.Subtle;
+            m.Variant = KlyFieldVariant.Subtle;
             m.Size = KlySize.Sm;
             m.Invalid = true;
             m.AccessibleName = "Fruit";
         });
 
         Assert.Equal("Fruit", menu.Field.Entry.Placeholder);
-        Assert.Equal(FieldVariant.Subtle, menu.Field.Variant);
+        Assert.Equal(KlyFieldVariant.Subtle, menu.Field.Variant);
         Assert.Equal(KlySize.Sm, menu.Field.Size);
         Assert.True(menu.Field.Invalid);
         Assert.Equal("Fruit", SemanticProperties.GetDescription(menu.Field.Entry));
@@ -1246,13 +1246,13 @@ public class InputsTests
     }
 
     [Theory]
-    [InlineData(ToggleVariant.Outline, false, 1)]
-    [InlineData(ToggleVariant.Outline, true, 1)]
-    [InlineData(ToggleVariant.Soft, false, 0)]
-    [InlineData(ToggleVariant.Soft, true, 1)]
-    [InlineData(ToggleVariant.Ghost, false, 0)]
-    [InlineData(ToggleVariant.Ghost, true, 1)]
-    public void Toggle_variant_and_state_decide_the_border(ToggleVariant variant, bool pressed, double border)
+    [InlineData(KlyToggleVariant.Outline, false, 1)]
+    [InlineData(KlyToggleVariant.Outline, true, 1)]
+    [InlineData(KlyToggleVariant.Soft, false, 0)]
+    [InlineData(KlyToggleVariant.Soft, true, 1)]
+    [InlineData(KlyToggleVariant.Ghost, false, 0)]
+    [InlineData(KlyToggleVariant.Ghost, true, 1)]
+    public void Toggle_variant_and_state_decide_the_border(KlyToggleVariant variant, bool pressed, double border)
     {
         var toggle = new KlyToggle { Variant = variant, Value = pressed };
 
@@ -1345,13 +1345,13 @@ public class InputsTests
     {
         var group = Alignments(g =>
         {
-            g.Variant = ToggleVariant.Ghost;
+            g.Variant = KlyToggleVariant.Ghost;
             g.Size = KlySize.Lg;
             g.Color = KlyColor.Info;
         });
         Assert.All(group.Toggles, t =>
         {
-            Assert.Equal(ToggleVariant.Ghost, t.Toggle.Variant);
+            Assert.Equal(KlyToggleVariant.Ghost, t.Toggle.Variant);
             Assert.Equal(KlySize.Lg, t.Toggle.Size);
             Assert.Equal(KlyColor.Info, t.Toggle.Color);
             Assert.Equal(LayoutOptions.Start, t.Toggle.HorizontalOptions);
@@ -1753,7 +1753,7 @@ public class InputsTests
         });
 
         Assert.Equal(0, ((RoundRectangle)calendar.Days[6].StrokeShape!).CornerRadius.TopLeft);
-        Assert.Equal(KlyTheme.Radius, ((RoundRectangle)calendar.Days[0].StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius, ((RoundRectangle)calendar.Days[0].StrokeShape!).CornerRadius.TopLeft);
     }
 
     // ---- KlyColorPicker
@@ -1897,13 +1897,13 @@ public class InputsTests
     [Fact]
     public void ColorPicker_names_its_parts_forwards_its_look_and_disables_its_controls()
     {
-        var picker = new KlyColorPicker { Variant = FieldVariant.Soft, Size = KlySize.Lg, Invalid = true, AccessibleName = "Brand color" };
+        var picker = new KlyColorPicker { Variant = KlyFieldVariant.Soft, Size = KlySize.Lg, Invalid = true, AccessibleName = "Brand color" };
 
         Assert.Equal("Hex color", picker.HexField.AccessibleName);
         Assert.Equal("Saturation and brightness", SemanticProperties.GetDescription(picker.Area));
         Assert.Equal("Hue", SemanticProperties.GetDescription(picker.HueBar));
         Assert.Equal("Brand color", SemanticProperties.GetDescription(picker));
-        Assert.Equal(FieldVariant.Soft, picker.HexField.Variant);
+        Assert.Equal(KlyFieldVariant.Soft, picker.HexField.Variant);
         Assert.Equal(KlySize.Lg, picker.HexField.Size);
         Assert.True(picker.HexField.Invalid);
         Assert.Equal(7, picker.HexField.MaxLength);

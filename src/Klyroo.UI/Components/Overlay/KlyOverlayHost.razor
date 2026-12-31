@@ -70,7 +70,7 @@
     {
         if (entry.Confirm is not { } confirm) return null;
         return @<text>
-            <KlyButton Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="() => entry.Cancel()">@(confirm.CancelLabel ?? Messages.Cancel)</KlyButton>
+            <KlyButton Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" OnClick="() => entry.Cancel()">@(confirm.CancelLabel ?? Messages.Cancel)</KlyButton>
             <KlyButton Color="confirm.Color ?? KlyColor.Primary" OnClick="() => entry.Complete(true)">@(confirm.ConfirmLabel ?? Messages.Confirm)</KlyButton>
         </text>;
     }

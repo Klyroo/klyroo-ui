@@ -4,11 +4,11 @@ namespace Klyroo.UI.Maui;
 internal sealed class InputsPickerField : KlyFieldBase
 {
     private readonly Label _label;
-    private readonly KlyIcon _leading = new() { VerticalOptions = LayoutOptions.Center, IsVisible = false, IconColor = KlyTheme.TextMuted };
+    private readonly KlyIcon _leading = new() { VerticalOptions = LayoutOptions.Center, IsVisible = false, IconColor = KlyMauiTheme.TextMuted };
     private readonly KlyIcon _trailing;
     private bool _placeholder = true;
-    private KlyThemeColor _textColor = KlyTheme.Text;
-    private KlyThemeColor _placeholderColor = KlyTheme.TextDimmed;
+    private KlyThemeColor _textColor = KlyMauiTheme.Text;
+    private KlyThemeColor _placeholderColor = KlyMauiTheme.TextDimmed;
 
     public InputsPickerField(string trailingIcon) : this(new Label { LineBreakMode = LineBreakMode.TailTruncation, VerticalOptions = LayoutOptions.Center }, trailingIcon)
     {
@@ -17,7 +17,7 @@ internal sealed class InputsPickerField : KlyFieldBase
     private InputsPickerField(Label label, string trailingIcon) : base(label)
     {
         _label = label;
-        _trailing = new KlyIcon { Name = trailingIcon, VerticalOptions = LayoutOptions.Center, IconColor = KlyTheme.TextDimmed };
+        _trailing = new KlyIcon { Name = trailingIcon, VerticalOptions = LayoutOptions.Center, IconColor = KlyMauiTheme.TextDimmed };
         Content = null;
         var grid = new Grid { ColumnSpacing = 6 };
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));

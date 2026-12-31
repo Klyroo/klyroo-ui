@@ -60,12 +60,12 @@ public class KlyAuthForm : ContentView
     private readonly ContentView _headerHost = PagesUi.Slot();
     private readonly Border _leading = new() { IsVisible = false, WidthRequest = 40, HeightRequest = 40, StrokeThickness = 0, HorizontalOptions = LayoutOptions.Center };
     private readonly KlyIcon _icon = new() { Size = KlySize.Md, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
-    private readonly Label _title = PagesUi.Text(20, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _description = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _title = PagesUi.Text(20, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly VerticalStackLayout _defaultHeader = new() { Spacing = 8 };
     private readonly VerticalStackLayout _providers = new() { Spacing = 12, IsVisible = false };
     private readonly Grid _separator = new() { ColumnSpacing = 12, IsVisible = false, ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) } };
-    private readonly Label _separatorLabel = PagesUi.Text(14, KlyTheme.TextMuted);
+    private readonly Label _separatorLabel = PagesUi.Text(14, KlyMauiTheme.TextMuted);
     private readonly KlyAlert _alert = new() { Color = KlyColor.Error, Variant = KlyVariant.Soft, IsVisible = false };
     private readonly VerticalStackLayout _fields = new() { Spacing = 20 };
     private readonly ContentView _validation = PagesUi.Slot();
@@ -281,7 +281,7 @@ public class KlyAuthForm : ContentView
         _providers.IsVisible = providers.Count > 0;
         foreach (var provider in providers)
         {
-            var button = new KlyButton { Text = provider.Label, Block = true, Variant = ButtonVariant.Outline, Color = KlyColor.Neutral, Size = KlySize.Lg };
+            var button = new KlyButton { Text = provider.Label, Block = true, Variant = KlyButtonVariant.Outline, Color = KlyColor.Neutral, Size = KlySize.Lg };
             button.Clicked += (_, _) => PagesLinks.Follow(this, ProviderClicked, provider.Href, provider);
             _providers.Children.Add(button);
         }
@@ -311,7 +311,7 @@ public class KlyAuthForm : ContentView
 
     private void Restyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         _leading.SetThemeColor(BackgroundColorProperty, set.Fill.WithAlpha(0.10f));
         _icon.IconColor = set.Text;
         _submit.Color = Color;
@@ -371,20 +371,20 @@ public class KlyAuthForm : ContentView
         var root = new VerticalStackLayout { Spacing = 6 };
         if (!checkbox)
         {
-            var label = PagesUi.Text(14, KlyTheme.TextHighlighted);
+            var label = PagesUi.Text(14, KlyMauiTheme.TextHighlighted);
             label.Text = field.Required ? $"{field.Label ?? field.Name} *" : field.Label ?? field.Name;
             label.IsVisible = true;
             root.Children.Add(label);
         }
-        var description = PagesUi.Text(14, KlyTheme.TextMuted);
+        var description = PagesUi.Text(14, KlyMauiTheme.TextMuted);
         PagesUi.Show(description, field.Description);
         root.Children.Add(description);
         root.Children.Add(control);
-        var help = PagesUi.Text(12, KlyTheme.TextMuted);
+        var help = PagesUi.Text(12, KlyMauiTheme.TextMuted);
         PagesUi.Show(help, field.Help);
         root.Children.Add(help);
         // The message of an error is announced when it appears: it is a live region on the web, a plain label here.
-        var error = PagesUi.Text(12, KlyTheme.Resolve(KlyColor.Error).Text);
+        var error = PagesUi.Text(12, KlyMauiTheme.Resolve(KlyColor.Error).Text);
         root.Children.Add(error);
         return new FieldView(field, root, control, error, help);
     }
@@ -464,7 +464,7 @@ public class KlyAuthForm : ContentView
         var input = new KlyInput { Placeholder = f.Placeholder, AccessibleName = name, IsPassword = true, Text = _values.GetValueOrDefault(f.Name) };
         input.TextChanged += (_, e) => Set(f, e.NewTextValue);
 
-        var icon = PagesUi.Icon(KlyIconNames.Eye, KlySize.Md, KlyTheme.TextMuted);
+        var icon = PagesUi.Icon(KlyIconNames.Eye, KlySize.Md, KlyMauiTheme.TextMuted);
         icon.HorizontalOptions = LayoutOptions.Center;
         icon.VerticalOptions = LayoutOptions.Center;
         var toggle = new ContentView { WidthRequest = 44, HeightRequest = 40, HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Center, Content = icon };

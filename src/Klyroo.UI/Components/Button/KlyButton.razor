@@ -7,7 +7,7 @@
     <button type="@Wire.Of(Type)"
             disabled="@IsDisabled"
             aria-busy="@(Loading ? "true" : null)"
-            data-color="@Color.Value"
+            data-color="@EffectiveColor.Value"
             class="@_slots["base"]"
             @onclick="ClickHandler"
             @attributes="AdditionalAttributes">
@@ -22,7 +22,7 @@ else
        role="@(IsDisabled ? "link" : null)"
        aria-disabled="@(IsDisabled ? "true" : null)"
        aria-busy="@(Loading ? "true" : null)"
-       data-color="@Color.Value"
+       data-color="@EffectiveColor.Value"
        class="@_slots["base"]"
        @onclick="ClickHandler"
        @attributes="AdditionalAttributes"

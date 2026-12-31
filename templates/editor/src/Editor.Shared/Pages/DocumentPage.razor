@@ -2,7 +2,7 @@
 @implements IDisposable
 @inject DocumentState Documents
 @inject NavigationManager Navigation
-@inject IToastService Toasts
+@inject IKlyToastService Toasts
 
 <PageTitle>@(_document is null ? "Editor" : $"{_document.Title} · Editor")</PageTitle>
 
@@ -17,10 +17,10 @@
             <Right>
                 @if (_document is not null)
                 {
-                    <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Rename document" OnClick="@(() => Documents.RequestRename(_document))" data-testid="document-rename">
+                    <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Rename document" OnClick="@(() => Documents.RequestRename(_document))" data-testid="document-rename">
                         <LeadingIcon>@KlyIcons.Named("lucide:pencil")</LeadingIcon>
                     </KlyButton>
-                    <KlyButton Square Variant="ButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Delete document" OnClick="@(() => Documents.RequestDelete(_document))" data-testid="document-delete">
+                    <KlyButton Square Variant="KlyButtonVariant.Ghost" Color="KlyColor.Neutral" aria-label="Delete document" OnClick="@(() => Documents.RequestDelete(_document))" data-testid="document-delete">
                         <LeadingIcon>@KlyIcons.Named("lucide:trash-2")</LeadingIcon>
                     </KlyButton>
                 }
@@ -62,11 +62,11 @@
         {
             <div class="flex min-h-0 flex-1 flex-col" data-testid="editor-area" @onfocusin="@(() => _editing = true)" @onfocusout="@(() => _editing = false)">
                 @* The editor is made again for each document, and when its text is read again from the storage (@key), with the text as the value. It never sends a text past the limit. *@
-                <KlyEditor @key="@($"{_document.Id}:{_revision}")" Value="@_value" ValueChanged="OnChangedAsync" Label="Document" Placeholder="Write something, or type / for commands" Variant="FieldVariant.None"
+                <KlyEditor @key="@($"{_document.Id}:{_revision}")" Value="@_value" ValueChanged="OnChangedAsync" Label="Document" Placeholder="Write something, or type / for commands" Variant="KlyFieldVariant.None"
                           MaxLength="DocumentLimits.MaxHtmlCharacters" OnLimit="OnLimitAsync" ImageSchemes="_imageSchemes" LinkSchemes="_linkSchemes"
                           Ui="_editorUi" data-testid="editor">
                     <KlyEditorToolbar Items="_toolbar" Label="Formatting" />
-                    <KlyEditorToolbar Layout="EditorToolbarLayout.Bubble" Label="Format the selection" />
+                    <KlyEditorToolbar Layout="KlyEditorToolbarLayout.Bubble" Label="Format the selection" />
                     <KlyEditorDragHandle />
                     <KlyEditorSuggestionMenu Items="_commands" />
                     <KlyEditorEmojiMenu />
@@ -86,7 +86,7 @@
                             @KlyIcons.Named("lucide:triangle-alert", "size-3.5 text-(--klyroo-warning-text)")
                             <span>Another tab changed this document. Saving here replaces that version.</span>
                         </span>
-                        <KlyButton Size="KlySize.Xs" Variant="ButtonVariant.Outline" Color="KlyColor.Neutral" Label="Load the other version" OnClick="ReloadAsync" data-testid="external-reload" />
+                        <KlyButton Size="KlySize.Xs" Variant="KlyButtonVariant.Outline" Color="KlyColor.Neutral" Label="Load the other version" OnClick="ReloadAsync" data-testid="external-reload" />
                     }
                 <span role="status" class="flex items-center gap-1.5" data-testid="save-state">
                     @switch (_state)
@@ -131,30 +131,30 @@
 
     private static readonly IReadOnlyList<EditorToolbarItem> _toolbar =
     [
-        new(EditorAction.Bold), new(EditorAction.Italic), new(EditorAction.Underline), new(EditorAction.Strike), new(EditorAction.Code),
+        new(KlyEditorAction.Bold), new(KlyEditorAction.Italic), new(KlyEditorAction.Underline), new(KlyEditorAction.Strike), new(KlyEditorAction.Code),
         EditorToolbarItem.Separator,
         EditorToolbarItem.Heading(1), EditorToolbarItem.Heading(2), EditorToolbarItem.Heading(3),
         EditorToolbarItem.Separator,
-        new(EditorAction.BulletList), new(EditorAction.OrderedList), new(EditorAction.TaskList), new(EditorAction.Blockquote), new(EditorAction.CodeBlock),
+        new(KlyEditorAction.BulletList), new(KlyEditorAction.OrderedList), new(KlyEditorAction.TaskList), new(KlyEditorAction.Blockquote), new(KlyEditorAction.CodeBlock),
         EditorToolbarItem.Separator,
-        new(EditorAction.Link), new(EditorAction.Image),
+        new(KlyEditorAction.Link), new(KlyEditorAction.Image),
         EditorToolbarItem.Separator,
-        new(EditorAction.Undo), new(EditorAction.Redo),
+        new(KlyEditorAction.Undo), new(KlyEditorAction.Redo),
     ];
 
     // What the slash menu offers. There is no image entry: an image needs an address, which the Image button of the toolbar asks for.
     private static readonly IReadOnlyList<EditorSuggestionItem> _commands =
     [
-        new(EditorAction.Paragraph, "Text") { Description = "Plain paragraph", Keywords = "paragraph p" },
-        new(EditorAction.Heading, "Heading 1") { Level = 1, Description = "Big section heading", Keywords = "h1 title" },
-        new(EditorAction.Heading, "Heading 2") { Level = 2, Description = "Medium section heading", Keywords = "h2 subtitle" },
-        new(EditorAction.Heading, "Heading 3") { Level = 3, Description = "Small section heading", Keywords = "h3" },
-        new(EditorAction.BulletList, "Bulleted list") { Description = "A simple list of points", Keywords = "ul unordered" },
-        new(EditorAction.OrderedList, "Numbered list") { Description = "A list with numbers", Keywords = "ol ordered" },
-        new(EditorAction.TaskList, "Task list") { Description = "Items to check off", Keywords = "todo checklist checkbox" },
-        new(EditorAction.Blockquote, "Quote") { Description = "Quote a passage", Keywords = "blockquote citation" },
-        new(EditorAction.CodeBlock, "Code block") { Description = "Monospaced code", Keywords = "pre snippet" },
-        new(EditorAction.HorizontalRule, "Divider") { Description = "A horizontal line", Keywords = "hr rule separator" },
+        new(KlyEditorAction.Paragraph, "Text") { Description = "Plain paragraph", Keywords = "paragraph p" },
+        new(KlyEditorAction.Heading, "Heading 1") { Level = 1, Description = "Big section heading", Keywords = "h1 title" },
+        new(KlyEditorAction.Heading, "Heading 2") { Level = 2, Description = "Medium section heading", Keywords = "h2 subtitle" },
+        new(KlyEditorAction.Heading, "Heading 3") { Level = 3, Description = "Small section heading", Keywords = "h3" },
+        new(KlyEditorAction.BulletList, "Bulleted list") { Description = "A simple list of points", Keywords = "ul unordered" },
+        new(KlyEditorAction.OrderedList, "Numbered list") { Description = "A list with numbers", Keywords = "ol ordered" },
+        new(KlyEditorAction.TaskList, "Task list") { Description = "Items to check off", Keywords = "todo checklist checkbox" },
+        new(KlyEditorAction.Blockquote, "Quote") { Description = "Quote a passage", Keywords = "blockquote citation" },
+        new(KlyEditorAction.CodeBlock, "Code block") { Description = "Monospaced code", Keywords = "pre snippet" },
+        new(KlyEditorAction.HorizontalRule, "Divider") { Description = "A horizontal line", Keywords = "hr rule separator" },
     ];
 
     private Document? _document;

@@ -14,7 +14,7 @@
     var days = TimelineSchedule.Group(visible);
     var reference = Now ?? DateTimeOffset.UtcNow;
     var hasDatedDays = days.Any(d => d.Day is not null);
-    <div data-color="@Color.Value" aria-label="@AriaLabel" class="@Join(_slots["root"], _slots["schedule"])" data-slot="timeline" data-variant="schedule" @attributes="AdditionalAttributes">
+    <div data-color="@EffectiveColor.Value" aria-label="@AriaLabel" class="@Join(_slots["root"], _slots["schedule"])" data-slot="timeline" data-variant="schedule" @attributes="AdditionalAttributes">
         @foreach (var day in days)
         {
             <div class="@_slots["scheduleDay"]" data-slot="schedule-day" data-date="@(day.Day?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))">
@@ -42,7 +42,7 @@
 else if (Layout == KlyTimelineLayout.Log)
 {
     var (visible, remaining) = _reveal.Apply(Items, Max, Step);
-    <ol data-color="@Color.Value" aria-label="@AriaLabel" class="@Join(_slots["root"], _slots["logList"])" data-slot="timeline-log" @attributes="AdditionalAttributes">
+    <ol data-color="@EffectiveColor.Value" aria-label="@AriaLabel" class="@Join(_slots["root"], _slots["logList"])" data-slot="timeline-log" @attributes="AdditionalAttributes">
         @foreach (var item in visible)
         {
             var state = item.State ?? KlyTimelineState.Done;
@@ -78,7 +78,7 @@ else
 {
     var pipeline = Layout == KlyTimelineLayout.Pipeline;
     var (visible, remaining) = _reveal.Apply(Items, Max, Step);
-    <ol data-color="@Color.Value" data-orientation="@_orientation" aria-label="@AriaLabel" class="@(pipeline ? Join(_slots["root"], _slots["pipelineList"]) : _slots["root"])" data-slot="timeline" @attributes="AdditionalAttributes">
+    <ol data-color="@EffectiveColor.Value" data-orientation="@_orientation" aria-label="@AriaLabel" class="@(pipeline ? Join(_slots["root"], _slots["pipelineList"]) : _slots["root"])" data-slot="timeline" @attributes="AdditionalAttributes">
         @for (var i = 0; i < visible.Count; i++)
         {
             var index = i;
@@ -285,11 +285,11 @@ else
     /// <summary>
     /// Semantic color of the timeline: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the timeline, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
 
     /// <summary>Accessible name of the list.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -304,10 +304,8 @@ else
         // The log and the schedule are always a column; the pipeline is always a row.
         var vertical = Layout is KlyTimelineLayout.Log or KlyTimelineLayout.Schedule || (Layout == KlyTimelineLayout.Default && Orientation == KlyOrientation.Vertical);
         _orientation = vertical ? "vertical" : "horizontal";
-        _slots = ResolveSlots(Options.Timeline, new Dictionary<string, string?>
-        {
-            ["orientation"] = _orientation,
-            ["size"] = VariantValue.Of(Size),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Timeline, Ui, "root",
+            ("orientation", _orientation),
+            ("size", VariantValue.Of(EffectiveSize)));
     }
 }

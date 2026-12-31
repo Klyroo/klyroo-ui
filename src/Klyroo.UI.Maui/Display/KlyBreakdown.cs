@@ -99,7 +99,7 @@ public class KlyBreakdown : KlyBlockBase
 
         if (!string.IsNullOrEmpty(Title))
         {
-            var title = DisplayParts.NewLabel(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
+            var title = DisplayParts.NewLabel(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
             title.Text = Title;
             _stack.Children.Add(title);
         }
@@ -117,10 +117,10 @@ public class KlyBreakdown : KlyBlockBase
         {
             var header = new Grid { ColumnSpacing = 8 };
             Columns(header, compare);
-            var first = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var first = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             first.Text = columns.First;
             first.HorizontalTextAlignment = TextAlignment.End;
-            var second = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var second = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             second.Text = columns.Second;
             second.HorizontalTextAlignment = TextAlignment.End;
             header.Add(first, 1);
@@ -139,7 +139,7 @@ public class KlyBreakdown : KlyBlockBase
 
         if (!string.IsNullOrEmpty(Footnote))
         {
-            var footnote = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var footnote = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             footnote.Text = Footnote;
             _stack.Children.Add(footnote);
         }
@@ -157,7 +157,7 @@ public class KlyBreakdown : KlyBlockBase
     private View Row(KlyBreakdownLine line, RowKind kind, bool compare)
     {
         var emphasis = kind is RowKind.Subtotal or RowKind.Total;
-        var textColor = kind == RowKind.Muted ? KlyTheme.TextDimmed : emphasis ? KlyTheme.TextHighlighted : KlyTheme.Text;
+        var textColor = kind == RowKind.Muted ? KlyMauiTheme.TextDimmed : emphasis ? KlyMauiTheme.TextHighlighted : KlyMauiTheme.Text;
         var attributes = emphasis ? FontAttributes.Bold : FontAttributes.None;
 
         var row = new Grid { ColumnSpacing = 8 };
@@ -172,13 +172,13 @@ public class KlyBreakdown : KlyBlockBase
         var term = new VerticalStackLayout { Children = { labelRow } };
         if (!string.IsNullOrEmpty(line.Detail))
         {
-            var detail = DisplayParts.NewLabel(12, KlyTheme.TextMuted);
+            var detail = DisplayParts.NewLabel(12, KlyMauiTheme.TextMuted);
             detail.Text = line.Detail;
             term.Children.Add(detail);
         }
         row.Add(term, 0);
 
-        var amountColor = line.Color is { } color ? KlyTheme.Resolve(color).Text : textColor;
+        var amountColor = line.Color is { } color ? KlyMauiTheme.Resolve(color).Text : textColor;
         var amount = DisplayParts.NewLabel(14, amountColor, attributes, LineBreakMode.NoWrap);
         amount.Text = Amount(line.Amount);
         amount.HorizontalTextAlignment = TextAlignment.End;
@@ -186,7 +186,7 @@ public class KlyBreakdown : KlyBlockBase
         row.Add(amount, 1);
         if (compare)
         {
-            var other = DisplayParts.NewLabel(14, KlyTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
+            var other = DisplayParts.NewLabel(14, KlyMauiTheme.TextMuted, lineBreak: LineBreakMode.NoWrap);
             other.Text = Amount(line.CompareAmount);
             other.HorizontalTextAlignment = TextAlignment.End;
             other.VerticalOptions = LayoutOptions.End;
@@ -197,7 +197,7 @@ public class KlyBreakdown : KlyBlockBase
         {
             // A subtotal has a thin line above it, the total a firmer one (border-t, and border-t with the accented border).
             var box = new VerticalStackLayout { Spacing = kind == RowKind.Total ? 8 : 6 };
-            box.Children.Add(DisplayParts.Divider(kind == RowKind.Total ? KlyTheme.BorderAccented : KlyTheme.Border));
+            box.Children.Add(DisplayParts.Divider(kind == RowKind.Total ? KlyMauiTheme.BorderAccented : KlyMauiTheme.Border));
             box.Children.Add(row);
             return box;
         }

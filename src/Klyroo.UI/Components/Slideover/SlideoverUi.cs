@@ -2,21 +2,8 @@ using Klyroo.UI.Theming;
 
 namespace Klyroo.UI;
 
-/// <summary>Edge of the screen a <see cref="KlySlideover"/> comes from.</summary>
-public enum SlideoverSide
-{
-    /// <summary>The right edge.</summary>
-    Right,
-    /// <summary>The left edge.</summary>
-    Left,
-    /// <summary>The top edge.</summary>
-    Top,
-    /// <summary>The bottom edge.</summary>
-    Bottom,
-}
-
 /// <summary>Per-instance class overrides of <see cref="KlySlideover"/> slots.</summary>
-public sealed record SlideoverUi : ISlotOverrides
+public sealed record SlideoverUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>content</c> slot of <see cref="KlySlideover"/>, after the theme and the app configuration.</summary>
     public string? Content { get; init; }
@@ -35,7 +22,7 @@ public sealed record SlideoverUi : ISlotOverrides
     /// <summary>Classes merged into the <c>footer</c> slot of <see cref="KlySlideover"/>, after the theme and the app configuration.</summary>
     public string? Footer { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "content" => Content,
         "header" => Header,

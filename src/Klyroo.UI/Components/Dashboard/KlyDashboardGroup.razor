@@ -56,7 +56,7 @@
     protected override void OnParametersSet()
     {
         if (_context is null || _context.Key != StorageKey) _context = new DashboardContext(StorageKey, _sidebarSlots);
-        _slots = ResolveSlots(Options.DashboardGroup, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.DashboardGroup, Ui, "root");
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

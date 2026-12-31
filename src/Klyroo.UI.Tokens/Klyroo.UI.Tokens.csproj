@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- VersionPrefix and VersionSuffix live in build/Version.props, imported by Directory.Build.props. -->
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <RootNamespace>Klyroo.UI</RootNamespace>
+    <PackageId>Klyroo.UI.Tokens</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Zero-dependency design tokens, 26 Tailwind palettes with WCAG 2.x contrast token solver, 12 locales (including RTL), and shared component enums for Klyroo.UI (Blazor &amp; .NET MAUI).</Description>
+    <PackageTags>klyroo;design-tokens;palettes;wcag;contrast;localization;i18n;blazor;maui</PackageTags>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>See CHANGELOG.md, included in this package.</PackageReleaseNotes>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Brand new package in 0.2.0: no 0.1.0-preview.4 baseline on NuGet yet. -->
+    <EnablePackageValidation>false</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Klyroo.UI" />
+    <InternalsVisibleTo Include="Klyroo.UI.Maui" />
+    <InternalsVisibleTo Include="Klyroo.UI.Tests" />
+    <InternalsVisibleTo Include="Klyroo.UI.Maui.Tests" />
+    <InternalsVisibleTo Include="Klyroo.UI.ClassExtractor" />
+    <InternalsVisibleTo Include="Klyroo.UI.DocsBundle" />
+    <InternalsVisibleTo Include="Klyroo.Stack.DocsBundle" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="../../CHANGELOG.md" Pack="true" PackagePath="/" />
+    <None Include="../Klyroo.UI/assets/icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

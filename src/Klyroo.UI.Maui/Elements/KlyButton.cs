@@ -9,7 +9,7 @@ public class KlyButton : Button
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyButton), KlyColor.Primary, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(ButtonVariant), typeof(KlyButton), ButtonVariant.Solid, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyButtonVariant), typeof(KlyButton), KlyButtonVariant.Solid, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyButton), KlySize.Md, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Block"/>.</summary>
@@ -22,11 +22,11 @@ public class KlyButton : Button
         ApplyStyle();
     }
 
-    /// <summary>Semantic color of the button: a built-in <see cref="KlyColor"/> or one registered with <see cref="KlyTheme.Register"/>.</summary>
+    /// <summary>Semantic color of the button: a built-in <see cref="KlyColor"/> or one registered with <see cref="KlyMauiTheme.Register(KlyColor, KlyColorSet)"/>.</summary>
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Link</c>.</summary>
-    public ButtonVariant Variant { get => (ButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyButtonVariant Variant { get => (KlyButtonVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the button, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -46,12 +46,12 @@ public class KlyButton : Button
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(Variant, KlyTheme.Resolve(Color));
+        var surface = Surface.For(Variant, KlyMauiTheme.Resolve(Color));
         this.SetThemeColor(BackgroundColorProperty, surface.Background);
         this.SetThemeColor(TextColorProperty, surface.Text);
         this.SetThemeColor(BorderColorProperty, surface.Stroke);
         BorderWidth = surface.StrokeThickness;
-        CornerRadius = (int)KlyTheme.RadiusOf(1);
+        CornerRadius = (int)KlyMauiTheme.RadiusOf(1);
 
         // Padding and font follow the web theme (px/py/text of each size). The minimum height keeps a touch target usable.
         (Padding, FontSize, MinimumHeightRequest) = Size switch

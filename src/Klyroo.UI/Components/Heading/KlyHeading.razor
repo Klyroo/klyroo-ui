@@ -61,8 +61,5 @@
     [Parameter] public HeadingUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Heading, new Dictionary<string, string?>
-        {
-            ["surface"] = Surface is { } surface ? Wire.Of(surface) : null,
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Heading, Ui, "root", ("surface", Surface is { } surface ? Wire.Of(surface) : null));
 }

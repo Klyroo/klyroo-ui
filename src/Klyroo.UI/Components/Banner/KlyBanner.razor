@@ -8,7 +8,7 @@
     the hidden state, so the two do not fight over it.
 *@
 <kly-banner data-kly-banner-id="@Id">
-    <div data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+    <div data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
         <div class="@_slots["container"]">
             @if (Icon is not null)
             {
@@ -73,8 +73,8 @@
     /// <summary>
     /// Semantic color of the banner: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
 
     /// <summary>Shows a close button. It needs the Klyroo browser module, which every render mode loads.</summary>
     [Parameter] public bool Close { get; set; }
@@ -84,5 +84,5 @@
     [Parameter] public BannerUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Banner, new Dictionary<string, string?> { ["link"] = VariantValue.Of(Href is not null) }, Ui, "root");
+        _slots = ResolveSlots(Options.Banner, Ui, "root", ("link", VariantValue.Of(Href is not null)));
 }

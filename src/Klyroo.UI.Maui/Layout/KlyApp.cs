@@ -16,7 +16,7 @@ public class KlyApp : ContentView
     {
         HorizontalOptions = LayoutOptions.Fill;
         VerticalOptions = LayoutOptions.Fill;
-        this.SetThemeColor(BackgroundColorProperty, KlyTheme.Background);
+        this.SetThemeColor(BackgroundColorProperty, KlyMauiTheme.Background);
         // A mode set before the application existed is applied once the app shows the control. The default leaves the theme of the app alone.
         Loaded += (_, _) =>
         {

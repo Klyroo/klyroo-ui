@@ -17,5 +17,5 @@
 
     /// <remarks>Size and shape come from <see cref="KlyComponentBase.Class"/>: <c>Class="h-4 w-40"</c>, <c>Class="size-12 rounded-full"</c>.</remarks>
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Skeleton, new Dictionary<string, string?>(), Ui, "base");
+        _slots = ResolveSlots(Options.Skeleton, Ui, "base");
 }

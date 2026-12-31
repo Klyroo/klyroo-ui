@@ -60,19 +60,17 @@
     /// <summary>Renders the title as a heading of this level (1 to 6) instead of a paragraph.</summary>
     [Parameter] public int? HeadingLevel { get; set; }
     /// <summary>Look of the placeholder: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c> or <c>Naked</c>.</summary>
-    [Parameter] public EmptyVariant Variant { get; set; } = EmptyVariant.Outline;
+    [Parameter] public KlyEmptyVariant Variant { get; set; } = KlyEmptyVariant.Outline;
     /// <summary>Size of the empty, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>
     /// Per-instance class overrides of the slots of the empty, see <see cref="EmptyUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public EmptyUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Empty, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant.ToString().ToLowerInvariant(),
-            ["size"] = VariantValue.Of(Size),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Empty, Ui, "root",
+            ("variant", Variant.ToString().ToLowerInvariant()),
+            ("size", VariantValue.Of(EffectiveSize)));
 }

@@ -50,7 +50,7 @@ public class EditorTests
         }
     }
 
-    private static (string Text, int Start, int Length) Do(EditorAction action, string text, int start = 0, int length = 0, int level = 0, string? argument = null)
+    private static (string Text, int Start, int Length) Do(KlyEditorAction action, string text, int start = 0, int length = 0, int level = 0, string? argument = null)
     {
         var edit = EditorMarkdown.Apply(action, level, argument, text, start, length) ?? throw new InvalidOperationException("The action made no edit.");
         return (edit.Text, edit.Start, edit.Length);
@@ -73,7 +73,7 @@ public class EditorTests
         return editor;
     }
 
-    private static EditorToolbarButton ButtonOf(KlyEditorToolbar toolbar, EditorAction action, int level = 0) =>
+    private static EditorToolbarButton ButtonOf(KlyEditorToolbar toolbar, KlyEditorAction action, int level = 0) =>
         toolbar.Buttons.Single(b => b.Item.Action == action && b.Item.Level == level);
 
     // ---- Inline marks
@@ -81,42 +81,42 @@ public class EditorTests
     [Fact]
     public void Bold_wraps_the_selection_and_keeps_it_selected()
     {
-        Assert.Equal(("hello **world**", 8, 5), Do(EditorAction.Bold, "hello world", 6, 5));
+        Assert.Equal(("hello **world**", 8, 5), Do(KlyEditorAction.Bold, "hello world", 6, 5));
     }
 
     [Fact]
     public void Bold_with_no_selection_opens_a_pair_around_the_cursor_and_a_second_press_takes_it_back()
     {
-        var pair = Do(EditorAction.Bold, "ab", 1);
+        var pair = Do(KlyEditorAction.Bold, "ab", 1);
         Assert.Equal(("a****b", 3, 0), pair);
-        Assert.Equal(("ab", 1, 0), Do(EditorAction.Bold, pair.Text, pair.Start));
+        Assert.Equal(("ab", 1, 0), Do(KlyEditorAction.Bold, pair.Text, pair.Start));
     }
 
     [Fact]
     public void Bold_takes_the_marks_off_the_word_under_the_cursor()
     {
-        Assert.Equal(("a bold b", 4, 0), Do(EditorAction.Bold, "a **bold** b", 6));
+        Assert.Equal(("a bold b", 4, 0), Do(KlyEditorAction.Bold, "a **bold** b", 6));
     }
 
     [Fact]
     public void Italic_on_bold_text_makes_it_both_and_each_mark_comes_off_alone()
     {
-        var both = Do(EditorAction.Italic, "**bold**", 2, 4);
+        var both = Do(KlyEditorAction.Italic, "**bold**", 2, 4);
         Assert.Equal(("***bold***", 3, 4), both);
 
         var formats = EditorMarkdown.Inspect(both.Text, both.Start, both.Length);
         Assert.True(formats.Bold);
         Assert.True(formats.Italic);
 
-        Assert.Equal(("*bold*", 1, 4), Do(EditorAction.Bold, both.Text, both.Start, both.Length));
-        Assert.Equal(("**bold**", 2, 4), Do(EditorAction.Italic, both.Text, both.Start, both.Length));
+        Assert.Equal(("*bold*", 1, 4), Do(KlyEditorAction.Bold, both.Text, both.Start, both.Length));
+        Assert.Equal(("**bold**", 2, 4), Do(KlyEditorAction.Italic, both.Text, both.Start, both.Length));
     }
 
     [Theory]
-    [InlineData(EditorAction.Strike, "~~", "~~")]
-    [InlineData(EditorAction.Code, "`", "`")]
-    [InlineData(EditorAction.Underline, "<u>", "</u>")]
-    public void Strike_code_and_underline_wrap_the_selection_and_toggle_off(EditorAction action, string open, string close)
+    [InlineData(KlyEditorAction.Strike, "~~", "~~")]
+    [InlineData(KlyEditorAction.Code, "`", "`")]
+    [InlineData(KlyEditorAction.Underline, "<u>", "</u>")]
+    public void Strike_code_and_underline_wrap_the_selection_and_toggle_off(KlyEditorAction action, string open, string close)
     {
         var wrapped = Do(action, "one two", 4, 3);
         Assert.Equal(($"one {open}two{close}", 4 + open.Length, 3), wrapped);
@@ -136,10 +136,10 @@ public class EditorTests
     [Fact]
     public void Heading_prefixes_the_line_toggles_off_and_changes_level()
     {
-        var heading = Do(EditorAction.Heading, "Title", 0, 0, level: 2);
+        var heading = Do(KlyEditorAction.Heading, "Title", 0, 0, level: 2);
         Assert.Equal(("## Title", 3, 0), heading);
-        Assert.Equal(("Title", 0, 0), Do(EditorAction.Heading, heading.Text, heading.Start, 0, level: 2));
-        Assert.Equal(("# Title", 2, 0), Do(EditorAction.Heading, heading.Text, heading.Start, 0, level: 1));
+        Assert.Equal(("Title", 0, 0), Do(KlyEditorAction.Heading, heading.Text, heading.Start, 0, level: 2));
+        Assert.Equal(("# Title", 2, 0), Do(KlyEditorAction.Heading, heading.Text, heading.Start, 0, level: 1));
     }
 
     [Fact]
@@ -153,16 +153,16 @@ public class EditorTests
     [Fact]
     public void Bullet_list_marks_every_selected_line_and_leaves_the_selection_on_the_text()
     {
-        var list = Do(EditorAction.BulletList, "a\nb\nc", 0, 5);
+        var list = Do(KlyEditorAction.BulletList, "a\nb\nc", 0, 5);
         Assert.Equal(("- a\n- b\n- c", 2, 9), list);
-        Assert.Equal(("a\nb\nc", 0, 5), Do(EditorAction.BulletList, list.Text, list.Start, list.Length));
+        Assert.Equal(("a\nb\nc", 0, 5), Do(KlyEditorAction.BulletList, list.Text, list.Start, list.Length));
     }
 
     [Fact]
     public void Ordered_list_numbers_the_lines_and_a_task_list_replaces_a_bullet()
     {
-        Assert.Equal(("1. a\n2. b", 3, 6), Do(EditorAction.OrderedList, "a\nb", 0, 3));
-        Assert.Equal(("- [ ] a", 6, 0), Do(EditorAction.TaskList, "- a", 2));
+        Assert.Equal(("1. a\n2. b", 3, 6), Do(KlyEditorAction.OrderedList, "a\nb", 0, 3));
+        Assert.Equal(("- [ ] a", 6, 0), Do(KlyEditorAction.TaskList, "- a", 2));
         Assert.True(EditorMarkdown.Inspect("- [x] done", 8, 0).TaskList);
         Assert.False(EditorMarkdown.Inspect("- [x] done", 8, 0).BulletList);
     }
@@ -170,17 +170,17 @@ public class EditorTests
     [Fact]
     public void List_keeps_the_indent_of_a_nested_item()
     {
-        Assert.Equal(("  - nested", 4, 0), Do(EditorAction.BulletList, "  nested", 2));
+        Assert.Equal(("  - nested", 4, 0), Do(KlyEditorAction.BulletList, "  nested", 2));
     }
 
     [Fact]
     public void Blockquote_prefixes_lines_keeps_the_quote_through_empty_ones_and_wraps_a_list()
     {
-        var quote = Do(EditorAction.Blockquote, "a\n\nb", 0, 4);
+        var quote = Do(KlyEditorAction.Blockquote, "a\n\nb", 0, 4);
         Assert.Equal("> a\n>\n> b", quote.Text);
-        Assert.Equal("a\n\nb", Do(EditorAction.Blockquote, quote.Text, quote.Start, quote.Length).Text);
+        Assert.Equal("a\n\nb", Do(KlyEditorAction.Blockquote, quote.Text, quote.Start, quote.Length).Text);
 
-        var quoted = Do(EditorAction.Blockquote, "- item", 3);
+        var quoted = Do(KlyEditorAction.Blockquote, "- item", 3);
         Assert.Equal("> - item", quoted.Text);
         var formats = EditorMarkdown.Inspect(quoted.Text, quoted.Start, 0);
         Assert.True(formats.Blockquote);
@@ -190,30 +190,30 @@ public class EditorTests
     [Fact]
     public void Paragraph_removes_the_heading_marker()
     {
-        Assert.Equal(("Title", 0, 0), Do(EditorAction.Paragraph, "## Title", 3));
+        Assert.Equal(("Title", 0, 0), Do(KlyEditorAction.Paragraph, "## Title", 3));
     }
 
     [Fact]
     public void Code_block_fences_the_lines_and_a_second_press_removes_the_fences()
     {
-        var block = Do(EditorAction.CodeBlock, "code", 2);
+        var block = Do(KlyEditorAction.CodeBlock, "code", 2);
         Assert.Equal(("```\ncode\n```", 6, 0), block);
         Assert.True(EditorMarkdown.Inspect(block.Text, block.Start, 0).CodeBlock);
-        Assert.Equal(("code", 2, 0), Do(EditorAction.CodeBlock, block.Text, block.Start));
+        Assert.Equal(("code", 2, 0), Do(KlyEditorAction.CodeBlock, block.Text, block.Start));
     }
 
     [Fact]
     public void Code_block_empty_fences_go_in_one_piece()
     {
-        Assert.Equal(("a\nb", 2, 0), Do(EditorAction.CodeBlock, "a\n```\n```\nb", 6));
+        Assert.Equal(("a\nb", 2, 0), Do(KlyEditorAction.CodeBlock, "a\n```\n```\nb", 6));
     }
 
     [Fact]
     public void Horizontal_rule_goes_after_a_blank_line_so_it_is_not_a_heading()
     {
-        Assert.Equal(("para\n\n---\n", 10, 0), Do(EditorAction.HorizontalRule, "para", 4));
-        Assert.Equal(("a\n\n---\n", 7, 0), Do(EditorAction.HorizontalRule, "a\n", 2));
-        Assert.Equal(("a\n\n---\n\nb", 7, 0), Do(EditorAction.HorizontalRule, "a\n\nb", 2));
+        Assert.Equal(("para\n\n---\n", 10, 0), Do(KlyEditorAction.HorizontalRule, "para", 4));
+        Assert.Equal(("a\n\n---\n", 7, 0), Do(KlyEditorAction.HorizontalRule, "a\n", 2));
+        Assert.Equal(("a\n\n---\n\nb", 7, 0), Do(KlyEditorAction.HorizontalRule, "a\n\nb", 2));
     }
 
     // ---- Links, images, clear
@@ -221,44 +221,44 @@ public class EditorTests
     [Fact]
     public void Link_wraps_the_selection_updates_the_address_and_removes_the_link()
     {
-        var link = Do(EditorAction.Link, "see docs", 4, 4, argument: "https://a.b");
+        var link = Do(KlyEditorAction.Link, "see docs", 4, 4, argument: "https://a.b");
         Assert.Equal(("see [docs](https://a.b)", 5, 4), link);
         Assert.Equal("https://a.b", EditorMarkdown.LinkAddress(link.Text, 6, 0));
 
-        var updated = Do(EditorAction.Link, link.Text, 6, 0, argument: "https://c.d");
+        var updated = Do(KlyEditorAction.Link, link.Text, 6, 0, argument: "https://c.d");
         Assert.Equal("see [docs](https://c.d)", updated.Text);
 
-        Assert.Equal(("see docs", 4, 4), Do(EditorAction.Link, link.Text, 6, 0, argument: ""));
+        Assert.Equal(("see docs", 4, 4), Do(KlyEditorAction.Link, link.Text, 6, 0, argument: ""));
     }
 
     [Fact]
     public void Link_with_no_selection_uses_the_address_as_text_and_escapes_parentheses()
     {
-        Assert.Equal(("[https://a.b](https://a.b)", 1, 11), Do(EditorAction.Link, "", 0, 0, argument: "https://a.b"));
-        Assert.Equal("x [t](https://a.b/%28x%29)", Do(EditorAction.Link, "x t", 2, 1, argument: "https://a.b/(x)").Text);
+        Assert.Equal(("[https://a.b](https://a.b)", 1, 11), Do(KlyEditorAction.Link, "", 0, 0, argument: "https://a.b"));
+        Assert.Equal("x [t](https://a.b/%28x%29)", Do(KlyEditorAction.Link, "x t", 2, 1, argument: "https://a.b/(x)").Text);
         Assert.Equal("https://a.b/(x)", EditorMarkdown.LinkAddress("x [t](https://a.b/%28x%29)", 4, 0));
     }
 
     [Fact]
     public void Link_does_nothing_without_a_link_to_remove_or_across_lines()
     {
-        Assert.Null(EditorMarkdown.Apply(EditorAction.Link, 0, "", "plain", 0, 0));
-        Assert.Null(EditorMarkdown.Apply(EditorAction.Link, 0, "https://a.b", "a\nb", 0, 3));
+        Assert.Null(EditorMarkdown.Apply(KlyEditorAction.Link, 0, "", "plain", 0, 0));
+        Assert.Null(EditorMarkdown.Apply(KlyEditorAction.Link, 0, "https://a.b", "a\nb", 0, 3));
     }
 
     [Fact]
     public void Image_takes_the_alt_text_from_the_selection_or_the_file_name()
     {
-        Assert.Equal(("![team photo](https://x.y/team-photo.jpg)", 41, 0), Do(EditorAction.Image, "", 0, 0, argument: "https://x.y/team-photo.jpg"));
-        Assert.Equal("![Our team](https://x.y/a.png)", Do(EditorAction.Image, "Our team", 0, 8, argument: "https://x.y/a.png").Text);
+        Assert.Equal(("![team photo](https://x.y/team-photo.jpg)", 41, 0), Do(KlyEditorAction.Image, "", 0, 0, argument: "https://x.y/team-photo.jpg"));
+        Assert.Equal("![Our team](https://x.y/a.png)", Do(KlyEditorAction.Image, "Our team", 0, 8, argument: "https://x.y/a.png").Text);
     }
 
     [Fact]
     public void Clear_formatting_removes_the_marks_of_the_selection_and_the_markers_of_its_lines()
     {
-        Assert.Equal(("bold and code", 0, 13), Do(EditorAction.ClearFormatting, "## **bold** and `code`", 0, 22));
-        Assert.Equal(("see docs", 0, 8), Do(EditorAction.ClearFormatting, "see [docs](https://a.b)", 0, 23));
-        Assert.Equal(("quoted", 0, 0), Do(EditorAction.ClearFormatting, "> - quoted", 4));
+        Assert.Equal(("bold and code", 0, 13), Do(KlyEditorAction.ClearFormatting, "## **bold** and `code`", 0, 22));
+        Assert.Equal(("see docs", 0, 8), Do(KlyEditorAction.ClearFormatting, "see [docs](https://a.b)", 0, 23));
+        Assert.Equal(("quoted", 0, 0), Do(KlyEditorAction.ClearFormatting, "> - quoted", 4));
     }
 
     // ---- Blocks
@@ -267,16 +267,16 @@ public class EditorTests
     public void Move_swaps_the_block_with_its_neighbour_and_the_cursor_goes_with_it()
     {
         const string text = "one\n\ntwo\n\nthree";
-        Assert.Equal(("two\n\none\n\nthree", 1, 0), Do(EditorAction.MoveUp, text, 6));
-        Assert.Equal(("one\n\nthree\n\ntwo", 13, 0), Do(EditorAction.MoveDown, text, 6));
-        Assert.Null(EditorMarkdown.Apply(EditorAction.MoveUp, 0, null, text, 1, 0));
-        Assert.Null(EditorMarkdown.Apply(EditorAction.MoveDown, 0, null, text, 12, 0));
+        Assert.Equal(("two\n\none\n\nthree", 1, 0), Do(KlyEditorAction.MoveUp, text, 6));
+        Assert.Equal(("one\n\nthree\n\ntwo", 13, 0), Do(KlyEditorAction.MoveDown, text, 6));
+        Assert.Null(EditorMarkdown.Apply(KlyEditorAction.MoveUp, 0, null, text, 1, 0));
+        Assert.Null(EditorMarkdown.Apply(KlyEditorAction.MoveDown, 0, null, text, 12, 0));
     }
 
     [Fact]
     public void Move_treats_a_list_and_a_fenced_block_with_blank_lines_as_one_block()
     {
-        var moved = Do(EditorAction.MoveDown, "- a\n- b\n\n```\nx\n\ny\n```", 1);
+        var moved = Do(KlyEditorAction.MoveDown, "- a\n- b\n\n```\nx\n\ny\n```", 1);
         Assert.Equal("```\nx\n\ny\n```\n\n- a\n- b", moved.Text);
         var formats = EditorMarkdown.Inspect("a\n\nb", 1, 0);
         Assert.True(formats.CanMoveDown);
@@ -396,7 +396,7 @@ public class EditorTests
         var native = editor.NativeEditor;
 
         Assert.Null(editor.Value);
-        Assert.Equal(FieldVariant.Outline, editor.Variant);
+        Assert.Equal(KlyFieldVariant.Outline, editor.Variant);
         Assert.Equal(KlySize.Md, editor.Size);
         Assert.Equal(KlyColor.Primary, editor.Color);
         Assert.False(editor.Invalid);
@@ -405,7 +405,7 @@ public class EditorTests
         Assert.Equal(14, native.FontSize);
         Assert.Equal(128, native.MinimumHeightRequest);
         Assert.Equal(EditorAutoSizeOption.TextChanges, native.AutoSize);
-        Assert.Equal(KlyTheme.Radius, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)editor.StrokeShape!).CornerRadius.TopLeft);
+        Assert.Equal(KlyMauiTheme.Radius, ((Microsoft.Maui.Controls.Shapes.RoundRectangle)editor.StrokeShape!).CornerRadius.TopLeft);
 
         editor.Placeholder = "Write";
         editor.IsReadOnly = true;
@@ -428,12 +428,12 @@ public class EditorTests
         Assert.Equal(fontSize, new KlyEditor { Size = size }.NativeEditor.FontSize);
 
     [Theory]
-    [InlineData(FieldVariant.Outline, 1)]
-    [InlineData(FieldVariant.Soft, 0)]
-    [InlineData(FieldVariant.Subtle, 1)]
-    [InlineData(FieldVariant.Ghost, 0)]
-    [InlineData(FieldVariant.None, 0)]
-    public void Editor_variant_sets_the_border_and_the_error_ring_wins(FieldVariant variant, double thickness)
+    [InlineData(KlyFieldVariant.Outline, 1)]
+    [InlineData(KlyFieldVariant.Soft, 0)]
+    [InlineData(KlyFieldVariant.Subtle, 1)]
+    [InlineData(KlyFieldVariant.Ghost, 0)]
+    [InlineData(KlyFieldVariant.None, 0)]
+    public void Editor_variant_sets_the_border_and_the_error_ring_wins(KlyFieldVariant variant, double thickness)
     {
         var editor = new KlyEditor { Variant = variant };
         Assert.Equal(thickness, editor.StrokeThickness);
@@ -446,13 +446,13 @@ public class EditorTests
     public void Editor_dims_while_disabled_and_disables_the_native_editor_and_the_actions()
     {
         var editor = EditorWith("text", 0, 4);
-        Assert.True(editor.CanRun(EditorAction.Bold));
+        Assert.True(editor.CanRun(KlyEditorAction.Bold));
 
         editor.IsEnabled = false;
         Assert.Equal(0.6, editor.Opacity);
         Assert.False(editor.NativeEditor.IsEnabled);
-        Assert.False(editor.CanRun(EditorAction.Bold));
-        Assert.False(editor.Run(EditorAction.Bold));
+        Assert.False(editor.CanRun(KlyEditorAction.Bold));
+        Assert.False(editor.Run(KlyEditorAction.Bold));
 
         editor.IsEnabled = true;
         Assert.Equal(1, editor.Opacity);
@@ -516,7 +516,7 @@ public class EditorTests
         var changes = new List<string?>();
         editor.ValueChanged += (_, e) => changes.Add(e.NewTextValue);
 
-        Assert.True(editor.Run(EditorAction.Bold));
+        Assert.True(editor.Run(KlyEditorAction.Bold));
 
         Assert.Equal("hello **world**", editor.Value);
         Assert.Equal("hello **world**", editor.NativeEditor.Text);
@@ -532,8 +532,8 @@ public class EditorTests
         var raised = 0;
         editor.ValueChanged += (_, _) => raised++;
 
-        Assert.False(editor.Run(EditorAction.Link, argument: ""));
-        Assert.False(editor.Run(EditorAction.MoveUp));
+        Assert.False(editor.Run(KlyEditorAction.Link, argument: ""));
+        Assert.False(editor.Run(KlyEditorAction.MoveUp));
         Assert.Equal(0, raised);
     }
 
@@ -541,17 +541,17 @@ public class EditorTests
     public void Undo_and_redo_restore_the_text_and_the_selection()
     {
         var editor = EditorWith("hello", 0, 5);
-        Assert.False(editor.CanRun(EditorAction.Redo));
+        Assert.False(editor.CanRun(KlyEditorAction.Redo));
 
-        editor.Run(EditorAction.Bold);
+        editor.Run(KlyEditorAction.Bold);
         Assert.Equal("**hello**", editor.Value);
 
-        Assert.True(editor.Run(EditorAction.Undo));
+        Assert.True(editor.Run(KlyEditorAction.Undo));
         Assert.Equal("hello", editor.Value);
         Assert.Equal((0, 5), editor.Selection);
-        Assert.True(editor.CanRun(EditorAction.Redo));
+        Assert.True(editor.CanRun(KlyEditorAction.Redo));
 
-        Assert.True(editor.Run(EditorAction.Redo));
+        Assert.True(editor.Run(KlyEditorAction.Redo));
         Assert.Equal("**hello**", editor.Value);
     }
 
@@ -566,11 +566,11 @@ public class EditorTests
         clock.Now += TimeSpan.FromSeconds(3);
         Type(editor, "abc", 3);
 
-        editor.Run(EditorAction.Undo);
+        editor.Run(KlyEditorAction.Undo);
         Assert.Equal("ab", editor.Value);
-        editor.Run(EditorAction.Undo);
+        editor.Run(KlyEditorAction.Undo);
         Assert.Equal("", editor.Value);
-        Assert.False(editor.CanRun(EditorAction.Undo));
+        Assert.False(editor.CanRun(KlyEditorAction.Undo));
     }
 
     [Fact]
@@ -580,7 +580,7 @@ public class EditorTests
         editor.Value = "loaded";
         Assert.Equal("loaded", editor.NativeEditor.Text);
 
-        editor.Run(EditorAction.Undo);
+        editor.Run(KlyEditorAction.Undo);
         Assert.Equal("typed", editor.Value);
     }
 
@@ -590,8 +590,8 @@ public class EditorTests
         var editor = EditorWith("text", 0, 4);
         editor.IsReadOnly = true;
 
-        Assert.False(editor.CanRun(EditorAction.Bold));
-        Assert.False(editor.Run(EditorAction.Bold));
+        Assert.False(editor.CanRun(KlyEditorAction.Bold));
+        Assert.False(editor.Run(KlyEditorAction.Bold));
         Assert.Equal("text", editor.Value);
     }
 
@@ -601,11 +601,11 @@ public class EditorTests
         var editor = EditorWith("abcd", 0, 4);
         editor.MaxLength = 5;
 
-        Assert.False(editor.Run(EditorAction.Bold));
+        Assert.False(editor.Run(KlyEditorAction.Bold));
         Assert.Equal("abcd", editor.Value);
 
         editor.MaxLength = 8;
-        Assert.True(editor.Run(EditorAction.Bold));
+        Assert.True(editor.Run(KlyEditorAction.Bold));
         Assert.Equal("**abcd**", editor.Value);
     }
 
@@ -615,9 +615,9 @@ public class EditorTests
         var editor = EditorWith("see docs", 4, 4);
         editor.LinkSchemes = ["https"];
 
-        Assert.False(editor.Run(EditorAction.Link, argument: "http://a.b"));
+        Assert.False(editor.Run(KlyEditorAction.Link, argument: "http://a.b"));
         Assert.Equal("see docs", editor.Value);
-        Assert.True(editor.Run(EditorAction.Link, argument: "https://a.b"));
+        Assert.True(editor.Run(KlyEditorAction.Link, argument: "https://a.b"));
         Assert.Equal("see [docs](https://a.b)", editor.Value);
     }
 
@@ -640,11 +640,11 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar();
 
-        Assert.Equal(EditorToolbarLayout.Fixed, toolbar.Layout);
+        Assert.Equal(KlyEditorToolbarLayout.Fixed, toolbar.Layout);
         Assert.Equal(KlyColor.Primary, toolbar.Color);
         Assert.Equal(KlySize.Sm, toolbar.Size);
         Assert.Equal(EditorToolbarItem.Defaults.Count(i => !i.IsSeparator), toolbar.Buttons.Count);
-        Assert.Equal([EditorAction.Bold, EditorAction.Italic, EditorAction.Strike, EditorAction.Code], toolbar.Buttons.Take(4).Select(b => b.Item.Action));
+        Assert.Equal([KlyEditorAction.Bold, KlyEditorAction.Italic, KlyEditorAction.Strike, KlyEditorAction.Code], toolbar.Buttons.Take(4).Select(b => b.Item.Action));
         Assert.Equal("Formatting", SemanticProperties.GetDescription(toolbar));
 
         toolbar.Label = "Text tools";
@@ -656,7 +656,7 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar
         {
-            Items = [new(EditorAction.Bold), EditorToolbarItem.Heading(2), new(EditorAction.Italic) { Label = "Emphasis" }, EditorToolbarItem.Separator, new(EditorAction.Undo)],
+            Items = [new(KlyEditorAction.Bold), EditorToolbarItem.Heading(2), new(KlyEditorAction.Italic) { Label = "Emphasis" }, EditorToolbarItem.Separator, new(KlyEditorAction.Undo)],
         };
 
         Assert.Equal(["Bold", "Heading 2", "Emphasis", "Undo"], toolbar.Buttons.Select(b => SemanticProperties.GetDescription(b.Hit)));
@@ -686,14 +686,14 @@ public class EditorTests
         var toolbar = new KlyEditorToolbar();
         var editor = EditorWith("**a** and\n## head", 2, 0, toolbar);
 
-        Assert.True(ButtonOf(toolbar, EditorAction.Bold).Pressed);
-        Assert.False(ButtonOf(toolbar, EditorAction.Italic).Pressed);
-        Assert.False(ButtonOf(toolbar, EditorAction.Heading, 2).Pressed);
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Bold).Pressed);
+        Assert.False(ButtonOf(toolbar, KlyEditorAction.Italic).Pressed);
+        Assert.False(ButtonOf(toolbar, KlyEditorAction.Heading, 2).Pressed);
 
         editor.NativeEditor.CursorPosition = 14;
-        Assert.False(ButtonOf(toolbar, EditorAction.Bold).Pressed);
-        Assert.True(ButtonOf(toolbar, EditorAction.Heading, 2).Pressed);
-        Assert.False(ButtonOf(toolbar, EditorAction.Heading, 1).Pressed);
+        Assert.False(ButtonOf(toolbar, KlyEditorAction.Bold).Pressed);
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Heading, 2).Pressed);
+        Assert.False(ButtonOf(toolbar, KlyEditorAction.Heading, 1).Pressed);
     }
 
     [Fact]
@@ -701,15 +701,15 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar();
         var editor = new KlyEditor { Children = { toolbar } };
-        Assert.False(ButtonOf(toolbar, EditorAction.Undo).Enabled);
-        Assert.False(ButtonOf(toolbar, EditorAction.Redo).Enabled);
-        Assert.True(ButtonOf(toolbar, EditorAction.Bold).Enabled);
+        Assert.False(ButtonOf(toolbar, KlyEditorAction.Undo).Enabled);
+        Assert.False(ButtonOf(toolbar, KlyEditorAction.Redo).Enabled);
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Bold).Enabled);
 
         Type(editor, "text", 0, 4);
-        Assert.True(ButtonOf(toolbar, EditorAction.Undo).Enabled);
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Undo).Enabled);
 
-        ButtonOf(toolbar, EditorAction.Undo).Hit.SendClicked();
-        Assert.True(ButtonOf(toolbar, EditorAction.Redo).Enabled);
+        ButtonOf(toolbar, KlyEditorAction.Undo).Hit.SendClicked();
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Redo).Enabled);
         Assert.Equal("", editor.Value);
     }
 
@@ -718,9 +718,9 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar();
         var editor = EditorWith("text", 0, 4, toolbar);
-        var redo = ButtonOf(toolbar, EditorAction.Redo);
+        var redo = ButtonOf(toolbar, KlyEditorAction.Redo);
         Assert.Equal(0.4, redo.Opacity);
-        Assert.Equal(1, ButtonOf(toolbar, EditorAction.Bold).Opacity);
+        Assert.Equal(1, ButtonOf(toolbar, KlyEditorAction.Bold).Opacity);
 
         editor.IsReadOnly = true;
         Assert.All(toolbar.Buttons, b => Assert.False(b.Enabled));
@@ -731,7 +731,7 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar();
         Assert.All(toolbar.Buttons, b => Assert.False(b.Enabled));
-        ButtonOf(toolbar, EditorAction.Bold).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Bold).Hit.SendClicked();
     }
 
     [Fact]
@@ -740,18 +740,18 @@ public class EditorTests
         var toolbar = new KlyEditorToolbar();
         var editor = EditorWith("title", 0, 5, toolbar);
 
-        ButtonOf(toolbar, EditorAction.Heading, 2).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Heading, 2).Hit.SendClicked();
         Assert.Equal("## title", editor.Value);
-        Assert.True(ButtonOf(toolbar, EditorAction.Heading, 2).Pressed);
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Heading, 2).Pressed);
 
-        ButtonOf(toolbar, EditorAction.Heading, 2).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Heading, 2).Hit.SendClicked();
         Assert.Equal("title", editor.Value);
     }
 
     [Fact]
     public void Bubble_toolbar_shows_only_while_text_is_selected_and_has_the_inline_buttons()
     {
-        var toolbar = new KlyEditorToolbar { Layout = EditorToolbarLayout.Bubble };
+        var toolbar = new KlyEditorToolbar { Layout = KlyEditorToolbarLayout.Bubble };
         var editor = EditorWith("text", 0, 0, toolbar);
 
         Assert.Equal(EditorToolbarItem.BubbleDefaults.Count, toolbar.Buttons.Count);
@@ -773,7 +773,7 @@ public class EditorTests
         Assert.Equal(0, toolbar.StrokeThickness);
         Assert.True(Rule(toolbar).IsVisible);
 
-        toolbar.Layout = EditorToolbarLayout.Bubble;
+        toolbar.Layout = KlyEditorToolbarLayout.Bubble;
         Assert.Equal(1, toolbar.StrokeThickness);
         Assert.False(Rule(toolbar).IsVisible);
 
@@ -786,7 +786,7 @@ public class EditorTests
         var toolbar = new KlyEditorToolbar();
         var editor = EditorWith("see docs", 4, 4, toolbar);
 
-        ButtonOf(toolbar, EditorAction.Link).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Link).Hit.SendClicked();
         Assert.True(toolbar.LinkForm.IsVisible);
         Assert.Equal("", toolbar.LinkForm.Input.Text);
         Assert.False(toolbar.LinkForm.RemoveButton.IsVisible);
@@ -806,7 +806,7 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar();
         var editor = EditorWith("see docs", 4, 4, toolbar);
-        ButtonOf(toolbar, EditorAction.Link).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Link).Hit.SendClicked();
 
         toolbar.LinkForm.Input.Text = "javascript:alert(1)";
         toolbar.LinkForm.ApplyButton.SendClicked();
@@ -829,9 +829,9 @@ public class EditorTests
     {
         var toolbar = new KlyEditorToolbar();
         var editor = EditorWith("see [docs](https://a.b)", 6, 0, toolbar);
-        Assert.True(ButtonOf(toolbar, EditorAction.Link).Pressed);
+        Assert.True(ButtonOf(toolbar, KlyEditorAction.Link).Pressed);
 
-        ButtonOf(toolbar, EditorAction.Link).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Link).Hit.SendClicked();
         Assert.Equal("https://a.b", toolbar.LinkForm.Input.Text);
         Assert.True(toolbar.LinkForm.RemoveButton.IsVisible);
 
@@ -843,14 +843,14 @@ public class EditorTests
     [Fact]
     public void Pressing_the_link_button_again_closes_the_form_and_the_image_form_inserts_an_image()
     {
-        var toolbar = new KlyEditorToolbar { Items = [new(EditorAction.Link), new(EditorAction.Image)] };
+        var toolbar = new KlyEditorToolbar { Items = [new(KlyEditorAction.Link), new(KlyEditorAction.Image)] };
         var editor = EditorWith("", 0, 0, toolbar);
 
-        ButtonOf(toolbar, EditorAction.Link).Hit.SendClicked();
-        ButtonOf(toolbar, EditorAction.Link).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Link).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Link).Hit.SendClicked();
         Assert.False(toolbar.LinkForm.IsVisible);
 
-        ButtonOf(toolbar, EditorAction.Image).Hit.SendClicked();
+        ButtonOf(toolbar, KlyEditorAction.Image).Hit.SendClicked();
         Assert.True(toolbar.ImageForm.IsVisible);
         Assert.False(toolbar.LinkForm.IsVisible);
 
@@ -977,7 +977,7 @@ public class EditorTests
         slash.Choose(slash.Shown.Single(o => o.Label == "Quote"));
         Assert.Equal("> ", editor.Value);
 
-        editor.Run(EditorAction.Undo);
+        editor.Run(KlyEditorAction.Undo);
         Assert.Equal("/q", editor.Value);
     }
 
@@ -1012,7 +1012,7 @@ public class EditorTests
         slash.Show("h2");
         Assert.Equal(["Heading 2"], slash.Shown.Select(o => o.Label));
 
-        slash.Items = [new(EditorAction.Blockquote, "Quote"), new(EditorAction.Heading, "H2 custom") { Level = 2 }];
+        slash.Items = [new(KlyEditorAction.Blockquote, "Quote"), new(KlyEditorAction.Heading, "H2 custom") { Level = 2 }];
         Assert.Equal(["H2 custom"], slash.Shown.Select(o => o.Label));
     }
 
@@ -1081,9 +1081,9 @@ public class EditorTests
     public void Suggestion_items_default_to_the_blocks_of_the_web_slash_menu()
     {
         Assert.Equal(
-            [EditorAction.Paragraph, EditorAction.Heading, EditorAction.Heading, EditorAction.Heading, EditorAction.BulletList, EditorAction.OrderedList, EditorAction.Blockquote, EditorAction.CodeBlock, EditorAction.HorizontalRule],
+            [KlyEditorAction.Paragraph, KlyEditorAction.Heading, KlyEditorAction.Heading, KlyEditorAction.Heading, KlyEditorAction.BulletList, KlyEditorAction.OrderedList, KlyEditorAction.Blockquote, KlyEditorAction.CodeBlock, KlyEditorAction.HorizontalRule],
             EditorSuggestionItem.Defaults.Select(i => i.Action));
-        Assert.Equal([1, 2, 3], EditorSuggestionItem.Defaults.Where(i => i.Action == EditorAction.Heading).Select(i => i.Level));
+        Assert.Equal([1, 2, 3], EditorSuggestionItem.Defaults.Where(i => i.Action == KlyEditorAction.Heading).Select(i => i.Level));
         Assert.Equal(30, EditorEmojiItem.Defaults.Count);
     }
 
@@ -1165,7 +1165,7 @@ public class EditorTests
     public void Toolbar_items_name_their_heading_and_separators_are_not_buttons()
     {
         var heading = EditorToolbarItem.Heading(3);
-        Assert.Equal(EditorAction.Heading, heading.Action);
+        Assert.Equal(KlyEditorAction.Heading, heading.Action);
         Assert.Equal(3, heading.Level);
         Assert.False(heading.IsSeparator);
         Assert.True(EditorToolbarItem.Separator.IsSeparator);
@@ -1173,14 +1173,14 @@ public class EditorTests
     }
 
     [Theory]
-    [InlineData(EditorAction.Bold, 0, "Bold", "bold")]
-    [InlineData(EditorAction.Heading, 4, "Heading 4", "heading-4")]
-    [InlineData(EditorAction.Heading, 6, "Heading 6", "heading-4")]
-    [InlineData(EditorAction.Strike, 0, "Strikethrough", "strikethrough")]
-    [InlineData(EditorAction.CodeBlock, 0, "Code block", "square-code")]
-    [InlineData(EditorAction.MoveUp, 0, "Move block up", "arrow-up")]
-    [InlineData(EditorAction.Undo, 0, "Undo", "undo-2")]
-    public void Actions_have_the_labels_and_the_icons_of_the_web_toolbar(EditorAction action, int level, string label, string icon)
+    [InlineData(KlyEditorAction.Bold, 0, "Bold", "bold")]
+    [InlineData(KlyEditorAction.Heading, 4, "Heading 4", "heading-4")]
+    [InlineData(KlyEditorAction.Heading, 6, "Heading 6", "heading-4")]
+    [InlineData(KlyEditorAction.Strike, 0, "Strikethrough", "strikethrough")]
+    [InlineData(KlyEditorAction.CodeBlock, 0, "Code block", "square-code")]
+    [InlineData(KlyEditorAction.MoveUp, 0, "Move block up", "arrow-up")]
+    [InlineData(KlyEditorAction.Undo, 0, "Undo", "undo-2")]
+    public void Actions_have_the_labels_and_the_icons_of_the_web_toolbar(KlyEditorAction action, int level, string label, string icon)
     {
         Assert.Equal(label, EditorActionInfo.Label(action, level));
         Assert.Equal(icon, EditorActionInfo.IconName(action, level));
@@ -1190,7 +1190,7 @@ public class EditorTests
     [Fact]
     public void Every_action_has_a_label_and_a_built_in_icon()
     {
-        foreach (var action in Enum.GetValues<EditorAction>())
+        foreach (var action in Enum.GetValues<KlyEditorAction>())
         {
             Assert.NotEmpty(EditorActionInfo.Label(action, 1));
             Assert.True(KlyIcons.TryGet(EditorActionInfo.IconName(action, 1), out _), action.ToString());

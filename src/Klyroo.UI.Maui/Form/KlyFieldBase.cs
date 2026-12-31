@@ -9,7 +9,7 @@ public abstract class KlyFieldBase : Border
     /// <summary>Identifies <see cref="Color"/>.</summary>
     public static readonly BindableProperty ColorProperty = BindableProperty.Create(nameof(Color), typeof(KlyColor), typeof(KlyFieldBase), KlyColor.Primary, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Variant"/>.</summary>
-    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(FieldVariant), typeof(KlyFieldBase), FieldVariant.Outline, propertyChanged: Restyle);
+    public static readonly BindableProperty VariantProperty = BindableProperty.Create(nameof(Variant), typeof(KlyFieldVariant), typeof(KlyFieldBase), KlyFieldVariant.Outline, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Size"/>.</summary>
     public static readonly BindableProperty SizeProperty = BindableProperty.Create(nameof(Size), typeof(KlySize), typeof(KlyFieldBase), KlySize.Md, propertyChanged: Restyle);
     /// <summary>Identifies <see cref="Invalid"/>.</summary>
@@ -30,7 +30,7 @@ public abstract class KlyFieldBase : Border
         _control.Unfocused += (_, _) => SetFocused(false);
         _control.HandlerChanged += (_, _) => PlatformTweaks.RemoveNativeFieldChrome(_control);
         Content = control;
-        this.SetRadius(KlyTheme.RadiusOf(1));
+        this.SetRadius(KlyMauiTheme.RadiusOf(1));
         HorizontalOptions = LayoutOptions.Fill;
     }
 
@@ -38,7 +38,7 @@ public abstract class KlyFieldBase : Border
     public KlyColor Color { get => (KlyColor)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    public FieldVariant Variant { get => (FieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    public KlyFieldVariant Variant { get => (KlyFieldVariant)GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
 
     /// <summary>Size of the field, from <c>Xs</c> to <c>Xl</c>.</summary>
     public KlySize Size { get => (KlySize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -58,13 +58,13 @@ public abstract class KlyFieldBase : Border
     /// <summary>Applies the style of the frame and of the native control. Derived classes call it once from their constructor, after they set up the control.</summary>
     protected void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         var (background, ring) = Variant switch
         {
-            FieldVariant.Outline => (KlyTheme.Background, KlyTheme.BorderAccented),
-            FieldVariant.Soft => (KlyTheme.BackgroundElevated.WithAlpha(0.5f), KlyThemeColor.Transparent),
-            FieldVariant.Subtle => (KlyTheme.BackgroundElevated, KlyTheme.BorderAccented),
-            FieldVariant.Ghost or FieldVariant.None => (KlyThemeColor.Transparent, KlyThemeColor.Transparent),
+            KlyFieldVariant.Outline => (KlyMauiTheme.Background, KlyMauiTheme.BorderAccented),
+            KlyFieldVariant.Soft => (KlyMauiTheme.BackgroundElevated.WithAlpha(0.5f), KlyThemeColor.Transparent),
+            KlyFieldVariant.Subtle => (KlyMauiTheme.BackgroundElevated, KlyMauiTheme.BorderAccented),
+            KlyFieldVariant.Ghost or KlyFieldVariant.None => (KlyThemeColor.Transparent, KlyThemeColor.Transparent),
             _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
         };
         this.SetThemeColor(BackgroundColorProperty, background);
@@ -72,10 +72,10 @@ public abstract class KlyFieldBase : Border
         // The error ring wins over the focus ring. A field with no border still shows both, except the variant that asks for no ring at all.
         if (Invalid)
         {
-            this.SetStroke(KlyTheme.Resolve(KlyColor.Error).Fill);
+            this.SetStroke(KlyMauiTheme.Resolve(KlyColor.Error).Fill);
             StrokeThickness = 2;
         }
-        else if (_focused && Variant != FieldVariant.None)
+        else if (_focused && Variant != KlyFieldVariant.None)
         {
             this.SetStroke(set.Text);
             StrokeThickness = 2;
@@ -96,7 +96,7 @@ public abstract class KlyFieldBase : Border
             _ => throw new ArgumentOutOfRangeException(nameof(Size), Size, null),
         };
         Padding = padding;
-        StyleText(KlyTheme.Text, KlyTheme.TextDimmed, fontSize);
+        StyleText(KlyMauiTheme.Text, KlyMauiTheme.TextDimmed, fontSize);
     }
 
     /// <summary>Least height of a one-line field: that of a <see cref="KlyButton"/> of the same size, so both line up in a row.</summary>

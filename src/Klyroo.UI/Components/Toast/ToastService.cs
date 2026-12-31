@@ -17,13 +17,13 @@ public sealed record KlyToast
 }
 
 /// <summary>Shows toasts in the page's <see cref="KlyToaster"/>. Needs an interactive render mode.</summary>
-public interface IToastService
+public interface IKlyToastService
 {
     /// <summary>Shows a toast in the <see cref="KlyToaster"/> of the page.</summary>
     ValueTask Add(KlyToast toast);
 }
 
-internal sealed class ToastService(IJSRuntime js) : IToastService
+internal sealed class ToastService(IJSRuntime js) : IKlyToastService
 {
     // Primitive arguments only: they serialize without reflection, so trimming cannot break them.
     public async ValueTask Add(KlyToast toast)

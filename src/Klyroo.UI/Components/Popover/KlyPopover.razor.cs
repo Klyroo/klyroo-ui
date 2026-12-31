@@ -5,12 +5,12 @@ using Microsoft.AspNetCore.Components;
 namespace Klyroo.UI;
 
 /// <summary>Per-instance class overrides of the slots of <see cref="KlyPopover"/>, passed to its <c>Ui</c> parameter. Each property holds the classes merged into one slot.</summary>
-public sealed record PopoverUi : ISlotOverrides
+public sealed record PopoverUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>content</c> slot of <see cref="KlyPopover"/>, after the theme and the app configuration.</summary>
     public string? Content { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot == "content" ? Content : null;
+    string? IKlySlotOverrides.For(string slot) => slot == "content" ? Content : null;
 }
 
 /// <summary>
@@ -63,7 +63,7 @@ public partial class KlyPopover
     protected override void OnParametersSet()
     {
         _id = _id ?? NewId("popover");
-        _slots = ResolveSlots(Options.Popover, new Dictionary<string, string?>(), Ui, rootSlot: "content");
+        _slots = ResolveSlots(Options.Popover, Ui, rootSlot: "content");
     }
 
     // Blazor creates the event args through JSON deserialization, invisible to the trimmer.

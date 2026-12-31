@@ -19,7 +19,7 @@
         <button type="button" data-kly-disclosure-trigger id="@($"{_id}-trigger")" aria-controls="@($"{_id}-content")"
                 aria-expanded="@(Open ? "true" : "false")" disabled="@Disabled" class="@_slots["trigger"]">
             @Line
-            @if (Chevron == ChatChevron.Trailing)
+            @if (Chevron == KlyChatChevron.Trailing)
             {
                 @RenderIcon(Options.Icons.ChevronDown, _slots["chevronIcon"])
             }
@@ -74,9 +74,9 @@ else
     /// <summary>The name shimmers, as the arguments or the output still stream in.</summary>
     [Parameter] public bool Streaming { get; set; }
     /// <summary>Look of the tool call: <c>Inline</c> or <c>Card</c>.</summary>
-    [Parameter] public ChatToolVariant Variant { get; set; }
+    [Parameter] public KlyChatToolVariant Variant { get; set; }
     /// <summary>Side of the chevron that shows the state: <c>Trailing</c> or <c>Leading</c>.</summary>
-    [Parameter] public ChatChevron Chevron { get; set; } = ChatChevron.Trailing;
+    [Parameter] public KlyChatChevron Chevron { get; set; } = KlyChatChevron.Trailing;
     /// <summary>Prevents the user from opening or closing the details.</summary>
     [Parameter] public bool Disabled { get; set; }
 
@@ -96,7 +96,7 @@ else
         OpenChanged.HasDelegate ? EventCallback.Factory.Create<KlyToggleEventArgs>(this, OnToggle) : default;
 
     private RenderFragment Line => @<text>
-        @if (ChildContent is not null && Chevron == ChatChevron.Leading)
+        @if (ChildContent is not null && Chevron == KlyChatChevron.Leading)
         {
             @RenderIcon(Options.Icons.ChevronDown, _slots["chevronIcon"])
         }
@@ -140,11 +140,9 @@ else
     protected override void OnParametersSet()
     {
         _id ??= NewId("tool");
-        _slots = ResolveSlots(Options.ChatTool, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant == ChatToolVariant.Card ? "card" : "inline",
-            ["error"] = VariantValue.Of(Error),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.ChatTool, Ui, "root",
+            ("variant", Variant == KlyChatToolVariant.Card ? "card" : "inline"),
+            ("error", VariantValue.Of(Error)));
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

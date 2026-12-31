@@ -2,7 +2,7 @@
 @inherits KlyComponentBase
 
 @* A status region, so a screen reader hears the text once when the spinner appears; the icon says nothing by itself. *@
-<span role="status" data-color="@Color.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
+<span role="status" data-color="@EffectiveColor.Value" class="@_slots["root"]" @attributes="AdditionalAttributes">
     <KlyIcon Name="@(Icon ?? Options.Icons.Loading)" Class="@_slots["icon"]" />
     <span class="@_slots["label"]">@(Label ?? Messages.Loading)</span>
 </span>
@@ -20,11 +20,11 @@
     /// <summary>
     /// Semantic color of the icon: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else the default of the component.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Size of the spinner, from <c>Xs</c> (16px) to <c>Xl</c> (40px). When not set, <see cref="KlyDefaults.Size"/> applies, else the default of the component.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>
     /// Per-instance class overrides of the slots of the spinner, see <see cref="SpinnerUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
@@ -32,9 +32,7 @@
 
     /// <inheritdoc />
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Spinner, new Dictionary<string, string?>
-        {
-            ["size"] = VariantValue.Of(Size),
-            ["labelled"] = VariantValue.Of(Label is not null),
-        }, Ui, "root");
+        _slots = ResolveSlots(Options.Spinner, Ui, "root",
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("labelled", VariantValue.Of(Label is not null)));
 }

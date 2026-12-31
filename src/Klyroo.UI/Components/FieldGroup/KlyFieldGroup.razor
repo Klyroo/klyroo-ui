@@ -20,8 +20,5 @@
     [Parameter] public FieldGroupUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.FieldGroup, new Dictionary<string, string?>
-        {
-            ["orientation"] = Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal",
-        }, Ui, "base");
+        _slots = ResolveSlots(Options.FieldGroup, Ui, "base", ("orientation", Orientation == KlyOrientation.Vertical ? "vertical" : "horizontal"));
 }

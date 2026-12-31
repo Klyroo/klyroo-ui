@@ -87,7 +87,7 @@
     protected override void OnParametersSet()
     {
         _id ??= NewId("command");
-        _slots = ResolveSlots(Options.CommandPalette, new Dictionary<string, string?>(), Ui, "root");
+        _slots = ResolveSlots(Options.CommandPalette, Ui, "root");
     }
 
     [System.Diagnostics.CodeAnalysis.DynamicDependency(

@@ -4,25 +4,8 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Klyroo.UI;
 
-/// <summary>Look of a <see cref="KlyButton"/>.</summary>
-public enum ButtonVariant
-{
-    /// <summary>A filled button in the semantic color.</summary>
-    Solid,
-    /// <summary>A border in the semantic color and no fill.</summary>
-    Outline,
-    /// <summary>A light tint of the semantic color.</summary>
-    Soft,
-    /// <summary>A light tint with a border.</summary>
-    Subtle,
-    /// <summary>No border and no fill until hovered.</summary>
-    Ghost,
-    /// <summary>Looks like a text link.</summary>
-    Link,
-}
-
 /// <summary>Per-instance class overrides of <see cref="KlyButton"/> slots.</summary>
-public sealed record ButtonUi : ISlotOverrides
+public sealed record ButtonUi : IKlySlotOverrides
 {
     /// <summary>Classes merged into the <c>base</c> slot of <see cref="KlyButton"/>, after the theme and the app configuration.</summary>
     public string? Base { get; init; }
@@ -33,7 +16,7 @@ public sealed record ButtonUi : ISlotOverrides
     /// <summary>Classes merged into the <c>trailingIcon</c> slot of <see cref="KlyButton"/>, after the theme and the app configuration.</summary>
     public string? TrailingIcon { get; init; }
 
-    string? ISlotOverrides.For(string slot) => slot switch
+    string? IKlySlotOverrides.For(string slot) => slot switch
     {
         "base" => Base,
         "label" => Label,
@@ -56,13 +39,13 @@ public partial class KlyButton
     /// <summary>
     /// Semantic color of the button: a built-in <see cref="KlyColor"/> or the name of a color you defined. When not set, <see cref="KlyDefaults.Color"/> applies, else primary.
     /// </summary>
-    [Parameter] public KlyColor Color { get => _colorParameter ?? DefaultColor(KlyColor.Primary); set => _colorParameter = value; }
-    private KlyColor? _colorParameter;
+    [Parameter] public KlyColor? Color { get; set; }
+    private KlyColor EffectiveColor => Color ?? DefaultColor(KlyColor.Primary);
     /// <summary>Look of the button: <c>Solid</c>, <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>Link</c>.</summary>
-    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Solid;
+    [Parameter] public KlyButtonVariant Variant { get; set; } = KlyButtonVariant.Solid;
     /// <summary>Size of the button, from <c>Xs</c> to <c>Xl</c>. When not set, <see cref="KlyDefaults.Size"/> applies, else medium.</summary>
-    [Parameter] public KlySize Size { get => _sizeParameter ?? DefaultSize(KlySize.Md); set => _sizeParameter = value; }
-    private KlySize? _sizeParameter;
+    [Parameter] public KlySize? Size { get; set; }
+    private KlySize EffectiveSize => Size ?? DefaultSize(KlySize.Md);
     /// <summary>Icon before the label, as markup such as a <see cref="KlyIcon"/>. Replaced by a spinner while <see cref="Loading"/>.</summary>
     [Parameter] public RenderFragment? LeadingIcon { get; set; }
     /// <summary>Icon after the label, as markup such as a <see cref="KlyIcon"/>.</summary>
@@ -79,8 +62,8 @@ public partial class KlyButton
     /// <summary>Equal padding on every side, for icon-only buttons (give them an <c>aria-label</c>).</summary>
     [Parameter] public bool Square { get; set; }
 
-    /// <summary>The <c>type</c> attribute of the button: <see cref="ButtonType.Button"/> (the default), <see cref="ButtonType.Submit"/> or <see cref="ButtonType.Reset"/>.</summary>
-    [Parameter] public ButtonType Type { get; set; } = ButtonType.Button;
+    /// <summary>The <c>type</c> attribute of the button: <see cref="KlyButtonType.Button"/> (the default), <see cref="KlyButtonType.Submit"/> or <see cref="KlyButtonType.Reset"/>.</summary>
+    [Parameter] public KlyButtonType Type { get; set; } = KlyButtonType.Button;
 
     /// <summary>Address to link to. When set the button renders as a link.</summary>
     [Parameter] public string? Href { get; set; }
@@ -93,7 +76,7 @@ public partial class KlyButton
 
     // A click handler needs an interactive renderer. During prerendering or static rendering the button would look
     // usable but do nothing, so it is disabled until interactivity starts. Submit buttons and links work without it.
-    private bool IsInert => OnClick.HasDelegate && Href is null && Type == ButtonType.Button && !RendererInfo.IsInteractive;
+    private bool IsInert => OnClick.HasDelegate && Href is null && Type == KlyButtonType.Button && !RendererInfo.IsInteractive;
 
     private bool IsDisabled => Disabled || Loading || IsInert;
 
@@ -105,22 +88,20 @@ public partial class KlyButton
     {
         // Prerendering ends with an interactive page; without a render mode the button would stay disabled and nothing would say why.
         if (IsInert && AssignedRenderMode is null) Misuse?.StaticHandler(GetType(), nameof(OnClick), Label);
-        _slots = ResolveSlots(Options.Button, new Dictionary<string, string?>
-        {
-            ["variant"] = Variant switch
+        _slots = ResolveSlots(Options.Button, Ui, rootSlot: "base",
+            ("variant", Variant switch
             {
-                ButtonVariant.Solid => "solid",
-                ButtonVariant.Outline => "outline",
-                ButtonVariant.Soft => "soft",
-                ButtonVariant.Subtle => "subtle",
-                ButtonVariant.Ghost => "ghost",
-                ButtonVariant.Link => "link",
+                KlyButtonVariant.Solid => "solid",
+                KlyButtonVariant.Outline => "outline",
+                KlyButtonVariant.Soft => "soft",
+                KlyButtonVariant.Subtle => "subtle",
+                KlyButtonVariant.Ghost => "ghost",
+                KlyButtonVariant.Link => "link",
                 _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, null),
-            },
-            ["size"] = VariantValue.Of(Size),
-            ["block"] = VariantValue.Of(Block),
-            ["square"] = VariantValue.Of(Square),
-            ["loading"] = VariantValue.Of(Loading),
-        }, Ui, rootSlot: "base");
+            }),
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("block", VariantValue.Of(Block)),
+            ("square", VariantValue.Of(Square)),
+            ("loading", VariantValue.Of(Loading)));
     }
 }

@@ -210,7 +210,7 @@ public class EditorTests : KlyrooTestContext
     [Fact]
     public void Toolbar_bubble_layout_is_a_manual_popover_with_inline_defaults()
     {
-        var cut = Render<KlyEditorToolbar>(p => p.Add(t => t.Layout, EditorToolbarLayout.Bubble));
+        var cut = Render<KlyEditorToolbar>(p => p.Add(t => t.Layout, KlyEditorToolbarLayout.Bubble));
 
         var toolbar = cut.Find("kly-editor-toolbar");
         Assert.Equal("manual", toolbar.GetAttribute("popover"));
@@ -221,7 +221,7 @@ public class EditorTests : KlyrooTestContext
     [Fact]
     public void Toolbar_custom_items_labels_and_the_link_form_only_with_a_link_button()
     {
-        var without = Render<KlyEditorToolbar>(p => p.Add(t => t.Items, [new EditorToolbarItem(EditorAction.Bold) { Label = "Strong" }, EditorToolbarItem.Separator, new EditorToolbarItem(EditorAction.MoveUp)]));
+        var without = Render<KlyEditorToolbar>(p => p.Add(t => t.Items, [new EditorToolbarItem(KlyEditorAction.Bold) { Label = "Strong" }, EditorToolbarItem.Separator, new EditorToolbarItem(KlyEditorAction.MoveUp)]));
         Assert.Equal("Strong", without.Find("button[data-action=bold]").GetAttribute("aria-label"));
         Assert.Equal("Move block up", without.Find("button[data-action=moveUp]").GetAttribute("aria-label"));
         Assert.Empty(without.FindAll("[data-slot=link-form]"));
@@ -237,7 +237,7 @@ public class EditorTests : KlyrooTestContext
     [Fact]
     public void Toolbar_task_list_is_a_toggle_and_the_image_form_only_comes_with_an_image_button()
     {
-        var cut = Render<KlyEditorToolbar>(p => p.Add(t => t.Items, [new EditorToolbarItem(EditorAction.TaskList), new EditorToolbarItem(EditorAction.Image)]));
+        var cut = Render<KlyEditorToolbar>(p => p.Add(t => t.Items, [new EditorToolbarItem(KlyEditorAction.TaskList), new EditorToolbarItem(KlyEditorAction.Image)]));
 
         var task = cut.Find("button[data-action=taskList]");
         Assert.Equal("Task list", task.GetAttribute("aria-label"));
@@ -259,7 +259,7 @@ public class EditorTests : KlyrooTestContext
     [Fact]
     public void Toolbar_forms_have_a_live_region_for_the_reason_an_address_is_refused_and_the_messages_to_say_it()
     {
-        var cut = Render<KlyEditorToolbar>(p => p.Add(t => t.Items, [new EditorToolbarItem(EditorAction.Link), new EditorToolbarItem(EditorAction.Image)]));
+        var cut = Render<KlyEditorToolbar>(p => p.Add(t => t.Items, [new EditorToolbarItem(KlyEditorAction.Link), new EditorToolbarItem(KlyEditorAction.Image)]));
 
         var toolbar = cut.Find("kly-editor-toolbar");
         Assert.Equal("Only {0} addresses are accepted.", toolbar.GetAttribute("data-schemes-message"));
@@ -335,7 +335,7 @@ public class EditorTests : KlyrooTestContext
     public void SuggestionMenu_takes_custom_items_character_limit_and_disabled_state()
     {
         var cut = Render<KlyEditorSuggestionMenu>(p => p
-            .Add(m => m.Items, [new EditorSuggestionItem(EditorAction.CodeBlock, "Snippet") { Keywords = "pre", Disabled = true }])
+            .Add(m => m.Items, [new EditorSuggestionItem(KlyEditorAction.CodeBlock, "Snippet") { Keywords = "pre", Disabled = true }])
             .Add(m => m.Char, "!").Add(m => m.Limit, 3).Add(m => m.Label, "Blocks"));
 
         var menu = cut.Find("kly-editor-menu");

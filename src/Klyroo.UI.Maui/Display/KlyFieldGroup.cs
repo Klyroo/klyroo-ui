@@ -44,7 +44,7 @@ public class KlyFieldGroup : ContentView
         _grid.ColumnDefinitions.Clear();
         _grid.RowDefinitions.Clear();
         var horizontal = Orientation == KlyOrientation.Horizontal;
-        var radius = KlyTheme.RadiusOf(1);
+        var radius = KlyMauiTheme.RadiusOf(1);
         for (var i = 0; i < _items.Count; i++)
         {
             var view = _items[i];

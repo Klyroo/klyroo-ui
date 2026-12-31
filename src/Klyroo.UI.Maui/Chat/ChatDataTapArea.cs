@@ -6,7 +6,7 @@ namespace Klyroo.UI.Maui;
 /// </summary>
 internal sealed class ChatDataTapArea : Grid
 {
-    private readonly KlyButton _button = new() { Block = true, Variant = ButtonVariant.Ghost, Color = KlyColor.Neutral, Padding = new Thickness(0), MinimumHeightRequest = 40 };
+    private readonly KlyButton _button = new() { Block = true, Variant = KlyButtonVariant.Ghost, Color = KlyColor.Neutral, Padding = new Thickness(0), MinimumHeightRequest = 40 };
     private readonly View _content;
 
     public ChatDataTapArea(View content)

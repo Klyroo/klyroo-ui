@@ -8,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Klyroo.UI.Tests;
 
 /// <summary>Options of a pretend sister package.</summary>
-public sealed class GaugeOptions
+public sealed class GaugeOptions : IKlyThemeExtension
 {
     public ComponentTheme Gauge { get; } = new ComponentTheme("gauge", "root", "needle")
         .Slot("root", "relative inline-flex")
@@ -20,11 +20,15 @@ public sealed class GaugeOptions
     public ComponentTheme Legend { get; } = new ComponentTheme("legend", "root").Slot("root", "text-xs");
 
     public string NotATheme { get; set; } = "x";
+
+    public IEnumerable<ComponentTheme> AllThemes => [Gauge, Legend];
 }
 
-public sealed class OtherExtensionOptions
+public sealed class OtherExtensionOptions : IKlyThemeExtension
 {
     public ComponentTheme Other { get; } = new ComponentTheme("other", "root").Slot("root", "gap-9");
+
+    public IEnumerable<ComponentTheme> AllThemes => [Other];
 }
 
 /// <summary>A component that would live in another assembly: it only uses what <see cref="KlyComponentBase"/> offers to subclasses.</summary>
@@ -111,8 +115,9 @@ public class ExtensionApiTests : KlyrooTestContext
         const BindingFlags all = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly;
         foreach (var name in new[] { "ResolveSlots", "RenderIcon", "NewId", "DefaultColor", "DefaultSize" })
         {
-            var method = Assert.Single(typeof(KlyComponentBase).GetMethods(all), m => m.Name == name);
-            Assert.True(method.IsFamily, $"{name} must be protected, not private protected");
+            var methods = typeof(KlyComponentBase).GetMethods(all).Where(m => m.Name == name).ToList();
+            Assert.NotEmpty(methods);
+            Assert.All(methods, method => Assert.True(method.IsFamily, $"{name} must be protected, not private protected"));
         }
         Assert.True(typeof(SlotSet).IsPublic);
     }
@@ -124,10 +129,14 @@ public class ExtensionApiTests : KlyrooTestContext
         const BindingFlags all = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly;
         foreach (var name in new[] { "ResolveSlots", "RenderIcon", "NewId", "DefaultColor", "DefaultSize" })
         {
-            var method = Assert.Single(typeof(KlyComponentBase).GetMethods(all), m => m.Name == name);
-            foreach (var type in method.GetParameters().Select(p => p.ParameterType).Append(method.ReturnType))
+            var methods = typeof(KlyComponentBase).GetMethods(all).Where(m => m.Name == name).ToList();
+            Assert.NotEmpty(methods);
+            foreach (var method in methods)
             {
-                AssertPublic(type, name);
+                foreach (var type in method.GetParameters().Select(p => p.ParameterType).Append(method.ReturnType))
+                {
+                    AssertPublic(type, name);
+                }
             }
         }
     }
@@ -217,6 +226,20 @@ public class ExtensionOptionsTests
         Assert.Throws<ArgumentException>(() => options.Extension(typeof(KlyrooOptions)));
         Assert.Throws<ArgumentException>(() => options.Extension<KlyrooOptions>());
         Assert.Throws<ArgumentException>(() => options.Extension(typeof(KlyRadioGroup<>)));
+    }
+
+    [Fact]
+    public void Core_themes_match_every_ComponentTheme_property_on_KlyrooOptions()
+    {
+        var options = new KlyrooOptions();
+        var reflected = typeof(KlyrooOptions).GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Where(p => p.PropertyType == typeof(ComponentTheme) && p.CanRead && p.GetIndexParameters().Length == 0)
+            .Select(p => ((ComponentTheme)p.GetValue(options)!).Name)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+        var declared = options.AllThemes.Select(t => t.Name).Order(StringComparer.Ordinal).ToList();
+
+        Assert.Equal(reflected, declared);
     }
 
     [Fact]

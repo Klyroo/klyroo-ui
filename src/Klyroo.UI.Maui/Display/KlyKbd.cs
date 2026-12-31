@@ -21,7 +21,7 @@ public class KlyKbd : Border
         HorizontalOptions = LayoutOptions.Start;
         VerticalOptions = LayoutOptions.Center;
         Padding = new Thickness(4, 0);
-        this.SetRadius(KlyTheme.RadiusOf(0.5));
+        this.SetRadius(KlyMauiTheme.RadiusOf(0.5));
         ApplyStyle();
     }
 
@@ -41,7 +41,7 @@ public class KlyKbd : Border
 
     private void ApplyStyle()
     {
-        var surface = Surface.For(Variant, KlyTheme.Resolve(Color));
+        var surface = Surface.For(Variant, KlyMauiTheme.Resolve(Color));
         this.Apply(surface);
         _label.SetThemeColor(Label.TextColorProperty, surface.Text);
 

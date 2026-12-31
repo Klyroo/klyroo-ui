@@ -23,9 +23,9 @@ public class KlyContentToc : ContentView
     /// <summary>Identifies <see cref="ScrollView"/>.</summary>
     public static readonly BindableProperty ScrollViewProperty = BindableProperty.Create(nameof(ScrollView), typeof(ScrollView), typeof(KlyContentToc), null, propertyChanged: (b, o, n) => ((KlyContentToc)b).Watch((ScrollView?)o, (ScrollView?)n));
 
-    private readonly Label _trigger = PagesUi.Text(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly Label _title = PagesUi.Text(14, KlyTheme.TextHighlighted, FontAttributes.Bold);
-    private readonly KlyIcon _chevron = PagesUi.Icon(KlyIconNames.ChevronDown, KlySize.Xs, KlyTheme.TextHighlighted);
+    private readonly Label _trigger = PagesUi.Text(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly Label _title = PagesUi.Text(14, KlyMauiTheme.TextHighlighted, FontAttributes.Bold);
+    private readonly KlyIcon _chevron = PagesUi.Icon(KlyIconNames.ChevronDown, KlySize.Xs, KlyMauiTheme.TextHighlighted);
     private readonly Grid _triggerRow = new() { MinimumHeightRequest = 40, ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) } };
     private readonly VerticalStackLayout _list = new();
     private readonly Grid _content = new() { ColumnDefinitions = { new ColumnDefinition(1), new ColumnDefinition(GridLength.Star) } };
@@ -43,7 +43,7 @@ public class KlyContentToc : ContentView
         _triggerRow.Add(_trigger, 0, 0);
         _triggerRow.Add(_chevron, 1, 0);
         PagesUi.Tappable(_triggerRow, () => IsOpen = !IsOpen);
-        _content.Add(PagesUi.Line(KlyTheme.Border, vertical: true), 0, 0);
+        _content.Add(PagesUi.Line(KlyMauiTheme.Border, vertical: true), 0, 0);
         _content.Add(_list, 1, 0);
         Content = new VerticalStackLayout { Children = { _triggerRow, _title, _content } };
         ShowTitle();
@@ -165,7 +165,7 @@ public class KlyContentToc : ContentView
         var rows = new List<(KlyContentTocLink, Grid, BoxView, Label)>();
         foreach (var link in Links ?? [])
         {
-            var label = PagesUi.Text(14, KlyTheme.TextMuted);
+            var label = PagesUi.Text(14, KlyMauiTheme.TextMuted);
             label.Text = link.Text;
             label.IsVisible = true;
             label.VerticalOptions = LayoutOptions.Center;
@@ -191,12 +191,12 @@ public class KlyContentToc : ContentView
     // The current heading: its marker and its text take the semantic color, the others are muted.
     private void ApplyStyle()
     {
-        var set = KlyTheme.Resolve(Color);
+        var set = KlyMauiTheme.Resolve(Color);
         foreach (var (link, _, marker, label) in _rows)
         {
             var active = link.Id == ActiveId;
             marker.SetThemeColor(BoxView.ColorProperty, active ? set.Text : KlyThemeColor.Transparent);
-            label.SetThemeColor(Label.TextColorProperty, active ? set.Text : KlyTheme.TextMuted);
+            label.SetThemeColor(Label.TextColorProperty, active ? set.Text : KlyMauiTheme.TextMuted);
             label.FontAttributes = active ? FontAttributes.Bold : FontAttributes.None;
         }
     }

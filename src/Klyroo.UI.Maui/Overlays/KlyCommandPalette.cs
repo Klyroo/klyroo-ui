@@ -42,15 +42,15 @@ public class KlyCommandPalette : Grid
         var input = new Grid { Padding = new Thickness(16, 0), ColumnSpacing = 12 };
         input.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         input.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        input.Add(new KlyIcon { Name = KlyIconNames.Search, Size = KlySize.Sm, IconColor = KlyTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
+        input.Add(new KlyIcon { Name = KlyIconNames.Search, Size = KlySize.Sm, IconColor = KlyMauiTheme.TextMuted, VerticalOptions = LayoutOptions.Center }, 0);
         input.Add(_entry, 1);
         this.Add(input, 0, 0);
         this.Add(_inputLine, 0, 1);
 
         _entry.Placeholder = Placeholder;
-        _entry.SetThemeColor(Entry.TextColorProperty, KlyTheme.TextHighlighted);
-        _entry.SetThemeColor(Entry.PlaceholderColorProperty, KlyTheme.TextDimmed);
-        _empty.SetThemeColor(Microsoft.Maui.Controls.Label.TextColorProperty, KlyTheme.TextMuted);
+        _entry.SetThemeColor(Entry.TextColorProperty, KlyMauiTheme.TextHighlighted);
+        _entry.SetThemeColor(Entry.PlaceholderColorProperty, KlyMauiTheme.TextDimmed);
+        _empty.SetThemeColor(Microsoft.Maui.Controls.Label.TextColorProperty, KlyMauiTheme.TextMuted);
         SetLine(focused: false);
         _entry.HandlerChanged += (_, _) => PlatformTweaks.RemoveNativeFieldChrome(_entry);
         _entry.Focused += (_, _) => SetLine(focused: true);
@@ -127,7 +127,7 @@ public class KlyCommandPalette : Grid
     }
 
     private void SetLine(bool focused) =>
-        _inputLine.SetThemeColor(BoxView.ColorProperty, focused ? KlyTheme.Resolve(KlyColor.Primary).Text : KlyTheme.Border);
+        _inputLine.SetThemeColor(BoxView.ColorProperty, focused ? KlyMauiTheme.Resolve(KlyColor.Primary).Text : KlyMauiTheme.Border);
 
     private void Rebuild()
     {
@@ -144,7 +144,7 @@ public class KlyCommandPalette : Grid
             {
                 // Groups after the first are set apart by a line, which the first visible group does not show.
                 var line = new BoxView { HeightRequest = 1, Margin = new Thickness(0, 8) };
-                line.SetThemeColor(BoxView.ColorProperty, KlyTheme.Border);
+                line.SetThemeColor(BoxView.ColorProperty, KlyMauiTheme.Border);
                 AutomationProperties.SetIsInAccessibleTree(line, false);
                 separator = line;
                 view.Add(line);
@@ -152,7 +152,7 @@ public class KlyCommandPalette : Grid
             if (!string.IsNullOrEmpty(group.Label))
             {
                 var heading = new Label { Text = group.Label, FontSize = 11, FontAttributes = FontAttributes.Bold, TextTransform = TextTransform.Uppercase, CharacterSpacing = 1, Padding = new Thickness(10, 6) };
-                heading.SetThemeColor(Microsoft.Maui.Controls.Label.TextColorProperty, KlyTheme.TextDimmed);
+                heading.SetThemeColor(Microsoft.Maui.Controls.Label.TextColorProperty, KlyMauiTheme.TextDimmed);
                 SemanticProperties.SetHeadingLevel(heading, SemanticHeadingLevel.Level3);
                 view.Add(heading);
             }

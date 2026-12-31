@@ -31,25 +31,23 @@ else
     /// <summary>Update the bound value on every keystroke instead of on change. Costs a round trip per key in Server mode.</summary>
     [Parameter] public bool Immediate { get; set; }
     /// <summary>Look of the field: <c>Outline</c>, <c>Soft</c>, <c>Subtle</c>, <c>Ghost</c> or <c>None</c>.</summary>
-    [Parameter] public FieldVariant Variant { get; set; } = FieldVariant.Outline;
+    [Parameter] public KlyFieldVariant Variant { get; set; } = KlyFieldVariant.Outline;
     /// <summary>
     /// Per-instance class overrides of the slots of the textarea, see <see cref="TextareaUi"/>. They are merged after the theme and the <c>Class</c> parameter wins on the root slot.
     /// </summary>
     [Parameter] public TextareaUi? Ui { get; set; }
 
     protected override void OnParametersSet() =>
-        _slots = ResolveSlots(Options.Textarea, new Dictionary<string, string?>
-        {
-            ["variant"] = VariantValue.Of(Variant),
-            ["size"] = VariantValue.Of(EffectiveSize),
-            ["autoresize"] = VariantValue.Of(AutoResize),
-        }, Ui, "base");
+        _slots = ResolveSlots(Options.Textarea, Ui, "base",
+            ("variant", VariantValue.Of(Variant)),
+            ("size", VariantValue.Of(EffectiveSize)),
+            ("autoresize", VariantValue.Of(AutoResize)));
 
     private Dictionary<string, object> Attributes()
     {
         var attributes = ControlAttributes(_slots["base"]);
         attributes["rows"] = Rows;
-        attributes["data-color"] = Color.Value;
+        attributes["data-color"] = EffectiveColor.Value;
         if (Placeholder is not null) attributes["placeholder"] = Placeholder;
         return attributes;
     }
