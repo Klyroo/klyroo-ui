@@ -156,7 +156,7 @@ internal static partial class Themes
 
     public static ComponentTheme ChatReasoning() =>
         new ComponentTheme("chatReasoning", "root", "trigger", "leading", "leadingIcon", "chevronIcon", "label", "content", "body")
-            .Slot("root", "group/disclosure min-w-0 text-sm")
+            .Slot("root", "group/disclosure block min-w-0 text-sm")
             .Slot("trigger", "rounded-(--klyroo-radius) py-1 " + ChatTrigger)
             .Slot("leading", "relative inline-flex size-4 shrink-0 items-center justify-center")
             .Slot("leadingIcon", "size-4")
@@ -173,7 +173,7 @@ internal static partial class Themes
 
     public static ComponentTheme ChatTool() =>
         new ComponentTheme("chatTool", "root", "trigger", "leading", "leadingIcon", "chevronIcon", "label", "suffix", "content", "body", "actions", "spin", "srOnly")
-            .Slot("root", "group/disclosure min-w-0 text-sm")
+            .Slot("root", "group/disclosure block min-w-0 text-sm")
             .Slot("trigger", "rounded-(--klyroo-radius) py-1 " + ChatTrigger)
             .Slot("leading", "relative inline-flex size-4 shrink-0 items-center justify-center")
             .Slot("leadingIcon", "size-4")

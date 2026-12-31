@@ -30,6 +30,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
+- The border of a `KlyChatTool` or `KlyChatReasoning` that opens goes around its line. The element was inline, so its background was shorter than its text.
+- On a phone, the actions of a `KlyAlert` go under its text. Beside it, two buttons left the text one word wide.
 - `Klyroo.UI.Maui` on iOS and Mac Catalyst: text fields, pickers and number fields no longer draw the border of the native control inside their own, and the text of a `KlyTextarea` lines up with that of the other fields.
 - `Klyroo.UI.Maui`: the backdrop of a modal covers the screen up to its edges instead of stopping above the home indicator of an iPhone.
 - Editor and Chat templates: when the browser refuses to store a document or a conversation (storage full or blocked), the app says so again. In every preview so far it showed "Saved" while the text was lost, and could remove older documents to make room for one that was never written. An app made from one of these templates needs the same change in `LocalStorageDocumentStore.cs` or `LocalStorageConversationStore.cs`: remove the `try`/`catch` blocks around the calls to the browser.

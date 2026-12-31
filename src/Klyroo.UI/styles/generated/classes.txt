@@ -817,7 +817,10 @@ max-lg:open:starting:rtl:translate-x-full
 max-lg:open:transition-[translate]
 max-lg:open:translate-x-0
 max-lg:open:w-80
+max-sm:basis-full
+max-sm:flex-wrap
 max-sm:hidden
+max-sm:order-last
 max-w-(--breakpoint-2xl)
 max-w-(--breakpoint-xl)
 max-w-(--klyroo-container)

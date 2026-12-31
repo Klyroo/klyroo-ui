@@ -61,7 +61,7 @@ Static rendering with Enhance: the post updates the page in place, and what the 
         <KlyMultiSelectMenu Items="Stack" @bind-Value="Model!.Stack" Placeholder="Pick technologies" />
     </KlyFormField>
     <KlyFormField Label="Marks" Field="FieldIdentifier.Create(() => Model!.Marks)">
-        <KlyToggleGroup Items="Marks" AriaLabel="Marks" @bind-Value="Model!.Marks" />
+        <KlyToggleGroup Items="Marks" AriaLabel="Marks" Multiple @bind-Value="Model!.Marks" />
     </KlyFormField>
     <KlyFormField Label="Seats" Field="FieldIdentifier.Create(() => Model!.Seats)">
         <KlyInputNumber @bind-Value="Model!.Seats" Min="0" Max="50" />
