@@ -3,7 +3,7 @@
 <!-- Generated from the Klyroo.UI docs bundle by build/Klyroo.Stack.DocsBundle. Do not edit: run
      dotnet run --project build/Klyroo.Stack.DocsBundle -- --skill-reference  to refresh it. -->
 
-182 components of Klyroo.UI 0.1.0-preview.4, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
+183 components of Klyroo.UI 0.1.0-preview.4, by family. Every parameter listed exists in the library; `Class` and `Ui` are accepted by every styled component. Parameters marked `@bind` take `@bind-Name`. For types, defaults, descriptions and examples, call the `get-component` and `get-component-metadata` tools of the MCP server or open `/components/{slug}` on the docs site.
 
 ## Elements
 
@@ -860,10 +860,10 @@
   - Events: `OnSelect`
   - Slots: `Center`
 - `<KlyPlot>`
-  - Parameters: `Animate`, `AriaDescription`, `AriaLabel`, `Class`, `Culture`, `Definition` (required), `Height`, `LegendToggle`, `Responsive`, `Table`, `Ui`, `Width`
+  - Parameters: `Animate`, `AriaDescription`, `AriaLabel`, `Brush` (@bind), `Class`, `Culture`, `Definition` (required), `Height`, `LegendToggle`, `Responsive`, `Table`, `Ui`, `Viewport` (@bind), `Width`, `ZoomControls`
   - Events: `OnSelect`
   - Slots: `Empty`
-  - `Ui` (`KlyPlotUi`): `Root`, `Plot`, `Svg`, `Crosshair`, `Halo`, `Marker`, `Empty`, `Tooltip`, `TooltipTitle`, `TooltipRow`, `TooltipIndicator`, `TooltipLabel`, `TooltipValue`, `Legend`, `LegendItem`, `LegendButton`, `LegendSwatch`, `LegendLabel`, `Scale`, `ScaleLabel`, `ScaleSteps`, `Details`, `Summary`, `TableWrapper`, `Table`, `Caption`, `Tr`, `Th`, `Td`
+  - `Ui` (`KlyPlotUi`): `Root`, `Plot`, `Svg`, `Crosshair`, `Halo`, `Marker`, `Selection`, `Empty`, `Tooltip`, `TooltipTitle`, `TooltipRow`, `TooltipIndicator`, `TooltipLabel`, `TooltipValue`, `Controls`, `Control`, `ControlIcon`, `Legend`, `LegendItem`, `LegendButton`, `LegendSwatch`, `LegendLabel`, `Scale`, `ScaleLabel`, `ScaleSteps`, `Details`, `Summary`, `TableWrapper`, `Table`, `Caption`, `Tr`, `Th`, `Td`
 
 ## Blocks
 
@@ -1713,7 +1713,7 @@
 - `<KlyGuideProvider>`
   - Parameters: `Class`, `Dismissible`, `Ui`
   - Slots: `StepContent`
-  - `Ui` (`GuideUi`): `Root`, `Mask`, `Highlight`, `Card`, `Header`, `Progress`, `Close`, `Title`, `Text`, `Body`, `Footer`
+  - `Ui` (`GuideUi`): `Root`, `Mask`, `Highlight`, `Card`, `Header`, `Progress`, `Close`, `Title`, `Text`, `Body`, `Choices`, `Footer`
 
 ### GuideChecklist
 
@@ -1722,6 +1722,14 @@
 - `<KlyGuideChecklist>`
   - Parameters: `Class`, `GuideIds`, `HideWhenCompleted`, `Title`, `Ui`
   - `Ui` (`GuideChecklistUi`): `Root`, `Header`, `Title`, `Progress`, `Meter`, `List`, `Item`, `Status`, `StatusIcon`, `Body`, `Name`, `Description`
+
+### GuideBeacons
+
+`/components/guide-beacons`. A dot on what is new, that opens a text or starts a guide. Mount one in the layout. Package Klyroo.Guides, not part of Klyroo.UI: `dotnet add package Klyroo.Guides --prerelease`.
+
+- `<KlyGuideBeacons>`
+  - Parameters: `Class`, `Ui`
+  - `Ui` (`GuideBeaconUi`): `Root`, `Beacon`, `Pulse`, `Dot`, `Card`, `Title`, `Text`, `Footer`
 
 ## Agent
 
