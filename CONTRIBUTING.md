@@ -21,7 +21,7 @@ For anything larger than a bug fix (a new component, a new parameter, a change o
 
 ## Your first pull request
 
-1. **Clone the repository next to its siblings.** Projects reference other Klyroo repositories by relative path: the test projects compile files of `klyroo-query` and `klyroo-stack`, and the Dashboard template builds against `klyroo-table` (which needs `klyroo-query`). CI checks out every sibling the same way, so the simplest setup is the whole family in one folder:
+1. **Clone the repository next to its siblings.** Projects reference other Klyroo repositories by relative path: the test projects compile files of `klyroo-query` and `klyroo-stack`, and the Dashboard template builds against `klyroo-table` (which needs `klyroo-query`). CI checks out every sibling the same way (on the branch of the same name as yours when it exists there, otherwise on `main`), so the simplest setup is the whole family in one folder:
 
    ```bash
    mkdir klyroo && cd klyroo

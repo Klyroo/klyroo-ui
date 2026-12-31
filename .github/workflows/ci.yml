@@ -67,6 +67,24 @@ jobs:
         with:
           repository: klyroo/klyroo-table
           path: klyroo-table
+      - name: Use the branch of the same name in the sibling repositories
+        # A change that spans several repositories is built with its other halves, instead of their main. A sibling without that branch stays on main.
+        if: github.ref != 'refs/heads/main'
+        working-directory: ${{ github.workspace }}
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          case "$BRANCH" in main|dependabot/*) exit 0 ;; esac
+          for r in klyroo-*; do
+            [ "$r" != "${GITHUB_REPOSITORY#*/}" ] || continue
+            code=0
+            git -C "$r" ls-remote --exit-code origin "refs/heads/$BRANCH" > /dev/null || code=$?
+            if [ "$code" = 2 ]; then echo "$r: main"; continue; fi
+            [ "$code" = 0 ] || exit "$code"
+            git -C "$r" fetch --depth 1 origin "refs/heads/$BRANCH"
+            git -C "$r" checkout --detach FETCH_HEAD
+            echo "$r: $BRANCH $(git -C "$r" rev-parse --short HEAD)"
+          done
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -169,6 +187,24 @@ jobs:
         with:
           repository: klyroo/klyroo-table
           path: klyroo-table
+      - name: Use the branch of the same name in the sibling repositories
+        # A change that spans several repositories is built with its other halves, instead of their main. A sibling without that branch stays on main.
+        if: github.ref != 'refs/heads/main'
+        working-directory: ${{ github.workspace }}
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          case "$BRANCH" in main|dependabot/*) exit 0 ;; esac
+          for r in klyroo-*; do
+            [ "$r" != "${GITHUB_REPOSITORY#*/}" ] || continue
+            code=0
+            git -C "$r" ls-remote --exit-code origin "refs/heads/$BRANCH" > /dev/null || code=$?
+            if [ "$code" = 2 ]; then echo "$r: main"; continue; fi
+            [ "$code" = 0 ] || exit "$code"
+            git -C "$r" fetch --depth 1 origin "refs/heads/$BRANCH"
+            git -C "$r" checkout --detach FETCH_HEAD
+            echo "$r: $BRANCH $(git -C "$r" rev-parse --short HEAD)"
+          done
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
