@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file. The format is b
 - Color and size inputs are nullable and inherit defaults at render time. Use `IKlyToastService`, `IKlySlotOverrides` and the `Kly`-prefixed enum names. Theme extensions now expose their themes through `IKlyThemeExtension`.
 - Use `KlyMultiSelectMenu<TValue>` for multiple values and specify the type of remote options. The single-select menu binds one value.
 - Import `Klyroo.Charts` for chart presets. The shared UI and MAUI tokens now ship in `Klyroo.UI.Tokens`. In a native MAUI app, add `using Klyroo.UI;` where the code names `KlyColor`, `KlySize`, `KlyVariant` or another of these types: they were in `Klyroo.UI.Maui`. `KlyTheme` of `Klyroo.UI.Maui` is now `KlyMauiTheme`.
+- The browser script loads the calendar, the color picker and the agent runtime when they are used. Call `await Klyroo.loadAgent()` before `Klyroo.agent`, `createAgent`, `agentTools`, `registerWebMcp`, `observe`, `behaviors`, `definePrimitive`, `announce` or `createUndoStack`.
 
 ### Added
 

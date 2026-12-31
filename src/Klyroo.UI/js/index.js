@@ -38,53 +38,14 @@ import { checkStylesheet } from './stylesheet-check.js';
 import { markHost, isHybrid } from './host.js';
 import { toast } from './toaster.js';
 import { serverCulture, getStoredCulture, setStoredCulture } from './culture.js';
+// Not on demand: the app calls tvBack() for the Back button of every Hybrid app and reads the answer at once, and the order of the overlays
+// is only known to a script that saw them open.
+import { setSpatialNavigation, tvKey, tvBack, tvTextEditing } from './spatial-nav.js';
 import { applyColorMode, getColorMode, setColorMode } from './color-mode.js';
-import { loadSpatial, loadedSpatial, loadCalendar, loadColorPicker, loadAgent, scanLazyElements } from './lazy-chunks.js';
+import { loadCalendar, loadColorPicker, loadAgent, scanLazyElements } from './lazy-chunks.js';
 
 // Before any element connects: storage choices (cookies or localStorage) depend on it.
 markHost();
-
-// Lazy <kly-spatial> shell: klyroo-spatial.js is fetched only when TV/D-pad mode is actually enabled.
-class KlySpatialShellElement extends HTMLElement {
-  connectedCallback() {
-    loadSpatial().then((m) => m.connectOwner());
-  }
-
-  disconnectedCallback() {
-    const mod = loadedSpatial();
-    if (mod) mod.disconnectOwner();
-    else loadSpatial().then((m) => m.disconnectOwner());
-  }
-}
-
-if (!customElements.get('kly-spatial')) customElements.define('kly-spatial', KlySpatialShellElement);
-
-if (document.documentElement.hasAttribute('data-kly-tv')) {
-  loadSpatial();
-}
-
-function setSpatialNavigation(on) {
-  const mod = loadedSpatial();
-  if (mod) {
-    mod.setSpatialNavigation(on);
-  } else if (on) {
-    loadSpatial().then((m) => m.setSpatialNavigation(true));
-  } else {
-    document.documentElement.removeAttribute('data-kly-tv');
-  }
-}
-
-function tvKey(key) {
-  return loadedSpatial()?.tvKey(key) ?? false;
-}
-
-function tvBack() {
-  return loadedSpatial()?.tvBack() ?? false;
-}
-
-function tvTextEditing() {
-  return loadedSpatial()?.tvTextEditing() ?? false;
-}
 
 globalThis.Klyroo = Object.assign(globalThis.Klyroo ?? {}, {
   setColorMode,
@@ -97,7 +58,6 @@ globalThis.Klyroo = Object.assign(globalThis.Klyroo ?? {}, {
   tvKey,
   tvBack,
   tvTextEditing,
-  loadSpatial,
   loadCalendar,
   loadColorPicker,
   loadAgent,
