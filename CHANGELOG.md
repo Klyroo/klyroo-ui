@@ -32,6 +32,7 @@ All notable changes to this project are documented in this file. The format is b
 - Starter, Dashboard, Editor and Chat templates, and the Blazor Hybrid sample: the title of a page no longer shows a focus ring when the page opens.
 - Starter, Dashboard, Editor and Chat templates, and the Blazor Hybrid sample: on Android, the page gets smaller when the keyboard opens. The keyboard covered the fields at the bottom, such as the prompt of the Chat template.
 - `Klyroo.UI.Maui`: the documentation of `KlyApp.SafeArea` says that Android needs the `Resize` keyboard mode to keep the content above the keyboard, and the readme shows how to set it, also for a page with dialogs. The native sample does both: with the keyboard open, its title stays in place and the end of its form can be reached.
+- `Klyroo.UI.Maui`: a `KlyDrawer` or a `KlySlideover` that opens from the top or the bottom is as wide as the screen, like on the web. It kept the 512 points of a modal, so a phone cut off both sides, with the start of the title and part of the buttons. A panel that moves from the bottom to a side while it is open takes the full height again.
 
 ## [0.1.0-preview.4]
 

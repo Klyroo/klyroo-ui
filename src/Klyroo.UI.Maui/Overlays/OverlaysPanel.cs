@@ -20,6 +20,8 @@ internal sealed class OverlaysPanel : Border
 {
     private const double EdgeWidth = 448;
     private const double EdgeHeightRatio = 0.85;
+    // A sheet docked to the top or bottom is as wide as the host. A panel starts as a modal, so its width has to be taken back.
+    private const double Unset = -1;
 
     private readonly Grid _grid = new() { RowSpacing = 0 };
     private readonly Label _title = new() { FontSize = 16, FontAttributes = FontAttributes.Bold, IsVisible = false };
@@ -144,20 +146,22 @@ internal sealed class OverlaysPanel : Border
         {
             case OverlaysPanelMode.Modal:
                 (HorizontalOptions, VerticalOptions, Margin) = (LayoutOptions.Center, LayoutOptions.Center, new Thickness(16));
-                WidthRequest = MaxWidthOf(size);
+                (WidthRequest, MaximumHeightRequest) = (MaxWidthOf(size), double.PositiveInfinity);
                 break;
             case OverlaysPanelMode.Right:
             case OverlaysPanelMode.Left:
                 (HorizontalOptions, VerticalOptions, Margin) = (mode == OverlaysPanelMode.Right ? LayoutOptions.End : LayoutOptions.Start, LayoutOptions.Fill, new Thickness(margin));
-                WidthRequest = EdgeWidth;
+                (WidthRequest, MaximumHeightRequest) = (EdgeWidth, double.PositiveInfinity);
                 corners = inset ? corners : new CornerRadius(0);
                 break;
             case OverlaysPanelMode.Top:
                 (HorizontalOptions, VerticalOptions, Margin) = (LayoutOptions.Fill, LayoutOptions.Start, new Thickness(margin));
+                WidthRequest = Unset;
                 corners = inset ? corners : new CornerRadius(0, 0, radius, radius);
                 break;
             case OverlaysPanelMode.Bottom:
                 (HorizontalOptions, VerticalOptions, Margin) = (LayoutOptions.Fill, LayoutOptions.End, new Thickness(margin));
+                WidthRequest = Unset;
                 corners = inset ? corners : new CornerRadius(radius, radius, 0, 0);
                 break;
             default:
