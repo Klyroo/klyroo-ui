@@ -1089,7 +1089,7 @@ components written in Razor. These are the versions the tests of this repository
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="bunit" Version="2.16.3" />
-    <PackageReference Include="Klyroo.UI" Version="0.1.0-preview.4" />
+    <PackageReference Include="Klyroo.UI" Version="0.2.0-preview.1" />
   </ItemGroup>
 </Project>
 ```

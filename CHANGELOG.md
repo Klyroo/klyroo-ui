@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.2.0-preview.1]
+
 ### Breaking
 
 - Color and size inputs are nullable and inherit defaults at render time. Use `IKlyToastService`, `IKlySlotOverrides` and the `Kly`-prefixed enum names. Theme extensions now expose their themes through `IKlyThemeExtension`.
@@ -186,7 +188,8 @@ All notable changes to this project are documented in this file. The format is b
 - Twelve locales with right-to-left support, culture-aware formatting, a locale select and a way to extend or add a locale.
 - .NET MAUI Blazor Hybrid support with a sample project, and `Klyroo.UI.Server` for components that read cookies in static rendering and prerendering.
 
-[Unreleased]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.4...HEAD
+[Unreleased]: https://github.com/klyroo/klyroo-ui/compare/v0.2.0-preview.1...HEAD
+[0.2.0-preview.1]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.4...v0.2.0-preview.1
 [0.1.0-preview.4]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.3...v0.1.0-preview.4
 [0.1.0-preview.3]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.2...v0.1.0-preview.3
 [0.1.0-preview.2]: https://github.com/klyroo/klyroo-ui/compare/v0.1.0-preview.1...v0.1.0-preview.2

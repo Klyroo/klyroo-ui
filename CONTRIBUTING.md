@@ -372,13 +372,14 @@ Maintainers cut a release this way:
 1. Make sure `main` is green: build, unit tests, and `npm run build` leaves the generated assets unchanged.
 2. In `CHANGELOG.md`, move the `[Unreleased]` content into a `## [X.Y.Z] - YYYY-MM-DD` section (Added, Changed, Fixed,
    Removed) and leave a fresh empty `## [Unreleased]` above it.
-3. Set `VersionPrefix` / `VersionSuffix` in `build/Version.props` to the release version.
+3. Set `VersionPrefix` / `VersionSuffix` in `build/Version.props` to the release version. `build/prepare-release.sh X.Y.Z` of klyroo-stack does it
+   in every repository at once. Then replace the old version in the documentation and the templates: `git grep -F <old version>` finds it.
 4. Run the packaging check locally: `node build/verify-package.mjs`. It packs in Release, checks the `.nupkg` and `.snupkg`
    contents, and builds a throwaway Blazor Web App against the package in both CSS modes. It restores from the local NuGet
    cache; add `--online` if framework packages are missing from it. `--packages <folder>` checks packages that were already
    packed (`dotnet pack -c Release -o <folder>`) instead of packing again, which is what the `verify-package` job of the
    release workflow does on the packages it is about to publish: that job is required, so `publish` waits for it.
-5. Commit (`Release X.Y.Z`) and push `main`. The twelve Klyroo repositories release together with the same version, so do
+5. Commit (`Release X.Y.Z`) and push `main`. The thirteen Klyroo repositories release together with the same version, so do
    steps 2, 3 and 5 in each of them, then run `build/tag-release.sh` from klyroo-stack: it checks that every repository is
    clean, on an up-to-date `main`, at that version and with a changelog section for it, and `--tag` creates the `vX.Y.Z`
    tags without pushing them. Push the tags it lists.
@@ -386,7 +387,7 @@ Maintainers cut a release this way:
    for the same tag in the sibling repositories and builds them at that tag, checks that the tag equals the package version,
    rebuilds, tests and runs the packaging check. It does not check that the tagged commit is on `main` (`tag-release.sh`
    does) and only warns when the changelog has no section for the version. A separate `publish` job then pushes the `.nupkg` files that `dotnet pack` produced (Klyroo.UI,
-   Klyroo.UI.Images, Klyroo.UI.Images.Local and Klyroo.UI.Server, all with the same version) to nuget.org through NuGet Trusted
+   Klyroo.UI.Tokens, Klyroo.UI.Images, Klyroo.UI.Images.Local and Klyroo.UI.Server, all with the same version) to nuget.org through NuGet Trusted
    Publishing, and creates the GitHub Release from the changelog section. The job runs in the `nuget` environment: create it in the
    repository settings, with required reviewers if every release should be approved by hand.
 
