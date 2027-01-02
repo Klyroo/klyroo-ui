@@ -278,8 +278,8 @@ try {
   mkdirSync(feed);
   const pack = run("dotnet", ["pack", "src/Klyroo.UI", "-c", "Release", "-o", feed, "-warnaserror"], root);
   if (!check(pack.code === 0, "dotnet pack src/Klyroo.UI -c Release succeeds without warnings")) console.log(pack.out);
-  // Klyroo.UI.Server packs too, for the templates that read the request cookies; it depends on Klyroo.UI at exactly this version.
-  for (const project of ["src/Klyroo.UI.Server"]) {
+  // Klyroo.UI.Tokens packs too, because Klyroo.UI depends on it, and Klyroo.UI.Server, for the templates that read the request cookies.
+  for (const project of ["src/Klyroo.UI.Tokens", "src/Klyroo.UI.Server"]) {
     const packed = run("dotnet", ["pack", project, "-c", "Release", "-o", feed, "-warnaserror"], root);
     if (!check(packed.code === 0, `dotnet pack ${project} -c Release succeeds without warnings`)) console.log(packed.out);
   }
@@ -288,9 +288,9 @@ try {
   const version = nupkg.replace(/^Klyroo\.UI\./, "").replace(/\.nupkg$/, "");
   check(version === expectedVersion, `the packed library has the version of build/Version.props (${version} / ${expectedVersion})`);
 
-  // The sources: the feed for Klyroo.UI and nuget.org for everything else, with source mapping. The developer's global packages folder is not a source.
+  // The sources: the feed for Klyroo.UI and the packages that go with it, and nuget.org for everything else, with source mapping. The developer's global packages folder is not a source.
   const nugetConfig = `<configuration><packageSources><clear /><add key="klyroo-feed" value="${feed}" /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources>` +
-    `<packageSourceMapping><packageSource key="klyroo-feed"><package pattern="Klyroo.UI" /><package pattern="Klyroo.UI.Server" /></packageSource><packageSource key="nuget.org"><package pattern="*" /></packageSource></packageSourceMapping></configuration>`;
+    `<packageSourceMapping><packageSource key="klyroo-feed"><package pattern="Klyroo.UI" /><package pattern="Klyroo.UI.*" /></packageSource><packageSource key="nuget.org"><package pattern="*" /></packageSource></packageSourceMapping></configuration>`;
   writeFileSync(join(work, "nuget.config"), nugetConfig);
 
   for (const template of templates.filter((t) => wanted.length === 0 || wanted.includes(t.name))) {
@@ -327,7 +327,9 @@ try {
     const web = join(repo, template.web);
     const built = run("dotnet", ["build", web, "-c", "Release", "-warnaserror"], repo);
     if (!check(built.code === 0, `${template.name}: dotnet build ${template.web} -c Release -warnaserror`)) console.log(built.out);
-    const assembly = join(web, "bin", "Release", "net10.0", `${basename(template.web)}.dll`);
+    const project = readdirSync(web).find((f) => f.endsWith(".csproj"));
+    const framework = /<TargetFramework>([^<]+)</.exec(readFileSync(join(web, project), "utf8"))[1];
+    const assembly = join(web, "bin", "Release", framework, `${basename(template.web)}.dll`);
     if (built.code === 0) {
       const { utility, css } = template.probe;
       check(!readFileSync(join(root, "src", "Klyroo.UI", "wwwroot", "klyroo.css"), "utf8").includes(css), `${template.name}: ${utility} is not in the precompiled klyroo.css, so finding it proves the template's CSS was compiled`);

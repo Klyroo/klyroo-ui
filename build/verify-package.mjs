@@ -1,5 +1,5 @@
-// Packaging check: inspects the .nupkg and .snupkg files of Klyroo.UI and of the sister packages Klyroo.UI.Images, Klyroo.UI.Images.Local and Klyroo.UI.Server, then builds a throwaway Blazor Web App (Auto interactivity) that consumes the packages from a local folder feed, in both CSS modes.
-// Without --packages it packs the four projects in Release first; with it, it checks the packages that were already packed (the ones a release publishes).
+// Packaging check: inspects the .nupkg and .snupkg files of Klyroo.UI and of the packages that go with it (Klyroo.UI.Tokens, which Klyroo.UI depends on, Klyroo.UI.Images, Klyroo.UI.Images.Local and Klyroo.UI.Server), then builds a throwaway Blazor Web App (Auto interactivity) that consumes the packages from a local folder feed, in both CSS modes.
+// Without --packages it packs the five projects in Release first; with it, it checks the packages that were already packed (the ones a release publishes).
 //
 //   node build/verify-package.mjs [--online] [--keep] [--packages <folder of .nupkg and .snupkg files>]
 //
@@ -112,7 +112,8 @@ try {
   check([...snupkg.keys()].every((n) => !n.endsWith(".dll")), "snupkg contains no dll");
 
   // 3b. The sister packages: same version, readme, icon, documentation, and the dependencies they promise.
-  for (const id of ["Klyroo.UI.Images", "Klyroo.UI.Images.Local", "Klyroo.UI.Server"]) {
+  check(new RegExp(`<dependency id="Klyroo\\.UI\\.Tokens" version="\\[?${version.replace(/\./g, "\\.")}`).test(nuspec), `Klyroo.UI depends on Klyroo.UI.Tokens ${version}`);
+  for (const id of ["Klyroo.UI.Tokens", "Klyroo.UI.Images", "Klyroo.UI.Images.Local", "Klyroo.UI.Server"]) {
     const imagePack = packProject(id);
     if (!check(imagePack.code === 0, packagesDir ? `${id}: the packed package is there` : `${id}: dotnet pack -c Release succeeds without warnings`)) console.log(imagePack.out);
     const file = `${id}.${version}.nupkg`;
@@ -123,6 +124,10 @@ try {
     check([...pkg.keys()].every((n) => !n.endsWith(".pdb")), `${id}: no .pdb in the .nupkg`);
     const spec = pkg.has(`${id}.nuspec`) ? pkg.get(`${id}.nuspec`)() .toString("utf8") : "";
     check(/<license type="expression">MIT<\/license>/.test(spec), `${id}: license expression is MIT`);
+    if (id === "Klyroo.UI.Tokens") {
+      check(!/<dependency id=/.test(spec), `${id}: depends on no package`);
+      continue;
+    }
     // The local optimizer reaches Klyroo.UI through Klyroo.UI.Images.
     const dependency = id.endsWith(".Local") ? "Klyroo\\.UI\\.Images" : "Klyroo\\.UI";
     check(new RegExp(`<dependency id="${dependency}"[^>]*version="\\[?${version.replace(/\./g, "\\.")}`).test(spec), `${id}: depends on ${dependency.replace(/\\/g, "")} ${version}`);
@@ -150,9 +155,9 @@ try {
   writeFileSync(join(app, "global.json"), JSON.stringify({ sdk: { version: "10.0.100", rollForward: "latestFeature" } }));
   const sources = [`<add key="klyroo-feed" value="${feed}" />`, `<add key="local-cache" value="${cache}" />`];
   if (online) sources.push(`<add key="nuget.org" value="https://api.nuget.org/v3/index.json" />`);
-  // Klyroo.UI comes only from the pack output: the local cache may hold an older build of the same version, which would shadow it.
+  // The Klyroo packages come only from the pack output: the local cache may hold an older build of the same version, which would shadow it.
   // The consumer also gets its own empty global-packages folder (NUGET_PACKAGES) for the same reason.
-  const mapping = `<packageSourceMapping><packageSource key="klyroo-feed"><package pattern="Klyroo.UI" /><package pattern="Klyroo.UI.Images" /><package pattern="Klyroo.UI.Images.Local" /><package pattern="Klyroo.UI.Server" /></packageSource><packageSource key="local-cache"><package pattern="*" /></packageSource>${online ? `<packageSource key="nuget.org"><package pattern="*" /></packageSource>` : ""}</packageSourceMapping>`;
+  const mapping = `<packageSourceMapping><packageSource key="klyroo-feed"><package pattern="Klyroo.UI" /><package pattern="Klyroo.UI.*" /></packageSource><packageSource key="local-cache"><package pattern="*" /></packageSource>${online ? `<packageSource key="nuget.org"><package pattern="*" /></packageSource>` : ""}</packageSourceMapping>`;
   writeFileSync(join(app, "nuget.config"), `<configuration><packageSources><clear />${sources.join("")}</packageSources>${mapping}</configuration>`);
   const consumerEnv = { NUGET_PACKAGES: join(work, "consumer-packages") };
   const created = run("dotnet", ["new", "blazor", "-n", "Site", "-f", "net10.0", "--interactivity", "Auto", "--no-restore"], app, consumerEnv);
