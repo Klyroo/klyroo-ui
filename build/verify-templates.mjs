@@ -327,7 +327,9 @@ try {
     const web = join(repo, template.web);
     const built = run("dotnet", ["build", web, "-c", "Release", "-warnaserror"], repo);
     if (!check(built.code === 0, `${template.name}: dotnet build ${template.web} -c Release -warnaserror`)) console.log(built.out);
-    const assembly = join(web, "bin", "Release", "net10.0", `${basename(template.web)}.dll`);
+    const project = readdirSync(web).find((f) => f.endsWith(".csproj"));
+    const framework = /<TargetFramework>([^<]+)</.exec(readFileSync(join(web, project), "utf8"))[1];
+    const assembly = join(web, "bin", "Release", framework, `${basename(template.web)}.dll`);
     if (built.code === 0) {
       const { utility, css } = template.probe;
       check(!readFileSync(join(root, "src", "Klyroo.UI", "wwwroot", "klyroo.css"), "utf8").includes(css), `${template.name}: ${utility} is not in the precompiled klyroo.css, so finding it proves the template's CSS was compiled`);
